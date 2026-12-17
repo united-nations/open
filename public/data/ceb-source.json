@@ -270,6 +270,28 @@
       "rows": 33,
       "source": "A/71/583 (Budgetary and financial situation of the organizations of the United Nations system, 2016), Table 2A (pages 15-42, thousands of US dollars). For these organizations the 2015 raw rows other than assessed contributions are the printed USD values times one rate per organization (EUR about 0.914 for IAEA, UNIDO and UN Tourism; CAD 1.385 for ICAO; GBP 0.675 for IMO; CHF about 0.991 for ITU, WIPO, WMO and WTO): they are in the organization's own currency although labelled USD. Each row that matches one printed cell one-to-one (the raw amount divided by the rate is the printed value within USD 1,000 or 1 per cent) gets the printed value in US dollars, with the page in its row. The other rows stay unknown (corrected_amount null), with the reason in their row.",
       "correctedRows": 358
+    },
+    {
+      "id": "un-2016-austria-assessed",
+      "file": "revenue_government_donors.csv",
+      "action": "set_donor",
+      "rows": 1,
+      "source": "A/73/460, Table 6 (assessments voted and received, thousands of US dollars), page 75: United Nations 2016 assessed amount Australia 58,147 and Austria 17,986. The raw file has two UN 2016 assessed rows for Australia (58,146,547 and 17,985,774) and none for Austria; the second row is Austria's."
+    },
+    {
+      "id": "wto-2018-republic-of-korea-assessed",
+      "file": "revenue_government_donors.csv",
+      "action": "set_donor",
+      "rows": 1,
+      "source": "A/75/373, Table 6 (assessments voted and received, thousands of US dollars): WTO 2018 assessed amount Republic of Korea 5,992 (page 106) and Democratic People's Republic of Korea a dash (page 85). The raw file gives the 5,991,767.98 row under the Democratic People's Republic of Korea and has no 2018 WTO row for the Republic of Korea."
+    },
+    {
+      "id": "paho-2016-assessed",
+      "file": "revenue_government_donors.csv",
+      "action": "set_amount_rows",
+      "rows": 0,
+      "source": "A/73/460, Table 6 (assessments voted and received, thousands of US dollars), pages 75-123: PAHO 2016 assessed amount by member. The printed PAHO 2016 column adds up to 102,389 thousand, which is the PAHO 2016 assessed control (102,393 thousand, A/77/507 Table 4; raw revenue.csv 102,392,503), and each printed 2016 amount equals the printed and raw 2017 amount (PAHO assesses one amount for both years of 2016-2017). The raw 2016 government rows add up to 106,125,452. These eight rows differ from the print (Argentina is its 2016 assessment plus the 2015 arrears that Table 6 prints as prior years received, 2,316 thousand; Aruba, Colombia and El Salvador repeat the 2015 amounts); each gets its printed value.",
+      "correctedRows": 8
     }
   ],
   "revenuePresentationDifferences": [

@@ -27,6 +27,8 @@ import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
 import {
+  isJulyJuneRecord,
+  locationPeriodSentence,
   peacekeepingPeriod,
   recordsMeasure,
 } from "@/lib/secretariatAmountBasis";
@@ -242,8 +244,8 @@ export function FieldMissionsMap({
           model.points.flatMap((point) => locationRecords(point.label)),
         )
       : "expenditure";
-  const hasPeacekeeping = !!model?.points.some(
-    (point) => point.data.group === "pko",
+  const hasPeacekeeping = !!model?.points.some((point) =>
+    locationRecords(point.label).some(isJulyJuneRecord),
   );
   const selectedLocation = entitiesData?.locations.find(
     (location) => location.code === selectedMission,
@@ -257,7 +259,16 @@ export function FieldMissionsMap({
           what="Field mission expenditure data"
         />
       );
-    if (selectedPoint && overview && model)
+    if (selectedPoint && overview && model) {
+      // The period follows each record's financial year: July–June for
+      // peacekeeping budget rows, calendar year for the rest (UNTSO and
+      // UNMOGIP are calendar-year regular budget).
+      const selectedRecords = locationRecords(selectedPoint.label);
+      const periodSentence =
+        selectedPoint.data.group === "pko" ||
+        selectedRecords.some(isJulyJuneRecord)
+          ? locationPeriodSentence(overview.meta.year, selectedRecords)
+          : null;
       return (
         <>
           <p className="mt-2 text-sm text-gray-600">
@@ -275,20 +286,12 @@ export function FieldMissionsMap({
               {formatBudget(selectedPoint.data.amount)}
             </dd>
           </dl>
-          {selectedPoint.data.group === "pko" && (
-            <p className="mt-2 text-sm text-gray-600">
-              Peacekeeping amounts cover{" "}
-              {peacekeepingPeriod(
-                overview.meta.year,
-                locationRecords(selectedPoint.label).filter(
-                  (record) => record.funding_source === "other_assessed",
-                ),
-              )}
-              .
-            </p>
+          {periodSentence && (
+            <p className="mt-2 text-sm text-gray-600">{periodSentence}</p>
           )}
         </>
       );
+    }
     const error = missionYearsError ?? locationsError ?? overviewError;
     if (error) return <p className="text-sm text-red-700">{error}</p>;
     if (!model || !hasSelectedYear || !selectedMissionYears)
@@ -529,7 +532,7 @@ export function FieldMissionsMap({
           Groups cover all Secretariat expenditure. The map shows positive{" "}
           {mapMeasure} for mission entities with geographic locations.
           {hasPeacekeeping &&
-            ` Peacekeeping amounts cover ${peacekeepingPeriod(year, [])}.`}{" "}
+            ` Peacekeeping budget amounts cover ${peacekeepingPeriod(year, [])}.`}{" "}
           Support offices and bodies without a geographic location are outside
           this map.
         </p>

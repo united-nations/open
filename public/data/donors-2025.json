@@ -37713,6 +37713,42 @@
       ]
     }
   },
+  "International Organization for Migration": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "ITC": {
+        "Voluntary earmarked": -12840.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": -12840.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -12840.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ]
+    },
+    "sourceNames": {
+      "ITC": [
+        "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration"
+      ]
+    }
+  },
   "International Trade Centre": {
     "status": "organization",
     "category": "Multilateral - UN organizations excluding pooled funds",
@@ -47389,68 +47425,6 @@
       ]
     }
   },
-  "MISC": {
-    "status": "other",
-    "category": "Government",
-    "categories": [
-      "Government"
-    ],
-    "record_kind": "reported_aggregate",
-    "is_other": false,
-    "contributions": {
-      "ICAO": {
-        "Assessed": 2633751.082662765,
-        "Voluntary earmarked": -5694130.277980981
-      },
-      "ILO": {
-        "Assessed": -7109577.66
-      },
-      "UNAIDS": {
-        "Voluntary earmarked": -2670509.0
-      }
-    },
-    "categoryContributions": {
-      "Government": {
-        "ICAO": {
-          "Assessed": 2633751.082662765,
-          "Voluntary earmarked": -5694130.277980981
-        },
-        "ILO": {
-          "Assessed": -7109577.66
-        },
-        "UNAIDS": {
-          "Voluntary earmarked": -2670509.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": -12840465.855318217,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "ICAO": [
-        "ICAO"
-      ],
-      "ILO": [
-        "ILO"
-      ],
-      "UNAIDS": [
-        "UNAIDS"
-      ]
-    },
-    "sourceNames": {
-      "ICAO": [
-        "MISC"
-      ],
-      "ILO": [
-        "MISC"
-      ],
-      "UNAIDS": [
-        "MISC"
-      ]
-    }
-  },
   "Madagascar": {
     "status": "member",
     "category": "Government",
@@ -51878,6 +51852,68 @@
       ],
       "WMO": [
         "Micronesia (Federated States of)"
+      ]
+    }
+  },
+  "Miscellaneous": {
+    "status": "other",
+    "category": "Government",
+    "categories": [
+      "Government"
+    ],
+    "record_kind": "reported_aggregate",
+    "is_other": false,
+    "contributions": {
+      "ICAO": {
+        "Assessed": 2633751.082662765,
+        "Voluntary earmarked": -5694130.277980981
+      },
+      "ILO": {
+        "Assessed": -7109577.66
+      },
+      "UNAIDS": {
+        "Voluntary earmarked": -2670509.0
+      }
+    },
+    "categoryContributions": {
+      "Government": {
+        "ICAO": {
+          "Assessed": 2633751.082662765,
+          "Voluntary earmarked": -5694130.277980981
+        },
+        "ILO": {
+          "Assessed": -7109577.66
+        },
+        "UNAIDS": {
+          "Voluntary earmarked": -2670509.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": -12840465.855318217,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "ICAO": [
+        "ICAO"
+      ],
+      "ILO": [
+        "ILO"
+      ],
+      "UNAIDS": [
+        "UNAIDS"
+      ]
+    },
+    "sourceNames": {
+      "ICAO": [
+        "MISC"
+      ],
+      "ILO": [
+        "MISC"
+      ],
+      "UNAIDS": [
+        "MISC"
       ]
     }
   },
@@ -61874,42 +61910,6 @@
       ]
     }
   },
-  "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration": {
-    "status": "organization",
-    "category": "Multilateral - UN organizations excluding pooled funds",
-    "categories": [
-      "Multilateral - UN organizations excluding pooled funds"
-    ],
-    "record_kind": "reported_named",
-    "is_other": false,
-    "contributions": {
-      "ITC": {
-        "Voluntary earmarked": -12840.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN organizations excluding pooled funds": {
-        "ITC": {
-          "Voluntary earmarked": -12840.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": -12840.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "ITC": [
-        "ITC"
-      ]
-    },
-    "sourceNames": {
-      "ITC": [
-        "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration"
-      ]
-    }
-  },
   "Other contributors": {
     "status": "organization",
     "category": "Other contributors",
@@ -67098,42 +67098,6 @@
       "UNOPS": [],
       "UNRWA": [],
       "UNU": []
-    }
-  },
-  "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme": {
-    "status": "organization",
-    "category": "Multilateral - UN organizations excluding pooled funds",
-    "categories": [
-      "Multilateral - UN organizations excluding pooled funds"
-    ],
-    "record_kind": "reported_named",
-    "is_other": false,
-    "contributions": {
-      "ITC": {
-        "Voluntary earmarked": 559200.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN organizations excluding pooled funds": {
-        "ITC": {
-          "Voluntary earmarked": 559200.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 559200.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "ITC": [
-        "ITC"
-      ]
-    },
-    "sourceNames": {
-      "ITC": [
-        "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme"
-      ]
     }
   },
   "Public Private Partnership": {
@@ -89036,6 +89000,10 @@
     "record_kind": "reported_named",
     "is_other": false,
     "contributions": {
+      "ITC": {
+        "Assessed": 22473669.0,
+        "Voluntary earmarked": 59.0
+      },
       "UN Secretariat": {
         "Voluntary un-earmarked": 66842300.0,
         "Voluntary earmarked": -46551030.38,
@@ -89044,6 +89012,10 @@
     },
     "categoryContributions": {
       "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Assessed": 22473669.0,
+          "Voluntary earmarked": 59.0
+        },
         "UN Secretariat": {
           "Voluntary un-earmarked": 66842300.0,
           "Voluntary earmarked": -46551030.38,
@@ -89053,15 +89025,21 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 21972841.429999996,
+    "total": 44446569.42999999,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ],
       "UN Secretariat": [
         "UN"
       ]
     },
     "sourceNames": {
+      "ITC": [
+        "United Nations Secretariat"
+      ],
       "UN Secretariat": [
         "United Nations"
       ]
@@ -89148,6 +89126,9 @@
     "record_kind": "reported_named",
     "is_other": false,
     "contributions": {
+      "ITC": {
+        "Voluntary earmarked": 559200.0
+      },
       "UN Secretariat": {
         "Voluntary un-earmarked": 10858526.0,
         "Voluntary earmarked": 8240203.709999999,
@@ -89156,6 +89137,9 @@
     },
     "categoryContributions": {
       "Multilateral - UN organizations excluding pooled funds": {
+        "ITC": {
+          "Voluntary earmarked": 559200.0
+        },
         "UN Secretariat": {
           "Voluntary un-earmarked": 10858526.0,
           "Voluntary earmarked": 8240203.709999999,
@@ -89165,15 +89149,21 @@
     },
     "unresolvedContributions": {},
     "unresolvedFinancingRecords": [],
-    "total": 35356151.989999995,
+    "total": 35915351.989999995,
     "unresolvedTotal": 0,
     "financingIncomplete": false,
     "sourceCodes": {
+      "ITC": [
+        "ITC"
+      ],
       "UN Secretariat": [
         "UN"
       ]
     },
     "sourceNames": {
+      "ITC": [
+        "Programme des Nations Unies pour le D\u00e9veloppement (PNUD)/The United Nations Development Programme"
+      ],
       "UN Secretariat": [
         "UNDP"
       ]
@@ -89284,44 +89274,6 @@
     "sourceNames": {
       "ITC": [
         "United Nations Population Fund"
-      ]
-    }
-  },
-  "United Nations Secretariat": {
-    "status": "organization",
-    "category": "Multilateral - UN organizations excluding pooled funds",
-    "categories": [
-      "Multilateral - UN organizations excluding pooled funds"
-    ],
-    "record_kind": "reported_named",
-    "is_other": false,
-    "contributions": {
-      "ITC": {
-        "Assessed": 22473669.0,
-        "Voluntary earmarked": 59.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN organizations excluding pooled funds": {
-        "ITC": {
-          "Assessed": 22473669.0,
-          "Voluntary earmarked": 59.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 22473728.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "ITC": [
-        "ITC"
-      ]
-    },
-    "sourceNames": {
-      "ITC": [
-        "United Nations Secretariat"
       ]
     }
   },

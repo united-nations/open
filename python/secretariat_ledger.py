@@ -32,6 +32,8 @@ IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505",
 # python/reconcile_arwo_chf_rates.py fails the build otherwise):
 # (entity code, year, SOURCE_TYPE) -> (REFERENCE as the input cites it, source).
 CONVERTED_EXPENDITURE = {
+    ("ITC", 2019, "Voluntary"): ("A/75/6", "A/75/6 (Sect. 13), table 13.3"),
+    ("ITC", 2020, "Voluntary"): ("A/76/6", "A/76/6 (Sect. 13), table 13.4"),
     ("ITC", 2021, "Voluntary"): ("A/77/6", "A/77/6 (Sect. 13)"),
     ("ITC", 2022, "Voluntary"): ("A/78/6", "A/78/6 (Sect. 13)"),
     ("ITC", 2023, "Voluntary"): ("A/79/6", "A/79/6 (Sect. 13)"),
@@ -89,8 +91,12 @@ def amount_basis(code: str, year: int, raw: dict) -> dict:
         return {"amountBasis": "financial_statement_expenses", "basisSource": reference}
     if source == "Regular assessed":
         if year in PRELIMINARY_REGULAR_BUDGET_YEARS:
+            # Review r6b (SEC6B-07): the amounts are the compilation's own
+            # (accounting extract in cents), not the figures printed in the
+            # document that the compilation cites.
             return {"amountBasis": "preliminary_expenditure",
-                    "basisSource": f"{reference} (preliminary: the {year} rows add up to less than the printed section totals)"}
+                    "basisSource": (f"UN Secretariat annual-report compilation for {year}: preliminary "
+                                    f"regular-budget expenditure (the compilation cites {reference})")}
         entry = UNRECONCILED.get((year, raw.get("SECTION_ID")))
         if entry is not None and (not entry.get("entities") or raw["ENTITY"] in entry["entities"]):
             return {"amountBasis": "unreconciled_expenditure",

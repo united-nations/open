@@ -36281,42 +36281,6 @@
       ]
     }
   },
-  "IOM": {
-    "status": "organization",
-    "category": "Multilateral - UN organizations excluding pooled funds",
-    "categories": [
-      "Multilateral - UN organizations excluding pooled funds"
-    ],
-    "record_kind": "reported_named",
-    "is_other": false,
-    "contributions": {
-      "PAHO": {
-        "Voluntary earmarked": 4905.0
-      }
-    },
-    "categoryContributions": {
-      "Multilateral - UN organizations excluding pooled funds": {
-        "PAHO": {
-          "Voluntary earmarked": 4905.0
-        }
-      }
-    },
-    "unresolvedContributions": {},
-    "unresolvedFinancingRecords": [],
-    "total": 4905.0,
-    "unresolvedTotal": 0,
-    "financingIncomplete": false,
-    "sourceCodes": {
-      "PAHO": [
-        "PAHO"
-      ]
-    },
-    "sourceNames": {
-      "PAHO": [
-        "IOM"
-      ]
-    }
-  },
   "Iceland": {
     "status": "member",
     "category": "Government",
@@ -37884,6 +37848,42 @@
     "sourceNames": {
       "PAHO": [
         "International Agency for Research on Cancer"
+      ]
+    }
+  },
+  "International Organization for Migration": {
+    "status": "organization",
+    "category": "Multilateral - UN organizations excluding pooled funds",
+    "categories": [
+      "Multilateral - UN organizations excluding pooled funds"
+    ],
+    "record_kind": "reported_named",
+    "is_other": false,
+    "contributions": {
+      "PAHO": {
+        "Voluntary earmarked": 4905.0
+      }
+    },
+    "categoryContributions": {
+      "Multilateral - UN organizations excluding pooled funds": {
+        "PAHO": {
+          "Voluntary earmarked": 4905.0
+        }
+      }
+    },
+    "unresolvedContributions": {},
+    "unresolvedFinancingRecords": [],
+    "total": 4905.0,
+    "unresolvedTotal": 0,
+    "financingIncomplete": false,
+    "sourceCodes": {
+      "PAHO": [
+        "PAHO"
+      ]
+    },
+    "sourceNames": {
+      "PAHO": [
+        "IOM"
       ]
     }
   },

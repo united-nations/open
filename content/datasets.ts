@@ -71,7 +71,7 @@ export const DATASETS = {
   },
   "xb-separate": {
     name: "Financial reports of UNEP, UNODC, UN-Habitat and the International Trade Centre",
-    href: "https://www.un.org/en/ga/fifth/81/ppb2027.shtml",
+    href: "https://www.un.org/en/auditors/board/auditors-reports.shtml",
     method: "/about/#secretariat-trust-funds",
   },
   mptf: {

@@ -1,7 +1,7 @@
 /** Download for /system/contributors/assessments: CEB assessed contributions. */
 import manifest from "../../../public/data/manifest.json";
 import {
-  assessmentExcludedOrganizations,
+  ASSESSMENT_EXCLUDED_ORGANIZATIONS,
   assessmentsForDisplay,
   CEB_ASSESSMENTS_SOURCE,
 } from "@/lib/cebAssessments";
@@ -112,17 +112,6 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
       "Date in the header of the source table, which can differ from as_of.",
   },
   {
-    key: "accounting_basis",
-    type: "text",
-    description:
-      "gross or net, where the basis of the balance has been checked. Empty otherwise.",
-  },
-  {
-    key: "accounting_basis_note",
-    type: "text",
-    description: "Note on the accounting basis of the balance.",
-  },
-  {
     key: "source_document",
     type: "text",
     description: "Document symbol of the CEB report.",
@@ -137,14 +126,13 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     type: "integer",
     description: "Page of the PDF where the figure appears.",
   },
-  { key: "notes", type: "text", description: "Notes on the source row." },
   ROW_TYPE_COLUMN,
 ];
 
 const assessments: DownloadBuilder = {
   route: ROUTE,
   notes: [
-    "The files cover the same years as the page. Like the page, they leave out IRMCT in all years and ICAO in 2024, because their payment data is unavailable.",
+    "The files cover 2024 and 2025, the years with detail by contributor and organization on the page. Like the page, they leave out IRMCT, because its payment data is unavailable.",
     "Subtracting receipts from assessments does not give an outstanding balance. Use the outstanding_assessments table for that.",
     "The CEB assessments for “UN Secretariat” and “Peacekeeping Operations” overlap with the Secretariat downloads on regular budget and peacekeeping assessments, so adding them would count the same assessments twice.",
     "The outstanding balances come from a different source than the assessments: the CEB report on the budgetary and financial situation of the organizations.",
@@ -175,7 +163,7 @@ const assessments: DownloadBuilder = {
           prior,
         ] of contributor.rows) {
           const where = `ceb-assessments-${year} ${contributor.id}`;
-          if (assessmentExcludedOrganizations(year).includes(organization))
+          if (ASSESSMENT_EXCLUDED_ORGANIZATIONS.includes(organization))
             throw new Error(`${where}: excluded organization ${organization}`);
           const key = `${contributor.id}\u0000${organization}`;
           const observation = (observations.get(key) ?? 0) + 1;
@@ -235,12 +223,9 @@ const assessments: DownloadBuilder = {
           as_of: record.asOf,
           as_of_basis: record.asOfBasis,
           reported_header_as_of: record.reportedHeaderAsOf,
-          accounting_basis: record.accountingBasis?.kind ?? null,
-          accounting_basis_note: record.accountingBasis?.note ?? null,
           source_document: data.source.symbol,
           source_url: outstandingSourceUrl(data, record),
           source_page: record.pdfPage,
-          notes: record.notes.join(" ") || null,
           row_type: "reported_named",
         });
       }

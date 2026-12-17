@@ -2915,12 +2915,12 @@
       }
     },
     {
-      "id": "MINUSMA~civilian_personnel~national-general-service",
+      "id": "MINUSMA~civilian_personnel~national-general-service-staff",
       "parentId": "MINUSMA~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National General Service",
+      "label": "National General Service staff",
       "amount": 24618500,
       "basis": "directly_printed",
       "mission": "MINUSMA",
@@ -3398,12 +3398,12 @@
       }
     },
     {
-      "id": "MINUSCA~civilian_personnel~national-professional-officers",
+      "id": "MINUSCA~civilian_personnel~national-professional-officer",
       "parentId": "MINUSCA~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional Officers",
+      "label": "National Professional Officer",
       "amount": 12243700,
       "basis": "directly_printed",
       "mission": "MINUSCA",
@@ -3419,12 +3419,12 @@
       }
     },
     {
-      "id": "UNMISS~civilian_personnel~national-professional-officers",
+      "id": "UNMISS~civilian_personnel~national-professional-officer",
       "parentId": "UNMISS~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional Officers",
+      "label": "National Professional Officer",
       "amount": 21293900,
       "basis": "directly_printed",
       "mission": "UNMISS",
@@ -3440,12 +3440,12 @@
       }
     },
     {
-      "id": "MINUSMA~civilian_personnel~national-professional-staff",
+      "id": "MINUSMA~civilian_personnel~national-professional-officer",
       "parentId": "MINUSMA~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional staff",
+      "label": "National Professional Officer",
       "amount": 12160400,
       "basis": "directly_printed",
       "mission": "MINUSMA",
@@ -6448,7 +6448,7 @@
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "Other supplies, services, and equipment",
+      "label": "Other supplies, services and equipment",
       "amount": 4346200,
       "basis": "directly_printed",
       "mission": "UNIFIL",

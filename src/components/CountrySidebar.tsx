@@ -201,8 +201,8 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                 UN System expenditure in {country.name}
               </FinancialPanelHeading>
               <p className="mb-3 text-sm text-gray-600">
-                What UN System organizations spent in this location, not what{" "}
-                {country.name} contributes.
+                Expenditure of UN System organizations in this location, not
+                what {country.name} contributes.
                 {memberState && (
                   <>
                     {" "}
@@ -318,9 +318,8 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
 
               {!uninfoData ? (
                 <p className="text-xs text-gray-500 italic">
-                  No Cooperation Framework data available. Frameworks are
-                  agreements between the UN and programme countries — developed
-                  countries and some others are not included.
+                  UNINFO has no 2024 Cooperation Framework financial data for
+                  this country.
                 </p>
               ) : (
                 <>
@@ -516,9 +515,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                         </FinancialPanelHeading>
                         <div className="mt-2">
                           <p className="mb-2 text-xs text-gray-500">
-                            {uninfoData.framework_year
-                              ? `Framework financials: ${uninfoData.framework_year}.`
-                              : "Framework financials have no verified reporting period in this source snapshot."}
+                            {`Framework financials: ${uninfoData.framework_year}.`}
                           </p>
                           <ResultsFramework framework={uninfoData.framework} />
                         </div>
@@ -541,9 +538,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                         </FinancialPanelHeading>
                         <div className="mt-2">
                           <p className="mb-2 text-xs text-gray-500">
-                            {uninfoData.projects_year
-                              ? `Project financials: ${uninfoData.projects_year}.`
-                              : "Project financials have no verified reporting period in this source snapshot."}{" "}
+                            {`Project financials: ${uninfoData.projects_year}.`}{" "}
                             Rows describe agency participation in projects.
                           </p>
                           <UninfoProjectTable

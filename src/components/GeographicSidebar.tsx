@@ -1,4 +1,6 @@
 "use client";
+
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { DetailDrawer, DrawerTitle } from "./DetailDrawer";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -87,6 +89,7 @@ export function GeographicSidebar({
                   key={entity}
                   label={row.entityLabels?.[entity] ?? entity}
                   value={formatBudget(amount)}
+                  onClick={() => navigateToSidebar("entity", entity)}
                 >
                   <FinancialPanelBar
                     percent={(Math.max(0, amount) / max) * 100}

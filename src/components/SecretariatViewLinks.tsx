@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { isRouteEnabled } from "@/lib/navigation";
 import { PEACEKEEPING_SIDEBAR_HASH } from "@/lib/peacekeepingBudget";
+import { onPeacekeepingPage } from "@/lib/peacekeepingPage";
 import type { SecretariatPpbCrosswalk } from "@/lib/secretariatBudgetBreakdown";
 import { linkWithYear } from "@/lib/yearParam";
 import type { BudgetData } from "@/types";
@@ -56,22 +57,6 @@ interface OverviewFile {
 async function overviewEntities(year: number) {
   const file = await loadYearData<OverviewFile>("secretariat-overview", year);
   return new Map(file.entities.map((entity) => [entity.code, entity.name]));
-}
-
-/**
- * Whether the Peacekeeping budget page has this mission or account in the
- * cycle that ends in `year`. Its files use the start year of the cycle.
- */
-async function onPeacekeepingPage(code: string, year: number) {
-  const key = year - 1;
-  const dataset = manifest.budgetPko.years.includes(key)
-    ? "budget-pko-expenditure"
-    : manifest.budgetPkoApproved.years.includes(key)
-      ? "budget-pko-approved"
-      : null;
-  if (!dataset) return false;
-  const file = await loadYearData<BudgetData>(dataset, key);
-  return file.nodes.some((node) => node.code === code);
 }
 
 async function viewLinks(

@@ -1,5 +1,6 @@
 """Export UNINFO Cooperation Framework data to JSON for frontend."""
 import json
+import re
 from pathlib import Path
 from collections import defaultdict
 import country_converter as coco
@@ -57,75 +58,144 @@ def build_sdg_metrics(rows: list[dict]) -> dict[str, dict]:
     return groups
 
 def load_raw():
-    frameworks_path = RAW / "frameworks_by_country.json"
+    """Raw answers keyed by workspace ID (python/08-fetch_uninfo.py)."""
+    read = lambda name: json.loads((RAW / name).read_text())
     return {
-        "workspaces": json.loads((RAW / "workspaces.json").read_text()),
-        "global_sdgs": json.loads((RAW / "global_sdgs.json").read_text()),
-        "countries_sdgs": json.loads((RAW / "countries_sdgs.json").read_text()),
-        "projects": json.loads((RAW / "projects_by_country.json").read_text()),
-        "frameworks": json.loads(frameworks_path.read_text()) if frameworks_path.exists() else {},
+        "workspaces": read("workspaces.json"),
+        "global_sdgs": read("global_sdgs.json"),
+        "workspace_sdgs": read("workspace_sdgs.json"),
+        "projects": read("projects_by_workspace.json"),
+        "frameworks": read("frameworks_by_workspace.json"),
+        "provenance": read("provenance.json"),
     }
 
-def build_projects_by_country(data: dict) -> dict[str, list]:
-    """Build projects list grouped by ISO3 code."""
-    by_country = defaultdict(list)
-    for country, agencies in data["projects"].items():
-        iso3 = get_iso3(country)
-        if not iso3 or not isinstance(agencies, list): continue
-        for agency_index, agency in enumerate(agencies):
-            abbr = agency.get("abbreviation", "")
-            for project_index, proj in enumerate(agency.get("planEntities", [])):
-                m = extract_metrics(proj)
-                sdg = proj["sdgs"][0].get("id") if proj.get("sdgs") else None
-                by_country[iso3].append({
-                    "id": proj.get("id"),
-                    "row_key": f"{proj.get('id')}:{agency.get('id', abbr)}:{agency_index}:{project_index}",
-                    "agency": abbr,
-                    "sdg": sdg,
-                    "code": proj.get("code", ""),
-                    "name": proj.get("name", "")[:200],
-                    "description": (proj.get("description") or "")[:500] or None,
-                    "start": proj.get("startDate"),
-                    "end": proj.get("endDate"),
-                    "outcome": (proj.get("parentName") or "")[:200] or None,
-                    **m,
-                })
-    # Sort each country's projects by required descending
-    for iso3 in by_country:
-        by_country[iso3].sort(key=lambda x: -x["required"])
-    return dict(by_country)
 
-def build_framework_tree(fw: dict) -> list[dict] | None:
-    """Build nested framework tree from SP/OC/OU data."""
+TOLERANCE = 1.0  # USD; the source sums floating-point amounts
+
+
+def control_metrics(rows: list[dict]) -> dict[str, float]:
+    """Sum of each reported metric over rows, by source metric name."""
+    result = dict.fromkeys(METRIC_NAMES.values(), 0.0)
+    for row in rows:
+        for metric in row.get("metrics", []):
+            if metric["metricName"] in result and metric["total"] is not None:
+                result[metric["metricName"]] += metric["total"]
+    return result
+
+
+def matches(rows: list[dict], control: dict[str, float]) -> bool:
+    actual = control_metrics(rows)
+    return all(abs(actual[name] - control[name]) <= TOLERANCE for name in control)
+
+
+def combine_versions(items: list[dict], key, control: dict[str, float], label: str) -> list[dict]:
+    """One row per source identity, from rows that can repeat as dated versions.
+
+    The source can give one identity in several dated versions (Mali: two
+    versions of each strategic priority and outcome, four of each output). The
+    versions either repeat the full amount or each hold a share of it. The data
+    decides which: the level must sum to the workspace control (reported for the
+    same plans and year). When all rows sum to it, the versions are shares and
+    are added; when one row per identity sums to it, they repeat and count once.
+    Any other result stops the export. Metadata comes from the version with the
+    latest end date; parent and code must agree across versions.
+    """
+    if not items:
+        return []
+    groups: dict = {}
+    for item in items:
+        groups.setdefault(key(item), []).append(item)
+    if len(groups) == len(items):
+        if not matches(items, control):
+            raise ValueError(f"UNINFO {label}: rows do not sum to the workspace control")
+        return list(items)
+    for versions in groups.values():
+        for field in ("parentId", "code"):
+            if len({v.get(field) for v in versions}) > 1:
+                raise ValueError(f"Conflicting {field} for UNINFO {label} row {key(versions[0])}")
+    latest = {k: max(v, key=lambda row: row.get("endDate") or "") for k, v in groups.items()}
+    if matches(items, control):
+        def summed(k, versions):
+            sums = {}
+            for row in versions:
+                for metric in row.get("metrics", []):
+                    if metric["total"] is not None:
+                        sums[metric["metricName"]] = sums.get(metric["metricName"], 0) + metric["total"]
+            return {**latest[k], "metrics": [{"metricName": n, "total": t} for n, t in sums.items()],
+                    "versions": len(versions)}
+        return [summed(k, v) for k, v in groups.items()]
+    if matches(list(latest.values()), control):
+        metrics = lambda row: {m["metricName"]: m["total"] for m in row.get("metrics", [])}
+        for k, versions in groups.items():
+            if any(metrics(v) != metrics(versions[0]) for v in versions):
+                raise ValueError(f"Conflicting financial observations for UNINFO {label} row {k}")
+        return list(latest.values())
+    raise ValueError(f"UNINFO {label}: neither the versions nor one row per identity "
+                     "sum to the workspace control")
+
+
+def build_projects(agencies: list[dict], control: dict[str, float]) -> list[dict]:
+    """Project rows of one workspace, one per agency and sub-output."""
+    rows = [(agency_index, agency, proj) for agency_index, agency in enumerate(agencies)
+            for proj in agency.get("planEntities", [])]
+    for _, _, proj in rows:
+        if proj.get("id") is None:
+            raise ValueError("UNINFO project row has no source ID")
+    tagged = [{**proj, "_agency": (agency_index, agency)} for agency_index, agency, proj in rows]
+    combined = combine_versions(
+        tagged, lambda row: (row["_agency"][1].get("id", row["_agency"][1].get("abbreviation")), row["id"]),
+        control, "projects")
+    projects = []
+    for project_index, proj in enumerate(combined):
+        agency_index, agency = proj["_agency"]
+        abbr = agency.get("abbreviation", "")
+        m = extract_metrics(proj)
+        sdg = proj["sdgs"][0].get("id") if proj.get("sdgs") else None
+        projects.append({
+            "id": proj.get("id"),
+            "row_key": f"{proj.get('id')}:{agency.get('id', abbr)}:{agency_index}:{project_index}",
+            "agency": abbr,
+            "sdg": sdg,
+            "code": proj.get("code", ""),
+            "name": proj.get("name", "")[:200],
+            "description": (proj.get("description") or "")[:500] or None,
+            "start": proj.get("startDate"),
+            "end": proj.get("endDate"),
+            "outcome": (proj.get("parentName") or "")[:200] or None,
+            **m,
+        })
+    projects.sort(key=lambda x: -x["required"])
+    return projects
+
+def code_order(item: dict) -> tuple:
+    """Natural order of a framework code: "2.2" before "2.10", "33" before "300".
+
+    Digit runs compare as numbers, other runs as text; the full code and the
+    source ID break ties, so the order is deterministic.
+    """
+    code = str(item.get("code") or "")
+    parts = tuple((0, int(run), "") if run.isdigit() else (1, 0, run.lower())
+                  for run in re.findall(r"\d+|\D+", code))
+    return parts, code, str(item["id"])
+
+
+def build_framework_tree(fw: dict, control: dict[str, float]) -> list[dict] | None:
+    """Build nested framework tree from SP/OC/OU data.
+
+    Codes are display labels local to a parent, not node identities. Dated
+    versions of one source ID are combined by combine_versions(): each level
+    must sum to the workspace control.
+    """
     if not fw or not any(fw.values()):
         return None
-    
-    sps, ocs, ous = fw.get("sp", []), fw.get("oc", []), fw.get("ou", [])
-    # Codes are display labels local to a parent, not node identities. The API
-    # can return several dated descriptions of one ID; count that ID once only
-    # when its financial observations and parent agree.
-    def dedupe(items: list) -> list:
-        by_id = {}
+    for items in fw.values():
         for item in items:
-            node_id = item.get("id")
-            if node_id is None:
+            if item.get("id") is None:
                 raise ValueError("UNINFO framework node has no source ID")
-            existing = by_id.get(node_id)
-            if existing is not None:
-                for key in ("parentId", "code"):
-                    if existing.get(key) != item.get(key):
-                        raise ValueError(f"Conflicting {key} for UNINFO node {node_id}")
-                metrics = lambda row: {m["metricName"]: m["total"] for m in row.get("metrics", [])}
-                if metrics(existing) != metrics(item):
-                    raise ValueError(f"Conflicting financial observations for UNINFO node {node_id}")
-            end = item.get("endDate") or ""
-            existing_end = (existing or {}).get("endDate") or ""
-            if existing is None or end > existing_end:
-                by_id[node_id] = item
-        return list(by_id.values())
-    
-    sps, ocs, ous = dedupe(sps), dedupe(ocs), dedupe(ous)
-    
+    sps, ocs, ous = (combine_versions(fw.get(level, []), lambda row: row["id"], control,
+                                      f"framework level {level.upper()}")
+                     for level in ("sp", "oc", "ou"))
+
     levels = [sps, ocs, ous]
     all_ids = [item["id"] for items in levels for item in items]
     if len(all_ids) != len(set(all_ids)):
@@ -164,47 +234,66 @@ def build_framework_tree(fw: dict) -> list[dict] | None:
     
     # Build tree: SP -> OC -> OU
     tree = []
-    for sp in sorted(sps, key=lambda x: x.get("code", "")):
+    for sp in sorted(sps, key=code_order):
         sp_ocs = ocs_by_parent.get(sp["id"], [])
         oc_items = []
-        for oc in sorted(sp_ocs, key=lambda x: x.get("code", "")):
+        for oc in sorted(sp_ocs, key=code_order):
             oc_ous = ous_by_parent.get(oc["id"], [])
-            ou_items = [fmt_item(ou) for ou in sorted(oc_ous, key=lambda x: x.get("code", ""))]
+            ou_items = [fmt_item(ou) for ou in sorted(oc_ous, key=code_order)]
             oc_items.append(fmt_item(oc, ou_items if ou_items else None))
         tree.append(fmt_item(sp, oc_items if oc_items else None))
     
     return tree if tree else None
 
+def site_name(country: str) -> str:
+    """The site-wide UN name of a UNINFO country name."""
+    iso3 = get_iso3(country)
+    if not iso3:
+        raise ValueError(f"UNINFO {country}: no ISO3 code")
+    return UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country))
+
+
 def export_per_country(data: dict) -> dict:
-    """Export per-country files with SDG breakdown, projects, and framework."""
+    """Export per-country files with SDG breakdown, projects, and framework.
+
+    A country in a shared workspace (several countries) gets the workspace
+    totals, labelled with geographic_scope "workspace".
+    """
     COUNTRIES_DIR.mkdir(exist_ok=True)
-    
-    # Build projects lookup
-    projects_by_country = build_projects_by_country(data)
-    
-    # Build framework lookup by country name
-    frameworks_by_country = {}
-    for country, fw in data.get("frameworks", {}).items():
-        iso3 = get_iso3(country)
-        if iso3:
-            frameworks_by_country[iso3] = build_framework_tree(fw)
-    
-    # Build country data with SDGs, projects, and framework
-    countries_index = {}
+    provenance = data["provenance"]
+    year = provenance["year"]
+    if year != 2024:
+        raise ValueError(f"UNINFO is shown for 2024 only, not {year}")
+
     workspace_countries = defaultdict(list)
     for name, workspace in data["workspaces"].items():
-        workspace_countries[workspace].append(name)
-    provenance_path = RAW / "period-provenance.json"
-    provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
+        workspace_countries[str(workspace)].append(name)
+    if set(workspace_countries) != set(data["workspace_sdgs"]):
+        raise ValueError("UNINFO: country mapping and workspace answers name different workspaces")
+
+    built = {}
+    for ws_key, info in data["workspace_sdgs"].items():
+        control = control_metrics([info["control"]])
+        sdgs = build_sdg_metrics(info["sdgs"])
+        if not matches(info["sdgs"], control):
+            raise ValueError(f"UNINFO workspace {ws_key}: SDG rows do not sum to the control")
+        built[ws_key] = {
+            "sdgs": sdgs,
+            "projects": build_projects(data["projects"][ws_key], control),
+            "framework": build_framework_tree(data["frameworks"].get(ws_key), control),
+        }
+
+    countries_index = {}
     total_projects = 0
     framework_count = 0
-    
-    for country, info in data["countries_sdgs"].items():
+    for country, ws_id in sorted(data["workspaces"].items()):
         iso3 = get_iso3(country)
-        if not iso3: continue
-        
-        ws_id = info["workspace_id"]
-        sdgs = build_sdg_metrics(info.get("sdgs", []))
+        if not iso3:
+            raise ValueError(f"UNINFO {country}: no ISO3 code")
+        if iso3 in countries_index:
+            raise ValueError(f"UNINFO {country}: ISO3 {iso3} appears twice")
+        ws = built[str(ws_id)]
+        sdgs, projects, framework = ws["sdgs"], ws["projects"], ws["framework"]
         totals = {key: round(sum(metrics[key] for metrics in sdgs.values()), 2)
                   for key in ("required", "available", "spent")}
         if partial := not_reported_counts(sdgs.values()):
@@ -214,55 +303,46 @@ def export_per_country(data: dict) -> dict:
             totals["rows"] = len(sdgs)
             if none := [key for key, count in partial.items() if count == len(sdgs)]:
                 totals["notReported"] = none
-        
-        projects = projects_by_country.get(iso3, [])
-        framework = frameworks_by_country.get(iso3)
-        
-        # Skip countries with no data
-        if not sdgs and not projects:
-            continue
-        # UNINFO is shown for 2024 only: every country answer must come from
-        # a query with the explicit 2024 period.
-        if not info.get("has_year_data"):
-            raise ValueError(f"UNINFO {country}: data without the explicit 2024 period")
-        
+
+        members = workspace_countries[str(ws_id)]
         scope = {
-            "year": 2024,
+            "year": year,
             "period_status": "year_filtered",
-            "geographic_scope": "workspace" if len(workspace_countries[ws_id]) > 1 else "country",
-            "workspace_countries": sorted(workspace_countries[ws_id]),
-            "projects_year": provenance.get("projects_year"),
-            "framework_year": provenance.get("framework_year"),
+            "retrievedAt": provenance["retrievedAt"],
+            "geographic_scope": "workspace" if len(members) > 1 else "country",
+            # Site-wide UN names, as in "name" (the UNINFO spellings are in workspaces.json).
+            "workspace_countries": sorted(site_name(member) for member in members),
+            "projects_year": year,
+            "framework_year": year,
         }
+        name = UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country))
         country_data = {
             **scope,
             "workspace_id": ws_id,
             # Site-wide UN name (M-05); the UNINFO spelling stays in sourceName.
-            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "name": name,
             "sourceName": country,
-            "totals": {k: v if isinstance(v, (dict, list)) else round(v, 2) for k, v in totals.items()},
+            "totals": totals,
             "sdgs": sdgs,
             "projects": projects,
         }
         if framework:
             country_data["framework"] = framework
             framework_count += 1
-        
-        # Write per-country file
         (COUNTRIES_DIR / f"{iso3}.json").write_text(json.dumps(country_data))
-        
-        # Store in index (without projects/framework for smaller index file)
+
+        # Index without projects/framework, for quick lookups
         countries_index[iso3] = {
             **scope,
             "workspace_id": ws_id,
-            "name": UN_COUNTRY_NAMES_BY_ISO3.get(iso3, canonical_country_name(country)),
+            "name": name,
             "sourceName": country,
-            "totals": country_data["totals"],
+            "totals": totals,
             "project_count": len({p["id"] for p in projects}),
             "has_framework": framework is not None,
         }
         total_projects += len(projects)
-    
+
     # Write index file (for quick lookups without loading full data)
     (OUT / "uninfo-countries-index.json").write_text(json.dumps(countries_index, indent=2))
     # A country without 2024 data leaves the view: no stale file stays.
@@ -301,10 +381,9 @@ def export_sdgs(data: dict, countries_index: dict) -> dict:
                 if not {"required", "available"} & set(c.get("notReported", []))]
         top_underfunded = [iso3 for iso3, _ in sorted(gaps, key=lambda x: -x[1])[:10]]
         
-        provenance_path = RAW / "period-provenance.json"
-        provenance = json.loads(provenance_path.read_text()) if provenance_path.exists() else {}
         result[sdg_id] = {
-            "year": provenance.get("global_sdgs_year"),
+            "year": data["provenance"]["year"],
+            "retrievedAt": data["provenance"]["retrievedAt"],
             "name": (UNCLASSIFIED_SDG_LABEL if sdg_id == UNCLASSIFIED_SDG
                      else sdg.get("short", sdg.get("name", ""))),
             "totals": m,
@@ -315,6 +394,13 @@ def export_sdgs(data: dict, countries_index: dict) -> dict:
     (OUT / "uninfo-sdgs.json").write_text(json.dumps(result, indent=2))
     print(f"uninfo-sdgs.json: {len(result)} SDGs")
     return result
+
+def export_source(data: dict) -> None:
+    """Query year and retrieval date, for the UNINFO source credit."""
+    provenance = data["provenance"]
+    (OUT / "uninfo-source.json").write_text(json.dumps(
+        {"year": provenance["year"], "retrievedAt": provenance["retrievedAt"]}, indent=2) + "\n")
+
 
 def update_manifest():
     """Update manifest with UNINFO data availability."""
@@ -342,6 +428,7 @@ if __name__ == "__main__":
     
     print("\nExporting SDGs...")
     export_sdgs(data, countries_index)
+    export_source(data)
     
     print("\nUpdating manifest...")
     update_manifest()

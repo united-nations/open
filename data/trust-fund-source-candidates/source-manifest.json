@@ -104,6 +104,60 @@
     "extraction_status": "selected_tables_extracted"
   },
   {
+    "source_id": "unep-accounts-2025",
+    "publisher": "UNEP",
+    "reporting_entity": "UNEP",
+    "reporting_year": 2025,
+    "document_symbol": "A/81/5/Add.7",
+    "source_role": "audited_accounts",
+    "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F5%2FAdd.7&l=en&t=pdf",
+    "local_path": "data/trust-fund-source-candidates/raw/UNEP-2025.pdf",
+    "sha256": "f3d9c264f3095ceb0f27bbba26750c6101bf9a20f254e66269cb04253a2c910e",
+    "bytes": 1941030,
+    "pdf_pages": 132,
+    "retrieved_on": "2026-12-17",
+    "status": "retrieved_inspected",
+    "notes": "Selected XB source tables extracted; no frontend import or scope classification.",
+    "contributor_status": "not_a_complete_named_contributor_schedule",
+    "tables": [
+      {
+        "title": "Statement of financial performance by segment",
+        "pdf_pages": [
+          82
+        ],
+        "measure": "IPSAS expenses/revenue",
+        "grain": "segment and elimination",
+        "role": "control"
+      },
+      {
+        "title": "Annexes I\u2013VI",
+        "pdf_pages": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132
+        ],
+        "measure": "net assets, revenue, expense and movements",
+        "grain": "fund account and rollup",
+        "role": "fund_detail"
+      }
+    ],
+    "extraction_status": "selected_tables_extracted"
+  },
+  {
     "source_id": "un-habitat-accounts-2023",
     "publisher": "UN-HABITAT",
     "reporting_entity": "UN-HABITAT",
@@ -157,6 +211,35 @@
         "measure": "IPSAS expenses/revenue",
         "grain": "segment and elimination",
         "role": "segment_detail"
+      }
+    ],
+    "extraction_status": "selected_tables_extracted"
+  },
+  {
+    "source_id": "un-habitat-accounts-2025",
+    "publisher": "UN-HABITAT",
+    "reporting_entity": "UN-HABITAT",
+    "reporting_year": 2025,
+    "document_symbol": "A/81/5/Add.9",
+    "source_role": "audited_accounts",
+    "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F5%2FAdd.9&l=en&t=pdf",
+    "local_path": "data/trust-fund-source-candidates/raw/UN-HABITAT-2025.pdf",
+    "sha256": "b867238e252f58acf1efbe6ae196103fac4389cab9fc25de68b33787c2da2393",
+    "bytes": 1758583,
+    "pdf_pages": 111,
+    "retrieved_on": "2026-12-17",
+    "status": "retrieved_inspected",
+    "notes": "Selected XB source tables extracted; no frontend import or scope classification.",
+    "contributor_status": "not_a_complete_named_contributor_schedule",
+    "tables": [
+      {
+        "title": "Note 4 segment financial performance",
+        "pdf_pages": [
+          86
+        ],
+        "measure": "IPSAS expenses/revenue",
+        "grain": "funding segment",
+        "role": "control"
       }
     ],
     "extraction_status": "selected_tables_extracted"
@@ -235,6 +318,44 @@
         "measure": "IPSAS expenses/revenue including RB",
         "grain": "entity and pillar",
         "role": "control_not_pure_fund_detail"
+      }
+    ],
+    "extraction_status": "selected_tables_extracted"
+  },
+  {
+    "source_id": "unodc-accounts-2025",
+    "publisher": "UNODC",
+    "reporting_entity": "UNODC",
+    "reporting_year": 2025,
+    "document_symbol": "A/81/5/Add.10",
+    "source_role": "audited_accounts",
+    "url": "https://documents.un.org/api/symbol/access?s=A%2F81%2F5%2FAdd.10&l=en&t=pdf",
+    "local_path": "data/trust-fund-source-candidates/raw/UNODC-2025.pdf",
+    "sha256": "1a14dc029ba6075e39c903c118126a21316e3bfe37fe31dd6e317da97aa027b3",
+    "bytes": 1394485,
+    "pdf_pages": 106,
+    "retrieved_on": "2026-12-17",
+    "status": "retrieved_inspected",
+    "notes": "Selected XB source tables extracted; no frontend import or scope classification.",
+    "contributor_status": "not_a_complete_named_contributor_schedule",
+    "tables": [
+      {
+        "title": "Note 18 regular budget expenditure",
+        "pdf_pages": [
+          91
+        ],
+        "measure": "RB expenditure",
+        "grain": "entity",
+        "role": "control"
+      },
+      {
+        "title": "Statement II and drug/crime pillars",
+        "pdf_pages": [
+          74
+        ],
+        "measure": "IPSAS expenses/revenue",
+        "grain": "pillar",
+        "role": "control"
       }
     ],
     "extraction_status": "selected_tables_extracted"

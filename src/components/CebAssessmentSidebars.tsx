@@ -22,7 +22,18 @@ import type { Entity } from "@/types";
 
 type Selection =
   | { kind: "contributor"; id: string }
-  | { kind: "entity"; entity: Entity };
+  /** `assessed`: the organization has assessments, so its panel opens there. */
+  | { kind: "entity"; entity: Entity; assessed: boolean };
+
+/** An organization from the directory, for its panel. */
+async function directoryEntity(id: string): Promise<Entity> {
+  // A failed load is an error of the panel, not an unknown organization.
+  const directory = await loadStaticData<Entity[]>("entities.json");
+  return normalizeEntityForDisplay(
+    directory.find(({ entity }) => entity === id) ??
+      createUncategorizedEntity(id),
+  );
+}
 
 /** Use the existing detail panels in the Assessed Contributions view. */
 export function CebAssessmentSidebars() {
@@ -36,15 +47,11 @@ export function CebAssessmentSidebars() {
   const [id, section] = (contributorLink ?? entityLink ?? "").split("@");
   const load = useCallback(async (): Promise<Selection | null> => {
     if (!kind || !id) return null;
-    // The panel follows the page year, so it opens for an organization that
-    // is in scope in any assessment year.
-    if (
-      kind === "entity" &&
-      !ranges.cebAssessments.years.some((year) =>
-        includeAssessmentOrganization(id, year),
-      )
-    )
-      return null;
+    // Links from other panels (a contributor's organizations, a country's
+    // organizations) also name organizations without assessments: they open
+    // the usual organization panel, as on the other System pages.
+    if (kind === "entity" && !includeAssessmentOrganization(id))
+      return { kind, entity: await directoryEntity(id), assessed: false };
     const [annualResult, balanceResult] = await Promise.all([
       Promise.allSettled(ranges.cebAssessments.years.map(loadCebAssessments)),
       Promise.allSettled(
@@ -81,20 +88,9 @@ export function CebAssessmentSidebars() {
       balance.some(({ organizations }) =>
         organizations.some(({ entity }) => entity === id),
       );
-    if (!present) {
-      if (failed) throw new Error("Organization details could not be loaded.");
-      return null;
-    }
-    const directory = await loadStaticData<Entity[]>("entities.json").catch(
-      () => [],
-    );
-    return {
-      kind,
-      entity: normalizeEntityForDisplay(
-        directory.find(({ entity }) => entity === id) ??
-          createUncategorizedEntity(id),
-      ),
-    };
+    if (!present && failed)
+      throw new Error("Organization details could not be loaded.");
+    return { kind, entity: await directoryEntity(id), assessed: present };
   }, [
     kind,
     id,
@@ -156,10 +152,14 @@ export function CebAssessmentSidebars() {
       )}
       {value?.kind === "entity" && (
         <EntitySidebar
-          key={`entity:${value.entity.entity}:${section ?? "assessments"}`}
+          key={`entity:${value.entity.entity}:${value.assessed ? (section ?? "assessments") : "all"}`}
           entity={value.entity}
           initialSection={
-            section === "outstanding" ? "outstanding" : "assessments"
+            !value.assessed
+              ? undefined
+              : section === "outstanding"
+                ? "outstanding"
+                : "assessments"
           }
           onClose={close}
         />

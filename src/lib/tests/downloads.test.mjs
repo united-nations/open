@@ -201,8 +201,11 @@ console.log(JSON.stringify({
   );
   // Review S3-05/S3-06: ITC 2021 is converted expenditure; IRMCT 2025 is
   // audited expenditure (A/81/5/Add.15). No row is an estimate or a budget.
+  // Owner decision (review r6b DL-02): ITC 2019 and 2020 are converted too.
   assert.deepEqual(result.special, []);
   assert.deepEqual(result.converted, [
+    "2019 ITC",
+    "2020 ITC",
     "2021 ITC",
     "2022 ITC",
     "2023 ITC",

@@ -50,6 +50,7 @@ import {
   isUnattributed,
 } from "@/lib/contributors";
 import {
+  describeSignedBreakdown,
   FINANCING_INSTRUMENT_TOOLTIPS,
   getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
@@ -98,19 +99,6 @@ function getContributionBreakdown(
     });
   });
   return breakdown;
-}
-
-function describeSignedBreakdown(
-  breakdown: readonly (readonly [string, number])[],
-  netTotal: number,
-): string {
-  const instruments = breakdown
-    .map(
-      ([type, value]) =>
-        `${getFinancingInstrumentLabel(type)}: ${formatBudget(value)}${value < 0 ? " (negative adjustment)" : ""}`,
-    )
-    .join("; ");
-  return `Revenue including signed adjustments: ${formatBudget(netTotal)}. Financing instruments: ${instruments}.`;
 }
 
 export function ContributorsTreemap() {

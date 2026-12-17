@@ -19,7 +19,7 @@ import secretariat_xb_sources as xb
 
 ROOT=Path('data/trust-fund-source-candidates')
 OUTPUT_DIR='fund-position-research'
-HABITAT_PAGES={2023:(100,101),2024:(81,82)}
+HABITAT_PAGES={2023:(100,101),2024:(81,82),2025:(84,85)}
 HABITAT_GROUPS=[('Foundation non-earmarked','FNDN'),('Foundation earmarked','FNDE'),
     ('Technical cooperation','TECH'),('Programme support','PSC'),
     ('End-of-service and post-retirement benefits','BEN'),('Intersegment eliminations','ELIM'),
@@ -103,7 +103,9 @@ def extract(root=ROOT):
             check('fund_assets_less_liabilities',val(obj,'total assets')-val(obj,'total liabilities')-val(obj,'total net assets'),object_id=obj)
             check('fund_current_plus_noncurrent_assets',val(obj,'total current assets')+val(obj,'total non-current assets')-val(obj,'total assets'),object_id=obj)
             check('fund_current_plus_noncurrent_liabilities',val(obj,'total current liabilities')+val(obj,'total non-current liabilities')-val(obj,'total liabilities'),object_id=obj)
-            check('fund_surplus_plus_reserves',val(obj,'accumulated surplus/(deficit)')+val(obj,'reserves')-val(obj,'total net assets'),object_id=obj)
+            # The 2025 statements add a printed 'Fair value reserves' row to net assets.
+            fair_value=val(obj,'fair value reserves') if year>=2025 else Decimal(0)
+            check('fund_surplus_plus_reserves',val(obj,'accumulated surplus/(deficit)')+fair_value+val(obj,'reserves')-val(obj,'total net assets'),object_id=obj)
         grouped=defaultdict(list)
         for row in selected:grouped[(row['section'],row['reported_label'])].append(row)
         for (section,label),rs in grouped.items():

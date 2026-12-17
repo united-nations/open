@@ -27,7 +27,7 @@
   },
   "ceb-accrual-basis": {
     "kind": "method",
-    "short": "CEB figures are revenue and expenditure as recorded in audited financial statements, by calendar year.",
+    "short": "CEB figures are revenue and expenditure from audited financial statements, by financial year (peacekeeping: July to June). The Goals data also includes budgetary-basis expenditure.",
     "charts": []
   },
   "ceb-assessments-vs-revenue": {
@@ -111,7 +111,7 @@
   },
   "download-data": {
     "kind": "faq",
-    "short": "Each data page has a “Download data” button in “About the data”.",
+    "short": "Most data pages have a “Download data” button in “About the data”.",
     "question": "Can I download the data?",
     "group": "using-data",
     "rank": 6,
@@ -212,7 +212,7 @@
   },
   "itc-estimate": {
     "kind": "limitation",
-    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the rate that the budget document applies to the same year.",
+    "short": "International Trade Centre expenditure is converted from Swiss francs at the rate that the budget document applies to the same year.",
     "charts": ["secretariat-overview"]
   },
   "latest-year": {
@@ -282,7 +282,7 @@
   },
   "overview-not-consolidated": {
     "kind": "limitation",
-    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it.",
+    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again in the trust fund's expenditure.",
     "charts": ["secretariat-overview", "trust-fund-contributors"]
   },
   "pooled-funds-not-additive": {
@@ -349,7 +349,7 @@
   },
   "system-chart-grouping": {
     "kind": "method",
-    "short": "Organizations are grouped as in the official UN System Chart.",
+    "short": "The groups are based on the official UN System Chart. Organizations that the chart does not show, or shows only as subsidiary bodies, are placed in one of these groups.",
     "charts": ["entities-treemap"]
   },
   "system-vs-secretariat": {

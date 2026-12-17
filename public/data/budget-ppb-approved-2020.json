@@ -21,9 +21,9 @@
       }
     },
     "metricCoverage": {
-      "budgetUnits": 113,
+      "budgetUnits": 74,
       "byMetric": {
-        "approved": 113
+        "approved": 74
       }
     },
     "fundingSources": [
@@ -1179,7 +1179,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2034%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 124181700
       },
@@ -1683,7 +1683,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2028%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 94692400
       },
@@ -2187,7 +2187,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 20509900
       },
@@ -2701,7 +2701,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 77087600
       },
@@ -6401,7 +6401,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 773224100
       },
@@ -7443,21 +7443,33 @@
       }
     },
     {
-      "id": "section-3~regional-service-centre-share-for-special-political-missions",
+      "id": "section-3~special-political-missions",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
       "code": null,
-      "label": "Regional Service Centre share for special political missions",
-      "amount": 1424400,
-      "basis": "derived_available_funding_sum",
+      "label": "Special political missions",
+      "unitType": "programme",
+      "role": "source_node",
+      "amount": 711781800,
       "values": {
-        "regular_budget": 1424400
+        "regular_budget": 711781800
       },
-      "completeness": "complete",
       "metricValues": {
         "approved": {
-          "regular_budget": 1424400
+          "regular_budget": 711781800
+        }
+      },
+      "metricAmounts": {
+        "approved": 711781800
+      },
+      "completeness": "complete",
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 711781800,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
         }
       },
       "metricSources": {
@@ -7465,36 +7477,85 @@
           "regular_budget": [
             {
               "symbol": "A/75/6 (Sect. 3)/Add.1",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0002",
-              "pdfPage": 32,
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=28",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0007|r0049|c0001",
+              "pdfPage": 28,
               "pageStatus": "located",
               "pdfPageScope": "row",
               "pageLocatedBy": "reviewed_final_pdf_row",
-              "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
-              "columnHeader": "2020 \u203a Appropriation \u203a (2)",
-              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
+              "rowLabel": "Total",
+              "columnHeader": "Total requirements for 2020 \u203a (1)",
+              "tableTitle": "Table 5 Summary of variances between approved resources for 2020 and proposed resources for 2021 for continuing missions",
+              "label": "Regular budget",
               "operand": {
-                "amount": 1424400,
+                "amount": 711781800,
                 "currency": "USD"
-              },
-              "label": "regular budget"
+              }
             }
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "approved": 1424400
-      }
+      "basis": "printed"
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster I",
+      "order": 0,
+      "amount": 56793100,
+      "values": {
+        "regular_budget": 56793100
+      },
+      "metricValues": {
+        "approved": {
+          "regular_budget": 56793100
+        }
+      },
+      "metricAmounts": {
+        "approved": 56793100
+      },
+      "completeness": "complete",
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 56793100,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
+        }
+      },
+      "metricSources": {
+        "approved": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0007|r0014|c0001",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal",
+              "columnHeader": "Total requirements for 2020 \u203a (1)",
+              "tableTitle": "Table 5 Summary of variances between approved resources for 2020 and proposed resources for 2021 for continuing missions",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 56793100,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "basis": "printed"
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Adviser to the Secretary-General on Cyprus",
       "amount": 2878300,
@@ -7531,8 +7592,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec2KzmTAK9Usa6zB",
         "name": "Office of the Special Adviser to the Secretary-General on Cyprus",
@@ -7543,13 +7602,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2878300
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide",
       "amount": 2227400,
@@ -7586,8 +7646,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:SASG-PGENOCIDE",
         "name": "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide",
@@ -7598,13 +7656,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2227400
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~personal-envoy-of-the-secretary-general-for-western-sahara",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~personal-envoy-of-the-secretary-general-for-western-sahara",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Personal Envoy of the Secretary-General for Western Sahara",
       "amount": 434400,
@@ -7641,8 +7700,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recWTP7Mqw8o4zP4T",
         "name": "Personal Envoy of the Secretary-General for Western Sahara",
@@ -7653,13 +7710,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 434400
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the implementation of Security Council resolution 1559 (2004)",
       "amount": 397200,
@@ -7696,8 +7754,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:OSESG-SCRES1559",
         "name": "Office of the Special Envoy of the Secretary-General for the implementation of Security Council resolution 1559 (2004)",
@@ -7708,13 +7764,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 397200
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-representative-to-the-geneva-internat-b0afa9e",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-internat-b0afa9e",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Representative to the Geneva International Discussions",
       "amount": 2236700,
@@ -7751,8 +7808,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recOZJ5TWD7yxP5Ho",
         "name": "Office of the United Nations Representative to the Geneva International Discussions",
@@ -7763,13 +7818,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2236700
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Syria",
       "amount": 16235300,
@@ -7806,8 +7862,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recarBduCii0diPVg",
         "name": "Office of the Special Envoy of the Secretary-General for Syria",
@@ -7818,13 +7872,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 16235300
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-475081a",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-475081a",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the Horn of Africa",
       "amount": 1496400,
@@ -7861,8 +7916,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reci5RMvEPI9ZfIKE",
         "name": "Office of the Special Envoy of the Secretary-General for the Horn of Africa",
@@ -7873,13 +7926,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1496400
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-be887c8",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-be887c8",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
       "amount": 4400400,
@@ -7916,8 +7970,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rechj1IFTcRUp2zH4",
         "name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
@@ -7928,13 +7980,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 4400400
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Yemen",
       "amount": 18177000,
@@ -7971,8 +8024,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec86X5ivN9oChGqI",
         "name": "Office of the Special Envoy of the Secretary-General for Yemen",
@@ -7983,13 +8034,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 18177000
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Burundi",
       "amount": 7237000,
@@ -8026,8 +8078,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:OSESG-BDI",
         "name": "Office of the Special Envoy of the Secretary-General for Burundi",
@@ -8038,13 +8088,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 7237000
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General on Myanmar",
       "amount": 1073000,
@@ -8081,8 +8132,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recJPNSsC5a3qlvBL",
         "name": "Office of the Special Envoy of the Secretary-General on Myanmar",
@@ -8093,13 +8142,68 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1073000
-      }
+      },
+      "order": 10
     },
     {
-      "id": "section-3~group-of-experts-on-the-democratic-republic-of-the-congo",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster II",
+      "order": 1,
+      "amount": 57453200,
+      "values": {
+        "regular_budget": 57453200
+      },
+      "metricValues": {
+        "approved": {
+          "regular_budget": 57453200
+        }
+      },
+      "metricAmounts": {
+        "approved": 57453200
+      },
+      "completeness": "complete",
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 57453200,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
+        }
+      },
+      "metricSources": {
+        "approved": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=25",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0007|r0030|c0001",
+              "pdfPage": 25,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal",
+              "columnHeader": "Total requirements for 2020 \u203a (1)",
+              "tableTitle": "Table 5 Summary of variances between approved resources for 2020 and proposed resources for 2021 for continuing missions",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 57453200,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "basis": "printed"
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-ii~group-of-experts-on-the-democratic-republic-of-the-congo",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Group of Experts on the Democratic Republic of the Congo",
       "amount": 1430600,
@@ -8136,8 +8240,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recBnzdRxwKlLAs7t",
         "name": "Group of Experts on the Democratic Republic of the Congo",
@@ -8148,13 +8250,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1430600
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~panel-of-experts-on-the-sudan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-sudan",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Sudan",
       "amount": 1088900,
@@ -8191,8 +8294,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recIkVEO23wDYT2Vu",
         "name": "Panel of Experts on the Sudan",
@@ -8203,13 +8304,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1088900
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Democratic People\u2019s Republic of Korea",
       "amount": 2912000,
@@ -8246,8 +8348,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-DPRK",
         "name": "Panel of Experts on the Democratic People\u2019s Republic of Korea",
@@ -8258,13 +8358,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2912000
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~panel-of-experts-on-libya",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-libya",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Libya",
       "amount": 1395500,
@@ -8301,8 +8402,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recrhrAvNybRPGvmB",
         "name": "Panel of Experts on Libya",
@@ -8313,13 +8412,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1395500
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~panel-of-experts-on-the-central-african-republic",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-central-african-republic",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Central African Republic",
       "amount": 1211200,
@@ -8356,8 +8456,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recyg2xLyhGOwMigv",
         "name": "Panel of Experts on the Central African Republic",
@@ -8368,13 +8466,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1211200
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~panel-of-experts-on-yemen",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-yemen",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Yemen",
       "amount": 2324600,
@@ -8411,8 +8510,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recDVMzTvy4UMgY6j",
         "name": "Panel of Experts on Yemen",
@@ -8423,13 +8520,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2324600
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~panel-of-experts-on-south-sudan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-south-sudan",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on South Sudan",
       "amount": 1357700,
@@ -8466,8 +8564,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recI0vvX1SC9v9zJ7",
         "name": "Panel of Experts on South Sudan",
@@ -8478,13 +8574,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1357700
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~analytical-support-and-sanctions-monitoring-team-pur-30e89a9",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pur-30e89a9",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (Da\u2019esh), Al-Qaida and the Taliban and associated individuals and entities",
       "amount": 5899500,
@@ -8521,8 +8618,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recb0GgyNrfaD4Oz2",
         "name": "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (ISIL) (Da\u2019esh), Al-Qaida and the Taliban and associated individuals and entities",
@@ -8533,13 +8628,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 5899500
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)",
       "amount": 653300,
@@ -8576,8 +8672,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recosEkpdpTaMyfPA",
         "name": "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)",
@@ -8588,13 +8682,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 653300
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~implementation-of-security-council-resolution-2231-2015",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~implementation-of-security-council-resolution-2231-2015",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Implementation of Security Council resolution 2231 (2015)",
       "amount": 1548000,
@@ -8631,8 +8726,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec3jqpdCJKl0SIS3",
         "name": "Implementation of Security Council resolution 2231 (2015)",
@@ -8643,13 +8736,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1548000
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~panel-of-experts-on-mali",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-mali",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Mali",
       "amount": 1325700,
@@ -8686,8 +8780,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-MALI",
         "name": "Panel of Experts on Mali",
@@ -8698,13 +8790,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1325700
-      }
+      },
+      "order": 10
     },
     {
-      "id": "section-3~panel-of-experts-on-somalia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-somalia",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Somalia",
       "amount": 1850800,
@@ -8741,8 +8834,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-SOMALIA",
         "name": "Panel of Experts on Somalia",
@@ -8753,13 +8844,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 1850800
-      }
+      },
+      "order": 11
     },
     {
-      "id": "section-3~support-to-the-security-council-committee-establishe-9dea129",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction",
       "amount": 2969300,
@@ -8796,8 +8888,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recjs5t6N4n57Xaca",
         "name": "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction",
@@ -8808,13 +8898,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2969300
-      }
+      },
+      "order": 12
     },
     {
-      "id": "section-3~counter-terrorism-committee-executive-directorate",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~counter-terrorism-committee-executive-directorate",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Counter-Terrorism Committee Executive Directorate",
       "amount": 11147400,
@@ -8851,8 +8942,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reccTK7EVU2sFp0uA",
         "name": "Counter-Terrorism Committee Executive Directorate",
@@ -8863,13 +8952,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 11147400
-      }
+      },
+      "order": 13
     },
     {
-      "id": "section-3~united-nations-investigative-team-to-promote-account-2bd5355",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~united-nations-investigative-team-to-promote-account-2bd5355",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da\u2019esh/Islamic State in Iraq and the Levant",
       "amount": 20338700,
@@ -8906,8 +8996,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:UNITAD",
         "name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da\u2019esh/Islamic State in Iraq and the Levant",
@@ -8918,13 +9006,68 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 20338700
-      }
+      },
+      "order": 14
     },
     {
-      "id": "section-3~united-nations-office-for-west-africa-and-the-sahel",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster III",
+      "order": 2,
+      "amount": 360774600,
+      "values": {
+        "regular_budget": 360774600
+      },
+      "metricValues": {
+        "approved": {
+          "regular_budget": 360774600
+        }
+      },
+      "metricAmounts": {
+        "approved": 360774600
+      },
+      "completeness": "complete",
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 360774600,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "complete"
+        }
+      },
+      "metricSources": {
+        "approved": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=28",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0007|r0043|c0001",
+              "pdfPage": 28,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Subtotal",
+              "columnHeader": "Total requirements for 2020 \u203a (1)",
+              "tableTitle": "Table 5 Summary of variances between approved resources for 2020 and proposed resources for 2021 for continuing missions",
+              "label": "Regular budget",
+              "operand": {
+                "amount": 360774600,
+                "currency": "USD"
+              }
+            }
+          ]
+        }
+      },
+      "basis": "printed"
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-office-for-west-africa-and-the-sahel",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Office for West Africa and the Sahel",
       "amount": 12611300,
@@ -8961,8 +9104,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reckyRWzz3dnm0mTp",
         "name": "United Nations Office for West Africa and the Sahel",
@@ -8973,13 +9114,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 12611300
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
       "amount": 15318200,
@@ -9016,8 +9158,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:UNIOGBIS",
         "name": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
@@ -9028,13 +9168,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 15318200
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~united-nations-assistance-mission-in-somalia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-assistance-mission-in-somalia",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission in Somalia",
       "amount": 104878200,
@@ -9071,8 +9212,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recxx0qzRVPAP7aC1",
         "name": "United Nations Assistance Mission in Somalia",
@@ -9083,13 +9222,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 104878200
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~united-nations-regional-centre-for-preventive-diplom-f5aab34",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplom-f5aab34",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Regional Centre for Preventive Diplomacy for Central Asia",
       "amount": 2901400,
@@ -9126,8 +9266,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recaCElRcDsyGhlmQ",
         "name": "United Nations Regional Centre for Preventive Diplomacy for Central Asia",
@@ -9138,13 +9276,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 2901400
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations support for the Cameroon-Nigeria Mixed Commission",
       "amount": 3458000,
@@ -9181,8 +9320,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recGudYcdfjhjBzPa",
         "name": "United Nations Support for the Cameroon-Nigeria Mixed Commission",
@@ -9193,13 +9330,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 3458000
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-lebanon",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~office-of-the-united-nations-special-coordinator-for-lebanon",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the United Nations Special Coordinator for Lebanon",
       "amount": 8953600,
@@ -9236,8 +9374,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recH7Y3G9utGV0te7",
         "name": "Office of the United Nations Special Coordinator for Lebanon",
@@ -9248,13 +9384,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 8953600
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~united-nations-regional-office-for-central-africa",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-office-for-central-africa",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Regional Office for Central Africa",
       "amount": 7129000,
@@ -9291,8 +9428,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recQfGYFxHIaE8hHM",
         "name": "United Nations Regional Office for Central Africa",
@@ -9303,13 +9438,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 7129000
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~united-nations-support-mission-in-libya",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-mission-in-libya",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Support Mission in Libya",
       "amount": 72440500,
@@ -9346,8 +9482,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recpQloobkwt3BPCM",
         "name": "United Nations Support Mission in Libya",
@@ -9358,13 +9492,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 72440500
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~united-nations-verification-mission-in-colombia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-verification-mission-in-colombia",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Verification Mission in Colombia",
       "amount": 61327500,
@@ -9401,8 +9536,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recLdAFBv3eX1iuCw",
         "name": "United Nations Verification Mission in Colombia",
@@ -9413,13 +9546,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 61327500
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~united-nations-mission-to-support-the-hudaydah-agreement",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-mission-to-support-the-hudaydah-agreement",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Mission to Support the Hudaydah Agreement",
       "amount": 51642700,
@@ -9456,8 +9590,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recceiLlGz4XetoTk",
         "name": "United Nations Mission to Support the Hudaydah Agreement",
@@ -9468,13 +9600,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 51642700
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~united-nations-integrated-office-in-haiti",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-office-in-haiti",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Integrated Office in Haiti",
       "amount": 20114200,
@@ -9511,8 +9644,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recSZyZHOHKDbGhJL",
         "name": "United Nations Integrated Office in Haiti",
@@ -9523,13 +9654,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 20114200
-      }
+      },
+      "order": 10
     },
     {
-      "id": "section-3~united-nations-assistance-mission-in-afghanistan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~united-nations-assistance-mission-in-afghanistan",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission in Afghanistan",
       "amount": 134790200,
@@ -9566,8 +9698,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recAZ0pHMtrrXDjNH",
         "name": "United Nations Assistance Mission in Afghanistan",
@@ -9578,13 +9708,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 134790200
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-assistance-mission-for-iraq",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~united-nations-assistance-mission-for-iraq",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission for Iraq",
       "amount": 100546300,
@@ -9621,8 +9752,6 @@
           ]
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recFM9lcLQKNpE7GL",
         "name": "United Nations Assistance Mission for Iraq",
@@ -9633,7 +9762,55 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "approved": 100546300
-      }
+      },
+      "order": 4
+    },
+    {
+      "id": "section-3~special-political-missions~provision-for-the-share-of-special-political-mission-1d9a3e8",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Provision for the share of special political missions for the Regional Service Centre",
+      "amount": 1424400,
+      "basis": "derived_available_funding_sum",
+      "values": {
+        "regular_budget": 1424400
+      },
+      "completeness": "complete",
+      "metricValues": {
+        "approved": {
+          "regular_budget": 1424400
+        }
+      },
+      "metricSources": {
+        "approved": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0002",
+              "pdfPage": 32,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+              "columnHeader": "2020 \u203a Appropriation \u203a (2)",
+              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
+              "operand": {
+                "amount": 1424400,
+                "currency": "USD"
+              },
+              "label": "regular budget"
+            }
+          ]
+        }
+      },
+      "note": "This selected source outline does not publish a value for this funding stream.",
+      "metricAmounts": {
+        "approved": 1424400
+      },
+      "order": 5
     },
     {
       "id": "section-5",
@@ -9712,7 +9889,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The peacekeeping policy and observer entities are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 52602800
       },
@@ -11198,7 +11375,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 58453700
       },
@@ -22995,7 +23172,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The human-rights entities or mechanisms are separately evidenced.",
-      "note": "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+      "note": "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
       "metricAmounts": {
         "approved": 115119300
       },
@@ -24753,7 +24930,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029B%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 93025600
       },
@@ -25497,7 +25674,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029C%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 49959800
       },
@@ -25883,7 +26060,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%2029A%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 52921400
       },
@@ -28471,7 +28648,7 @@
       },
       "entityStatus": "non_entity_budget_category",
       "entityNote": "Special expenses are accounting categories, not one organizational entity.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 76163600
       },
@@ -29741,12 +29918,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvementa",
+      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvement",
       "parentId": "section-33~section-special-purpose-allocations~geneva",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "Alteration and improvementa",
+      "label": "Alteration and improvement",
       "order": 0,
       "amount": 38187300,
       "basis": "derived_available_funding_sum",

@@ -3,9 +3,12 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { recordMeasure, recordsMeasure, peacekeepingPeriod } = await moduleAt(
-  "src/lib/secretariatAmountBasis.ts",
-);
+const {
+  recordMeasure,
+  recordsMeasure,
+  peacekeepingPeriod,
+  locationPeriodSentence,
+} = await moduleAt("src/lib/secretariatAmountBasis.ts");
 
 test("amount basis: explicit field, legacy 2025 rule, unknown fails", () => {
   assert.equal(
@@ -71,6 +74,35 @@ test("peacekeeping period: 2025 is July 2024 to June 2025; 2023 is 2022/23", () 
   assert.throws(() =>
     peacekeepingPeriod(2023, [
       { funding_source: "other_assessed", financial_year: "2023/24" },
+    ]),
+  );
+});
+
+test("location period: follows each record's financial year", () => {
+  const overview = JSON.parse(
+    fs.readFileSync("public/data/secretariat-overview-2025.json", "utf8"),
+  );
+  const of = (code) => overview.records.filter((r) => r.code === code);
+  // UNTSO and UNMOGIP are calendar-year regular budget, not July–June.
+  for (const code of ["UNTSO", "UNMOGIP"])
+    assert.equal(
+      locationPeriodSentence(2025, of(code)),
+      "Amounts cover calendar year 2025.",
+    );
+  assert.equal(
+    locationPeriodSentence(2025, of("UNOAU")),
+    "Peacekeeping budget amounts cover 2024/25 (July 2024 to June 2025); other amounts cover calendar year 2025.",
+  );
+  assert.equal(
+    locationPeriodSentence(2025, [
+      { funding_source: "other_assessed", financial_year: "2024/25" },
+    ]),
+    "Amounts cover 2024/25 (July 2024 to June 2025).",
+  );
+  assert.equal(locationPeriodSentence(2025, []), null);
+  assert.throws(() =>
+    locationPeriodSentence(2025, [
+      { funding_source: "regular_budget", financial_year: "2024" },
     ]),
   );
 });

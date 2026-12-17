@@ -9,13 +9,14 @@ budgets and it does not include voluntary or trust-fund contributions.
 
 Source index:
 [Committee on Contributions — Peacekeeping](https://www.un.org/en/ga/contributions/peacekeeping.shtml).
-The 2025/26 statements are on the
+The 2025/26 Umoja statements, used for missions without an issued circular,
+are on the
 [Prior Peacekeeping Assessment Year](https://www.un.org/en/ga/contributions/prior.shtml)
 index.
 
 ## Source structure
 
-The 33 circulars are regular enough to parse, but they are not perfectly
+The 33 circulars of 2022/23–2024/25 are regular enough to parse, but they are not perfectly
 consistent. Across the 122 tables, ordinary and additional assessment sections
 normally contain the same 193 Member States and the same five fields:
 
@@ -76,14 +77,16 @@ therefore does not assign one annual rate to a contributor. It aggregates the
 actual amounts printed for each mission and retains the source document on each
 mission amount.
 
-The 2025/26 source is a new but more regular Umoja statement format. The prior
-assessment index exposes 20 PDF files for 11 mission accounts: most missions
-have separate links for mandate periods, and each file contains one or more
-three-page assessment or prior-period credit statements. The exporter discovers
-those links from the list-based index, collapses split mandate periods into one
-mission total, and retains every statement URL. Assessment statements contain
-all 193 Member States. The UNMIK prior-period credit legitimately contains only
-176 rows because 17 zero-credit States are omitted.
+For 2025/26 the Committee first published provisional Umoja statements, and
+later the circulars ST/ADM/SER.B/1086–1095 (21 October 2026). The circulars
+print the same Member State amounts as the statements. The exporter reads the
+circular of every mission that the main index lists for 2025/26. For a mission
+without an issued circular (UNSOH, ST/ADM/SER.B/1098), it reads the statement
+PDFs from the prior assessment index: it collapses split mandate periods into
+one mission total and retains every statement URL. In the 2025/26 circulars,
+the Nauru name carries a footnote letter that lifts it above the line of its
+figures, and the United Kingdom name wraps before "Ireland" in credit tables;
+the parser joins those lines.
 
 The 2025/26 mission set replaces the closed MINUSMA account with the United
 Nations Support Office in Haiti (UNSOH), whose assessment begins on 1 October
@@ -124,7 +127,8 @@ Generation fails when:
 - Member State sets differ between sections or missions; or
 - signed gross rows do not reproduce the source circular's section-I total.
 
-For the 2025/26 Umoja statements, the equivalent final gate requires every
+For the 2025/26 Umoja statements (missions without an issued circular), the
+equivalent final gate requires every
 statement's 193 assessment rows (or sparse credit rows) to reproduce its printed
 gross and net total. It also rejects duplicate assessment periods, disagreement
 between a statement link and its printed document symbol, and drift in the
@@ -136,6 +140,11 @@ the net assessment. For the United
 States, that printed row retains its share of staff-assessment credits reserved
 for tax refunds. This is why the sum of contributor net amounts can exceed the
 summary's net figure before the United States tax-credit reserve is added back.
+`summary.net_before_us_tax_credit` holds that printed summary net in every
+cycle. Generation fails when the row sum exceeds it by anything other than the
+United States peacekeeping rate (within one percentage point) applied to the
+printed staff assessment. Missions read from statements have no printed summary
+net, so the field is null for them.
 
 ## Limitations
 
@@ -151,7 +160,7 @@ Figures come from [peacekeeping budget and performance reports](<https://researc
 
 The chart uses gross amounts and reports voluntary contributions in kind separately. Mission appropriations use the amounts for maintaining each mission. The prorated shares used to finance central support are counted in the corresponding support accounts. The 2025/26 approved total uses the final Haiti appropriation in place of the earlier commitment authority.
 
-UNTSO and UNMOGIP are financed from the regular budget. The Secretariat Overview follows the Annual Report compilation, which uses 2024/25 budget allocations for its 2025 peacekeeping records. The expenditure view here follows the expenditure column of the performance reports.
+UNTSO and UNMOGIP are financed from the regular budget. For its 2025 peacekeeping records (July 2024 to June 2025), the Secretariat Overview uses the expenditure column of the 2024/25 performance reports in place of the budget allocations printed in the Annual Report compilation. The expenditure view here also follows the expenditure column of the performance reports.
 
 ## Assessment periods and mission totals
 

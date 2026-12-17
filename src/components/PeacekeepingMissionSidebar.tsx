@@ -264,9 +264,11 @@ const ASSESSMENT_ROWS = 10;
 /**
  * Who pays for a mission: the Member States' net assessments for the mission
  * in the same July–June cycle, from the peacekeeping contributors data. Each
- * row opens the Member State's panel on the Contributors subtab.
+ * row opens the Member State's panel on the Contributors subtab. Renders
+ * nothing when no assessment for the code and cycle is published. Also used
+ * by the account panel, for missions that a cycle carries as an account.
  */
-function MissionAssessments({
+export function MissionAssessments({
   code,
   calendarYear,
 }: {
@@ -292,7 +294,15 @@ function MissionAssessments({
     })
     .sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name));
   if (rows.length === 0) return null;
-  const total = rows.reduce((sum, row) => sum + row.amount, 0);
+  // A printed section total can include an amount without a Member State
+  // row in the source. It counts in the total, as on the page and in the
+  // download.
+  const unitemized = data.meta.verification.unitemized_in_source.filter(
+    (item) => item.mission_code === code,
+  );
+  const total =
+    rows.reduce((sum, row) => sum + row.amount, 0) +
+    unitemized.reduce((sum, item) => sum + item.net, 0);
   const largest = Math.max(0, ...rows.map((row) => row.amount));
   const shown = showAll ? rows : rows.slice(0, ASSESSMENT_ROWS);
   return (
@@ -328,6 +338,23 @@ function MissionAssessments({
           </li>
         ))}
       </ul>
+      {unitemized.length > 0 && (
+        <ul className="mt-1 space-y-1">
+          {unitemized.map((item) => (
+            <li key={`${item.symbol}-${item.section}`}>
+              <FinancialPanelRankedRow
+                label={`Not itemized in the source (${item.symbol}, section ${item.section})`}
+                value={formatBudget(item.net)}
+              >
+                <FinancialPanelBar
+                  percent={largest > 0 ? (item.net / largest) * 100 : 0}
+                  color="var(--color-un-blue)"
+                />
+              </FinancialPanelRankedRow>
+            </li>
+          ))}
+        </ul>
+      )}
       {rows.length > ASSESSMENT_ROWS && (
         <button
           type="button"

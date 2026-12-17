@@ -65,6 +65,8 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
     """Apply the reviewed corrections of clear raw errors; fail on any mismatch.
 
     set_amount: one row, with the recorded raw amount, gets the printed amount.
+    set_donor: one row, with the recorded raw amount, gets the government
+    contributor that the printed table gives for that amount (the amount stays).
     set_amount_rows: every row in the scope is listed, with its raw amount and
     either its printed amount or null (unknown); the scope's row count and sum
     per entity must still match.
@@ -85,12 +87,16 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
                 selected &= frame[column].isin(value)
             else:
                 selected &= frame[column] == value
-        if item["action"] in {"set_amount", "withhold_row"}:
+        if item["action"] in {"set_amount", "set_donor", "withhold_row"}:
             selected &= (frame.amount - item["raw_amount"]).abs() < 0.01
             if selected.sum() != 1:
                 raise ValueError(f"Reviewed correction {item['id']} matches {int(selected.sum())} rows in {fn}, not 1")
             if item["action"] == "set_amount":
                 frame.loc[selected, "amount"] = item["corrected_amount"]
+            elif item["action"] == "set_donor":
+                if int(frame.index[selected][0]) + 2 != item["source_row"]:
+                    raise ValueError(f"Reviewed correction {item['id']}: raw row moved from {item['source_row']}")
+                frame.loc[selected, "government_donor"] = item["corrected_donor"]
             else:
                 frame.loc[selected, "amount"] = float("nan")
         elif item["action"] == "set_amount_rows":
@@ -129,7 +135,7 @@ def apply_reviewed_corrections(fn: str, frame: pd.DataFrame, corrections: list[d
                   "source": item["source"]}
         if item["action"] == "set_amount_rows":
             record["correctedRows"] = sum(row["corrected_amount"] is not None for row in item["rows"])
-        if item["action"] != "set_amount":
+        if item["action"] not in {"set_amount", "set_donor"}:
             # Withheld rows stay unknown, not deleted: later steps list them
             # (by raw CSV row) apart from source blanks.
             record["csvRows"] = [int(i) + 2 for i in frame.index[selected]]

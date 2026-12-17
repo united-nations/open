@@ -84,9 +84,9 @@ class AuditRemediationTests(unittest.TestCase):
             self.assertEqual(len(full['projects']), len({p['row_key'] for p in full['projects']}))
             if len(entry['workspace_countries']) > 1:
                 self.assertEqual(entry['geographic_scope'], 'workspace')
-            # Legacy project/framework snapshots lost query-period provenance.
-            self.assertIsNone(full['projects_year'])
-            self.assertIsNone(full['framework_year'])
+            # Projects and framework come from the same 2024 query as the totals.
+            self.assertEqual(full['projects_year'], 2024)
+            self.assertEqual(full['framework_year'], 2024)
         for sdg in read('uninfo-sdgs.json').values():
             for code in sdg['countries']:
                 self.assertEqual(index[code]['year'], 2024)

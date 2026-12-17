@@ -599,26 +599,23 @@
     "long": 8.2275,
     "total": 1036325645.09,
     "entities": {
-      "UN Secretariat": 806474881.39,
+      "UN Secretariat": 808461243.39,
       "ITU": 187753076.7,
-      "UNOPS": 40111325.0,
-      "UNRISD": 1986362.0
+      "UNOPS": 40111325.0
     },
     "entityLabels": {
       "UN Secretariat": "UN Secretariat incl. UN-Habitat"
     },
     "sourceCodes": {
       "UN Secretariat": [
-        "UN"
+        "UN",
+        "UNRISD"
       ],
       "ITU": [
         "ITU"
       ],
       "UNOPS": [
         "UNOPS"
-      ],
-      "UNRISD": [
-        "UNRISD"
       ]
     }
   },

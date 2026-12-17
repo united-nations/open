@@ -10,7 +10,7 @@ from pathlib import Path
 from revenue_categories import rev_category, UNRESOLVED_FINANCING_CODES
 from ceb_data import revenue_controls, select_contributor_reporting_entities, revenue_control_source_codes, join_source_codes, split_source_codes
 from utils import normalize_entity
-from utils import clean_donor_name, GENERIC_DONORS
+from utils import clean_ceb_donor_name, GENERIC_DONORS
 
 ceb = Path("data/ceb")
 clean, fused = ceb / "clean", ceb / "fused"
@@ -69,7 +69,7 @@ def normalize_contrib_type(ct: str, desc_to_code: dict) -> str | None:
 def get_donor_info(donor_name: str, contrib_code: str | None, code_to_name: dict) -> tuple[str, str, str, bool]:
     """Get normalized donor info: (name, contrib_code, donor_type, is_other)."""
     missing_name = pd.isna(donor_name)
-    name = "Unidentified non-government contributors" if missing_name else clean_donor_name(donor_name)
+    name = "Unidentified non-government contributors" if missing_name else clean_ceb_donor_name(donor_name)
     is_other = missing_name or name in GENERIC_DONORS
     
     code = contrib_code
@@ -293,7 +293,7 @@ def fuse_revenue():
         g = gov[(gov["calendar_year"] == year) & (gov["entity"] == entity)]
         n = nongov[(nongov["calendar_year"] == year) & (nongov["entity"] == entity)]
         for _, row in g.dropna(subset=["amount"]).iterrows():
-            name = clean_donor_name(row["government_donor"])
+            name = clean_ceb_donor_name(row["government_donor"])
             code = normalize_contrib_type(row.get("contrib_type", "Government"), desc_to_code)
             if code is None:
                 raise ValueError(f"Unknown government source category: {row.get('contrib_type')}")
@@ -343,7 +343,7 @@ def fuse_revenue():
         withheld_by_rev = withheld_detail.groupby("rev_code").size().to_dict() if len(withheld_detail) else {}
         for _, row in withheld_detail.iterrows():
             is_gov = "government_donor" in row and pd.notna(row.get("government_donor"))
-            name = clean_donor_name(row["government_donor"]) if is_gov else get_donor_info(row.get("donor"), row.get("contrib_code"), code_to_name)[0]
+            name = clean_ceb_donor_name(row["government_donor"]) if is_gov else get_donor_info(row.get("donor"), row.get("contrib_code"), code_to_name)[0]
             code = normalize_contrib_type(row.get("contrib_type", "Government"), desc_to_code) if is_gov else row.get("contrib_code")
             withheld_records.append({"year": year, "entity": entity, "donor_name": name,
                                      "donor_type": code_to_name.get(code, code), "rev_type": row["rev_code"],

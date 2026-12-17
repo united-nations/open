@@ -95,7 +95,7 @@ class OrganizationIdentityTests(unittest.TestCase):
                 with self.subTest(file=path.name, name=name):
                     self.assertEqual(name, normalize_entity(name))
 
-    def test_geography_uses_only_explicit_same_year_parent_relationships(self):
+    def test_geography_uses_same_year_parents_and_secretariat_units_report_through_un(self):
         controls = pd.DataFrame({
             "calendar_year": [2017, 2018, 2020, 2021, 2021],
             "agency": ["UN", "UN", "UN", "UN", "UNRISD"],
@@ -107,7 +107,9 @@ class OrganizationIdentityTests(unittest.TestCase):
             "amount": [2.0, 3.0, -1.0, 4.0],
         })
         result = resolve_geographic_reporting_entities(source, controls)
-        self.assertEqual(result.agency.tolist(), ["UNRISD", "UN Secretariat", "UN Secretariat", "UNRISD"])
+        # 2017 UNRISD has no control and no published parent: as a Secretariat
+        # unit it reports through the UN Secretariat. 2021 UNRISD has its own.
+        self.assertEqual(result.agency.tolist(), ["UN Secretariat", "UN Secretariat", "UN Secretariat", "UNRISD"])
         self.assertEqual(result.source_agency.tolist(), source.agency.tolist())
         self.assertEqual(result.amount.tolist(), source.amount.tolist())
         ambiguous = pd.DataFrame({"calendar_year": [2018, 2018], "agency": ["UN", "UNDP"],

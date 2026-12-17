@@ -53,7 +53,7 @@ export function assessmentOutstandingForDisplay(
   return {
     ...data,
     organizations: data.organizations.filter(({ entity }) =>
-      includeAssessmentOrganization(entity, data.year),
+      includeAssessmentOrganization(entity),
     ),
   };
 }

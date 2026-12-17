@@ -1,0 +1,21 @@
+{
+  "description": "Printed programme budget cells whose value is a typographical error that the same document proves. The export replaces only the cell named here, stops when the released cell no longer prints `printed`, and keeps the printed text in the citation. No other value or total changes.",
+  "corrections": [
+    {
+      "metric": "expenditure",
+      "year": 2024,
+      "edition": 2026,
+      "sourceCellId": "ppb2026:A_80_6 (SECT. 8)|word/document.xml|t0081|r0002|c0001",
+      "fundingSource": "extrabudgetary",
+      "symbol": "A/80/6 (Sect. 8)",
+      "pdfPage": 76,
+      "tableTitle": "(2) Extrabudgetary (International, Impartial and Independent Mechanism, resources by component)",
+      "rowLabel": "Programme of work",
+      "columnHeader": "2024 expenditure",
+      "printed": "6 582.27",
+      "printedAmountUsd": 6582270,
+      "correctedAmountUsd": 6582700,
+      "evidence": "The table has one row. Its \"Subtotal, 2\" prints 6 582.7 for 2024 expenditure, and \"Total (1+2)\" prints 21 712.5 = 15 129.8 (regular budget) + 6 582.7. Every other cell of the table prints one decimal."
+    }
+  ]
+}

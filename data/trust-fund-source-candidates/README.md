@@ -5,8 +5,11 @@ reproducible. Broad XB coverage retains all selected account/segment categories,
 including support and employee-benefit accounts, without asserting that every
 category is legally a trust fund. Published amounts use direct report extracts.
 
-The source set contains 12 inspected PDFs. Detailed audited tables cover 2023
-and 2024; comparative observations are retained under their own period years.
+The source set contains 15 inspected PDFs. Detailed audited tables cover 2023
+and 2024 for all four entities, and 2025 for UNEP, UNODC and UN-Habitat
+(A/81/5/Add.7, Add.10 and Add.9); comparative observations are retained under
+their own period years. ITC's 2025 statements (A/81/5 (Vol. III)) do not give
+the gross extrabudgetary expenditure, so ITC has no 2025 figure.
 ARWO XB aggregate controls cover all four entities for 2019–2025. Earlier/later
 audited fund details and missing contributor exports are not manufactured.
 
@@ -22,7 +25,10 @@ uv run python -m unittest discover -s python/tests -p 'test_secretariat_xb_sourc
 The command uses the retained PDFs without a network request. It verifies the
 source hashes, PDF completeness and document symbols before extraction. An
 unsupported audited year/layout fails explicitly. New vintages require reviewed
-page/table definitions and validation; the current adapters target 2023/2024.
+page/table definitions and validation; the current adapters target 2023–2025.
+Two 2025 layout details are reviewed in `secretariat_xb_sources.py`: one UNEP
+fund name continues on the next page (`CROSS_PAGE_LABELS`), and Habitat's
+fund-position check adds the printed fair value reserves row.
 
 ## Sources and outputs
 
@@ -94,7 +100,8 @@ Outputs are written only after these checks pass.
 
 The extraction currently retains:
 
-- UNEP: 132 account observations in 2023 and 133 in 2024. In 2024 AEL's surplus
+- UNEP: 132 account observations in 2023, 133 in 2024 and 133 in 2025. Account
+  names come from the latest statement that prints the account. In 2024 AEL's surplus
   movement is blank, and one reported rollup's opening reserve is blank. Other
   observed values are retained; the blanks are not balanced artificially.
 - Habitat: interim named contributions by funding segment, including grouped UN
@@ -119,8 +126,9 @@ further source leads. Extraction itself leaves the Volume I pipeline unchanged.
 `python/16-export_trust_fund_json.py` now consumes this validated source pack to
 add a separately labelled spending group. Original Volume I account amounts and
 group totals, contributor exports and the 2017–2024 year range are retained.
-The new source group uses separately reported figures in 2023–2024. It remains
-unavailable in 2017–2022 until earlier report extractions are validated. ARWO
+The new source group uses separately reported figures in 2023–2025 (2025
+without ITC). It remains unavailable in 2017–2022 until earlier report
+extractions are validated. ARWO
 controls are retained for comparison only and never fill missing trust-fund amounts. Contributor measures have
 not been combined into the legacy contributor view.
 

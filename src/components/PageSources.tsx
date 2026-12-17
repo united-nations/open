@@ -1,4 +1,5 @@
 import { SHOW_STAFF, SHOW_UNINFO } from "@/lib/featureFlags";
+import { UNINFO_RETRIEVED } from "@/lib/uninfoSource";
 import { srcAttrs } from "@/lib/sources/attrs";
 import {
   PAGE_SOURCES,
@@ -48,8 +49,10 @@ export function SystemPageSources({
       {SHOW_UNINFO && uninfo && (
         <>
           {" "}
-          Country programme details come from <PageSourceLink source="uninfo" />
-          .
+          Country programme details come from <PageSourceLink source="uninfo" />{" "}
+          (data retrieved{" "}
+          <time dateTime={UNINFO_RETRIEVED.date}>{UNINFO_RETRIEVED.label}</time>
+          ).
         </>
       )}
     </>

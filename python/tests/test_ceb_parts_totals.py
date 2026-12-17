@@ -130,7 +130,11 @@ class CebPartsTotalsTests(unittest.TestCase):
                 for entity, data in row["entities"].items():
                     difference = data[dimension + "Difference"]
                     if difference is not None:
-                        self.equal_money(data["total"], [published.get(entity, 0), difference], f"{year} {entity} {dimension} residual")
+                        # A geography scope (UN incl. UN-Habitat or peacekeeping)
+                        # compares the geography of both with the total of both.
+                        scope = [entity, *data.get("geographyScope", {}).get("includes", [])] if dimension == "geography" else [entity]
+                        self.equal_money(sum(row["entities"][name]["total"] for name in scope),
+                                         [*(published.get(name, 0) for name in scope), difference], f"{year} {entity} {dimension} residual")
 
 
 if __name__ == "__main__":

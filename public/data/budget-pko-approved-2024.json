@@ -3130,12 +3130,12 @@
       }
     },
     {
-      "id": "MONUSCO~civilian_personnel~national-professional-officers",
+      "id": "MONUSCO~civilian_personnel~national-professional-officer",
       "parentId": "MONUSCO~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional Officers",
+      "label": "National Professional Officer",
       "amount": 21153100,
       "basis": "directly_printed",
       "mission": "MONUSCO",
@@ -5403,7 +5403,7 @@
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "Other supplies, services, and equipment",
+      "label": "Other supplies, services and equipment",
       "amount": 561300,
       "basis": "directly_printed",
       "mission": "RSCE",

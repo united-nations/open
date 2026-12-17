@@ -72,10 +72,12 @@ export interface UninfoProject {
 export interface UninfoScope {
   year: number;
   period_status: "year_filtered";
+  /** ISO date-time of the UNINFO API query. */
+  retrievedAt: string;
   geographic_scope: "workspace" | "country";
   workspace_countries: string[];
-  projects_year: number | null;
-  framework_year: number | null;
+  projects_year: number;
+  framework_year: number;
 }
 
 // Full country data (loaded per-country)
@@ -103,7 +105,9 @@ export interface UninfoCountryIndex extends UninfoScope {
 }
 
 export interface UninfoSdgData {
-  year: number | null;
+  year: number;
+  /** ISO date-time of the UNINFO API query. */
+  retrievedAt: string;
   name: string;
   totals: UninfoMetrics;
   countries: Record<string, UninfoMetrics>;

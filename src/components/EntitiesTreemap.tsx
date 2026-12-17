@@ -36,6 +36,7 @@ import {
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import {
+  describeSignedBreakdown,
   getFinancingInstrumentLabel,
   getFinancingInstrumentColor,
   FINANCING_INSTRUMENT_TOOLTIPS,
@@ -395,6 +396,28 @@ export function EntitiesTreemap({
                 : style.textColor === "text-black"
                   ? "var(--color-un-black)"
                   : "var(--color-un-white)",
+              // Tiles draw only the positive instruments, scaled to fill the
+              // tile; a negative instrument stays in the signed description.
+              accessibleDescription: (() => {
+                if (!showRevenue) return undefined;
+                const breakdown = FINANCING_INSTRUMENT_ORDER.filter(
+                  (type) => !hiddenFunding.includes(type),
+                )
+                  .map(
+                    (type) =>
+                      [
+                        type,
+                        revenueData[entity.entity]?.by_type[type] ?? 0,
+                      ] as const,
+                  )
+                  .filter(([, value]) => value !== 0);
+                return breakdown.some(([, value]) => value < 0)
+                  ? describeSignedBreakdown(
+                      breakdown,
+                      budgetData[entity.entity] ?? 0,
+                    )
+                  : undefined;
+              })(),
               data: entity,
               segments: showRevenue
                 ? [...FINANCING_INSTRUMENT_ORDER]

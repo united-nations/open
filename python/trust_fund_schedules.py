@@ -38,6 +38,8 @@ DOCUMENT_ACCESS_URL = "https://documents.un.org/api/symbol/access"
 SEARCH_QUERY = 'title:"schedule of individual trust funds"'
 MARC_NS = {"m": "http://www.loc.gov/MARC21/slim"}
 DEFAULT_OUTPUT = Path("data/trust-fund-schedules")
+# The label of a row that the source prints without a contributor name.
+UNNAMED_CONTRIBUTOR = "Contributor not identified in source"
 MIN_CALENDAR_YEAR = 2017
 
 DOCUMENTS_ONLY_SOURCES = (
@@ -1388,7 +1390,7 @@ def normalize_flow_table(table: dict, group: str | None = None) -> list[dict]:
         elif not label and amounts.get("total") is not None:
             # The source occasionally leaves the contributor name blank. Keep
             # its reported amount without inventing an identity or dropping it.
-            label = "Contributor not identified in source"
+            label = UNNAMED_CONTRIBUTOR
         if not label or is_flow_header(label):
             continue
         data = {

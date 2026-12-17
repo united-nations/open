@@ -19,8 +19,8 @@ from typing import Any
 import pandas as pd
 from trust_fund_descriptions import extract_descriptions
 from trust_fund_groups import annotate_groups
-from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS
-from utils import clean_donor_name, member_state_name
+from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS, UNNAMED_CONTRIBUTOR
+from utils import UN_COUNTRY_NAMES_BY_ISO3, canonical_country_name, clean_donor_name, member_state_name
 
 DEFAULT_STAGE2 = Path("data/trust-fund-schedules/stage2")
 DEFAULT_CROSSWALK = Path(
@@ -28,6 +28,7 @@ DEFAULT_CROSSWALK = Path(
 )
 DEFAULT_MANIFEST = Path("data/trust-fund-schedules/source-manifest.json")
 DEFAULT_ENTITIES = Path("public/data/entities.json")
+DEFAULT_OVERVIEW_CLASSIFICATION = Path("data/secretariat-overview-classification.json")
 DEFAULT_OUTPUT = Path("public/data")
 
 REPO_URL = "https://github.com/united-nations/transparency"
@@ -113,7 +114,106 @@ COUNTERPARTY_ALIASES = {
     "african export import bank - afreximbank": "African Export-Import Bank",
     "patrick j mcgovern": "Patrick J. McGovern Foundation",
     "minderoo foundation ltd": "Minderoo Foundation Limited",
+    # Review r6 (SEC-08..15): printed spellings of one counterparty. The
+    # reported_names of each contributor keep the printed spelling.
+    # 2017 schedule 6.12.1 (LSS), PDF p. 377: "Swizerland".
+    "swizerland": "Switzerland",
+    # 2024 schedule 3.34.1 (TXB), PDF p. 268: "Madlives".
+    "madlives": "Maldives",
+    # 2017 schedule 3.8.1 (ECE), PDF p. 182: "European Invesment Bank".
+    "european invesment bank": "European Investment Bank",
+    # The European Union succeeded the European Community (Treaty of Lisbon,
+    # 2009); ECLAC fund BTS prints the old name in 2017, 2018 and 2020
+    # (schedule 3.4.1, PDF pp. 170, 170, 196).
+    "the european community": "European Union",
+    # 2025 schedule 4.2.1 (CER), PDF p. 301: the Holy See's observer mission.
+    "permanent observer mission of the holy see to the un": "Holy See",
+    # ESCAP fund BKT (schedule 3.2.1): 2017 p. 163, 2018 p. 162, 2019 p. 175.
+    # UN M49 name (data/un-country-names.json, MAC).
+    "macau": "China, Macao Special Administrative Region",
+    "macao special administrative region of the people's republic of china": "China, Macao Special Administrative Region",
+    # ESCAP fund BKT: 2024 p. 188 prints "China/Hong Kong/Macao", 2025 p. 192
+    # the full form. One contributor, kept apart from the Member State China.
+    "china/hong kong/macao": "China (Mainland, Hong Kong, and Macao)",
+    # 2024 schedule 6.22.1 (DSA), PDF p. 404: the Catalan Government.
+    "catalunya": "Catalonia Government",
+    # 2022 English name of EPFL; 2024 and 2025 print the French name.
+    "swiss federal institute of technology lausanne": "Ecole Polytechnique Federale de Lausanne - EPFL",
+    # 2023 p. 265, 2024 pp. 261 and 268, 2025 p. 270; 2025 p. 361 prints the name.
+    "rockfeller philanthropy avisros inc": "Rockefeller Philanthropy Advisors Inc.",
+    "rockefeller philanthropy avisros inc": "Rockefeller Philanthropy Advisors Inc.",
+    # 2024 schedule 4.8.1 (DXA), PDF p. 317 prints the fund title twice.
+    "trust fundtrust fund for human security (hya)": "Trust Fund for Human Security (HYA)",
+    # The regular-budget transfer to the resident coordinator fund DSA
+    # (schedule 6.22.1): 2019 p. 411 and 2024 p. 405 print "United Nations
+    # Secretariat", 2020 p. 424, 2022 p. 391 and 2023 p. 403 "UN Secretariat";
+    # 2021 and 2025 (p. 410) print the same transfer as "United Nations
+    # General Fund (UNA)". The printed section (flow type) is kept.
+    "united nations secretariat": "United Nations General Fund (UNA)",
+    "un secretariat": "United Nations General Fund (UNA)",
 }
+
+# Review r6b (SEC6B-01): UN-system organizations and partners that the
+# schedules print under several names. The 2017-2022 schedules mostly print
+# the acronym only ("UNICEF"); from 2023 they print the name and the acronym.
+# Spelling variants occur in the same year. One display name per
+# organization in every year; the target is a printed spelling, and the
+# printed names stay in each contributor's reported_names. Source pages
+# (year, physical PDF page) of a variant are in the comments.
+UN_SYSTEM_COUNTERPARTY_ALIASES = {
+    # "UNICEF" 2017 p. 113 to 2022; "United Nations Children Fund" 2023 p. 403, 2024 p. 405.
+    "unicef": "United Nations Children's Fund - UNICEF",
+    "united nations children fund - unicef": "United Nations Children's Fund - UNICEF",
+    # "World Food Program" 2017 p. 171 to 2024; "Programme" 2017 p. 170, 2022 p. 185.
+    "world food program - wfp": "World Food Programme - WFP",
+    # "Agriculture Development" 2017 p. 164 to 2024; "Agricultural" 2022 p. 397.
+    "international fund for agriculture development - ifad": "International Fund for Agricultural Development - IFAD",
+    # 2023 p. 33 "... Research Geneva"; 2025 p. 33 "UN Institute ... Geneva"; 2024 p. 33 the name.
+    "united nations institute for disarmament research geneva - unidir": "United Nations Institute for Disarmament Research - UNIDIR",
+    "un institute for disarmament research geneva - unidir": "United Nations Institute for Disarmament Research - UNIDIR",
+    # 2025 p. 60 "Organisation de la Francophonie"; p. 338 the full name.
+    "organisation de la francophonie - oif": "Organisation Internationale de la Francophonie - OIF",
+    # "OHCHR" 2017 p. 164; "... for Right" 2022 p. 179, 2023 p. 94; 2025 p. 416 "Office of the ...".
+    "ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    "office of united nations high commissioner for right - ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    "office of the united nations high commissioner for human rights - ohchr": "Office of United Nations High Commissioner for Human Rights - OHCHR",
+    # 2021 p. 261, 2022 p. 257 short name; 2025 p. 270 "Secretariat, Convention ..."; 2023 p. 265 full name.
+    "convention on international trade in endangered species - cites": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    "secretariat, convention on international trade in endangered species - cites": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    # 2019 p. 267 and 2020 p. 280: "Convention on International Trade in Endangered Species (CITES)".
+    "convention on international trade in endangered species (cites)": "Secretariat for the Convention on International Trade in Endangered Species of Wild Fauna and Flora - CITES",
+    # Acronym only in 2017-2022 (first pages: UNFPA 2017 p. 171, UNHCR 2017 p. 300,
+    # UNOPS 2017 p. 164, UNESCO 2017 p. 164, UNIDO 2017 p. 260, UNODC 2017 p. 309,
+    # UN Women 2017 p. 145, UNAIDS 2017 p. 311, UN Habitat 2017 p. 164, UNEP 2017
+    # p. 171, UNCDF 2022 p. 397, UNDESA 2022 p. 90, MINUSCA 2019 p. 103, UNMISS 2019
+    # p. 103, MONUSCO 2019 p. 103, OCHA 2021 p. 312, UNOCHA 2020 p. 405, UNRWA 2020
+    # p. 356, UNFIP 2018 p. 378); the name and acronym from 2023 (2023 p. 403 and later).
+    "unfpa": "United Nations Population Fund - UNFPA",
+    "unhcr": "United Nations High Commissioner for Refugees - UNHCR",
+    "unops": "United Nations Office for Project Services - UNOPS",
+    "unesco": "United Nations Educational, Scientific and Cultural Organization - UNESCO",
+    "unido": "United Nations Industrial Development Organization - UNIDO",
+    "unodc": "United Nations Office on Drugs and Crime - UNODC",
+    "un women": "United Nations Entity for Gender Equality and the Empowerment of Women - UNWOMEN",
+    "unaids": "Joint United Nations Programme on HIV/AIDS - UNAIDS",
+    "un habitat": "United Nations Human Settlements Programme - UNHABITAT",
+    # 2018 pp. 163 and 203: "UN-Habitat".
+    "un-habitat": "United Nations Human Settlements Programme - UNHABITAT",
+    "unep": "United Nations Environment Programme - UNEP",
+    "uncdf": "UN Capital Development Fund - UNCDF",
+    "undesa": "United Nations Department of Economic and Social Affairs - UNDESA",
+    "minusca": "United Nations Multidimensional Integrated Stabilization Mission in the Central African Republic - MINUSCA",
+    "unmiss": "United Nations Mission in South Sudan - UNMISS",
+    "monusco": "UN Organization Stabilization Mission in the Democratic Republic of the Congo-MONUSCO",
+    "ocha": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
+    "unocha": "United Nations Office for the Coordination of Humanitarian Affairs - OCHA",
+    "unrwa": "United Nations Relief and Works Agency - UNRWA",
+    "unfip": "United Nations Fund for International Partnerships - UNFIP",
+    # Typing errors: 2017 pp. 170-171 "Oroganization"; 2023 p. 403 "Intelellectual".
+    "food and agriculture oroganization- fao": "Food and Agriculture Organization - FAO",
+    "world intelellectual property organization - wipo": "World Intellectual Property Organization - WIPO",
+}
+COUNTERPARTY_ALIASES.update(UN_SYSTEM_COUNTERPARTY_ALIASES)
 
 # Trailing acronyms that name a second institution, not the first one
 # ("University of Lausanne - EPFL": EPFL is a separate school).
@@ -136,6 +236,9 @@ def compact(value: Any) -> str:
     return " ".join(str(value).split())
 
 
+UN_COUNTRY_AREA_NAMES = frozenset(UN_COUNTRY_NAMES_BY_ISO3.values())
+
+
 def canonical_counterparty(value: str) -> str:
     name = compact(value)
     name = HEADING_PREFIX.sub("", name)
@@ -143,8 +246,11 @@ def canonical_counterparty(value: str) -> str:
     name = FOOTNOTE_MARKER.sub("", name)
     name = COUNTERPARTY_ALIASES.get(name.casefold(), name)
     name = clean_donor_name(name)
-    # Member States take the roster name (utils.MEMBER_STATE_NAME_ALIASES).
-    return member_state_name(name) or name
+    # Member States and listed areas take the roster name
+    # (utils.MEMBER_STATE_NAME_ALIASES, utils.OTHER_AREA_NAME_ALIASES).
+    # The printed label stays in reported_names and the row citations.
+    area = canonical_country_name(name)
+    return area if area in UN_COUNTRY_AREA_NAMES else name
 
 
 def name_key(name: str) -> str:
@@ -880,6 +986,12 @@ def build_contributor_export(
         lambda label: canonical_counterparty(compact(label)))
     contributor_rows["name"] = merge_spelling_variants(
         contributor_rows["name"], contributor_rows["effective_amount_usd"], universe)
+    # Review r6b (SEC6B-05): a row printed without a contributor name is not
+    # one contributor across funds. Each fund's unnamed rows stay apart, so
+    # unrelated rows (and their sections) are not added together.
+    unnamed = contributor_rows["source_counterparty"].eq(UNNAMED_CONTRIBUTOR)
+    contributor_rows.loc[unnamed, "name"] = (
+        UNNAMED_CONTRIBUTOR + " (fund " + contributor_rows.loc[unnamed, "fund_code"] + ")")
     # In the same WKA schedule, receivables prints Norway and the
     # contribution row prints Noway. Keep that original spelling in evidence.
     if year == 2024:
@@ -1010,6 +1122,26 @@ def build_contributor_export(
     }
 
 
+def overview_entity_names(path: Path = DEFAULT_OVERVIEW_CLASSIFICATION) -> dict[str, str]:
+    """Display names of the Secretariat overview entities, keyed by entity code.
+
+    Entities outside the system entity list (missions, offices, UNMAS, OTHER, ...)
+    then show the same name as on the overview, not a bare code.
+    """
+    entities = json.loads(path.read_text(encoding="utf-8"))["entities"]
+    return {code: compact(entity["name"]) for code, entity in entities.items() if entity.get("name")}
+
+
+SCHEDULE_NUMBER_COLUMNS = {"schedule_number": str, "base_schedule_number": str}
+
+
+def read_stage2_csv(path: Path) -> pd.DataFrame:
+    """Read a stage-2 table with schedule numbers kept as printed text ("4.10", not 4.1)."""
+    header = pd.read_csv(path, nrows=0).columns
+    dtype = {column: kind for column, kind in SCHEDULE_NUMBER_COLUMNS.items() if column in header}
+    return pd.read_csv(path, dtype=dtype)
+
+
 def export_all(
     stage2: Path = DEFAULT_STAGE2,
     crosswalk_path: Path = DEFAULT_CROSSWALK,
@@ -1017,6 +1149,7 @@ def export_all(
     entities_path: Path = DEFAULT_ENTITIES,
     output: Path = DEFAULT_OUTPUT,
     xb_stage2: Path | None = None,
+    overview_classification_path: Path = DEFAULT_OVERVIEW_CLASSIFICATION,
 ) -> None:
     required = [
         stage2 / "funds.csv",
@@ -1031,9 +1164,9 @@ def export_all(
     if missing:
         raise FileNotFoundError(f"Missing trust-fund pipeline inputs: {missing}")
     funds = pd.read_csv(stage2 / "funds.csv")
-    fund_years = pd.read_csv(stage2 / "fund-years.csv", dtype={"base_schedule_number": str})
-    facts = pd.read_csv(stage2 / "statement-facts.csv")
-    flows = pd.read_csv(stage2 / "counterparty-flows.csv")
+    fund_years = read_stage2_csv(stage2 / "fund-years.csv")
+    facts = read_stage2_csv(stage2 / "statement-facts.csv")
+    flows = read_stage2_csv(stage2 / "counterparty-flows.csv")
     crosswalk = pd.read_csv(crosswalk_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     fund_years, schedule_groups = annotate_groups(fund_years, manifest)
@@ -1044,11 +1177,12 @@ def export_all(
     (crosswalk_path.parent / "mptf-entity-crosswalk.json").write_text(
         json.dumps(mptf_crosswalk, indent=2), encoding="utf-8")
     entities = json.loads(entities_path.read_text(encoding="utf-8"))
-    entity_names = {
+    entity_names = overview_entity_names(overview_classification_path)
+    entity_names.update({
         item["entity"]: compact(item["entity_long"])
         for item in entities
         if item.get("entity") and item.get("entity_long")
-    }
+    })
     output.mkdir(parents=True, exist_ok=True)
     years = sorted(int(year) for year in facts["calendar_year"].unique())
     description_rows = []

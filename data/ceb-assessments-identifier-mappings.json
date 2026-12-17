@@ -1,0 +1,54 @@
+{
+  "note": "Reviewed contributor identities for rows of the CEB workbook 'Assessments voted, assessments received' that have a blank contributor name and an identifier that is used for no other contributor. The export (python/25-export_ceb_assessments.py) groups each listed row under the Member State identifier given here. It changes no amount. The export fails if the workbook changes (SHA-256), if a listed row is not in the workbook as listed, if another blank-name row has a listed source identifier, or if the cited CEB revenue row is not in data/ceb/raw/revenue_by_financing_instruments_and_government_contributors.csv. Reviewed 16 December 2026 (data review round 6).",
+  "workbookSha256": "fbbd7da37ad97c6370db30a71f828751c413d2f7d9f49abb730fe6fc883a94fb",
+  "rows": [
+    {
+      "sheetRow": 24250,
+      "entity": "WTO",
+      "year": 2024,
+      "category": "C01",
+      "sourceIdentifier": "SW",
+      "percentageAssessment": 1.032,
+      "assessed": 2280479.47,
+      "identifier": "SE",
+      "revenueRow": {"line": 61698, "contributor": "Sweden", "entity": "WTO", "year": 2024, "code": "R01", "amount": 2326290.79},
+      "evidence": "The workbook has WTO rows for SE (Sweden) in 2020-2023 (rate 1.050%, 1.042%, 1.027%, 1.035%; sheet row 22678 for 2023) and no SE WTO row in 2024 or 2025. 'SW' is not an ISO 3166 code. The rate 1.032% is Sweden's rate in the WTO scale of 2024 (https://www.wto.org/english/thewto_e/secre_e/budget_e/budget2024_member_contribution_e.pdf#page=2). CEB revenue data give Sweden WTO assessed contributions (R01) of USD 2,326,290.79 for 2024."
+    },
+    {
+      "sheetRow": 24251,
+      "entity": "WTO",
+      "year": 2025,
+      "category": "C01",
+      "sourceIdentifier": "SW",
+      "percentageAssessment": 1.026813624,
+      "assessed": 2630287.705956,
+      "identifier": "SE",
+      "revenueRow": {"line": 76790, "contributor": "Sweden", "entity": "WTO", "year": 2025, "code": "R01", "amount": 2641072.243346},
+      "evidence": "Same identifier as sheet row 24250; no SE WTO row in 2025. CEB revenue data give Sweden WTO assessed contributions (R01) of USD 2,641,072.24 for 2025."
+    },
+    {
+      "sheetRow": 27916,
+      "entity": "OPCW",
+      "year": 2025,
+      "category": "C01",
+      "sourceIdentifier": "YU",
+      "percentageAssessment": 0.040407867,
+      "assessed": 38038.823529,
+      "identifier": "RS",
+      "revenueRow": {"line": 77585, "contributor": "Serbia", "entity": "OPCW", "year": 2025, "code": "R01", "amount": 38038.823529},
+      "evidence": "The workbook has OPCW rows for RS (Serbia) in 2020-2024 (sheet row 21722 for 2024) and none in 2025. 'YU' is the former code of Yugoslavia. CEB revenue data give Serbia OPCW assessed contributions (R01) of USD 38,038.823529 for 2025, the same amount as this row."
+    },
+    {
+      "sheetRow": 9102,
+      "entity": "UPU",
+      "year": 2025,
+      "category": "C01",
+      "sourceIdentifier": "GBD",
+      "percentageAssessment": 0.460435623,
+      "assessed": 224435.99493,
+      "identifier": "GB",
+      "revenueRow": {"line": 77215, "contributor": "United Kingdom of Great Britain and Northern Ireland", "entity": "UPU", "year": 2025, "code": "R01", "amount": 224435.99493},
+      "evidence": "UPU assessment of the United Kingdom overseas territories. In 2020-2023 the workbook reports this second UPU row under GB (for example sheet row 9029 for 2023, rate 0.46017%, next to sheet row 9030). CEB revenue data give the United Kingdom two UPU assessed contributions (R01) rows for 2025: USD 2,805,449.94 (the GB row, sheet row 9092) and USD 224,435.99493, the same amount as this row."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+ "year": 2024,
+ "retrievedAt": "2026-12-16T22:43:12+00:00",
+ "api": "https://api.uninfo.org/v1.0/planEntity/finance/overview",
+ "controls": "grouping=workspace&financeYears=2024",
+ "workspaceQueries": "planIds=<plans of the workspace>&financeYears=2024"
+}

@@ -1,0 +1,621 @@
+{
+  "description": "Footnote markers that the programme budget documents print as superscript letters at the end of a row label. The export removes the marker from the label (and so from the node id). It changes no amount. A rule applies only to the exact released label in its edition; the export stops when a rule matches no released label.",
+  "evidence": "Each cell is the DOCX table cell (table index in document order, row, column; 0-based) of the released document whose last text run is the marker with w:vertAlign=superscript. `footnotes` gives the footnote text printed below the same table, where it is found.",
+  "rules": [
+    {
+      "edition": 2021,
+      "printedLabel": "Alteration and improvementa",
+      "marker": "a",
+      "symbol": "A/75/6 (Sect. 33)",
+      "docxFile": "A_75_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 9,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,568,200 for the annual repayments of the loans related to the strategic heritage plan at the UnitedNations Office at Geneva."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "7. Subregional activities for developmenta",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 18)",
+      "docxFile": "A_76_6 (Sect. 18).docx",
+      "cells": [
+        {
+          "table": 77,
+          "row": 11,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Negative 2020 expenditures under the subregional activities in East Africa and Southern Africa are due to closure of prior period (2019 and before) commitments in 2020; the grants under these components have been closed in 2020 and cancellation of prior period commitments, and arising negative expenditure balances, were reflected in the relevant donor reports."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "Approved programmatic structurea",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 22)",
+      "docxFile": "A_76_6 (Sect. 22).docx",
+      "cells": [
+        {
+          "table": 62,
+          "row": 11,
+          "column": 0
+        },
+        {
+          "table": 63,
+          "row": 10,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Approved pursuant to General Assembly resolutions 75/243 and 75/252."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "Discontinued programmatic structure (discontinued subprogammes)a",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 22)",
+      "docxFile": "A_76_6 (Sect. 22).docx",
+      "cells": [
+        {
+          "table": 63,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Approved pursuant to General Assembly resolutions 75/243 and 75/252."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "Discontinued programmatic structure (discontinued subprogrammes)a",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 22)",
+      "docxFile": "A_76_6 (Sect. 22).docx",
+      "cells": [
+        {
+          "table": 62,
+          "row": 6,
+          "column": 0
+        }
+      ],
+      "footnotes": []
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 27)",
+      "docxFile": "A_76_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 32,
+          "row": 7,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes the estimated allocations (estimated at $1.4 billion in 2022) to fund country-based pooled funds and the Central Emergency Response Fund that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "6. Office of the United Nations Emergency Ebola Response Coordinatora",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 27)",
+      "docxFile": "A_76_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 31,
+          "row": 13,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "2020 expenditure includes expenditure for the Office of the United Nations Emergency Ebola Response Coordinator, which was completed in 2020 and therefore not reflected in the appropriation for 2021 and estimates for 2022."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "C. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/76/6 (Sect. 33)",
+      "docxFile": "A_76_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 2,
+          "row": 15,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Indicative estimates for 2022 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2022,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/76/6 (Sect. 33)",
+      "docxFile": "A_76_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 2,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,791,800 for the annual repayment in 2022 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2023,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/77/6 (Sect. 27)",
+      "docxFile": "A_77_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 33,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes the estimated allocations (estimated at $1.3 billion in 2023) to fund country-based pooled funds and the Central Emergency Response Fund that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts."
+      ]
+    },
+    {
+      "edition": 2023,
+      "printedLabel": "D. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/77/6 (Sect. 33)",
+      "docxFile": "A_77_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 34,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Indicative estimates for 2023 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2023,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/77/6 (Sect. 33)",
+      "docxFile": "A_77_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,709,300 for the annual repayment in 2023 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2024,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/78/6 (Sect. 27)",
+      "docxFile": "A_78_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 30,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes the estimated allocations (estimated at $1.7 billion in 2024) to fund country-based pooled funds and the Central Emergency Response Fund that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts."
+      ]
+    },
+    {
+      "edition": 2024,
+      "printedLabel": "Discontinued missionsa",
+      "marker": "a",
+      "symbol": "A/78/6 (Sect. 3)/Add.1",
+      "docxFile": "A_78_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 5,
+          "row": 52,
+          "column": 1
+        },
+        {
+          "table": 6,
+          "row": 32,
+          "column": 1
+        }
+      ],
+      "footnotes": [
+        "The category of discontinued missions refers to the Office of the Special Envoy of the Secretary-General for Burundi and the United Nations Integrated Peacebuilding Office in Guinea-Bissau, both of which were closed in 2021. Some payroll adjustments for separated staff and refunds from vendors were posted in 2022."
+      ]
+    },
+    {
+      "edition": 2024,
+      "printedLabel": "D. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/78/6 (Sect. 33)",
+      "docxFile": "A_78_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 36,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Indicative estimates for 2024 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2024,
+      "printedLabel": "Strategic heritage plan of UNOGa",
+      "marker": "a",
+      "symbol": "A/78/6 (Sect. 33)",
+      "docxFile": "A_78_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 37,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,698,500 for the annual repayment in 2024 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2024,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/78/6 (Sect. 33)",
+      "docxFile": "A_78_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,698,500 for the annual repayment in 2024 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/79/6 (Sect. 27)",
+      "docxFile": "A_79_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 27,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes resources to fund country-based pooled funds and the Central Emergency Response Fund that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts. The 2023 expenditure amounted to $2.9 billion and the estimates for 2024 and 2025 amount to $3.6 billion and $3.7 billion, respectively."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "6. Peacebuilding Support Officeb",
+      "marker": "b",
+      "symbol": "A/79/6 (Sect. 3)",
+      "docxFile": "A_79_6 (Sect. 3).docx",
+      "cells": [
+        {
+          "table": 46,
+          "row": 10,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes the estimated allocations by the Peacebuilding Fund, which amounted to $202.5 million for 2023 and are estimated to be $150 million for 2024 and $400 million for 2025."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "13. Support to the Security Council Committee established pursuant to resolution 1718 (2006)a",
+      "marker": "a",
+      "symbol": "A/79/6 (Sect. 3)/Add.1",
+      "docxFile": "A_79_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 6,
+          "row": 19,
+          "column": 1
+        }
+      ],
+      "footnotes": [
+        "The mission providing support to the Security Council Committee established pursuant to resolution 1718 (2006) was called the Panel of Experts for the Democratic People’s Republic of Korea until April 2024. The data shown in tables throughout the present report reflect the data for the Panel of Experts up to the end of its mandate on 30 April 2024, and the data thereafter relate to the remaining component providing support to the Security Council Committee."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "Discontinuing and discontinued missionsb",
+      "marker": "b",
+      "symbol": "A/79/6 (Sect. 3)/Add.1",
+      "docxFile": "A_79_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 5,
+          "row": 10,
+          "column": 0
+        },
+        {
+          "table": 6,
+          "row": 49,
+          "column": 1
+        }
+      ],
+      "footnotes": [
+        "The category of discontinuing and discontinued missions refers to: (a) UNITAD, the mandate of which will expire in September 2024; (b) UNITAMS, the mandate of which was terminated in December 2023 and which is currently in liquidation; (c) the Panel of Experts on Mali, which ended its work in 2023; (d) the Office of the Special Envoy of the Secretary-General for Burundi, which was closed in 2021; and (e) UNIOGBIS, which was closed in 2021.",
+        "The Office of the Special Envoy of the Secretary-General for Burundi and UNIOGBIS were closed in 2021. Some payroll adjustments for separated staff and settlements with vendors were posted in 2023."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "E. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/79/6 (Sect. 33)",
+      "docxFile": "A_79_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 38,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Indicative estimates for 2025 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "Strategic heritage plan of UNOGa",
+      "marker": "a",
+      "symbol": "A/79/6 (Sect. 33)",
+      "docxFile": "A_79_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 39,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,856,900 for the annual repayment in 2025 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2025,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/79/6 (Sect. 33)",
+      "docxFile": "A_79_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $2,856,900 for the annual repayment in 2025 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/80/6 (Sect. 27)",
+      "docxFile": "A_80_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 26,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes resources to fund country-based pooled funds, the Central Emergency Response Fund and special designated contributions that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts. Special designated contributions are not part of the programme budget of the Office for the Coordination of Humanitarian Affairs but rather pass-through donor-earmarked funding for specific purposes. The combined 2024 expenditure amounted to $1.5 billion and the estimates for 2025 and 2026 amount to $1.2 billion and $1.0 billion, respectively."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "A. Executive direction and managementa",
+      "marker": "a",
+      "symbol": "A/80/6 (Sect. 27)",
+      "docxFile": "A_80_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 25,
+          "row": 3,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "2024 expenditure includes expenditure for the United Nations Monitoring Mechanism for the Syrian Arab Republic ($0.8 million), the Black Sea Initiative support office ($1.1 million) and the Office of the Senior Humanitarian and Reconstruction Coordinator for Gaza ($3.4 million)."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "14. Support to the Security Council Committee established pursuant to resolution 1718 (2006)a",
+      "marker": "a",
+      "symbol": "A/80/6 (Sect. 3)/Add.1",
+      "docxFile": "A_80_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 10,
+          "row": 20,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "The mission providing support to the Security Council Committee established pursuant to resolution 1718 (2006) was called the Panel of Experts for the Democratic People’s Republic of Korea until April 2024. The data shown in tables throughout the present report reflect the data for the Panel of Experts up to the end of its mandate on 30 April 2024, and the data thereafter relate to the remaining component providing support to the Security Council Committee."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "Discontinuing and discontinued missionsb",
+      "marker": "b",
+      "symbol": "A/80/6 (Sect. 3)/Add.1",
+      "docxFile": "A_80_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 8,
+          "row": 10,
+          "column": 0
+        },
+        {
+          "table": 10,
+          "row": 50,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "The 2025 appropriation for these missions relates to the implementation of Security Council resolution 2231 (2015), the mandate of which is set to expire in October 2025.",
+        "The Office of the Special Envoy of the Secretary-General for Burundi and UNIOGBIS closed in 2021, the United Nations Mission in Colombia closed in 2017, the United Nations Electoral Observation Mission in Burundi closed in 2015 and the OPCW-United Nations joint mission in the Syrian Arab Republic closed in 2014. Some payroll adjustments for separated staff were posted in 2024."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "E. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/80/6 (Sect. 33)",
+      "docxFile": "A_80_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 37,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Indicative estimates for 2026 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2026,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/80/6 (Sect. 33)",
+      "docxFile": "A_80_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $3,040,100 for the annual repayment in 2026 of the loan related to the strategic heritage plan."
+      ]
+    },
+    {
+      "edition": 2027,
+      "printedLabel": "2. Coordination of humanitarian action and emergency responsea",
+      "marker": "a",
+      "symbol": "A/81/6 (Sect. 27)",
+      "docxFile": "A_81_6 (Sect. 27).docx",
+      "cells": [
+        {
+          "table": 25,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Excludes resources to fund country-based pooled funds, the Central Emergency Response Fund and special designated contributions that are used by United Nations and non-United Nations entities to support humanitarian action and response efforts in humanitarian emergencies and relief efforts. Special designated contributions are not part of the programme budget of the Office for the Coordination of Humanitarian Affairs but rather pass-through donor-earmarked funding for specific purposes. The combined 2025 expenditure amounted to $1.6 billion and the estimates for 2026 and 2027 amount to $3.6billion and $1.5 billion, respectively."
+      ]
+    },
+    {
+      "edition": 2027,
+      "printedLabel": "15. Support to the Security Council Committee established pursuant to resolution 1718 (2006)a",
+      "marker": "a",
+      "symbol": "A/81/6 (Sect. 3)/Add.1",
+      "docxFile": "A_81_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 7,
+          "row": 22,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "The Office of the Special Envoy of the Secretary-General for Burundi and UNIOGBIS closed in 2021, the Panel of Experts on Mali closed in 2024 and UNITAD and UNITAMS closed in 2024. Some payroll adjustments for separated staff were posted in 2025."
+      ]
+    },
+    {
+      "edition": 2027,
+      "printedLabel": "B. Discontinuing and discontinued missionsa",
+      "marker": "a",
+      "symbol": "A/81/6 (Sect. 3)/Add.1",
+      "docxFile": "A_81_6 (Sect. 3)_Add.1.docx",
+      "cells": [
+        {
+          "table": 7,
+          "row": 48,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "The Office of the Special Envoy of the Secretary-General for Burundi and UNIOGBIS closed in 2021, the Panel of Experts on Mali closed in 2024 and UNITAD and UNITAMS closed in 2024. Some payroll adjustments for separated staff were posted in 2025."
+      ]
+    },
+    {
+      "edition": 2027,
+      "printedLabel": "E. Major construction projectsb",
+      "marker": "b",
+      "symbol": "A/81/6 (Sect. 33)",
+      "docxFile": "A_81_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 37,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Proposed resources for 2027 for the major construction projects are provided in the annex for information purposes only."
+      ]
+    },
+    {
+      "edition": 2027,
+      "printedLabel": "UNOGa",
+      "marker": "a",
+      "symbol": "A/81/6 (Sect. 33)",
+      "docxFile": "A_81_6 (Sect. 33).docx",
+      "cells": [
+        {
+          "table": 1,
+          "row": 5,
+          "column": 0
+        }
+      ],
+      "footnotes": [
+        "Includes an amount of $3,167,100 for the annual repayment in 2027 of the loan related to the strategic heritage plan."
+      ]
+    }
+  ]
+}

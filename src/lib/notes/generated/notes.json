@@ -96,7 +96,7 @@
     "id": "ceb-accrual-basis",
     "kind": "method",
     "aliases": ["accounting basis", "financial statements"],
-    "short": "CEB figures are revenue and expenditure as recorded in audited financial statements, by calendar year.",
+    "short": "CEB figures are revenue and expenditure from audited financial statements, by financial year (peacekeeping: July to June). The Goals data also includes budgetary-basis expenditure.",
     "html": "",
     "sources": [],
     "see": [],
@@ -283,7 +283,7 @@
       "coverage"
     ],
     "short": "The UN System financial data covers years up to 2025, but not every organization reports every year.",
-    "html": "<p>The CEB financial data was retrieved on 16 December 2026. Not every organization reports every year. The notes published by CEB name the gaps.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
+    "html": "<p>The CEB financial data was retrieved on 16 December 2026. Not every organization reports every year. The notes published by CEB name the organizations that CEB added from 2017 to 2021. Three other organizations start later: United Nations Volunteers in 2020, the United Nations Interregional Crime and Justice Research Institute in 2021 and the International Residual Mechanism for Criminal Tribunals in 2022.</p>\n<p>The regular-budget honour roll is dated 9 December 2026. The outstanding balances are dated 30 September 2026.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -332,8 +332,8 @@
     "group": "using-data",
     "rank": 6,
     "aliases": ["download", "CSV", "Excel", "JSON", "data files", "export"],
-    "short": "Each data page has a “Download data” button in “About the data”.",
-    "html": "<p>Yes. Each data page has a “Download data” button in “About the data”. It gives two choices:</p>\n<ul>\n<li><strong>From the source:</strong> a link to the organization that publishes the data. Use the source for authoritative figures.</li>\n<li><strong>Open UN files:</strong> the figures that the page shows, for all its years, in Excel, CSV (in a ZIP file) or JSON. Each file includes the sources, the reading notes and the <a href=\"/about/#disclaimer\">disclaimer</a>. A column marks the calculated figures.</li>\n</ul>\n<p>For a figure taken from a document, follow the source link next to the figure.</p>",
+    "short": "Most data pages have a “Download data” button in “About the data”.",
+    "html": "<p>Yes. Most data pages have a “Download data” button in “About the data”. It gives two choices:</p>\n<ul>\n<li><strong>From the source:</strong> a link to the organization that publishes the data. Use the source for authoritative figures.</li>\n<li><strong>Open UN files:</strong> the figures that the page shows, for all its years, in Excel, CSV (in a ZIP file) or JSON. Each file includes the sources, the reading notes and the <a href=\"/about/#disclaimer\">disclaimer</a>. A column marks the calculated figures.</li>\n</ul>\n<p>The Pooled Funds and Peace Operations pages have no “Download data” button. Each links to its sources above its FAQ.</p>\n<p>For a figure taken from a document, follow the source link next to the figure.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -646,9 +646,19 @@
       "exchange rate",
       "budget rate"
     ],
-    "short": "From 2021, International Trade Centre expenditure is converted from Swiss francs at the rate that the budget document applies to the same year.",
-    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. From 2021, the amount is divided by the rate that the same document applies to that year&#39;s expenditure. A footnote to the resource table gives the United Nations share of the expenditure in Swiss francs and in US dollars; the rate is their ratio. For example, A/81/6 gives SwF 18.7 million equal to $22.5 million for 2025, a rate of 0.8322, so the 2025 expenditure of CHF 109.4 million gives $131.5 million. The programme budget pages use the same rates. These are US-dollar equivalents, not US-dollar amounts that the source reports.</p>\n<p>The rates are 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024. The 2019 figure, $79.3 million, is the US-dollar expenditure of funds other than the regular budget in the International Trade Centre&#39;s audited financial statements; it is not the CHF 91.3 million that the budget document prints. No printed source is identified for the 2020 figure, $86.4 million.</p>\n<p>The Trust funds page shows the audited US-dollar expenses of the International Trade Centre. For 2023 and 2024, these are a little lower than the overview&#39;s converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.</p>",
+    "short": "International Trade Centre expenditure is converted from Swiss francs at the rate that the budget document applies to the same year.",
+    "html": "<p>The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. The amount is divided by the rate that the same document applies to that year&#39;s expenditure. A footnote to the resource table gives the United Nations share of the expenditure in Swiss francs and in US dollars; the rate is their ratio. For example, A/81/6 gives SwF 18.7 million equal to $22.5 million for 2025, a rate of 0.8322, so the 2025 expenditure of CHF 109.4 million gives $131.5 million. The programme budget pages use the same figures and rates. These are US-dollar equivalents, not US-dollar amounts that the source reports.</p>\n<p>The rates are 0.9952 for 2019, 0.9379 for 2020, 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024.</p>\n<p>The Extrabudgetary page shows the “gross extrabudgetary expenditures” of the International Trade Centre that the financial overview of its financial report gives. For 2023 and 2024, these are a little lower than the overview&#39;s converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.</p>",
     "sources": [
+      {
+        "label": "A/75/6 (Sect. 13), table 13.3, footnote c (2019)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/75/6(Sect.13)&l=en&t=pdf",
+        "page": 15
+      },
+      {
+        "label": "A/76/6 (Sect. 13), table 13.4, footnote a (2020)",
+        "url": "https://documents.un.org/api/symbol/access?s=A/76/6(Sect.13)&l=en&t=pdf",
+        "page": 17
+      },
       {
         "label": "A/77/6 (Sect. 13), table 13.4, footnote a (2021)",
         "url": "https://documents.un.org/api/symbol/access?s=A/77/6(Sect.13)&l=en&t=pdf",
@@ -673,11 +683,6 @@
         "label": "A/81/6 (Sect. 13), table 13.5, footnote a (2025)",
         "url": "https://documents.un.org/api/symbol/access?s=A/81/6(Sect.13)&l=en&t=pdf",
         "page": 12
-      },
-      {
-        "label": "A/75/5 (Vol. III), note on budget comparison",
-        "url": "https://documents.un.org/api/symbol/access?s=A/75/5(Vol.III)&l=en&t=pdf",
-        "page": 94
       }
     ],
     "see": [],
@@ -924,12 +929,13 @@
       "United Nations General Fund",
       "consolidation"
     ],
-    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again when the trust fund spends it.",
-    "html": "<p>The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was about $13.4 million a year.</p>\n<p>The trust-fund contributor view lists such transfers, and transfers from missions and from other trust funds, together with external contributors. For example, the United Nations General Fund transferred $69.5 million to trust funds in 2025. These amounts are not new money from outside the Secretariat.</p>",
+    "short": "The regular budget and the trust funds are not consolidated. Money that one Secretariat account transfers to a trust fund is counted again in the trust fund's expenditure.",
+    "html": "<p>The overview adds regular-budget expenditure and trust-fund expenses without eliminating transfers between them. For example, in 2025 the regular budget transferred $66.8 million to the trust fund for the resident coordinator system; that amount is in the regular-budget expenditure of the Development Coordination Office and again in the expenses of the trust fund. From 2019 to 2024, the transfer was $13.4 million to $13.6 million a year.</p>\n<p>The Extrabudgetary contributors view lists such transfers, and transfers from missions and from other trust funds, together with external contributors. For example, the United Nations General Fund transferred $69.5 million to trust funds in 2025. These amounts are not new money from outside the Secretariat.</p>",
     "sources": [
       {
-        "label": "Schedules of individual trust funds, 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)",
-        "url": "https://www.un.org/en/ga/fifth/"
+        "label": "United Nations financial statements for the year ended 31 December 2025, schedule 6.22.1 (Special Purpose Trust Fund for the Reinvigorated Resident Coordinator System)",
+        "url": "https://digitallibrary.un.org/record/4125943/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2025-EN.pdf",
+        "page": 410
       }
     ],
     "see": [],
@@ -1120,7 +1126,7 @@
       "regular budget"
     ],
     "short": "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents.",
-    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.62bn. This total combines budget expenditure and financial-statement figures.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
+    "html": "<p>The pages use different sources. For 2025:</p>\n<ul>\n<li><strong>UN System pages.</strong> CEB reports $7.44bn for the UN Secretariat and $6.15bn for Peacekeeping Operations, from audited accounts.</li>\n<li><strong>Secretariat overview.</strong> The annual report data shows $13.61bn. This total combines budget expenditure and financial-statement figures.</li>\n<li><strong>Programme budget.</strong> The budget documents show $3.48bn in regular-budget expenditure.</li>\n</ul>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -1189,7 +1195,7 @@
     "id": "system-chart-grouping",
     "kind": "method",
     "aliases": ["UN System Chart", "categories"],
-    "short": "Organizations are grouped as in the official UN System Chart.",
+    "short": "The groups are based on the official UN System Chart. Organizations that the chart does not show, or shows only as subsidiary bodies, are placed in one of these groups.",
     "html": "",
     "sources": [
       {
@@ -1276,7 +1282,7 @@
     "term": "Trust fund accounts",
     "aliases": ["schedules of individual trust funds", "trust funds"],
     "short": "Figures are the expenditure of Secretariat trust funds from the audited schedules of individual trust funds.",
-    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023 and 2024 only, the data also give the expenditure of four entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime, the United Nations Human Settlements Programme and the International Trade Centre. Where the page includes these four entities, its year totals for 2023 and 2024 are not comparable with the other years, which show the trust-fund schedules only.</p>\n<p>The International Trade Centre figures are its audited US-dollar expenses: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the rate that each document applies to that year&#39;s expenditure, which gives $112.1 million and $117.6 million. Neither figure is changed to agree with the other.</p>",
+    "html": "<p>Transfers between funds can make the same money appear more than once.</p>\n<p>For 2023, 2024 and 2025 only, the data also give the expenditure of entities from their own financial reports: the United Nations Environment Programme, the United Nations Office on Drugs and Crime and the United Nations Human Settlements Programme, and for 2023 and 2024 also the International Trade Centre. The 2025 financial report of the International Trade Centre does not give its gross extrabudgetary expenditures. Where the page includes these entities, its year totals for 2023 to 2025 are not comparable with the other years, which show the trust-fund schedules only.</p>\n<p>The International Trade Centre figures are the “gross extrabudgetary expenditures” that the financial overview of its financial report gives: $112.0 million in 2023 and $117.3 million in 2024. The Secretariat overview divides the Swiss-franc expenditure in the budget documents by the rate that each document applies to that year&#39;s expenditure, which gives $112.1 million and $117.6 million. Neither figure is changed to agree with the other.</p>",
     "sources": [],
     "see": [],
     "datasets": ["trust-funds"],
@@ -1345,7 +1351,7 @@
       "separate entities"
     ],
     "short": "They publish their own audited financial statements and appear separately in the UN System figures.",
-    "html": "<p>They publish their own audited financial statements, so CEB reports them separately. The Secretariat pages include them.</p>",
+    "html": "<p>They publish their own audited financial statements, so CEB reports them separately. The Secretariat Overview and the Programme Budget pages include them. The Secretariat&#39;s trust-fund schedules do not include their funds.</p>",
     "sources": [
       {
         "label": "A/79/5 (Vol. I), chapter IV, paragraph 3",

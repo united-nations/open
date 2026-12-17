@@ -112,16 +112,6 @@
         "id": "section-26~section-wide-allocations~executive-direction-and-management-programme-of-work-315a2a2",
         "parentId": "section-26~section-wide-allocations",
         "label": "Executive direction and management/ Programme of work/Programme support"
-      },
-      {
-        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
-        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
-        "label": "Executive direction and management"
-      },
-      {
-        "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work~coordination-of-humanitarian-action-and-emergency-responsea",
-        "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs~programme-of-work",
-        "label": "Coordination of humanitarian action and emergency responsea"
       }
     ]
   },
@@ -1219,7 +1209,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2034%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 150769700
       },
@@ -1723,7 +1713,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2028%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 123479500
       },
@@ -2295,7 +2285,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2030%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 26342800
       },
@@ -2809,7 +2799,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The section publishes several organizational units; no single section owner is asserted.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 98946400
       },
@@ -3528,7 +3518,7 @@
       "entity": {
         "id": "entity:office-of-the-victims-rights-advocate:5e396287da",
         "name": "Office of the Victims' Rights Advocate",
-        "acronym": "VRA",
+        "acronym": "OVRA",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4206,7 +4196,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f",
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "OSRSG-CAAC",
+        "acronym": "SRSG-CAAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4316,7 +4306,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2",
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "OSRSG-SVC",
+        "acronym": "SRSG-SVC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -4426,7 +4416,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19",
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "OSRSG-VAC",
+        "acronym": "SRSG-VAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -7230,7 +7220,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The main-fascicle entities are separately evidenced; special political missions remain a parallel programme.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 829371000
       },
@@ -9578,12 +9568,12 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-d92796f",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-f4f55a6",
       "parentId": "section-3~special-political-missions~cluster-ii",
       "tier": "detail",
       "kind": "subprogramme",
       "code": "14",
-      "label": "Support to the Security Council Committee established pursuant to resolution 1718 (2006)a",
+      "label": "Support to the Security Council Committee established pursuant to resolution 1718 (2006)",
       "order": 2,
       "amount": 591300,
       "basis": "derived_available_funding_sum",
@@ -11154,12 +11144,12 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "parentId": "section-3~special-political-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "Discontinuing and discontinued missionsb",
+      "label": "Discontinuing and discontinued missions",
       "order": 4,
       "amount": 2654200,
       "basis": "derived_available_funding_sum",
@@ -11362,8 +11352,8 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~mission-for-the-implementation-of-security-council-r-bfbd236",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~mission-for-the-implementation-of-security-council-r-bfbd236",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11416,8 +11406,8 @@
       }
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitad",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~unitad",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11473,8 +11463,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~unitams",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~unitams",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11530,8 +11520,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~panel-of-experts-on-mali",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~panel-of-experts-on-mali",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11587,8 +11577,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11644,8 +11634,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~uniogbis",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~uniogbis",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11701,8 +11691,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~organisation-for-the-prohibition-of-chemical-weapons-e965c6b",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~organisation-for-the-prohibition-of-chemical-weapons-e965c6b",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11758,8 +11748,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-mission-in-colombia",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~united-nations-mission-in-colombia",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11815,8 +11805,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~united-nations-electoral-observer-mission-in-burundi",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~united-nations-electoral-observer-mission-in-burundi",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11872,8 +11862,8 @@
       ]
     },
     {
-      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb~provision-for-the-share-of-special-political-mission-31697f7",
-      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missionsb",
+      "id": "section-3~special-political-missions~discontinuing-and-discontinued-missions~provision-for-the-share-of-special-political-mission-31697f7",
+      "parentId": "section-3~special-political-missions~discontinuing-and-discontinued-missions",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -11995,7 +11985,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The peacekeeping policy and observer entities are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 61027000
       },
@@ -13582,7 +13572,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The legal entities and investigative mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 70082500
       },
@@ -19500,7 +19490,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },
@@ -19614,7 +19604,7 @@
       "entity": {
         "id": "entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f",
         "name": "United Nations Entity for Gender Equality and the Empowerment of Women",
-        "acronym": "UN Women",
+        "acronym": "UN-Women",
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2017%29&l=en&t=docx"
       },
@@ -25550,7 +25540,7 @@
       },
       "entityStatus": "multiple_entities",
       "entityNote": "The human-rights entities or mechanisms are separately evidenced.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 258224000
       },
@@ -26734,13 +26724,13 @@
       }
     },
     {
-      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-managementa",
+      "id": "section-27~office-for-the-coordination-of-humanitarian-affairs~executive-direction-and-management",
       "parentId": "section-27~office-for-the-coordination-of-humanitarian-affairs",
       "tier": "detail",
       "kind": "component",
       "code": "A",
-      "label": "Executive direction and managementa",
-      "order": 1,
+      "label": "Executive direction and management",
+      "order": 0,
       "amount": 2095700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26787,7 +26777,7 @@
       "kind": "component",
       "code": "B",
       "label": "Programme of work",
-      "order": 2,
+      "order": 1,
       "amount": 14660700,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26889,7 +26879,7 @@
       "kind": "subprogramme",
       "code": "2",
       "label": "Coordination of humanitarian action and emergency response",
-      "order": 2,
+      "order": 1,
       "amount": 8228500,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26936,7 +26926,7 @@
       "kind": "subprogramme",
       "code": "3",
       "label": "Emergency support services",
-      "order": 3,
+      "order": 2,
       "amount": 3766400,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -26983,7 +26973,7 @@
       "kind": "subprogramme",
       "code": "4",
       "label": "Humanitarian emergency information and advocacy",
-      "order": 4,
+      "order": 3,
       "amount": 1948300,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27030,7 +27020,7 @@
       "kind": "component",
       "code": "C",
       "label": "Programme support",
-      "order": 3,
+      "order": 2,
       "amount": 1879200,
       "basis": "derived_available_funding_sum",
       "values": {
@@ -27369,7 +27359,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029B%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 101043900
       },
@@ -28215,7 +28205,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029C%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 55389600
       },
@@ -28669,7 +28659,7 @@
         "relationship": "section_owner",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F80%2F6%20%28Sect.%2029A%29&l=en&t=docx"
       },
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 68358900
       },
@@ -31240,7 +31230,7 @@
       },
       "entityStatus": "non_entity_budget_category",
       "entityNote": "Special expenses are accounting categories, not one organizational entity.",
-      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+      "note": "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
       "metricAmounts": {
         "approved": 97258700
       },
@@ -32819,12 +32809,12 @@
       ]
     },
     {
-      "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unoga",
+      "id": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes~unog",
       "parentId": "section-33~section-special-purpose-allocations~alteration-upgrades-and-major-maintenance-programmes",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "UNOGa",
+      "label": "UNOG",
       "order": 1,
       "amount": 3453900,
       "basis": "derived_available_funding_sum",
@@ -34386,12 +34376,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects",
       "parentId": "section-33~section-special-purpose-allocations",
       "tier": "detail",
       "kind": "component",
       "code": "E",
-      "label": "Major construction projectsb",
+      "label": "Major construction projects",
       "order": 4,
       "amount": 51642900,
       "basis": "derived_available_funding_sum",
@@ -34526,8 +34516,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~strategic-heritage-plan-of-unog",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~strategic-heritage-plan-of-unog",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34573,8 +34563,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~replacement-of-office-blocks-a-to-j-at-unon",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~replacement-of-office-blocks-a-to-j-at-unon",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34623,8 +34613,8 @@
       ]
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-conference-services-facilities-at-unon",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-the-conference-services-facilities-at-unon",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34670,8 +34660,8 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~seismic-mitigation-retrofit-and-life-cycle-replaceme-d42be6f",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34720,8 +34710,8 @@
       ]
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-the-north-building-at-eclac",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-the-north-building-at-eclac",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
@@ -34770,8 +34760,8 @@
       ]
     },
     {
-      "id": "section-33~section-special-purpose-allocations~major-construction-projectsb~renovation-of-africa-hall-at-eca",
-      "parentId": "section-33~section-special-purpose-allocations~major-construction-projectsb",
+      "id": "section-33~section-special-purpose-allocations~major-construction-projects~renovation-of-africa-hall-at-eca",
+      "parentId": "section-33~section-special-purpose-allocations~major-construction-projects",
       "tier": "detail",
       "kind": "allocation",
       "code": null,

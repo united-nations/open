@@ -7,6 +7,7 @@
 import manifest from "../../public/data/manifest.json";
 import type { BudgetStage } from "@/lib/globalYear";
 import { peacekeepingCalendarYear } from "@/lib/fiscalYears";
+import { CEB_ASSESSMENT_DETAIL_YEARS } from "@/lib/cebAssessments";
 
 export type YearKind = "calendar" | "peacekeeping";
 
@@ -47,7 +48,11 @@ const PAGE_YEARS: Record<string, PageYears> = {
   "/system": organizations,
   "/system/organizations": organizations,
   "/system/contributors": calendar(manifest.donors.years),
-  "/system/contributors/assessments": calendar(manifest.cebAssessments.years),
+  "/system/contributors/assessments": calendar(
+    manifest.cebAssessments.years.filter((year) =>
+      CEB_ASSESSMENT_DETAIL_YEARS.includes(year),
+    ),
+  ),
   "/system/locations": calendar(
     manifest.countryExpenses.years,
     manifest.geographicExpenses.years,

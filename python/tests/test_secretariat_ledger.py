@@ -16,10 +16,14 @@ class LedgerTests(unittest.TestCase):
     def test_source_coverage_and_financing(self):
         # 2,456 input rows less two removed by reviewed corrections
         # (data/secretariat-expenses-reviewed-corrections.csv); SASG-Cyp is SASG-CYP.
-        self.assertEqual(len(self.records), 2450)
-        self.assertEqual(len({r["id"] for r in self.records}), 2450)
+        # Review r6b: one added row (the 2019 Regional Commissions New York
+        # Office, taken out of the whole-section ECA row).
+        self.assertEqual(len(self.records), 2451)
+        self.assertEqual(len({r["id"] for r in self.records}), 2451)
         # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
-        self.assertEqual(len({r["code"] for r in self.records}), 159)
+        # Review r6: the 2025 UIC row is OTHER as in 2019-2024 (no UNOCI tile).
+        # Review r6b: the 2022 SPM remainder is OTHER (no SPM tile).
+        self.assertEqual(len({r["code"] for r in self.records}), 157)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
                          {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})
@@ -36,7 +40,11 @@ class LedgerTests(unittest.TestCase):
         # budget document applies to the same year's expenditure.
         # Round 5 (base 8057aa7): every trust-fund year at schedule Total
         # expenses (no row at Total expenses less Other revenue).
-        totals = ["14415522306", "14222078293", "14001301386", "15255190968", "14826376970", "14520146137", "13615977799.15"]
+        # Owner decision (base d51e353): ITC 2019 and 2020 as in the budget
+        # document (CHF at the rate it applies to the same year's expenditure).
+        # Review r6c B1 (base 1bc51cc): UNEP 2025 extrabudgetary 802,620,000
+        # (A/81/5/Add.7, p. 82: 2025 total segment expenses less the RB column).
+        totals = ["14427965629", "14227483927", "14001301386", "15255190968", "14826376970", "14520146137", "13613167799.15"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))

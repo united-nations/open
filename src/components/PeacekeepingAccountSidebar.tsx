@@ -5,6 +5,7 @@ import { SidebarControls } from "@/components/SidebarControls";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import {
+  MissionAssessments,
   peacekeepingItemYears,
   usePeacekeepingStageFiles,
 } from "@/components/PeacekeepingMissionSidebar";
@@ -209,6 +210,9 @@ export function PeacekeepingAccountSidebar({
               ))}
             </div>
           </FinancialPanelSection>
+        )}
+        {hasStage && !error && amount !== undefined && (
+          <MissionAssessments code={code} calendarYear={calendarYear} />
         )}
         {hasStage && references.length > 0 && (
           <SourceReferenceList references={references} />

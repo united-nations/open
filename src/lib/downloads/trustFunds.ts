@@ -168,6 +168,13 @@ function expenseRows(raw: BudgetData, year: number): Row[] {
   return rows;
 }
 
+/** Entities with one total from their own report, by year (see the notes). */
+const SEPARATE_ENTITY_ROWS = [
+  "2023: ITC, UN-HABITAT, UNEP, UNODC",
+  "2024: ITC, UN-HABITAT, UNEP, UNODC",
+  "2025: UN-HABITAT, UNEP, UNODC",
+];
+
 export const trustFundExpenses: DownloadBuilder = {
   route: EXPENSES_ROUTE,
   flags: ["additionalTrustFunds"],
@@ -178,7 +185,8 @@ export const trustFundExpenses: DownloadBuilder = {
     "Each fund is assigned to an entity; the schedules don’t give one.",
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
-          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is gross extrabudgetary programme delivery.",
+          "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, and for UNEP, UNODC and UN-Habitat in 2025, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is the “gross extrabudgetary expenditures” that the financial overview (chapter IV) of its financial report gives.",
+          "Only 2023, 2024 and 2025 have rows for these entities. ITC has no row for 2025: its 2025 financial report does not give gross extrabudgetary expenditures. The years and entities without a row are not in the totals.",
         ]
       : []),
   ],
@@ -193,6 +201,24 @@ export const trustFundExpenses: DownloadBuilder = {
         );
       rows.push(...expenseRows(data, year));
     }
+    const separateByYear = new Map<unknown, string[]>();
+    for (const row of rows) {
+      if (row.entity_mapping_status !== "separate_financial_reporting_entity")
+        continue;
+      const entities = separateByYear.get(row.year) ?? [];
+      entities.push(String(row.entity_code));
+      separateByYear.set(row.year, entities);
+    }
+    const separateRows = [...separateByYear]
+      .map(([year, entities]) => `${year}: ${entities.sort().join(", ")}`)
+      .sort();
+    if (
+      SHOW_ADDITIONAL_TRUST_FUNDS &&
+      separateRows.join("; ") !== SEPARATE_ENTITY_ROWS.join("; ")
+    )
+      throw new Error(
+        `trust_fund_expenses: separate entity rows ${separateRows.join("; ")}; update the notes`,
+      );
     return {
       tables: [
         {

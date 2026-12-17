@@ -150,8 +150,10 @@ class CebRefreshTests(unittest.TestCase):
         self.assertAlmostEqual(sum(e['total'] for e in entities.values()),63176145477.32867,places=2)
         self.assertAlmostEqual(sum(e['amount'] for e in read('entity-spending-2025.json')),64580424634.987045,places=2)
         self.assertAlmostEqual(sum(e['total'] for e in read('geographic-expenses-2025.json')),64580424639.12447,places=2)
-        self.assertEqual(read('donors-2025.json')['MISC']['record_kind'], 'reported_aggregate')
-        self.assertFalse(read('donors-2025.json')['MISC']['is_other'])
+        # CEB prints the government Miscellaneous aggregate as MISC in 2025.
+        self.assertNotIn('MISC', read('donors-2025.json'))
+        self.assertEqual(read('donors-2025.json')['Miscellaneous']['record_kind'], 'reported_aggregate')
+        self.assertFalse(read('donors-2025.json')['Miscellaneous']['is_other'])
         # Austria/UNDP is blank in both government-detail presentations.
         self.assertEqual(sum(len(f['missingAmounts']) for f in read('ceb-source.json')['files']),5)
         # Raw source unknowns remain unknown, rather than ad hoc zero replacements;

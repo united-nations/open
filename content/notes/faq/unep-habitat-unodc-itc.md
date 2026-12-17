@@ -16,7 +16,7 @@ sources:
   - { label: "A/79/5 (Vol. I), chapter IV, paragraph 3", url: "https://documents.un.org/api/symbol/access?s=A/79/5(Vol.I)&l=en&t=pdf" }
 uses: [arwo-scope]
 owner: open-data
-last_checked: 2026-12-10
+last_checked: 2026-12-17
 status: current
 ---
-They publish their own audited financial statements, so CEB reports them separately. The Secretariat pages include them.
+They publish their own audited financial statements, so CEB reports them separately. The Secretariat Overview and the Programme Budget pages include them. The Secretariat's trust-fund schedules do not include their funds.

@@ -122,7 +122,7 @@ const OVERVIEW_COLUMNS: readonly Column[] = [
     key: "amount_basis",
     type: "text",
     description:
-      "What expenditure_usd measures: financial_statement_expenses, budget_document_expenditure or performance_report_expenditure (expenditure as the named document reports it); converted_expenditure (expenditure that the source prints in Swiss francs, converted to US dollars); estimate (an estimate, not final expenditure); approved_budget (an approved budget, not expenditure).",
+      "What expenditure_usd measures: financial_statement_expenses, budget_document_expenditure or performance_report_expenditure (expenditure as the named document reports it); converted_expenditure (expenditure that the source prints in Swiss francs, converted to US dollars); preliminary_expenditure (regular-budget expenditure from an input made before the final figures, so it can change); unreconciled_expenditure (expenditure whose rows do not add up to the section total that the cited budget document prints); estimate (an estimate, not final expenditure); approved_budget (an approved budget, not expenditure).",
   },
   {
     key: "amount_basis_source",
@@ -169,7 +169,7 @@ const overview: DownloadBuilder = {
   notes: [
     "Each row is one record from the annual report data. The page shows the same records grouped by entity, priority area and funding source.",
     "Peacekeeping figures run from July to June. The overview puts each period in the calendar year in which the annual report shows it.",
-    "Some amounts are not reported US-dollar expenditure; the column amount_basis says which. From 2021, the International Trade Centre’s extrabudgetary expenditure is printed in Swiss francs and converted to US dollars at the rate that the budget document applies to the same year’s expenditure (converted_expenditure). Its 2019 figure is the US-dollar expenditure in its audited financial statements; no printed source is identified for its 2020 figure. preliminary_expenditure: the 2025 regular-budget rows add up to less than the 2025 expenditure that the budget Introduction (A/81/6) prints; the input looks like an extract made before the final figures, so these amounts can change.",
+    "Some amounts are not reported US-dollar expenditure; the column amount_basis says which. The International Trade Centre’s extrabudgetary expenditure is printed in Swiss francs in the budget document and converted to US dollars at the rate that the budget document applies to the same year’s expenditure (converted_expenditure), in every year. These are the figures of the programme budget download. preliminary_expenditure: the 2025 regular-budget rows add up to less than the 2025 expenditure that the budget Introduction (A/81/6) prints; the input looks like an extract made before the final figures, so these amounts can change.",
     "For 2025, the peacekeeping and support account rows give the expenditure from the performance reports (A/80/643 and A/80/631) in place of the apportionments in the annual report data.",
     "These figures overlap with the programme budget, peacekeeping budget and trust fund downloads, so don’t add them together.",
   ],

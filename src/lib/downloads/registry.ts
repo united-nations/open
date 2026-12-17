@@ -35,7 +35,9 @@ const FOOTERS: Record<string, () => PageFooter> = {
     secretariatPageFooter("peacekeeping-contributors"),
   "/secretariat/trust-funds": () => secretariatPageFooter("trust-funds"),
   "/secretariat/trust-funds/contributors": () =>
-    secretariatPageFooter("trust-fund-contributors"),
+    secretariatPageFooter("trust-fund-contributors", {
+      separateEntityRows: false,
+    }),
 };
 
 export function downloadFooter(route: string): PageFooter {

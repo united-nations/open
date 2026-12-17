@@ -1,14 +1,17 @@
 """Independent controls for source-specific donor measures and UNEP nesting."""
 import json
 from pathlib import Path
+import re
 import sys
+import tempfile
 import unittest
 from decimal import Decimal
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from secretariat_xb_contributors import build_contributors, unodc_series
+from secretariat_xb_contributors import build_contributors, export_contributors, unodc_series
 from secretariat_xb_frontend import read_csv
 from secretariat_xb_hierarchy import unep_hierarchy
+from secretariat_xb_sources import normalized_name
 
 ROOT=Path(__file__).resolve().parents[2]
 STAGE2=ROOT/'data/trust-fund-source-candidates/stage2'
@@ -101,6 +104,63 @@ class ContributorMeasuresTests(unittest.TestCase):
                     self.assertTrue(source['url'].startswith('https://'))
                     self.assertTrue(source['rowLabel'])
                     if 'pdfPage' in source:self.assertGreater(source['pdfPage'],0)
+
+    def test_member_states_take_the_roster_name_and_keep_the_printed_name(self):
+        # Review r6b (SEC6B-04): one name per Member State in every year, so
+        # the contributor dialog (exact name) shows one series.
+        unodc=self.series_for('UNODC',2023)
+        names={r['name']:r for r in unodc['rows']}
+        for printed,roster in [('USA','United States of America'),('Rep. of Korea','Republic of Korea'),
+                               ('Russian Fed.','Russian Federation'),('Utd.Arab Emir.','United Arab Emirates'),
+                               ('Bolivia','Bolivia (Plurinational State of)'),
+                               ('United Kingdom','United Kingdom of Great Britain and Northern Ireland')]:
+            self.assertNotIn(printed,names)
+            self.assertEqual(names[roster]['reportedNames'],[printed])
+        self.assertEqual(round(names['United States of America']['amount']),158556032)
+        self.assertIn('Republic of Korea',{r['name'] for r in self.series_for('UNODC',2024)['rows']})
+        habitat={r['name']:r for r in self.series_for('UN-HABITAT',2023)['rows']}
+        self.assertEqual(habitat['Republic of Korea']['amount'],5272700+76405)
+        self.assertEqual(habitat['Republic of Korea']['reportedNames'],['Korea, Republic of','Republic Of Korea'])
+        self.assertIn('Slovakia',habitat)
+        self.assertNotIn('Slovak Republic',{r['name'] for r in self.series_for('UN-HABITAT',2024)['rows']})
+        itc={r['name']:r for r in self.series_for('ITC',2023)['rows']}
+        self.assertEqual(itc['Republic of Korea']['amount'],3284000)
+        self.assertEqual(itc['Republic of Korea']['reportedNames'],['Korea'])
+
+    def test_un_organizations_take_the_trust_fund_name_and_keep_the_printed_name(self):
+        # Review r6b (SEC6B-01): UN_SYSTEM_COUNTERPARTY_ALIASES give the same
+        # display name as the trust-fund contributor files; the printed
+        # acronym stays in reportedNames and in the row label.
+        trust_fund_names=set()
+        for path in (ROOT/'public/data').glob('trust-fund-contributors-*.json'):
+            trust_fund_names|=set(re.findall(r'"name": "([^"]*)"',path.read_text()))
+        for year in [2022,2023]:
+            itc={r['name']:r for r in self.series_for('ITC',year)['rows']}
+            for printed,name in [('UNCDF','UN Capital Development Fund - UNCDF'),
+                                 ('UNFPA','United Nations Population Fund - UNFPA'),
+                                 ('UNIDO','United Nations Industrial Development Organization - UNIDO')]:
+                if printed not in {n for r in itc.values() for n in r['reportedNames']}:continue
+                self.assertNotIn(printed,itc)
+                self.assertEqual(itc[name]['reportedNames'],[printed])
+                self.assertTrue(all(s['rowLabel']==printed for s in itc[name]['sources']))
+                self.assertIn(name,trust_fund_names)
+
+
+class ReproducibilityTests(unittest.TestCase):
+    def test_stage2_names_follow_the_current_name_rules(self):
+        # The stage-2 names come from the PDF extraction (script 22). A change
+        # of a name rule must come with a new extraction.
+        stale=sorted({(r['counterparty_reported'],r['counterparty'],normalized_name(r['counterparty_reported']))
+                      for r in read_csv(STAGE2/'contributor-observations.csv')
+                      if r['counterparty']!=normalized_name(r['counterparty_reported'])})
+        self.assertEqual(stale,[],'Run python/22-extract_secretariat_xb.py')
+
+    def test_committed_json_is_the_producer_output(self):
+        with tempfile.TemporaryDirectory() as output:
+            export_contributors(STAGE2,Path(output))
+            produced=(Path(output)/'secretariat-xb-contributors.json').read_text()
+        committed=(ROOT/'public/data/secretariat-xb-contributors.json').read_text()
+        self.assertTrue(produced==committed,'Run python/23-extract_secretariat_xb_contributors.py')
 
 
 class UNEPHierarchyTests(unittest.TestCase):

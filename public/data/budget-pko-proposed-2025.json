@@ -3121,12 +3121,12 @@
       }
     },
     {
-      "id": "MINUSCA~civilian_personnel~national-professional-officers",
+      "id": "MINUSCA~civilian_personnel~national-professional-officer",
       "parentId": "MINUSCA~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional Officers",
+      "label": "National Professional Officer",
       "amount": 11994200,
       "basis": "directly_printed",
       "mission": "MINUSCA",
@@ -3142,12 +3142,12 @@
       }
     },
     {
-      "id": "UNMISS~civilian_personnel~national-professional-officers",
+      "id": "UNMISS~civilian_personnel~national-professional-officer",
       "parentId": "UNMISS~civilian_personnel",
       "tier": "item",
       "kind": "item",
       "code": null,
-      "label": "National Professional Officers",
+      "label": "National Professional Officer",
       "amount": 22565900,
       "basis": "directly_printed",
       "mission": "UNMISS",

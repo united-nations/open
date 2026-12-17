@@ -22,7 +22,7 @@ test("the ITC 2024 extrabudgetary amount is labelled converted 2024 expenditure 
   assert.equal(record.reference, "A/80/6");
 });
 
-test("every cell states its amount basis; only ITC 2021-2025 is converted", () => {
+test("every cell states its amount basis; only ITC is converted", () => {
   for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025]) {
     const data = overview(year);
     for (const entity of data.entities)
@@ -33,10 +33,21 @@ test("every cell states its amount basis; only ITC 2021-2025 is converted", () =
         .filter((cell) => cell.amountBasis === "converted_expenditure")
         .map((cell) => `${year}:${entity.code}:${cell.funding_source}`),
     );
-    assert.deepEqual(
-      converted,
-      year >= 2021 ? [`${year}:ITC:extrabudgetary`] : [],
-    );
+    assert.deepEqual(converted, [`${year}:ITC:extrabudgetary`]);
+  }
+});
+
+test("ITC 2019 and 2020 extrabudgetary amounts equal the programme budget figures", () => {
+  // CHF 91,335.2 thousand / 0.9952 (A/75/6 (Sect. 13), table 13.3) and
+  // CHF 86,124.2 thousand / 0.9379 (A/76/6 (Sect. 13), table 13.4).
+  for (const [year, exact, source] of [
+    [2019, "91775723", "A/75/6 (Sect. 13), table 13.3"],
+    [2020, "91826634", "A/76/6 (Sect. 13), table 13.4"],
+  ]) {
+    const itc = overview(year).entities.find((entity) => entity.code === "ITC");
+    const cell = itc.cells.find((c) => c.funding_source === "extrabudgetary");
+    assert.equal(cell.amount_exact, exact);
+    assert.equal(cell.basisSource, source);
   }
 });
 

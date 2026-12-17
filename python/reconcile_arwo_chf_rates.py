@@ -94,8 +94,9 @@ def check():
     return results
 
 
-# 2019-2020: financial-statement USD; 2021: USD labelled "estimates" by the input.
-REVIEWED_USD_ROWS = {2019, 2020}
+# Every ITC row is converted from the budget document's Swiss francs (owner
+# decision: 2019 and 2020 too, as in the programme budget).
+REVIEWED_USD_ROWS: set[int] = set()
 
 
 if __name__ == "__main__":

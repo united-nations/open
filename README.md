@@ -16,7 +16,10 @@ Open UN makes financial data from across the UN System accessible through intera
   - **Goals** — SDG expenditure treemap; annual snapshots are not directly comparable
 - UN Secretariat
   - **Regular-budget contributors** — Member State assessments and paid-in-full status
-  - Switch between audited-statement expenses and PPB + PKO budget-document expenditure
+  - **Overview** — Resources by department, office, mission and priority, from the
+    compilation for the Secretary-General's annual report
+  - **Programme Budget**, **Peacekeeping Budget** and **Extrabudgetary** — Separate
+    pages from the budget documents and the trust-fund schedules
 
 The Functions and Goals tabs use separate routes (`/system/functions/` and
 `/system/goals/`). Function deep links shared on the former combined Goals page
@@ -58,9 +61,10 @@ exports 404 HTML at those URLs).
 
 The `uninfo` flag controls data loading, sidebar sections, and source disclosures
 in Locations and Goals; it is enabled only in `full`. The `additionalTrustFunds`
-flag includes separately reported UNEP, UNODC, UN-Habitat and ITC data in Trust
-Funds. It is disabled in `public` and `preview`: those profiles use only the
-Secretariat Volume I schedules and mention the excluded entities in the intro.
+flag adds separately reported UNEP, UNODC, UN-Habitat and ITC data to the
+Extrabudgetary page for the years that have it (2023 and 2024; 2025 without ITC). It is disabled in
+`public` and `preview`: those profiles use only the Secretariat Volume I
+schedules, and the page intro does not name the four entities.
 The parent `trustFunds` flag controls the whole route.
 The `peaceOperations` flag enables a Peace Operations subtab under Peacekeeping
 Budget only in `full`. It combines peacekeeping operations (PKO) with special
@@ -83,20 +87,18 @@ feature browser suite against a `full` build.
 | Source                                                                             | Coverage                                               | Description                                                 |
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------- |
 | [CEB Financial Statistics](https://unsceb.org/financial-statistics)                | Dataset-specific coverage through 2025                 | Current CEB release; audited-statement-based UN System data |
-| UN Secretariat Expenditure                                                         | 2019–2023                                              | Granular breakdown into 150+ departments and missions       |
-| [Programme Budget Data](https://github.com/united-nations/programme-budget-data)   | PPB expenditure 2019–2025; PKO cycles 2022/23–2024/25  | PPB hierarchy plus separately assessed mission budgets      |
+| UN Secretariat Expenditure                                                         | 2019–2025                                              | Breakdown into about 130–140 departments, offices and missions a year |
+| [Programme Budget Data](https://github.com/united-nations/programme-budget-data)   | PPB expenditure 2019–2025; PKO expenditure 2022/23–2024/25, approved 2023/24–2026/27, proposed 2024/25–2026/27 | PPB hierarchy plus separately assessed mission budgets      |
 | [Committee on Contributions](https://www.un.org/en/ga/contributions/)              | Regular-budget assessments and honour rolls, 2019–2026 | Member State assessments and paid-in-full status            |
 | [Schedule of Individual Trust Funds](https://digitallibrary.un.org/record/4125943) | 2017–2025                                              | Audited fund statements and contributor schedules           |
-| [UNINFO](https://uninfo.org/)                                                      | 2022–2024                                              | Cooperation Framework data for 127 countries                |
+| [UNINFO](https://uninfo.org/)                                                      | 2024                                                   | Cooperation Framework data for 154 countries and territories |
 
-The two Secretariat treemap sources are deliberately selectable rather than
-merged. Both source views follow the budget hierarchy and contain separate
-Programme Budget and Peacekeeping blocks. Their treemap areas share one USD
-scale, while remaining separate because the datasets use different scopes and
-accounting bases and peacekeeping follows a July–June fiscal cycle.
-Funding-source shades remain orthogonal to that hierarchy: support-account
-expenditure is shown as other assessed funding in the responsible
-programme-budget section, not as a mission.
+The Secretariat Overview uses the annual-report compilation. The Programme
+Budget and Peacekeeping Budget pages use the budget documents. These sources
+are shown on separate pages and are not merged, because they use different
+scopes and accounting bases and peacekeeping follows a July–June fiscal cycle.
+In the Overview, support-account resources are assigned to the departments that
+use them, not to missions.
 
 ## CEB methodology and nominal values
 
@@ -133,7 +135,7 @@ python/                  # Data pipeline scripts (numbered, run in order)
 
 public/data/             # Processed JSON served to frontend
 ├── {view}-{year}.json   #   Year-specific data per visualization
-├── uninfo-countries/    #   Per-country UNINFO data (127 files)
+├── uninfo-countries/    #   Per-country UNINFO data (154 files)
 └── manifest.json        #   Data availability metadata
 
 data/                    # Source/intermediate data; caches selectively ignored

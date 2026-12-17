@@ -3,6 +3,7 @@ import {
   type FundingSource,
 } from "@un-eosg/ui/funding-sources";
 import organizationTaxonomies from "../../data/organization-taxonomies.json";
+import { formatBudget } from "@/lib/entities";
 
 // Financing instrument definitions and colors based on UN Data Standards
 
@@ -30,6 +31,24 @@ export const FINANCING_INSTRUMENT_LABELS: Record<string, string> = {
 
 export const getFinancingInstrumentLabel = (type: string): string =>
   FINANCING_INSTRUMENT_LABELS[type] ?? type;
+
+/**
+ * Accessible text for a treemap tile with a negative financing instrument.
+ * Tiles draw only the positive instruments; this text keeps the signed
+ * breakdown, so that the parts add up to the tile's net total.
+ */
+export function describeSignedBreakdown(
+  breakdown: readonly (readonly [string, number])[],
+  netTotal: number,
+): string {
+  const instruments = breakdown
+    .map(
+      ([type, value]) =>
+        `${getFinancingInstrumentLabel(type)}: ${formatBudget(value)}${value < 0 ? " (negative adjustment)" : ""}`,
+    )
+    .join("; ");
+  return `Revenue including signed adjustments: ${formatBudget(netTotal)}. Financing instruments: ${instruments}.`;
+}
 
 export const FINANCING_INSTRUMENT_COLORS = {
   assessed: fundingSources.assessed.color,

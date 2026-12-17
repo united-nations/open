@@ -60,13 +60,15 @@ function rowType(number: number): RowType {
   throw new Error(`Unknown goal ${number}`);
 }
 
+const GOAL_KEY_REPORTED =
+  "1 to 17 for the Sustainable Development Goals and non_sdg for expenditure that organizations report as Non-SDG";
+
 const GOAL_COLUMNS: readonly Column[] = [
   YEAR_COLUMN,
   {
     key: "goal_key",
     type: "text",
-    description:
-      "1 to 17 for the Sustainable Development Goals, non_sdg for expenditure that organizations report as Non-SDG, and sdg_not_specified for the calculated balance.",
+    description: `${GOAL_KEY_REPORTED}, and sdg_not_specified for the calculated balance.`,
   },
   {
     key: "goal_label",
@@ -80,7 +82,9 @@ const GOAL_COLUMNS: readonly Column[] = [
 ];
 
 const BASIS_COLUMNS: readonly Column[] = [
-  ...GOAL_COLUMNS.slice(0, 4),
+  YEAR_COLUMN,
+  { ...GOAL_COLUMNS[1], description: `${GOAL_KEY_REPORTED}.` },
+  ...GOAL_COLUMNS.slice(2, 4),
   {
     key: "accounting_basis_code",
     type: "text",

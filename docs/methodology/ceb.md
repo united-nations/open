@@ -62,37 +62,63 @@ including repeated organization–contributor rows, signed amounts, zeroes and
 blanks. Identified contributor rows are retained even when all three dollar
 fields are blank. It groups contributors using the source's category and identifier.
 When a name is absent, the export uses a name reported for the same identifier
-elsewhere in the same file, or labels the row with its source identifier. Display
+elsewhere in the same file, or labels the row with its source identifier. Four
+blank-name rows with identifiers that are not used elsewhere are grouped under
+a Member State through a reviewed list (see below). Display
 labels use the portal's existing entity and contributor mappings.
 
 Run `uv run python/25-export_ceb_assessments.py` followed by
 `uv run python/99-generate_manifest.py`. The annual files record the source file
 URL and SHA-256. The exporter can also read a local copy of the file (see its `--help`).
 
-The portal displays every year of the source, 2020–2025 (owner decision of
-December 2026; from 13 December 2026 until then only 2024 and 2025 were shown).
-The display excludes IRMCT in all years and ICAO in 2024 from assessments,
-receipts and outstanding balances, including totals, trends and assessment
-details, because of unavailable payment data. The CEB file of 18 November 2026
-does not add their payments: IRMCT has blank payment fields in 2022 and 2024
-and reported zeros in 2025 despite unavailable collection data, and ICAO still
-has blank same-year receipts for 36 contributors in 2024, covering
-$2,120,072.24 in assessments. ICAO is included in the other years. Original
-observations remain in the downloads. Among included organizations, the
-treemap, sidebars and trend sum all reported values for each measure,
-including receipts reported on rows with blank assessments. Blank values
-remain unknown, and partial totals indicate missing observations.
-After the exclusions, the assessment and receipt displays cover 26
-organizations in 2020, 29 in 2021, 2022 and 2023, and 27 in 2024 and 2025.
-Organizations of the 2020–2025 series without rows in a year: 2020 ISA,
-UNCCD, UNITAID, UNITAR; 2021 and 2022 UNITAR; 2023 ISA; 2024 PAHO, UNITAR;
-2025 UNITAID, UNITAR, UNOPS. The earlier years have more blank payment
-fields, which the display shows as unknown: same-year receipts are blank, for
-example, for ICAO in 2021 (40 rows) and 2023 (34), FAO (47), WHO (42),
-UNCCD (96) and all UNFCCC rows in 2022, and WMO (59), UNFCCC (90) and PAHO
-(13) in 2023; UNEP 2023 has receipts but blank assessments. These
-organization-years are not excluded. Changes over time can reflect differences
-in reporting coverage. Totals sum reported organization figures.
+Display scope (owner decision of 17 December 2026). The system trend shows
+every year of the source, 2020–2025. The treemap, the contributor and
+organization sidebars, the downloads and the search index show 2024 and 2025
+only (`CEB_ASSESSMENT_DETAIL_YEARS`). Earlier years have larger gaps inside
+some organizations (for example, all UNFCCC same-year receipts in 2022). The
+sidebars have no trend chart. IRMCT is excluded from every view in all years:
+it has no rows for 2020, 2021 and 2023, blank payment fields in 2022 and 2024,
+and literal zeros in 2025 although members paid (see the review below). No
+other organization is excluded. Original observations remain in the annual
+exports. Among included organizations, the views sum all reported values for
+each measure, including receipts reported on rows with blank assessments.
+
+The trend leaves out blank same-year payments (no "unknown" area). Its note
+gives the largest share of any year's assessments with blank same-year
+payments, rounded up: 0.6% (2022). By year, after excluding IRMCT: 2020 0.00%,
+2021 0.03% (ICAO, ITU), 2022 0.56% (WHO, UNFCCC, FAO, UNCCD), 2023 0.23% (WMO,
+PAHO, ICAO, UNFCCC), 2024 0.02% (ICAO), 2025 none. The page throws an error,
+and a test fails, if the share passes `MAX_UNKNOWN_PAYMENT_SHARE` (1%).
+After the exclusion, the views cover 26 organizations in 2020, 29 in 2021,
+2022 and 2023, 28 in 2024 and 27 in 2025. Organizations of the 2020–2025
+series without rows in a year: 2020 ISA, UNCCD, UNITAID, UNITAR; 2021 and
+2022 UNITAR; 2023 ISA; 2024 PAHO, UNITAR; 2025 UNITAID, UNITAR, UNOPS.
+
+External check of the blank same-year payments (December 2026). Each case was
+compared with the organization's official per-member status of contributions
+at 31 December. In each, the blank rows are members with nothing received
+towards that year's assessment in that year, and the CEB totals match the
+official totals when blanks count as zero. The CEB printed collection rates
+(Table 7, A/77/507, A/79/494, A/81/408) also match.
+
+- ICAO 2021, 2023, 2024: Docs 10175, 10210, 10216, Table B, pp. IV-3 to IV-5.
+  In 2021 the source swaps the payments of Dominica and the Dominican Republic.
+- WHO 2022: [A76/21](https://apps.who.int/gb/ebwha/pdf_files/WHA76/A76_21-en.pdf), Annex 1.
+- PAHO 2023: [CE174/21](https://paho.org/sites/default/files/2024-06/ce174-21-e-assessed-contributions-report.pdf), Annexes A and B.
+- FAO 2022: [FC 195/INF/2](https://www.fao.org/3/nl232en/nl232en.pdf), Appendix B.
+- WMO 2023: Q4 2023 report on the financial situation of WMO (04252/2024/GS/FIN).
+- UNCCD 2022: status of contributions as of 31 December 2022 (94 of 96 blank
+  rows unpaid; the Russian Federation is shown as paid but was unpaid).
+- UNFCCC 2023 blanks are unpaid (FCCC/SBI/2023/INF.6, FCCC/SBI/2024/INF.5).
+  UNFCCC 2022 is different: Parties paid (FCCC/SBI/2022/INF.9; 77% received
+  by 31 December per FCCC/SBI/2023/6), and the 2022 assessed values are EUR,
+  not USD. 2022 is outside the detail years.
+- IRMCT: assessment notices ST/ADM/SER.B/1040, 1054, 1069 and 1085; the
+  Controller's October 2025 briefing lists China, Germany, Japan and Andorra
+  as fully paid at 30 September 2025. In 2024 the source has no United States
+  row, and for 48 members the assessed value is the staff-assessment credit.
+- UNEP's same-year rate in the source is 20–30 points above CEB's printed
+  Table 7 rate in every year, 2024 and 2025 included. Not yet explained.
 
 The source file of 18 November 2026 (`...-2020-2025.xlsx`, which replaces the
 earlier `...-2020-2021-2022-2023-2024-2025.xlsx`) adds the UN Secretariat
@@ -153,8 +179,7 @@ The overview keeps dates in tooltips. A separate half-width plot covers the same
 (2020–2025) and has a searchable organization selector, initially showing the UN
 Secretariat. It reuses the sidebar plot, preserves missing observations as gaps,
 and displays repeated balances as separate points without connecting them across
-reports. IRMCT remains excluded throughout this trend and ICAO is excluded only
-in 2024. Reporting dates and source citations appear in point tooltips. Sidebars
+reports. IRMCT remains excluded throughout this trend. Reporting dates and source citations appear in point tooltips. Sidebars
 show dates next to the balance. The plots reuse the Secretariat outstanding-dues
 colour. A small collapsed expander below the ranked chart and in sidebars
 shows the selected year's original CEB Table 7 footnotes, with markers
@@ -239,13 +264,25 @@ been applied:
 - Tuvalu's 2025 peacekeeping row reports $5,546 assessed and $8,181,165 in
   current-year receipts (source cells G26062 and H26062). This is an unresolved
   source anomaly, not a verified correction opportunity.
-- WTO's unnamed identifier `SW` in 2024 and 2025 appears to represent Sweden,
-  stranded from its usual `SE` identifier. Its 2024 rate of 1.032% matches the
+- Four rows have a blank contributor name and an identifier that the file uses
+  for no other contributor: WTO `SW` in 2024 and 2025, OPCW `YU` in 2025 and
+  UPU `GBD` in 2025. The reviewed list
+  `data/ceb-assessments-identifier-mappings.json` groups them under Sweden
+  (`SE`), Serbia (`RS`) and the United Kingdom (`GB`), with the sheet row, rate,
+  amount and matching CEB revenue row of each. Amounts are not changed. WTO
+  `SW`: Sweden has `SE` WTO rows in 2020–2023 and none in 2024–2025, and the
+  2024 rate of 1.032% matches the
   [official WTO scale](https://www.wto.org/english/thewto_e/secre_e/budget_e/budget2024_member_contribution_e.pdf#page=2).
-  UPU's unnamed `GBD` in 2025 instead represents a distinct Overseas Territories
-  reporting unit: four contribution units compared with the UK's 50, as shown
-  in the [UPU budget, PDF page 62](https://www.upu.int/UPU/media/upu/Finances/dfiProgrammeEtBudget2026En.pdf#page=62).
-  It must not simply be merged into the UK. OPCW's unnamed `YU` remains unresolved.
+  OPCW `YU`: Serbia has `RS` OPCW rows in 2020–2024 and none in 2025; the CEB
+  revenue data give Serbia OPCW assessed contributions of exactly this amount.
+  UPU `GBD` is the assessment of the United Kingdom overseas territories, a
+  separate UPU contribution unit (four contribution units compared with the
+  UK's 50, [UPU budget, PDF page 62](https://www.upu.int/UPU/media/upu/Finances/dfiProgrammeEtBudget2026En.pdf#page=62)).
+  The file reports this unit as a second `GB` row in 2020–2023, and the CEB
+  revenue data give the United Kingdom a second UPU assessed-contributions row
+  of exactly this amount in 2025. The row stays a separate observation within
+  the United Kingdom. The export fails if the file or a listed or cited row
+  changes.
 - PAHO has no annual observations for 2024, and IRMCT has none for 2020, 2021
   or 2023. Entire missing organization-years cannot be represented as grey
   unknown payment amounts without an assessment denominator; aggregate trends
@@ -281,7 +318,17 @@ inter-agency transfers or infer an alternative consolidated accounting basis.
   (`GEOGRAPHIC_FIRST_YEAR` in `python/ceb_data.py`). The location file covers only
   30 organizations in 2010, with no organization totals to compare, and in 2011 it
   is USD 8.2 billion (20 per cent) below the organization totals, with no
-  peacekeeping. From 2012 the totals match.
+  peacekeeping. From 2012 the system-wide totals of the location and organization
+  files are within USD 10 of each other in six of the 14 years (2016, 2020–2022,
+  2024, 2025). In the other eight years (2012–2015, 2017–2019, 2023) they differ
+  by USD 46 to USD 213,986 (2015).
+- The flows use the country names and display regions of Locations (M49 region;
+  the source parent stays in `sourceRegion`). Where the geographic `UN` code
+  includes another organization (UN-Habitat in 2012–2017, peacekeeping in
+  2018–2019), the region and country flows show the two organizations as one node
+  with the Locations label, for example “UN Secretariat incl. peacekeeping”, and
+  compare its geography with the total of both. The flows by function and by goal
+  keep them separate.
 - Goals includes **EXP** accrual expenses and **BUD** / historical **BUG**
   budgetary-basis expenditure. These represent reported expenditure under different
   accounting bases, not planned budgets. Preserve the original codes in goal
@@ -474,6 +521,23 @@ that are withheld become unknown, not deleted, and are listed in
 - FAO 2016, Ecuador: a second earmarked row of USD 130.9 million has no printed
   counterpart (A/73/460, Table 2A, page 21, prints USD 0.56 million, equal to the
   other row). It stays unknown.
+- UN Secretariat 2016, assessed: the raw file has two Australia rows
+  (58,146,547 and 17,985,774) and no Austria row. A/73/460, Table 6, page 75,
+  prints Australia 58,147 and Austria 17,986 thousand; the second row is
+  Austria's (action `set_donor`: the contributor changes, the amount stays).
+- WTO 2018, assessed: the row of 5,991,767.98 is under the Democratic People's
+  Republic of Korea, and the Republic of Korea has no row. A/75/373, Table 6,
+  prints 5,992 thousand for the Republic of Korea (page 106) and a dash for the
+  Democratic People's Republic of Korea (page 85) (`set_donor`). The
+  un-earmarked row of the same name (299,641.34) has no printed table and stays.
+- PAHO 2016, assessed: the raw government rows add up to USD 106.1 million;
+  the PAHO assessed control is 102.4 million. A/73/460, Table 6 (pages 75–123),
+  prints PAHO 2016 assessments that add up to the control (102,389 thousand)
+  and equal the 2017 amounts. Eight rows differ from the print (Argentina, which
+  adds the 2015 arrears; Aruba, Brazil, Colombia, Costa Rica, El Salvador,
+  France and the United States) and get the printed values (`set_amount_rows`).
+  Curaçao, Puerto Rico, Sint Maarten, Suriname and Venezuela have printed
+  amounts but no raw row; no row is added.
 
 The organization controls do not change; the unknown amounts are in the
 Unattributed balance. Owner decision (December 2026): the site and the data
@@ -504,6 +568,17 @@ signed category total is shown as reported, without a note.
 The CEB contributor data have no row for **Côte d'Ivoire** in 2013–2017 under
 any spelling (45–55 rows a year from 2018). The contributor panel shows the
 general text that no contribution data is available for that year.
+
+Other source issues that the issued reports do not resolve stay as the data
+files give them; `notCorrected` in the corrections file lists them with the
+reason. FAO and IMO 2015 assessed rows of Cabo Verde, Cambodia, Cameroon and
+Canada are rotated by one name, and A/71/583 (Tables 5 and 6) prints the same
+rotation. Peacekeeping 2014 assessed rows of Cabo Verde and Cameroon do not
+continue their series, and no issued report prints peacekeeping assessments by
+member for 2014. FAO 2018 (Ukraine, United Arab Emirates and others) and FAO
+2023 assessed rows differ from Table 6, but the raw rows add up to the printed
+Table 4 control while Table 6 is on another basis, so the value on the basis of
+the data files is not printed.
 
 UNOPS 2011 expenses are not corrected. The data files give USD 76.0 million,
 as in the first printing (A/67/215). A/69/305 and A/71/583 print UNOPS 2010
@@ -561,6 +636,13 @@ million in 2021 and 96.67 million in 2022 (before: 10.58, 14.64 and 10.29
 million). The printed T2A cell for Germany to the UN Secretariat in 2018
 (A/75/373) shows UNRISD separately; it is a reviewed scope difference.
 
+The same rule applies to geographic expenses and the expenditure flows: UNRISD
+2017 (USD 2,046,362: Switzerland 1,986,362, global 60,000) has no expense
+control of its own and no published parent in that year's expense file, so it
+counts under the UN Secretariat, whose 2017 total already contains it
+(`resolve_geographic_reporting_entities`). The source code stays in the
+source-code field.
+
 ### Contributor identities and categories
 
 Consolidation is limited to confirmed name aliases and the user-approved generic
@@ -573,7 +655,10 @@ private label:
 | Global Fund to Fight; The Global Fund | The Global Fund |
 | Multi Donor Trust Funds; Multi Donor trust funds | Multi Donor Trust Funds |
 | Private Donors; Private donor; Private Sector | Private Donors / Private Sector |
-| UNDP; United Nations Development Programme | United Nations Development Programme |
+| UNDP; United Nations Development Programme; Programme des Nations Unies pour le Développement (PNUD)/The United Nations Development Programme (ITC 2025) | United Nations Development Programme |
+| IOM (PAHO 2024); Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration (ITC 2025) | International Organization for Migration |
+| United Nations; United Nations Secretariat (ITC 2025, CEB contributor file only) | United Nations |
+| Miscellaneous (2014–2017); MISC (2025) | Miscellaneous |
 | BLOOMBERG PHILANTHROPIES; Bloomberg Philanthropies | Bloomberg Philanthropies |
 | AFRICAN EXPORT IMPORT BANK (ITC 2025) | African Export-Import Bank |
 | SWISS CONTACT (ITC 2025) | Swisscontact |
@@ -584,6 +669,14 @@ In the current CEB contributor file, the generic private donor label is
 reported amounts and observation-level contributor categories are preserved.
 
 **USA National Committee** remains one contributor across recipients. The
+source label covers the United States national committees of several
+organizations (UNICEF, UN Women and UNRWA, 2016–2021), so it is not merged with
+**United States Fund for UNICEF** (2022). The government label **JUNIOR
+PROFESSIONAL OFFICERS PROGRAMME** (UNFPA) keeps its source category; it is not
+reclassified as an aggregate. **United Nations Secretariat** is mapped to
+**United Nations** only in the CEB contributor data (`CEB_DONOR_MAPPING`): it
+is ITC's assessed share from the UN regular budget, which CEB names **United
+Nations** in 2010–2014; the trust-fund schedules use the name in their own scope. The
 source label **Global Environment Facility (thru UNDP or UNEP)** (2015–2018) is
 mapped to **Global Environment Facility** by the shared contributor map; the
 source label stays in the contributor's source names. Other source
@@ -693,19 +786,19 @@ checks after changing the export contract.
 
 ## Assessments, receipts and outstanding balances
 
-The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/>) report assessments and receipts in nominal US dollars for the organizations and contributors covered. The portal keeps these figures separate from assessed revenue in CEB Financial Statistics. The portal shows 2020–2025 and sums the reported amounts for each measure, including payments on rows with blank assessment amounts. Blank values are unknown. A total is marked partial if some observations are missing. The Committee on Contributions publishes regular-budget payment dates in its [honour rolls](<https://www.un.org/en/ga/contributions/previous_honourrolls.shtml>).
+The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/>) report assessments and receipts in nominal US dollars for the organizations and contributors covered. The portal keeps these figures separate from assessed revenue in CEB Financial Statistics. The trend over time shows 2020–2025. The details by contributor and organization show 2024 and 2025. The portal sums the reported amounts for each measure, including payments on rows with blank assessment amounts. Blank values are unknown. In the details, a total is marked partial if some observations are missing. The Committee on Contributions publishes regular-budget payment dates in its [honour rolls](<https://www.un.org/en/ga/contributions/previous_honourrolls.shtml>).
 
 The organization and contributor views use the same assessment observations, grouped by organization or by contributor. Unknown payment amounts are calculated for each contributor and organization before aggregation. The treemap uses assessed amounts to size tiles and can expand them to show positive earlier-year payments. The list and totals include reported amounts that have no tile area.
 
-After the exclusions below, the assessment and payment views cover 26 to 29 organizations a year. Several organizations report partial figures. Changes over time can reflect differences in reporting coverage.
+After the exclusion below, the views cover 26 to 29 organizations a year. Changes over time can reflect differences in reporting coverage.
 
-The portal excludes IRMCT in all years and ICAO in 2024 from assessments, payments and outstanding-balance displays, including totals, trends and assessment details, because of unavailable payment data. IRMCT’s payment fields are blank in 2024 and recorded as zeros in 2025 despite unavailable collection data. ICAO has blank same-year payment fields for 36 contributors in 2024 and is included in 2025. The original observations remain in the data downloads.
+The portal excludes IRMCT in all years from assessments, payments and outstanding-balance displays, because its payment data is unavailable. In earlier years, some payment amounts are not reported for some contributors to some organizations. In each year they concern less than 0.6% of total assessments. The trend does not show these amounts.
 
 Totals sum the organizations’ reported figures.
 
-The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. Grey shows assessed amounts with blank current-year receipts. CEB groups earlier-year receipts together by year received.
+The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. CEB groups earlier-year receipts together by year received.
 
-Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend and ICAO is excluded in 2024. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
+Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
 
 Outstanding-balance sources: [A/77/507 (2020–2021)](<https://unsceb.org/assets/media/reports/report-3755-A77507-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-5-Oct-2022.pdf#page=140>), [A/79/494 (2022–2023)](<https://unsceb.org/assets/media/reports/report-3825-A79494-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2024.pdf#page=29>), and [A/81/408 (2024–2025)](<https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf#page=28>).
 

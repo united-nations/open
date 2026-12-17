@@ -402,7 +402,7 @@ function SecretariatEntityDetails({
                       (selectedAmount / displayed.entity.total) * 100,
                     )
                   : "Unavailable"}
-                ) was spent on {selectedPriority}.
+                ) was expenditure on {selectedPriority}.
               </>
             ) : undefined,
         }}

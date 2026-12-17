@@ -24,7 +24,7 @@ export default async function ProgrammeBudgetPage() {
             Figures come from the <PageSourceLink source="programmeBudget" />.
           </>
         }
-        id="regular-budget-spending"
+        id="regular-budget-expenditure"
         title="How is the programme budget allocated?"
         description="Compare expenditure with approved and proposed budgets, by budget part, section and entity."
       />

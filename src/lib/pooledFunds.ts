@@ -25,7 +25,7 @@ export const POOLED_FUND_METRICS: Record<
     shortLabel: "Transfers to organizations",
     totalLabel: "Transfers to organizations",
     color: "#2d6a7e",
-    note: "Money transferred to participating organizations during the year, minus money they returned to the fund (the MPTF Office calls these net transfers). A transfer does not mean the money has been spent. Transfers between funds are included, so these figures are unconsolidated.",
+    note: "Money transferred to participating organizations during the year, minus money they returned to the fund (the MPTF Office calls these net transfers). A transfer is not expenditure. Transfers between funds are included, so these figures are unconsolidated.",
   },
   expenditure: {
     label: "Reported expenditure (unconsolidated)",

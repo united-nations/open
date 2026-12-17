@@ -22,8 +22,9 @@ python/tests/test_secretariat_controls.py):
   (mptf-statement-facts.csv), within $1,000.
 * entity_statement_expenses: the voluntary row of UNEP, UNODC or UN-Habitat
   == expenses outside the regular budget in the entity's audited statement
-  (data/trust-fund-source-candidates/stage2/derived-xb-controls.csv), where
-  that control exists, within $1,000.
+  (data/trust-fund-source-candidates/stage2/derived-xb-controls.csv; for
+  2019-2022 historical-research/entity-controls.csv), where that control
+  exists, within $1,000.
 * voluntary_without_control: every other voluntary row (no fund code and no
   printed control above). ITC rows converted from Swiss francs are checked by
   reconcile_arwo_chf_rates.py and are not listed here. Each remaining row must
@@ -205,8 +206,13 @@ ENTITY_STATEMENTS = {"UNEP", "UNODC", "UN-HABITAT"}
 def entity_statement_controls() -> dict[tuple, int]:
     derived = pd.read_csv(ROOT / "data/trust-fund-source-candidates/stage2/derived-xb-controls.csv")
     derived = derived[(derived.metric == "audited_expenses_excluding_regular_budget") & ~derived.is_comparative]
+    # 2019-2022: the same measure, read from the audited statements of each year
+    # (historical-research/entity-controls.csv, with the page of each input).
+    historical = pd.read_csv(ROOT / "data/trust-fund-source-candidates/historical-research/entity-controls.csv")
+    historical = historical[(historical.measure == "audited_expenses_less_regular_budget")
+                            & historical.reporting_entity.isin(ENTITY_STATEMENTS)]
     controls = {}
-    for row in derived.itertuples():
+    for row in [*derived.itertuples(), *historical.itertuples()]:
         key = (row.reporting_entity, int(row.period_year))
         if controls.setdefault(key, int(row.amount_usd)) != int(row.amount_usd):
             raise ValueError(f"Two entity-statement controls for {key}")

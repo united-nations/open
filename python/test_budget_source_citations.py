@@ -10,25 +10,49 @@ spec.loader.exec_module(exporter)
 
 
 class MetricCitationTests(unittest.TestCase):
-    def test_section_3_keeps_printed_support_as_its_own_budget_unit(self):
+    def test_a75_special_political_missions_are_one_budget_unit(self):
+        """A/75/6 (Sect. 3)/Add.1 tables 4 and 5: clusters, UNAMA, UNAMI and the
+        Regional Service Centre provision under "Special political missions"."""
         import json
 
-        for metric, year, amount, total in (
-            ('approved', 2020, 1424400, 773224100),
-            ('proposed', 2021, 1511000, 769777700),
+        spm = 'section-3~special-political-missions'
+        rsc = f'{spm}~provision-for-the-share-of-special-political-mission-1d9a3e8'
+        # Section 3 before and after the grouping: (amount, sum of its budget units).
+        for metric, year, unit_total, subtotals, rsc_amount, section_totals in (
+            ('approved', 2020, 711781800, (56793100, 57453200, 360774600), 1424400, (773224100, 773224100)),
+            ('proposed', 2021, 706772600, (57365300, 62188900, 347779400), 1511000, (769777700, 769777700)),
+            ('expenditure', 2019, 706211700, None, 595500, (840851200, 840851100)),
         ):
             with self.subTest(metric=metric, year=year):
                 payload = json.loads((exporter.OUT / f'budget-ppb-{metric}-{year}.json').read_text())
                 nodes = {node['id']: node for node in payload['nodes']}
-                support = nodes['section-3~regional-service-centre-share-for-special-political-missions']
-                self.assertEqual((support['tier'], support['amount']), ('budget_unit', amount))
-                source, = support['metricSources'][metric]['regular_budget']
-                self.assertEqual((source['symbol'], source['pdfPage']), ('A/75/6 (Sect. 3)/Add.1', 32))
-                self.assertIn(str(year), source['columnHeader'])
-                self.assertEqual(support['parentId'], 'section-3')
-                self.assertEqual(nodes['section-3']['amount'], total)
-                self.assertEqual(sum(node['amount'] for node in nodes.values()
-                                     if node['parentId'] == 'section-3'), total)
+                children = {}
+                for node in payload['nodes']:
+                    children.setdefault(node['parentId'], []).append(node)
+                unit = nodes[spm]
+                self.assertEqual((unit['tier'], unit['parentId'], unit['amount']), ('budget_unit', 'section-3', unit_total))
+                # The unit adds its rows, and each cluster its missions.
+                self.assertEqual(sum(n['amount'] for n in children[spm]), unit_total)
+                clusters = [nodes[f'{spm}~cluster-{n}'] for n in ('i', 'ii', 'iii')]
+                for cluster in clusters:
+                    self.assertEqual(sum(n['amount'] for n in children[cluster['id']]), cluster['amount'])
+                self.assertEqual([len(children[c['id']]) for c in clusters], [11, 15, 11])
+                self.assertEqual(nodes[rsc]['amount'], rsc_amount)
+                self.assertEqual(nodes[rsc]['parentId'], spm)
+                # No mission is left as a budget unit of Section 3.
+                self.assertEqual([n['id'] for n in children['section-3'] if n.get('unitType') == 'programme'], [spm])
+                missions = [n for n in payload['nodes'] if n['id'].startswith(spm + '~') and n.get('entity')]
+                self.assertEqual(len(missions), 39)
+                self.assertTrue(all(n['tier'] == 'detail' for n in missions))
+                self.assertEqual((nodes['section-3']['amount'], sum(n['amount'] for n in children['section-3'])),
+                                 section_totals)
+                if subtotals:
+                    source, = unit['metricSources'][metric]['regular_budget']
+                    self.assertEqual((source['symbol'], source['rowLabel'], source['pdfPage']),
+                                     ('A/75/6 (Sect. 3)/Add.1', 'Total', 28))
+                    self.assertEqual([c['amount'] for c in clusters], list(subtotals))
+                    source, = nodes[rsc]['metricSources'][metric]['regular_budget']
+                    self.assertEqual((source['symbol'], source['pdfPage']), ('A/75/6 (Sect. 3)/Add.1', 32))
 
     def test_proposed_2027_printed_controls_feed_rollups_and_keep_source_discrepancies(self):
         import json

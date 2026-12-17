@@ -2,6 +2,7 @@ import type {
   BudgetFundingSource,
   BudgetNode,
   BudgetNodeSource,
+  BudgetOmission,
 } from "@/types";
 
 /**
@@ -17,6 +18,14 @@ export const BUDGET_LINEAGE_SENTENCES: readonly string[] = [
   "The canonical historical snapshot does not publish this funding stream at this structural node.",
   "The generated wrapper cannot publish an all-source value because at least one of RB, OA or XB is unavailable.",
   "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as expenditure.",
+  "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the approved budget.",
+  "The printed section total remains authoritative. Printed lower allocations are retained, while any source-control difference is exposed as reconciliation metadata and is not treated as part of the proposed budget.",
+  "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+  "The approved total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+  "The proposed total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+  "This conversion does not establish complete lower-level allocations.",
+  "Derived USD sum of displayed Part coverage; Section 13 CHF and every incomplete child remain explicit residue.",
+  "Derived USD sum of displayed Part coverage; Section 13 CHF is included as a USD equivalent; incomplete child breakdowns remain explicit.",
   "Orthogonal sum of the generated wrapper's complete RB, OA and XB values.",
   "The chart projection conserves the section total through explicit entities, neutral section scopes and coverage remainders.",
   "Projection-only budget-unit scope with explicit derivation lineage.",
@@ -202,4 +211,38 @@ export function isPrintedNilFunding(
   source: BudgetFundingSource,
 ): boolean {
   return node.values?.[source] === 0 && !!node.printedNil?.includes(source);
+}
+
+/**
+ * The omitted entities that apply to the selected funding sources. An entry
+ * with figures of its own stays when it has a value in a selected source.
+ * An entry that a published node includes (`includedIn`, e.g. ECCC and RSCSL
+ * in their combined row) has no figures of its own: it belongs to the
+ * funding sources of that node, so it stays when the node has a value in a
+ * selected source. A missing node keeps the entry, so the caller fails loudly.
+ */
+export function activeBudgetOmissions(
+  omitted: BudgetOmission[] | undefined,
+  activeSources: ReadonlySet<BudgetFundingSource>,
+  nodes: readonly BudgetNode[],
+): BudgetOmission[] | undefined {
+  return omitted
+    ?.map((item) => ({
+      ...item,
+      values: Object.fromEntries(
+        Object.entries(item.values).filter(([source]) =>
+          activeSources.has(source as BudgetFundingSource),
+        ),
+      ),
+    }))
+    .filter((item) => {
+      if (!item.includedIn) return Object.keys(item.values).length > 0;
+      const container = nodes.find((node) => node.id === item.includedIn);
+      return (
+        !container ||
+        Object.keys(container.values ?? {}).some((source) =>
+          activeSources.has(source as BudgetFundingSource),
+        )
+      );
+    });
 }

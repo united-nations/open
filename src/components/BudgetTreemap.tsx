@@ -141,6 +141,7 @@ import {
 import { useListOptions } from "@/hooks/useListOptions";
 import {
   BUDGET_ROUNDING_TOLERANCE,
+  activeBudgetOmissions,
   budgetBreakdownOutcome,
 } from "@/lib/budgetDisclosures";
 
@@ -1136,16 +1137,11 @@ export function BudgetTreemap({
     if (!data) return null;
     const nodes = data.nodes.map(filterNode);
     const root = nodes.find((node) => node.parentId === null);
-    const omitted = data.meta.omitted
-      ?.map((item) => ({
-        ...item,
-        values: Object.fromEntries(
-          Object.entries(item.values).filter(([source]) =>
-            activeFundingSet.has(source as BudgetFundingSource),
-          ),
-        ),
-      }))
-      .filter((item) => Object.keys(item.values).length > 0);
+    const omitted = activeBudgetOmissions(
+      data.meta.omitted,
+      activeFundingSet,
+      nodes,
+    );
     return {
       ...data,
       meta: {
@@ -3181,10 +3177,36 @@ export function BudgetTreemap({
             {filteredPrevious && " · the change is against the year before"}
           </p>
 
-          {(meta.omitted ?? []).length > 0 && (
+          {(meta.omitted ?? []).length > 0 &&
+            [
+              ...(meta.omitted ?? []).reduce((groups, o) => {
+                if (o.includedIn)
+                  groups.set(o.includedIn, [
+                    ...(groups.get(o.includedIn) ?? []),
+                    o.label,
+                  ]);
+                return groups;
+              }, new Map<string, string[]>()),
+            ].map(([containerId, labels]) => {
+              // An entity without its own amount that a published node
+              // includes (ECCC and RSCSL in their combined row) is drawn.
+              const container = byId[containerId];
+              if (!container)
+                throw new Error(
+                  `Omitted entities are included in ${containerId}, which is not in the data`,
+                );
+              return (
+                <p key={containerId}>
+                  The budget prints no separate total for {labels.join(" and ")}
+                  . They are drawn together in “{container.label}”.
+                </p>
+              );
+            })}
+          {(meta.omitted ?? []).some((o) => !o.includedIn) && (
             <p>
               Not drawn, because the budget prints no total for them:{" "}
               {(meta.omitted ?? [])
+                .filter((o) => !o.includedIn)
                 .map(
                   (o) =>
                     o.label +

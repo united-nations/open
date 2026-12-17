@@ -69,7 +69,7 @@ const COLUMNS: readonly Column[] = [
     key: "contributor_status",
     type: "text",
     description:
-      "Member State, Observer State, Non-Member State or Non-Government, as shown on the page for this contributor category.",
+      "Member State, Observer State, Non-Member State, Non-Government, Other (not a State) for a name in the Government category that is not a State, or Calculated balance for Unattributed and “… (not itemized)”, as shown on the page for this contributor category.",
   },
   {
     key: "contributor_category",

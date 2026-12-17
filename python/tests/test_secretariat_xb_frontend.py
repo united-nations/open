@@ -52,8 +52,17 @@ class SeparateXBFrontendTests(unittest.TestCase):
         self.assertTrue(all(n['contributorsAvailable'] is False for n in entities.values()))
         self.assertFalse(any(n['parentId'] in ['xb-entity:UNODC', 'xb-entity:ITC'] for n in payload['nodes']))
 
+    def test_2025_has_the_three_audited_entity_totals_and_no_itc(self):
+        payload = self.export(2025)
+        entities = {n['code']: n for n in payload['nodes'] if n.get('chartAsAggregate')}
+        # A/81/5/Add.7 p. 82, A/81/5/Add.10 pp. 74 and 91, A/81/5/Add.9 p. 86.
+        self.assertEqual({k: v['amount'] for k, v in entities.items()},
+                         {'UNEP': 802620000, 'UNODC': 450861000, 'UN-HABITAT': 198916000})
+        self.assertEqual(payload['meta']['sourceGroups'][1]['description'],
+                         'UNEP, UNODC and UN-Habitat. XB expenditure from their separately published reports.')
+
     def test_gross_details_reconcile_with_eliminations_without_synthetic_funds(self):
-        for year in [2023, 2024]:
+        for year in [2023, 2024, 2025]:
             payload = self.export(year)
             for node in payload['nodes']:
                 if 'expenseReconciliation' not in node:
@@ -71,7 +80,7 @@ class SeparateXBFrontendTests(unittest.TestCase):
                 self.assertTrue(all(n['basis'] == 'directly_printed' for n in details))
 
     def test_every_report_figure_has_original_document_and_physical_pdf_page(self):
-        for year in [2023, 2024]:
+        for year in [2023, 2024, 2025]:
             for node in self.export(year)['nodes']:
                 if node.get('sourceGroup') != 'separate_entities' or node['tier'] not in ['budget_unit', 'detail']:
                     continue
@@ -91,7 +100,7 @@ class SeparateXBFrontendTests(unittest.TestCase):
             self.assertEqual(len(payload['nodes']), 4)
             self.assertEqual(payload['meta']['total'],100)
             self.assertFalse(any(n.get('chartAsAggregate') for n in payload['nodes']))
-        for year in [2023,2024]:
+        for year in [2023,2024,2025]:
             payload=self.export(year)
             self.assertFalse(any('ARWO' in str(n.get('sourceMeasure','')) for n in payload['nodes']))
             for node in payload['nodes']:
@@ -99,7 +108,7 @@ class SeparateXBFrontendTests(unittest.TestCase):
                     self.assertTrue(all(source.get('pdfPage') for source in node['supportingSources']))
 
     def test_exported_tree_has_unique_namespaced_ids_and_no_orphans(self):
-        for year in range(2017, 2025):
+        for year in range(2017, 2026):
             payload = json.loads((REPO / f'public/data/budget-trust-funds-{year}.json').read_text())
             ids = {n['id'] for n in payload['nodes']}
             self.assertEqual(len(ids), len(payload['nodes']))

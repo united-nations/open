@@ -181,18 +181,24 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     type: "text",
     description: "Document and page that print the rate.",
   },
-  {
-    key: "children_sum_usd",
-    type: "usd",
-    description:
-      "Sum of the regular budget amounts of the rows one level down, where it can be checked. Empty for rows that have no rows below them.",
-  },
-  {
-    key: "children_difference_usd",
-    type: "usd",
-    description:
-      "regular_budget_usd minus children_sum_usd. Where this is not 0, either the printed totals in the source do not add up or the source does not itemize part of the amount.",
-  },
+  ...(
+    [
+      ["regular_budget", "regular budget"],
+      ["other_assessed", "other assessed"],
+      ["extrabudgetary", "extrabudgetary"],
+    ] as const
+  ).flatMap(([source, name]): Column[] => [
+    {
+      key: `${source}_children_sum_usd`,
+      type: "usd",
+      description: `Sum of the ${name} amounts of the rows one level down, where it can be checked. Empty for rows that have no rows below them or no ${name} amount.`,
+    },
+    {
+      key: `${source}_children_difference_usd`,
+      type: "usd",
+      description: `${source}_usd minus ${source}_children_sum_usd. Where this is not 0, either the printed totals in the source do not add up or the source does not itemize part of the amount.`,
+    },
+  ]),
   {
     key: "basis",
     type: "text",
@@ -487,10 +493,7 @@ function buildStageYear(
         chf_rate_source: chf
           ? `${chf.rateSource.symbol}, page ${singlePage(chf.rateSource) ?? "?"}: ${chf.rateSource.columnHeader} (${chf.rateSource.url})`
           : null,
-        children_sum_usd: kids.length ? cents(breakdown?.childAmount) : null,
-        children_difference_usd: kids.length
-          ? cents(breakdown?.difference)
-          : null,
+        ...childrenColumns(node, kids.length > 0, nodeValues),
         basis: node.basis,
         notes:
           [budgetNoteText(node.note), node.basisNote?.text]
@@ -503,6 +506,30 @@ function buildStageYear(
   };
   visit(root, [], null, null);
   return skipped;
+}
+
+/** Children sum and difference of each funding source that the row has. */
+function childrenColumns(
+  node: BudgetNode,
+  hasChildren: boolean,
+  nodeValues: Partial<Record<BudgetFundingSource, number>>,
+): Row {
+  const row: Row = {};
+  for (const source of BUDGET_FUNDING_SOURCES) {
+    const breakdown =
+      hasChildren && nodeValues[source] !== undefined
+        ? node.breakdowns?.[source]
+        : undefined;
+    if (hasChildren && nodeValues[source] !== undefined && !breakdown)
+      throw new Error(`${node.id}: no ${source} breakdown`);
+    row[`${source}_children_sum_usd`] = breakdown
+      ? cents(breakdown.childAmount)
+      : null;
+    row[`${source}_children_difference_usd`] = breakdown
+      ? cents(breakdown.difference)
+      : null;
+  }
+  return row;
 }
 
 export const programmeBudget: DownloadBuilder = {

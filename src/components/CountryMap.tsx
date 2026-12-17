@@ -19,6 +19,8 @@ import {
 import {
   GEOGRAPHIC_LEVELS,
   geographicSubregion,
+  organizationScopeLabels,
+  scopedTotalLabel,
   type GeographicExpense,
   type GeographicLevel,
 } from "@/lib/geographicExpenses";
@@ -221,6 +223,12 @@ export function CountryMap({
     [countryData, entityMetadata],
   );
   const filterGroup = entityGroups.find((group) => group.id === entityFilter);
+  // In some years the geographic "UN" code includes another organization;
+  // the filter and its total name that scope (amounts are unchanged).
+  const scopeLabels = useMemo(
+    () => organizationScopeLabels(countryData),
+    [countryData],
+  );
   const filterUnavailable =
     entityFilter !== "all" &&
     !filterGroup &&
@@ -377,7 +385,12 @@ export function CountryMap({
             summaries={[
               {
                 key: "total",
-                label: regions.length ? "Total in selected regions" : "Total",
+                label: scopedTotalLabel(
+                  regions.length ? "Total in selected regions" : "Total",
+                  filterGroup ? filterGroup.children : [entityFilter],
+                  scopeLabels,
+                  Boolean(filterGroup),
+                ),
                 value: filteredData.some(
                   (row) => Object.keys(row.entities).length > 0,
                 )
@@ -431,6 +444,7 @@ export function CountryMap({
             selected={entityFilter}
             onChange={setEntityFilter}
             allLabel="All organizations"
+            labels={scopeLabels}
           />
           <RegionFilter
             options={regionOptions(scopedData.map((row) => row.region))}

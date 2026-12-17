@@ -21,9 +21,9 @@
       }
     },
     "metricCoverage": {
-      "budgetUnits": 115,
+      "budgetUnits": 76,
       "byMetric": {
-        "expenditure": 115
+        "expenditure": 76
       }
     },
     "fundingSources": [
@@ -18900,53 +18900,34 @@
       }
     },
     {
-      "id": "section-3~regional-service-centre-share-for-special-political-missions",
+      "id": "section-3~special-political-missions",
       "parentId": "section-3",
       "tier": "budget_unit",
       "kind": "programme",
       "code": null,
-      "label": "Regional Service Centre share for special political missions",
-      "amount": 595500,
-      "basis": "derived_available_funding_sum",
+      "label": "Special political missions",
+      "unitType": "programme",
+      "role": "source_node",
+      "amount": 706211700,
       "values": {
-        "regular_budget": 595500
+        "regular_budget": 706211700
       },
-      "completeness": "not_published",
       "metricValues": {
         "expenditure": {
-          "regular_budget": 595500
+          "regular_budget": 706211700
         }
       },
-      "metricSources": {
-        "expenditure": {
-          "regular_budget": [
-            {
-              "symbol": "A/75/6 (Sect. 3)/Add.1",
-              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
-              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
-              "pdfPage": 32,
-              "pageStatus": "located",
-              "pdfPageScope": "row",
-              "pageLocatedBy": "reviewed_final_pdf_row",
-              "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
-              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
-              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
-              "operand": {
-                "amount": 595500,
-                "currency": "USD"
-              },
-              "label": "regular budget"
-            }
-          ]
-        }
+      "metricAmounts": {
+        "expenditure": 706211700
       },
-      "fundingBreakdownTotal": 595500,
+      "completeness": "not_published",
+      "fundingBreakdownTotal": 706211700,
       "breakdowns": {
         "regular_budget": {
-          "childAmount": null,
-          "difference": null,
-          "outcome": "not_testable",
-          "completeness": "not_published"
+          "childAmount": 706211700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
         },
         "other_assessed": {
           "childAmount": null,
@@ -18965,34 +18946,956 @@
           "difference": null,
           "outcome": "not_testable",
           "completeness": "not_published"
+        },
+        "selected_funding_sources": {
+          "childAmount": 706211700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
         }
       },
-      "sources": {
-        "regular_budget": {
-          "symbol": "A/75/6 (Sect. 3)/Add.1",
-          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
-          "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
-          "pdfPage": 32,
-          "pageStatus": "located",
-          "pdfPageScope": "row",
-          "pageLocatedBy": "reviewed_final_pdf_row",
-          "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
-          "columnHeader": "2019 \u203a Expenditure \u203a (1)",
-          "tableTitle": "Table 7 \u2013 Summary of requirements by major component"
+      "basis": "derived_available_funding_sum",
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=12",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0005|r0007|c0001",
+              "pdfPage": 12,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 3 \u2013 Financial resources",
+              "operand": {
+                "amount": 2116900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0010|r0007|c0001",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Financial resources",
+              "operand": {
+                "amount": 1832500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=31",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0014|r0007|c0001",
+              "pdfPage": 31,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 12 \u2013 Financial resources",
+              "operand": {
+                "amount": 192000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=35",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0019|r0007|c0001",
+              "pdfPage": 35,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 17 \u2013 Financial resources",
+              "operand": {
+                "amount": 242200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=44",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0024|r0007|c0001",
+              "pdfPage": 44,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 22 Financial resources",
+              "operand": {
+                "amount": 1716700,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=53",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0029|r0007|c0001",
+              "pdfPage": 53,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 27 \u2013 Financial resources",
+              "operand": {
+                "amount": 15061200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=61",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0034|r0007|c0001",
+              "pdfPage": 61,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 32 \u2013 Financial resources",
+              "operand": {
+                "amount": 1650800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=71",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0039|r0007|c0001",
+              "pdfPage": 71,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 37 \u2013 Financial resources",
+              "operand": {
+                "amount": 4400900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=80",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0044|r0007|c0001",
+              "pdfPage": 80,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 42 \u2013 Financial resources",
+              "operand": {
+                "amount": 16560900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=87",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0049|r0007|c0001",
+              "pdfPage": 87,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 47 \u2013 Financial resources",
+              "operand": {
+                "amount": 6514500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=96",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0053|r0007|c0001",
+              "pdfPage": 96,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 51 \u2013 Financial resources",
+              "operand": {
+                "amount": 1077100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=9",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0010|r0006|c0001",
+              "pdfPage": 9,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources",
+              "operand": {
+                "amount": 1140800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=15",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0015|r0006|c0001",
+              "pdfPage": 15,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 10 Financial resources",
+              "operand": {
+                "amount": 1047200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=22",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0020|r0006|c0001",
+              "pdfPage": 22,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 15 \u2013 Financial resources",
+              "operand": {
+                "amount": 3103900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=27",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0025|r0006|c0001",
+              "pdfPage": 27,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 20 \u2013 Financial resources",
+              "operand": {
+                "amount": 1264200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=33",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0030|r0006|c0001",
+              "pdfPage": 33,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 25 \u2013 Financial resources",
+              "operand": {
+                "amount": 1095800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=39",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0035|r0006|c0001",
+              "pdfPage": 39,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 30 \u2013 Financial resources",
+              "operand": {
+                "amount": 1889900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=45",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0040|r0006|c0001",
+              "pdfPage": 45,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 35 \u2013 Financial resources",
+              "operand": {
+                "amount": 1126600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=52",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0045|r0006|c0001",
+              "pdfPage": 52,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 5397800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=58",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0048|r0006|c0001",
+              "pdfPage": 58,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources",
+              "operand": {
+                "amount": 560100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=64",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0053|r0006|c0001",
+              "pdfPage": 64,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 48 \u2013 Financial resources",
+              "operand": {
+                "amount": 1634600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=69",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0058|r0006|c0001",
+              "pdfPage": 69,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 53 \u2013 Financial resources",
+              "operand": {
+                "amount": 991400,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=75",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0063|r0006|c0001",
+              "pdfPage": 75,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 1723000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=82",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0066|r0006|c0001",
+              "pdfPage": 82,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 2469100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=95",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0069|r0006|c0001",
+              "pdfPage": 95,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 64 \u2013 Financial resources",
+              "operand": {
+                "amount": 10575600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=106",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0074|r0006|c0001",
+              "pdfPage": 106,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 69 \u2013 Financial resources",
+              "operand": {
+                "amount": 19703500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=13",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0010|r0007|c0001",
+              "pdfPage": 13,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources",
+              "operand": {
+                "amount": 12617600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=23",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0014|r0007|c0001",
+              "pdfPage": 23,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 9 \u2013 Financial resources",
+              "operand": {
+                "amount": 16136600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=40",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0023|r0007|c0001",
+              "pdfPage": 40,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 18 \u2013 Financial resources",
+              "operand": {
+                "amount": 97671900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=49",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0028|r0007|c0001",
+              "pdfPage": 49,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 2651200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=57",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0031|r0007|c0001",
+              "pdfPage": 57,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 26 \u2013 Financial resources",
+              "operand": {
+                "amount": 3600000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=68",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0036|r0007|c0001",
+              "pdfPage": 68,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 31 \u2013 Financial resources",
+              "operand": {
+                "amount": 8430900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=78",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0041|r0007|c0001",
+              "pdfPage": 78,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 36 \u2013 Financial resources",
+              "operand": {
+                "amount": 7542000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=94",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0048|r0007|c0001",
+              "pdfPage": 94,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources",
+              "operand": {
+                "amount": 77554800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=108",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0055|r0007|c0001",
+              "pdfPage": 108,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 50 \u2013 Financial resources",
+              "operand": {
+                "amount": 68304100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=121",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0060|r0007|c0001",
+              "pdfPage": 121,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 55 \u2013 Financial resources",
+              "operand": {
+                "amount": 50917100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=137",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0066|r0007|c0001",
+              "pdfPage": 137,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 61 \u2013 Financial resources",
+              "operand": {
+                "amount": 3273800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.5",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.5&l=en&t=pdf#page=17",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.5|word/document.xml|t0010|r0007|c0001",
+              "pdfPage": 17,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditures \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Financial resources",
+              "operand": {
+                "amount": 143712000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.6",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.6&l=en&t=pdf#page=17",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.6|word/document.xml|t0011|r0007|c0001",
+              "pdfPage": 17,
+              "pageStatus": "located",
+              "pdfPageScope": "table",
+              "pageLocatedBy": "verified_financial_table_row",
+              "rowLabel": "Total",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Total resource requirements (net of staff assessment)",
+              "operand": {
+                "amount": 108115000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
+              "pdfPage": 32,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
+              "operand": {
+                "amount": 595500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            }
+          ]
         }
-      },
-      "unitType": "programme",
-      "role": "source_node",
-      "note": "This selected source outline does not publish a value for this funding stream.",
-      "metricAmounts": {
-        "expenditure": 595500
       }
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster I",
+      "order": 0,
+      "amount": 51365700,
+      "values": {
+        "regular_budget": 51365700
+      },
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 51365700
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 51365700
+      },
+      "completeness": "not_published",
+      "fundingBreakdownTotal": 51365700,
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 51365700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        },
+        "other_assessed": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "extrabudgetary": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "total_all_sources": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "selected_funding_sources": {
+          "childAmount": 51365700,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        }
+      },
+      "basis": "derived_available_funding_sum",
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=12",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0005|r0007|c0001",
+              "pdfPage": 12,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 3 \u2013 Financial resources",
+              "operand": {
+                "amount": 2116900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=24",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0010|r0007|c0001",
+              "pdfPage": 24,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Financial resources",
+              "operand": {
+                "amount": 1832500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=31",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0014|r0007|c0001",
+              "pdfPage": 31,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 12 \u2013 Financial resources",
+              "operand": {
+                "amount": 192000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=35",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0019|r0007|c0001",
+              "pdfPage": 35,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 17 \u2013 Financial resources",
+              "operand": {
+                "amount": 242200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=44",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0024|r0007|c0001",
+              "pdfPage": 44,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 22 Financial resources",
+              "operand": {
+                "amount": 1716700,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=53",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0029|r0007|c0001",
+              "pdfPage": 53,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 27 \u2013 Financial resources",
+              "operand": {
+                "amount": 15061200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=61",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0034|r0007|c0001",
+              "pdfPage": 61,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 32 \u2013 Financial resources",
+              "operand": {
+                "amount": 1650800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=71",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0039|r0007|c0001",
+              "pdfPage": 71,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 37 \u2013 Financial resources",
+              "operand": {
+                "amount": 4400900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=80",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0044|r0007|c0001",
+              "pdfPage": 80,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 42 \u2013 Financial resources",
+              "operand": {
+                "amount": 16560900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=87",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0049|r0007|c0001",
+              "pdfPage": 87,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 47 \u2013 Financial resources",
+              "operand": {
+                "amount": 6514500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.2",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.2&l=en&t=pdf#page=96",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.2|word/document.xml|t0053|r0007|c0001",
+              "pdfPage": 96,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 51 \u2013 Financial resources",
+              "operand": {
+                "amount": 1077100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-7fd3dc8",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Adviser to the Secretary-General on Cyprus",
       "amount": 2116900,
@@ -19070,8 +19973,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 3 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec2KzmTAK9Usa6zB",
         "name": "Office of the Special Adviser to the Secretary-General on Cyprus",
@@ -19082,13 +19983,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2116900
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-adviser-to-the-secretary-gener-e7ded5a",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide",
       "amount": 1832500,
@@ -19166,8 +20068,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:SASG-PGENOCIDE",
         "name": "Office of the Special Adviser to the Secretary-General on the Prevention of Genocide",
@@ -19178,13 +20078,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1832500
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~personal-envoy-of-the-secretary-general-for-western-sahara",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~personal-envoy-of-the-secretary-general-for-western-sahara",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Personal Envoy of the Secretary-General for Western Sahara",
       "amount": 192000,
@@ -19262,8 +20163,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 12 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recWTP7Mqw8o4zP4T",
         "name": "Personal Envoy of the Secretary-General for Western Sahara",
@@ -19274,13 +20173,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 192000
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-7e119f0",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the implementation of Security Council resolution 1559 (2004)",
       "amount": 242200,
@@ -19358,8 +20258,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 17 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:OSESG-SCRES1559",
         "name": "Office of the Special Envoy of the Secretary-General for the implementation of Security Council resolution 1559 (2004)",
@@ -19370,13 +20268,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 242200
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-representative-to-the-geneva-internat-b0afa9e",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~united-nations-representative-to-the-geneva-internat-b0afa9e",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Representative to the Geneva International Discussions",
       "amount": 1716700,
@@ -19454,8 +20353,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 22 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recOZJ5TWD7yxP5Ho",
         "name": "Office of the United Nations Representative to the Geneva International Discussions",
@@ -19466,13 +20363,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1716700
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-1157dcc",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Syria",
       "amount": 15061200,
@@ -19550,8 +20448,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 27 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recarBduCii0diPVg",
         "name": "Office of the Special Envoy of the Secretary-General for Syria",
@@ -19562,13 +20458,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 15061200
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-475081a",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-475081a",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the Horn of Africa",
       "amount": 1650800,
@@ -19646,8 +20543,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 32 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reci5RMvEPI9ZfIKE",
         "name": "Office of the Special Envoy of the Secretary-General for the Horn of Africa",
@@ -19658,13 +20553,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1650800
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-be887c8",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-be887c8",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
       "amount": 4400900,
@@ -19742,8 +20638,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 37 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rechj1IFTcRUp2zH4",
         "name": "Office of the Special Envoy of the Secretary-General for the Great Lakes Region",
@@ -19754,13 +20648,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 4400900
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-04b1cc7",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Yemen",
       "amount": 16560900,
@@ -19838,8 +20733,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 42 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec86X5ivN9oChGqI",
         "name": "Office of the Special Envoy of the Secretary-General for Yemen",
@@ -19850,13 +20743,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 16560900
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-3c97c44",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General for Burundi",
       "amount": 6514500,
@@ -19934,8 +20828,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 47 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:OSESG-BDI",
         "name": "Office of the Special Envoy of the Secretary-General for Burundi",
@@ -19946,13 +20838,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 6514500
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-i~office-of-the-special-envoy-of-the-secretary-general-a9c3d31",
+      "parentId": "section-3~special-political-missions~cluster-i",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Special Envoy of the Secretary-General on Myanmar",
       "amount": 1077100,
@@ -20030,8 +20923,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 51 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recJPNSsC5a3qlvBL",
         "name": "Office of the Special Envoy of the Secretary-General on Myanmar",
@@ -20042,13 +20933,331 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1077100
+      },
+      "order": 10
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-ii",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster II",
+      "order": 1,
+      "amount": 53723500,
+      "values": {
+        "regular_budget": 53723500
+      },
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 53723500
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 53723500
+      },
+      "completeness": "not_published",
+      "fundingBreakdownTotal": 53723500,
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 53723500,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        },
+        "other_assessed": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "extrabudgetary": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "total_all_sources": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "selected_funding_sources": {
+          "childAmount": 53723500,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        }
+      },
+      "basis": "derived_available_funding_sum",
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=9",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0010|r0006|c0001",
+              "pdfPage": 9,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources",
+              "operand": {
+                "amount": 1140800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=15",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0015|r0006|c0001",
+              "pdfPage": 15,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 10 Financial resources",
+              "operand": {
+                "amount": 1047200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=22",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0020|r0006|c0001",
+              "pdfPage": 22,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 15 \u2013 Financial resources",
+              "operand": {
+                "amount": 3103900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=27",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0025|r0006|c0001",
+              "pdfPage": 27,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 20 \u2013 Financial resources",
+              "operand": {
+                "amount": 1264200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=33",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0030|r0006|c0001",
+              "pdfPage": 33,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 25 \u2013 Financial resources",
+              "operand": {
+                "amount": 1095800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=39",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0035|r0006|c0001",
+              "pdfPage": 39,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 30 \u2013 Financial resources",
+              "operand": {
+                "amount": 1889900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=45",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0040|r0006|c0001",
+              "pdfPage": 45,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 35 \u2013 Financial resources",
+              "operand": {
+                "amount": 1126600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=52",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0045|r0006|c0001",
+              "pdfPage": 52,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 5397800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=58",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0048|r0006|c0001",
+              "pdfPage": 58,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources",
+              "operand": {
+                "amount": 560100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=64",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0053|r0006|c0001",
+              "pdfPage": 64,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 48 \u2013 Financial resources",
+              "operand": {
+                "amount": 1634600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=69",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0058|r0006|c0001",
+              "pdfPage": 69,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 53 \u2013 Financial resources",
+              "operand": {
+                "amount": 991400,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=75",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0063|r0006|c0001",
+              "pdfPage": 75,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 1723000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=82",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0066|r0006|c0001",
+              "pdfPage": 82,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 2469100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=95",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0069|r0006|c0001",
+              "pdfPage": 95,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 64 \u2013 Financial resources",
+              "operand": {
+                "amount": 10575600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.3",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.3&l=en&t=pdf#page=106",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.3|word/document.xml|t0074|r0006|c0001",
+              "pdfPage": 106,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 69 \u2013 Financial resources",
+              "operand": {
+                "amount": 19703500,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            }
+          ]
+        }
       }
     },
     {
-      "id": "section-3~group-of-experts-on-the-democratic-republic-of-the-congo",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~group-of-experts-on-the-democratic-republic-of-the-congo",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Group of Experts on the Democratic Republic of the Congo",
       "amount": 1140800,
@@ -20126,8 +21335,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recBnzdRxwKlLAs7t",
         "name": "Group of Experts on the Democratic Republic of the Congo",
@@ -20138,13 +21345,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1140800
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~panel-of-experts-on-the-sudan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-sudan",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Sudan",
       "amount": 1047200,
@@ -20222,8 +21430,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 10 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recIkVEO23wDYT2Vu",
         "name": "Panel of Experts on the Sudan",
@@ -20234,13 +21440,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1047200
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-democratic-people-s-republic-5f2e61c",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Democratic People\u2019s Republic of Korea",
       "amount": 3103900,
@@ -20318,8 +21525,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 15 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-DPRK",
         "name": "Panel of Experts on the Democratic People\u2019s Republic of Korea",
@@ -20330,13 +21535,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3103900
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~panel-of-experts-on-libya",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-libya",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Libya",
       "amount": 1264200,
@@ -20414,8 +21620,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 20 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recrhrAvNybRPGvmB",
         "name": "Panel of Experts on Libya",
@@ -20426,13 +21630,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1264200
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~panel-of-experts-on-the-central-african-republic",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-the-central-african-republic",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on the Central African Republic",
       "amount": 1095800,
@@ -20510,8 +21715,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 25 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recyg2xLyhGOwMigv",
         "name": "Panel of Experts on the Central African Republic",
@@ -20522,13 +21725,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1095800
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~panel-of-experts-on-yemen",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-yemen",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Yemen",
       "amount": 1889900,
@@ -20606,8 +21810,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 30 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recDVMzTvy4UMgY6j",
         "name": "Panel of Experts on Yemen",
@@ -20618,13 +21820,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1889900
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~panel-of-experts-on-south-sudan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-south-sudan",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on South Sudan",
       "amount": 1126600,
@@ -20702,8 +21905,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 35 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recI0vvX1SC9v9zJ7",
         "name": "Panel of Experts on South Sudan",
@@ -20714,13 +21915,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1126600
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~analytical-support-and-sanctions-monitoring-team-pur-30e89a9",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~analytical-support-and-sanctions-monitoring-team-pur-30e89a9",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (Da\u2019esh), Al-Qaida and the Taliban and associated individuals and entities",
       "amount": 5397800,
@@ -20798,8 +22000,6 @@
           "tableTitle": "Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recb0GgyNrfaD4Oz2",
         "name": "Analytical Support and Sanctions Monitoring Team pursuant to resolutions 1526 (2004) and 2253 (2015) concerning Islamic State in Iraq and the Levant (ISIL) (Da\u2019esh), Al-Qaida and the Taliban and associated individuals and entities",
@@ -20810,13 +22010,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 5397800
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~office-of-the-ombudsperson-established-pursuant-to-s-7a22730",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)",
       "amount": 560100,
@@ -20894,8 +22095,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recosEkpdpTaMyfPA",
         "name": "Office of the Ombudsperson established pursuant to Security Council resolution 1904 (2009)",
@@ -20906,13 +22105,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 560100
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~implementation-of-security-council-resolution-2231-2015",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~implementation-of-security-council-resolution-2231-2015",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Implementation of Security Council resolution 2231 (2015)",
       "amount": 1634600,
@@ -20990,8 +22190,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 48 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:rec3jqpdCJKl0SIS3",
         "name": "Implementation of Security Council resolution 2231 (2015)",
@@ -21002,13 +22200,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1634600
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~panel-of-experts-on-mali",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-mali",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Mali",
       "amount": 991400,
@@ -21086,8 +22285,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 53 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-MALI",
         "name": "Panel of Experts on Mali",
@@ -21098,13 +22295,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 991400
-      }
+      },
+      "order": 10
     },
     {
-      "id": "section-3~panel-of-experts-on-somalia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~panel-of-experts-on-somalia",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Panel of Experts on Somalia",
       "amount": 1723000,
@@ -21182,8 +22380,6 @@
           "tableTitle": "Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:POE-SOMALIA",
         "name": "Panel of Experts on Somalia",
@@ -21194,13 +22390,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 1723000
-      }
+      },
+      "order": 11
     },
     {
-      "id": "section-3~support-to-the-security-council-committee-establishe-9dea129",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~support-to-the-security-council-committee-establishe-9dea129",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction",
       "amount": 2469100,
@@ -21278,8 +22475,6 @@
           "tableTitle": "Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recjs5t6N4n57Xaca",
         "name": "Support to the Security Council Committee established pursuant to resolution 1540 (2004) on the non-proliferation of all weapons of mass destruction",
@@ -21290,13 +22485,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2469100
-      }
+      },
+      "order": 12
     },
     {
-      "id": "section-3~counter-terrorism-committee-executive-directorate",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~counter-terrorism-committee-executive-directorate",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Counter-Terrorism Committee Executive Directorate",
       "amount": 10575600,
@@ -21374,8 +22570,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 64 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reccTK7EVU2sFp0uA",
         "name": "Counter-Terrorism Committee Executive Directorate",
@@ -21386,13 +22580,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 10575600
-      }
+      },
+      "order": 13
     },
     {
-      "id": "section-3~united-nations-investigative-team-to-promote-account-2bd5355",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-ii~united-nations-investigative-team-to-promote-account-2bd5355",
+      "parentId": "section-3~special-political-missions~cluster-ii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da\u2019esh/Islamic State in Iraq and the Levant",
       "amount": 19703500,
@@ -21470,8 +22665,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 69 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:UNITAD",
         "name": "United Nations Investigative Team to Promote Accountability for Crimes Committed by Da\u2019esh/Islamic State in Iraq and the Levant",
@@ -21482,13 +22675,263 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 19703500
+      },
+      "order": 14
+    },
+    {
+      "id": "section-3~special-political-missions~cluster-iii",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Cluster III",
+      "order": 2,
+      "amount": 348700000,
+      "values": {
+        "regular_budget": 348700000
+      },
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 348700000
+        }
+      },
+      "metricAmounts": {
+        "expenditure": 348700000
+      },
+      "completeness": "not_published",
+      "fundingBreakdownTotal": 348700000,
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": 348700000,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        },
+        "other_assessed": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "extrabudgetary": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "total_all_sources": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "selected_funding_sources": {
+          "childAmount": 348700000,
+          "difference": 0,
+          "outcome": "exact",
+          "completeness": "incomplete"
+        }
+      },
+      "basis": "derived_available_funding_sum",
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=13",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0010|r0007|c0001",
+              "pdfPage": 13,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources",
+              "operand": {
+                "amount": 12617600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=23",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0014|r0007|c0001",
+              "pdfPage": 23,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 9 \u2013 Financial resources",
+              "operand": {
+                "amount": 16136600,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=40",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0023|r0007|c0001",
+              "pdfPage": 40,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 18 \u2013 Financial resources",
+              "operand": {
+                "amount": 97671900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=49",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0028|r0007|c0001",
+              "pdfPage": 49,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Financial resources",
+              "operand": {
+                "amount": 2651200,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=57",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0031|r0007|c0001",
+              "pdfPage": 57,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 26 \u2013 Financial resources",
+              "operand": {
+                "amount": 3600000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=68",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0036|r0007|c0001",
+              "pdfPage": 68,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 31 \u2013 Financial resources",
+              "operand": {
+                "amount": 8430900,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=78",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0041|r0007|c0001",
+              "pdfPage": 78,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 36 \u2013 Financial resources",
+              "operand": {
+                "amount": 7542000,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=94",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0048|r0007|c0001",
+              "pdfPage": 94,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources",
+              "operand": {
+                "amount": 77554800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=108",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0055|r0007|c0001",
+              "pdfPage": 108,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 50 \u2013 Financial resources",
+              "operand": {
+                "amount": 68304100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=121",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0060|r0007|c0001",
+              "pdfPage": 121,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 55 \u2013 Financial resources",
+              "operand": {
+                "amount": 50917100,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            },
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.4",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.4&l=en&t=pdf#page=137",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.4|word/document.xml|t0066|r0007|c0001",
+              "pdfPage": 137,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "financial_row_unique",
+              "rowLabel": "Total (net of staff assessment)",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Resource requirements (regular budget) \u2013 Table 61 \u2013 Financial resources",
+              "operand": {
+                "amount": 3273800,
+                "currency": "USD"
+              },
+              "label": "regular budget \u2014 supporting row for calculated total"
+            }
+          ]
+        }
       }
     },
     {
-      "id": "section-3~united-nations-office-for-west-africa-and-the-sahel",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-office-for-west-africa-and-the-sahel",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Office for West Africa and the Sahel",
       "amount": 12617600,
@@ -21566,8 +23009,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 5 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:reckyRWzz3dnm0mTp",
         "name": "United Nations Office for West Africa and the Sahel",
@@ -21578,13 +23019,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 12617600
-      }
+      },
+      "order": 0
     },
     {
-      "id": "section-3~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-peacebuilding-office-in-gu-be21bbb",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
       "amount": 16136600,
@@ -21662,8 +23104,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 9 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "spm:UNIOGBIS",
         "name": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
@@ -21674,13 +23114,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 16136600
-      }
+      },
+      "order": 1
     },
     {
-      "id": "section-3~united-nations-assistance-mission-in-somalia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-assistance-mission-in-somalia",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission in Somalia",
       "amount": 97671900,
@@ -21758,8 +23199,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 18 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recxx0qzRVPAP7aC1",
         "name": "United Nations Assistance Mission in Somalia",
@@ -21770,13 +23209,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 97671900
-      }
+      },
+      "order": 2
     },
     {
-      "id": "section-3~united-nations-regional-centre-for-preventive-diplom-f5aab34",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-centre-for-preventive-diplom-f5aab34",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Regional Centre for Preventive Diplomacy for Central Asia",
       "amount": 2651200,
@@ -21854,8 +23294,6 @@
           "tableTitle": "Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recaCElRcDsyGhlmQ",
         "name": "United Nations Regional Centre for Preventive Diplomacy for Central Asia",
@@ -21866,13 +23304,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 2651200
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-for-the-cameroon-nigeria-mixe-ba6ad06",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations support for the Cameroon-Nigeria Mixed Commission",
       "amount": 3600000,
@@ -21950,8 +23389,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 26 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recGudYcdfjhjBzPa",
         "name": "United Nations Support for the Cameroon-Nigeria Mixed Commission",
@@ -21962,13 +23399,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3600000
-      }
+      },
+      "order": 4
     },
     {
-      "id": "section-3~office-of-the-united-nations-special-coordinator-for-lebanon",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~office-of-the-united-nations-special-coordinator-for-lebanon",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "Office of the United Nations Special Coordinator for Lebanon",
       "amount": 8430900,
@@ -22046,8 +23484,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 31 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recH7Y3G9utGV0te7",
         "name": "Office of the United Nations Special Coordinator for Lebanon",
@@ -22058,13 +23494,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 8430900
-      }
+      },
+      "order": 5
     },
     {
-      "id": "section-3~united-nations-regional-office-for-central-africa",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-regional-office-for-central-africa",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Regional Office for Central Africa",
       "amount": 7542000,
@@ -22142,8 +23579,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 36 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recQfGYFxHIaE8hHM",
         "name": "United Nations Regional Office for Central Africa",
@@ -22154,13 +23589,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 7542000
-      }
+      },
+      "order": 6
     },
     {
-      "id": "section-3~united-nations-support-mission-in-libya",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-support-mission-in-libya",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Support Mission in Libya",
       "amount": 77554800,
@@ -22238,8 +23674,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 43 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recpQloobkwt3BPCM",
         "name": "United Nations Support Mission in Libya",
@@ -22250,13 +23684,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 77554800
-      }
+      },
+      "order": 7
     },
     {
-      "id": "section-3~united-nations-verification-mission-in-colombia",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-verification-mission-in-colombia",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Verification Mission in Colombia",
       "amount": 68304100,
@@ -22334,8 +23769,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 50 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recLdAFBv3eX1iuCw",
         "name": "United Nations Verification Mission in Colombia",
@@ -22346,13 +23779,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 68304100
-      }
+      },
+      "order": 8
     },
     {
-      "id": "section-3~united-nations-mission-to-support-the-hudaydah-agreement",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-mission-to-support-the-hudaydah-agreement",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Mission to Support the Hudaydah Agreement",
       "amount": 50917100,
@@ -22430,8 +23864,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 55 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recceiLlGz4XetoTk",
         "name": "United Nations Mission to Support the Hudaydah Agreement",
@@ -22442,13 +23874,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 50917100
-      }
+      },
+      "order": 9
     },
     {
-      "id": "section-3~united-nations-integrated-office-in-haiti",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~cluster-iii~united-nations-integrated-office-in-haiti",
+      "parentId": "section-3~special-political-missions~cluster-iii",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Integrated Office in Haiti",
       "amount": 3273800,
@@ -22526,8 +23959,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 61 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recSZyZHOHKDbGhJL",
         "name": "United Nations Integrated Office in Haiti",
@@ -22538,13 +23969,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 3273800
-      }
+      },
+      "order": 10
     },
     {
-      "id": "section-3~united-nations-assistance-mission-in-afghanistan",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~united-nations-assistance-mission-in-afghanistan",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission in Afghanistan",
       "amount": 143712000,
@@ -22622,8 +24054,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Financial resources"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recAZ0pHMtrrXDjNH",
         "name": "United Nations Assistance Mission in Afghanistan",
@@ -22634,13 +24064,14 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 143712000
-      }
+      },
+      "order": 3
     },
     {
-      "id": "section-3~united-nations-assistance-mission-for-iraq",
-      "parentId": "section-3",
-      "tier": "budget_unit",
-      "kind": "programme",
+      "id": "section-3~special-political-missions~united-nations-assistance-mission-for-iraq",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "subprogramme",
       "code": null,
       "label": "United Nations Assistance Mission for Iraq",
       "amount": 108115000,
@@ -22718,8 +24149,6 @@
           "tableTitle": "Resource requirements (regular budget) \u2013 Table 8 \u2013 Total resource requirements (net of staff assessment)"
         }
       },
-      "unitType": "programme",
-      "role": "source_node",
       "entity": {
         "id": "systemchart:recFM9lcLQKNpE7GL",
         "name": "United Nations Assistance Mission for Iraq",
@@ -22730,7 +24159,96 @@
       "note": "This selected source outline does not publish a value for this funding stream.",
       "metricAmounts": {
         "expenditure": 108115000
-      }
+      },
+      "order": 4
+    },
+    {
+      "id": "section-3~special-political-missions~provision-for-the-share-of-special-political-mission-1d9a3e8",
+      "parentId": "section-3~special-political-missions",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": null,
+      "label": "Provision for the share of special political missions for the Regional Service Centre",
+      "amount": 595500,
+      "basis": "derived_available_funding_sum",
+      "values": {
+        "regular_budget": 595500
+      },
+      "completeness": "not_published",
+      "metricValues": {
+        "expenditure": {
+          "regular_budget": 595500
+        }
+      },
+      "metricSources": {
+        "expenditure": {
+          "regular_budget": [
+            {
+              "symbol": "A/75/6 (Sect. 3)/Add.1",
+              "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
+              "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
+              "pdfPage": 32,
+              "pageStatus": "located",
+              "pdfPageScope": "row",
+              "pageLocatedBy": "reviewed_final_pdf_row",
+              "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+              "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+              "tableTitle": "Table 7 \u2013 Summary of requirements by major component",
+              "operand": {
+                "amount": 595500,
+                "currency": "USD"
+              },
+              "label": "regular budget"
+            }
+          ]
+        }
+      },
+      "fundingBreakdownTotal": 595500,
+      "breakdowns": {
+        "regular_budget": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "other_assessed": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "extrabudgetary": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        },
+        "total_all_sources": {
+          "childAmount": null,
+          "difference": null,
+          "outcome": "not_testable",
+          "completeness": "not_published"
+        }
+      },
+      "sources": {
+        "regular_budget": {
+          "symbol": "A/75/6 (Sect. 3)/Add.1",
+          "url": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=pdf#page=32",
+          "sourceCellId": "ppb2021:A_75_6 (SECT. 3)_ADD.1|word/document.xml|t0009|r0030|c0001",
+          "pdfPage": 32,
+          "pageStatus": "located",
+          "pdfPageScope": "row",
+          "pageLocatedBy": "reviewed_final_pdf_row",
+          "rowLabel": "Provision for the share of special political missions for the Regional Service Centre",
+          "columnHeader": "2019 \u203a Expenditure \u203a (1)",
+          "tableTitle": "Table 7 \u2013 Summary of requirements by major component"
+        }
+      },
+      "note": "This selected source outline does not publish a value for this funding stream.",
+      "metricAmounts": {
+        "expenditure": 595500
+      },
+      "order": 5
     },
     {
       "id": "section-5",
@@ -26647,12 +28165,12 @@
       }
     },
     {
-      "id": "section-8~not-itemized-in-the-section-document",
+      "id": "section-8~extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77",
       "parentId": "section-8",
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Not itemized in the section document",
+      "label": "Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)",
       "amount": 8710000,
       "basis": "derived",
       "values": {
@@ -26753,8 +28271,13 @@
           "tableTitle": "Schedule 2"
         }
       },
-      "unitType": "unassigned",
+      "unitType": "combined_entity",
       "role": "source_node",
+      "basisNote": {
+        "text": "Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. The Introduction includes it in the Section 8 total. The section document does not include these courts and names them in a footnote to its table of posts.",
+        "symbol": "A/75/6 (Sect. 8)",
+        "pdfPage": 98
+      },
       "fundingBreakdownTotal": 8710000
     },
     {
@@ -72724,12 +74247,12 @@
       }
     },
     {
-      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvementa",
+      "id": "section-33~section-special-purpose-allocations~geneva~alteration-and-improvement",
       "parentId": "section-33~section-special-purpose-allocations~geneva",
       "tier": "detail",
       "kind": "allocation",
       "code": null,
-      "label": "Alteration and improvementa",
+      "label": "Alteration and improvement",
       "order": 0,
       "amount": 42021700,
       "basis": "derived_available_funding_sum",

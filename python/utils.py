@@ -43,6 +43,8 @@ TAIWAN_NAME_ALIASES = dict.fromkeys((
 DONOR_MAPPING = {
     "Noway": "Norway",
     "Kosovo**": "Kosovo",
+    # UN terminology (data/un-country-names.json, XKX); trust-fund schedule 2023, p. 264.
+    "Republic of Kosovo": "Kosovo",
     **TAIWAN_NAME_ALIASES,
     "GAVI The Vaccine Alliance": "GAVI, The Vaccine Alliance",
     "GAVI, The Vaccine Alliance": "GAVI, The Vaccine Alliance",
@@ -61,6 +63,22 @@ DONOR_MAPPING = {
     "SWISS CONTACT": "Swisscontact",
     # Same contributor; CEB dropped the channel note from 2019.
     "Global Environment Facility (thru UNDP or UNEP)": "Global Environment Facility",
+    # ITC 2025 bilingual spellings of the same organizations.
+    "Programme des Nations Unies pour le Développement (PNUD)/The United Nations Development Programme":
+        "United Nations Development Programme",
+    "Organizacion Internacional para las Migraciones (OIM)/International Organization for Migration":
+        "International Organization for Migration",
+    "IOM": "International Organization for Migration",
+    # The government "Miscellaneous" aggregate; CEB prints its code in 2025.
+    "MISC": "Miscellaneous",
+}
+
+# CEB contributor aliases that other sources must not share: the trust-fund
+# schedules name "United Nations Secretariat" in their own scope. In the CEB
+# contributor file it is ITC's assessed share from the UN regular budget, which
+# CEB names "United Nations" in 2010-2014 (applied by clean_ceb_donor_name).
+CEB_DONOR_MAPPING = {
+    "United Nations Secretariat": "United Nations",
 }
 
 # These are source-reported aggregates, distinct from calculated balances.
@@ -109,6 +127,7 @@ MEMBER_STATE_NAME_ALIASES = {
     "Islamic Republic of Iran": "Iran (Islamic Republic of)",
     "Iran": "Iran (Islamic Republic of)",
     "Lao PDR": "Lao People's Democratic Republic",
+    "Laos": "Lao People's Democratic Republic",
     "Micronesia": "Micronesia (Federated States of)",
     "Micronesia, Federated States of": "Micronesia (Federated States of)",
     "Moldova (Republic of)": "Republic of Moldova",
@@ -120,6 +139,7 @@ MEMBER_STATE_NAME_ALIASES = {
     "Netherlands (Kingdom of the)": "Netherlands",
     "Republic of Congo": "Congo",
     "Republic of the Sudan": "Sudan",
+    "Republic of Yemen": "Yemen",
     "Sudan (the)": "Sudan",
     "Syria": "Syrian Arab Republic",
     "Tanzania (United Republic of)": "United Republic of Tanzania",
@@ -134,6 +154,15 @@ MEMBER_STATE_NAME_ALIASES = {
     "Venezuela": "Venezuela (Bolivarian Republic of)",
     "Venezuela, Bolivarian Republic of": "Venezuela (Bolivarian Republic of)",
     "Vietnam": "Viet Nam",
+    # Review r6b (SEC6B-04): UNODC Open Data for Partnerships and Funding 2023
+    # and 2024; UN-Habitat interim statements of contributions (HSP/EB.2024/2).
+    "USA": "United States of America",
+    "Rep. of Korea": "Republic of Korea",
+    "Korea - Republic of": "Republic of Korea",
+    "Korea, Republic of": "Republic of Korea",
+    "Russian Fed.": "Russian Federation",
+    "Utd.Arab Emir.": "United Arab Emirates",
+    "Slovak Republic": "Slovakia",
 }
 _MEMBER_STATE_KEYS = {name_key(name): name for name in MEMBER_STATE_NAMES}
 for _alias, _canonical in MEMBER_STATE_NAME_ALIASES.items():
@@ -192,7 +221,19 @@ def un_country_name(iso3: str) -> str:
     return UN_COUNTRY_NAMES_BY_ISO3[iso3]
 
 
+# Source short forms of listed non-member areas (trust-fund schedules print
+# "Palestine"). Values must be names in data/un-country-names.json.
+OTHER_AREA_NAME_ALIASES = {"Palestine": "State of Palestine"}
 _UN_COUNTRY_KEYS = {name_key(name): iso3 for iso3, name in UN_COUNTRY_NAMES_BY_ISO3.items()}
+for _alias, _canonical in OTHER_AREA_NAME_ALIASES.items():
+    if _canonical not in OTHER_AREA_NAMES_BY_ISO3.values():
+        raise ValueError(f"Area alias target is not a listed area name: {_canonical}")
+    _UN_COUNTRY_KEYS.setdefault(name_key(_alias), _UN_COUNTRY_KEYS[name_key(_canonical)])
+# Accents are not a different name ("Curacao", "Curaçao").
+_UN_COUNTRY_ASCII_KEYS: dict[str, str] = {}
+for _key, _iso3 in _UN_COUNTRY_KEYS.items():
+    if _UN_COUNTRY_ASCII_KEYS.setdefault(_ascii_key(_key), _iso3) != _iso3:
+        raise ValueError(f"Accent-folded country or area spelling is ambiguous: {_key}")
 
 
 def canonical_country_name(name: str) -> str:
@@ -200,7 +241,7 @@ def canonical_country_name(name: str) -> str:
     state = member_state_name(name)
     if state is not None:
         return state
-    iso3 = _UN_COUNTRY_KEYS.get(name_key(COUNTRY_NAME_OVERRIDES.get(name, name)))
+    iso3 = _UN_COUNTRY_ASCII_KEYS.get(_ascii_key(name_key(COUNTRY_NAME_OVERRIDES.get(name, name))))
     return UN_COUNTRY_NAMES_BY_ISO3[iso3] if iso3 else COUNTRY_NAME_OVERRIDES.get(name, name)
 
 AMOUNT_DASHES = frozenset({"-", "–", "—"})
@@ -249,6 +290,12 @@ def clean_donor_name(name: str) -> str:
     cleaned = name.strip()
     # Apply mapping
     return DONOR_MAPPING.get(cleaned, cleaned)
+
+
+def clean_ceb_donor_name(name: str) -> str:
+    """clean_donor_name with the CEB-only contributor aliases."""
+    cleaned = clean_donor_name(name)
+    return CEB_DONOR_MAPPING.get(cleaned, cleaned)
 
 def parse_amount(amount_str: str | float) -> float:
     if isinstance(amount_str, (int, float)): return float(amount_str)
@@ -336,6 +383,12 @@ if set(GEOGRAPHIC_AREA_TYPES) - set(M49_AREA_PARENTS):
 GEOGRAPHIC_UN_SCOPE_LABELS = {
     **dict.fromkeys(range(2012, 2018), "UN Secretariat incl. UN-Habitat"),
     **dict.fromkeys((2018, 2019), "UN Secretariat incl. peacekeeping"),
+}
+# The organization whose expenditure the geographic "UN" code includes in
+# those years (keys as normalize_entity gives them).
+GEOGRAPHIC_UN_SCOPE_INCLUDES = {
+    **dict.fromkeys(range(2012, 2018), "UN-Habitat"),
+    **dict.fromkeys((2018, 2019), "Peacekeeping Operations"),
 }
 
 

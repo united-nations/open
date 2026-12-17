@@ -3,12 +3,16 @@ import type { BudgetData } from "@/types";
 const RECOSTING_LABELS: Record<string, string> = {
   estimate_before_recosting: "before recosting",
   estimate_after_recosting: "after recosting",
+  // From 2027 the proposed budget is not recosted: the estimate already has
+  // the changed prices and standard costs (A/81/6 (Introduction), para. 16).
+  no_recosting: "estimate, no recosting",
 };
 
 /**
  * What a programme budget file measures, for labels: "Expenditure",
  * "Approved regular budget" or "Proposed regular budget, before recosting"
- * (meta.basis of the proposed files). Unknown values fail loudly.
+ * (meta.basis of the proposed files; "Proposed regular budget" where the
+ * edition has no recosting stage). Unknown values fail loudly.
  */
 export function budgetMeasureLabel(meta: BudgetData["meta"]): string {
   const measure = meta.measure;
@@ -19,6 +23,7 @@ export function budgetMeasureLabel(meta: BudgetData["meta"]): string {
     if (recosting === undefined) return "Proposed regular budget";
     const label = RECOSTING_LABELS[recosting];
     if (!label) throw new Error(`Unknown recosting basis ${recosting}`);
+    if (recosting === "no_recosting") return "Proposed regular budget";
     return `Proposed regular budget, ${label}`;
   }
   throw new Error(`Unknown budget measure ${String(measure)}`);
@@ -26,9 +31,9 @@ export function budgetMeasureLabel(meta: BudgetData["meta"]): string {
 
 /**
  * A note when the years of one trend are not on one recosting basis (the
- * proposed stage: edition 2021 after recosting, later editions before), or
- * undefined. Years are grouped in runs, e.g. "2021: after recosting;
- * 2022–2027: before recosting".
+ * proposed stage: edition 2021 after recosting, 2022–2026 before, 2027 not
+ * recosted), or undefined. Years are grouped in runs, e.g. "2021: after
+ * recosting; 2022–2026: before recosting; 2027: estimate, no recosting".
  */
 export function budgetBasisBreakNote(
   rows: { year: number; meta: BudgetData["meta"] }[],

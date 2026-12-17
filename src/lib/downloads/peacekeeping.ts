@@ -455,7 +455,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "tax_equalization_usd",
     type: "usd",
     description:
-      "net_usd minus gross_usd, which is the staff assessment credit (tax equalization). It is 0 for the United States (see “How to read the data”).",
+      "net_usd minus gross_usd: the staff assessment credit (tax equalization) as a negative amount, because the credit reduces the gross assessment. It is 0 for the United States (see “How to read the data”).",
   },
   ROW_TYPE_COLUMN,
   {

@@ -26,7 +26,7 @@ export default function TrustFundsPage() {
               " Separate entity figures cite their own reports."}
           </>
         }
-        id="trust-fund-spending"
+        id="trust-fund-expenditure"
         title={
           SHOW_ADDITIONAL_TRUST_FUNDS
             ? "How are trust funds and other extrabudgetary resources used?"

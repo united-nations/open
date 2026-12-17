@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import {
   FinancingInstrumentChart,
+  type FinancingInstrumentDataPoint,
   type FinancingSeries,
 } from "@/components/charts/FinancingInstrumentChart";
 import {
@@ -10,6 +11,7 @@ import {
   SDG_EXTRA_GROUPS,
   SDG_SHORT_TITLES,
   SDG_TITLES,
+  sdgGroupTotal,
   type SDGExpensesData,
 } from "@/lib/sdgs";
 import manifest from "../../public/data/manifest.json";
@@ -48,18 +50,18 @@ export async function SDGsTrendsChart() {
           "utf8",
         ),
       ) as SDGExpensesData;
-      return {
-        year: String(year),
-        ...Object.fromEntries(
-          Array.from({ length: 17 }, (_, index) => [
-            String(index + 1),
-            expenses[String(index + 1)].total,
-          ]),
-        ),
-        non_sdg: expenses.non_sdg.total,
-        sdg_not_specified: expenses.sdg_not_specified.total,
-      };
+      const row: FinancingInstrumentDataPoint = { year: String(year) };
+      for (const { key } of series) row[key] = sdgGroupTotal(expenses[key]);
+      return row;
     }),
+  );
+  // Years without Non-SDG (x00) observations: the category is a gap there,
+  // and the year's total stays complete (Not specified is the remainder).
+  const nonSdgYears = data.filter((row) => row.non_sdg !== null);
+  const outsideClassification = Object.fromEntries(
+    data
+      .filter((row) => row.non_sdg === null)
+      .map((row) => [row.year, ["non_sdg"]]),
   );
 
   return (
@@ -80,10 +82,14 @@ export async function SDGsTrendsChart() {
         omitNegativeFromPlot
         showShareToggle
         stackOffset="none"
+        outsideClassification={outsideClassification}
       />
       <p className="text-sm text-gray-500">
         Annual snapshots are not directly comparable because reporting coverage
         and allocations can change.
+        {nonSdgYears.length > 0 &&
+          nonSdgYears[0].year !== data[0]?.year &&
+          ` Non-SDG expenditure is reported from ${nonSdgYears[0].year}. In earlier years, Not specified includes all expenditure without a reported goal.`}
       </p>
     </section>
   );

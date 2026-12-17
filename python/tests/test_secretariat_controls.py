@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 import json  # noqa: E402
 
-from secretariat_controls import check_overview_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
+from secretariat_controls import check_overview_controls, entity_statement_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
 from secretariat_expenses import load_secretariat_expenses  # noqa: E402
 
 # Last commit before the reviewed corrections (2026-12-16).
@@ -106,7 +106,16 @@ class OverviewControlTests(unittest.TestCase):
             if r["check"] == "voluntary_without_control"}
         found = {(k[1], k[2]) for k in overview_differences() if k[0] == "voluntary_without_control"}
         self.assertEqual(found, listed)
-        self.assertIn((2025, "UNEP:"), found)
+        # UNEP, UNODC and UN-Habitat have an audited-statement control in every year.
+        self.assertFalse({k for k in found if k[1] in {"UNEP:", "UNODC:", "UN-HABITAT:"}})
+
+    def test_separately_reported_entities_equal_their_statement_controls(self):
+        controls = entity_statement_controls()
+        self.assertEqual({(e, y) for e, y in controls if e in {"UNEP", "UNODC", "UN-HABITAT"}},
+                         {(e, y) for e in ("UNEP", "UNODC", "UN-HABITAT") for y in range(2019, 2026)})
+        # A/81/5/Add.7, p. 82: 829,265 - 26,645 thousand.
+        self.assertEqual(controls[("UNEP", 2025)], 802_620_000)
+        self.assertFalse([k for k in overview_differences() if k[0] == "entity_statement_expenses"])
 
     def test_peacekeeping_rows_equal_printed_expenditure(self):
         self.assertFalse([k for k in overview_differences() if k[0] == "peacekeeping_component"])
@@ -120,19 +129,29 @@ class CorrectionRecordTests(unittest.TestCase):
         self.assertTrue(rows)
         # A later record of the same cell replaces an earlier one.
         latest = {}
+        # A later ENTITY update moves a row: its earlier records name the old entity.
+        moved = {}
         for row in rows:
             if row["action"] == "update":
                 latest[(row["entity"], row["year"], row["source_type"], row["field"])] = row
+            if row["action"] == "update" and row["field"] == "ENTITY":
+                moved.setdefault((row["old"], row["year"], row["source_type"]), set()).add(row["new"])
         for row in rows:
             self.assertTrue(row["source_symbol"], row)
             self.assertTrue(row["page"], row)
-            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7"}, row)
+            self.assertIn(row["base_revision"], {"fcc0acf", "e8ae6dc", "a05e073", "bc615f3", "c78e05d", "b9a3260", "8057aa7", "a14eae3", "d51e353", "1bc51cc"}, row)
             if row["action"] == "update" and latest[(row["entity"], row["year"], row["source_type"], row["field"])] is row:
                 field = row["field"]
-                entity = row["new"] if field == "ENTITY" else row["entity"]
-                matches = frame[(frame.ENTITY == entity) & (frame.YEAR == row["year"])
+                entities = {row["new"]} if field == "ENTITY" else (
+                    {row["entity"]} | moved.get((row["entity"], row["year"], row["source_type"]), set()))
+                matches = frame[(frame.ENTITY.isin(entities)) & (frame.YEAR == row["year"])
                                 & (frame[field] == row["new"])]
                 self.assertTrue(len(matches), row)
+            if row["action"] == "insert":
+                # An added row: its amount, entity, year and source type are in the input.
+                matches = frame[(frame.ENTITY == row["entity"]) & (frame.YEAR == row["year"])
+                                & (frame.SOURCE_TYPE == row["source_type"]) & (frame.AMOUNT == row["new"])]
+                self.assertEqual(len(matches), 1, row)
 
     def test_no_internal_check_notes(self):
         frame = load_secretariat_expenses()

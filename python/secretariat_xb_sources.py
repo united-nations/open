@@ -61,6 +61,24 @@ def amount(text: str, unit: int = 1000, *, dot_grouping: bool = False) -> tuple[
     return format(parsed, 'f'), False
 
 
+# Fund names that continue at the top of the next PDF page, after the amount
+# row (reviewed against the PDF). The build fails if the printed text moves.
+CROSS_PAGE_LABELS = {
+    ('unep-accounts-2025', 120, 'POL'): (121, 'organic pollutants, and related information exchange and technical assistance activities'),
+}
+
+
+def continue_labels(source_id: str, doc: pymupdf.Document, spec: 'Table', rows: list[dict]) -> None:
+    for (sid, page, code), (next_page, continuation) in CROSS_PAGE_LABELS.items():
+        if (sid, page) != (source_id, spec.page):
+            continue
+        matched = [r for r in rows if r.get('fund_code') == code]
+        printed = ' '.join(doc[next_page-1].get_text().split())
+        if len(matched) != 1 or continuation not in printed:
+            raise ValueError(f'Reviewed cross-page label not found: {sid} p.{page} {code}')
+        matched[0]['label'] += ' ' + continuation
+
+
 # Source rows that the table parser does not convert, and empty cells that it
 # fills from the line above. Each is reviewed against the PDF. Any other drop or
 # borrowed cell stops the build (keyed by source id, PDF page and row label).
@@ -71,6 +89,7 @@ REVIEWED_TABLE_EVENTS = {
     ('dropped', 'habitat-2024-donors', 10, 'at'): 'Wrapped footnote prose below the table.',
     ('dropped', 'un-habitat-accounts-2023', 101, ''): 'Column header row (segment names), not an amount row.',
     ('dropped', 'un-habitat-accounts-2024', 82, ''): 'Column header row (segment names), not an amount row.',
+    ('dropped', 'un-habitat-accounts-2025', 85, ''): 'Column header row (segment names), not an amount row.',
     ('dropped', 'un-habitat-accounts-2024', 81, 'Provisions'): 'Printed dashes in every column (last glyph extracts as "_"); no amount is lost.',
     ('dropped', 'unodc-accounts-2023', 80, 'Other operating expenses'):
         'OPEN: the 2022 comparative prints "97 174a" (footnote a), so the parser drops the row. '
@@ -138,7 +157,7 @@ def field(name: str, obj: str, *, year: int | None = None, kind: str = 'segment'
 def specifications(source: dict) -> list[Table]:
     entity, year = source['reporting_entity'], source['reporting_year']
     role = source['source_role']
-    if role=='audited_accounts' and year not in [2023,2024]:
+    if role=='audited_accounts' and year not in [2023,2024,2025]:
         raise ValueError(f'Unreviewed audited layout: {source["source_id"]}')
     tables: list[Table] = []
     if role == 'audited_accounts' and entity == 'UNEP':
@@ -146,22 +165,24 @@ def specifications(source: dict) -> list[Table]:
                 ('Conventions and protocols', 'CONV'), ('Multilateral Fund', 'MLF'), ('Programme support', 'PSC'),
                 ('End-of-service and post-retirement benefits', 'BEN'), ('Intersegment eliminations', 'ELIM'),
                 ('All funds', 'TOTAL'), ('All funds comparative', 'TOTAL')]
-        tables.append(Table(92 if year == 2023 else 87, 'Financial performance by segment', 'segment_performance',
+        tables.append(Table({2023: 92, 2024: 87, 2025: 82}[year], 'Financial performance by segment', 'segment_performance',
             [field(n, c, year=year-1 if i == 9 else year, kind='adjustment' if c == 'ELIM' else 'entity_total' if c == 'TOTAL' else 'segment', rb=c == 'RB') for i,(n,c) in enumerate(segs)],
-            140 if year == 2024 else 150, sectioned=True))
-        annexes = [(130,130,'I'),(131,135,'II'),(136,139,'III'),(140,140,'IV'),(141,141,'V'),(142,142,'VI')] if year==2023 else [(126,126,'I'),(127,133,'II'),(134,139,'III'),(140,140,'IV'),(141,141,'V'),(142,142,'VI')]
+            {2023: 150, 2024: 140, 2025: 130}[year], sectioned=True))
+        annexes = {2023: [(130,130,'I'),(131,135,'II'),(136,139,'III'),(140,140,'IV'),(141,141,'V'),(142,142,'VI')],
+                   2024: [(126,126,'I'),(127,133,'II'),(134,139,'III'),(140,140,'IV'),(141,141,'V'),(142,142,'VI')],
+                   2025: [(116,116,'I'),(117,123,'II'),(124,129,'III'),(130,130,'IV'),(131,131,'V'),(132,132,'VI')]}[year]
         measures = ['opening_accumulated_surplus','opening_reserve','opening_net_assets','surplus_movements','reserve_movements','revenue','expenses','closing_net_assets']
         for first,last,annex in annexes:
             for page in range(first,last+1):
                 tables.append(Table(page, f'Annex {annex}: fund accounts', 'fund_accounts', [dict(name=m) for m in measures], 0, annex=annex))
     elif role == 'audited_accounts' and entity == 'UN-HABITAT':
         segs=[('Foundation non-earmarked','FNDN'),('Regular budget','RB'),('Foundation earmarked','FNDE'),('Technical cooperation','TECH'),('Programme support','PSC'),('End-of-service and post-retirement benefits','BEN'),('Intersegment eliminations','ELIM'),('All funds','TOTAL'),('All funds comparative','TOTAL')]
-        tables.append(Table(102 if year==2023 else 83,'Financial performance by segment','segment_performance',
-            [field(n,c,year=year-1 if i==8 else year,kind='adjustment' if c=='ELIM' else 'entity_total' if c=='TOTAL' else 'segment',rb=c=='RB') for i,(n,c) in enumerate(segs)],140 if year==2024 else 155,sectioned=True))
+        tables.append(Table({2023: 102, 2024: 83, 2025: 86}[year],'Financial performance by segment','segment_performance',
+            [field(n,c,year=year-1 if i==8 else year,kind='adjustment' if c=='ELIM' else 'entity_total' if c=='TOTAL' else 'segment',rb=c=='RB') for i,(n,c) in enumerate(segs)],{2023: 155, 2024: 140, 2025: 135}[year],sectioned=True))
     elif role == 'audited_accounts' and entity == 'UNODC':
         cols=[field(n,c,year=y,kind='entity_total' if c=='TOTAL' else 'pillar') for y in [year,year-1] for n,c in [('Drug programme','DRUG'),('Crime programme (includes UNICRI)','CRIME'),('All funds','TOTAL')]]
-        tables.append(Table(80 if year==2023 else 66,'Financial performance by pillar (includes RB)','pillar_performance',cols,155,sectioned=True))
-        tables.append(Table(98 if year==2023 else 82,'Note 18: regular budget expenditure','rb_expenditure',
+        tables.append(Table({2023: 80, 2024: 66, 2025: 74}[year],'Financial performance by pillar (includes RB)','pillar_performance',cols,155,sectioned=True))
+        tables.append(Table({2023: 98, 2024: 82, 2025: 91}[year],'Note 18: regular budget expenditure','rb_expenditure',
             [field('Regular budget','RB',year=y,rb=True) for y in [year,year-1]],
             550 if year==2023 else 145,675 if year==2023 else 265,sectioned=True))
     elif role == 'audited_accounts' and entity == 'ITC':
@@ -241,7 +262,9 @@ def table_rows(page: pymupdf.Page, spec: Table) -> tuple[list[dict], dict]:
             r['label']=' '.join(w[4] for w in labelwords).strip()
     elif spec.kind=='fund_accounts':
         bold_y=[span['bbox'][1] for block in page.get_text('dict')['blocks'] for line in block.get('lines',[])
-                for span in line['spans'] if span['flags']&16 and span['bbox'][0]<label_right]
+                for span in line['spans'] if span['flags']&16 and span['bbox'][0]<label_right
+                # A bold blank or page-number span (2025 annexes) is not a heading.
+                and span['text'].strip() and not re.fullmatch(r'\d+/\d+',span['text'].strip())]
         codes=[(r['y'],r['label'].split()[0]) for r in raw if r['label'] and FUND_CODE.fullmatch(r['label'].split()[0])]
         for r in numeric:
             nearby=[(y,c) for y,c in codes if y<=r['y']+2]
@@ -254,7 +277,9 @@ def table_rows(page: pymupdf.Page, spec: Table) -> tuple[list[dict], dict]:
                     next_number=min((q['y'] for q in numeric if q['y']>r['y']+2),default=end)
                     labelrows=[q for q in raw if y-1<=q['y']<min(next_code,next_number)-1 and q['label']
                                and (abs(q['y']-y)<2 or not any(abs(q['y']-b)<2 for b in bold_y))]
-                    r['label']=' '.join(q['label'] for q in labelrows)
+                    # A line that ends in a hyphen continues the same compound
+                    # (open-ended, South-East, African-Eurasian): no space.
+                    r['label']=re.sub(r'(\w)- (\w)',r'\1-\2',' '.join(q['label'] for q in labelrows))
                     r['fund_code']=code
             if not r.get('fund_code'):
                 previous=max((q['y'] for q in numeric if q['y']<r['y']-1),default=start-1)
@@ -381,6 +406,7 @@ def extract(root: Path = ROOT) -> dict:
             for spec in specs:
                 rows,raw=table_rows(doc[spec.page-1],spec);raw['source_id']=source['source_id'];literal.append(raw)
                 check_table_events(source['source_id'],spec.page,raw)
+                continue_labels(source['source_id'],doc,spec,rows)
                 spec.raw_rows=raw['rows']
                 f,c,o=process_table(source,spec,rows);facts.extend(f);contributors.extend(c);objects.extend(o)
     for row in facts+contributors:

@@ -62,8 +62,8 @@ export function nextPanelTrail(
     );
     return index === -1 ? trail : trail.slice(0, index);
   }
-  // Steps inside one panel kind (such as the trust fund hierarchy, which has
-  // its own back button) are not recorded.
+  // Other steps inside one panel kind (such as a selection in the chart
+  // while a panel is open) are not recorded.
   if (step !== "down" && prefixOf(current) === prefixOf(next)) return trail;
   const kept = trail.filter((entry) => entry.path === path);
   return [...kept, { hash: current, title, path }].slice(-PANEL_TRAIL_MAX);

@@ -26,7 +26,7 @@ import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
 import { useListOptions } from "@/hooks/useListOptions";
 
 const UNODC_MEASURE_NOTE =
-  "Pledged contributions, rather than money received or spent.";
+  "Pledged contributions, rather than money received or expenditure.";
 
 export function ContributorSourceReferences({
   series,

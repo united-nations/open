@@ -41,8 +41,9 @@ contract is in the [CEB methodology guide](methodology/ceb.md).
 - Organization expenses, geography, SDGs, imported Secretariat expenses and
   trust-fund exports otherwise retain their available imported source years.
 
-UNINFO remains a separate 2024 snapshot. Refreshing CEB does not re-query the
-UNINFO API or expand its coverage.
+UNINFO remains a separate 2024 snapshot, retrieved from the live UNINFO API on
+16 December 2026. Refreshing CEB does not re-query the UNINFO API or expand its
+coverage.
 
 - **Revenue by Entity**
   - Total Revenue

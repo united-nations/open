@@ -173,7 +173,7 @@ output as audit evidence.
 
 The old site's procedure for assigning fund names to entities was not
 published, so this is a reproducible reconstruction of observed assignments,
-not an official UN crosswalk. Five historical fund codes remain unresolved rather than assigned from institutional guesswork. The latest annual-report compilation resolves MWF and YEA by exact normalized name (see below). The reviewed CSV records candidates and
+not an official UN crosswalk. Three historical fund codes (DVA, EER and GNA) remain unresolved rather than assigned from institutional guesswork. Five funds without an old-extract row are mapped from the entity that their schedule title or annex names, as recorded in the reviewed CSV (ANC, MPS, SWE, TSO and YEA), and MWF from its title together with the entity of its 2024 and 2025 annual-report rows (DPO). The reviewed CSV records candidates and
 reasons for manual verification. One accepted mapping, the CERF loan component
 (`CLR`) to OCHA, is medium confidence because the old extract includes CERF but
 does not itemize the dormant loan component separately; it is marked
@@ -338,12 +338,13 @@ existing mappings are preserved. The output records the file name, sheet and
 SHA-256. Without that file, unresolved funds still appear under the fallback
 pseudo-entity. A command-line option of the crosswalk builder selects the input file explicitly (see its `--help`).
 
-The 2024/2025 rows resolve MWF (Memorial Wall for Fallen UN Peacekeepers) to DPO
-and YEA (Yemen Special Envoy) to SESG-YEMEN. The compilation does not resolve ANC's
-different Afghanistan fund name or SWE's conflicting JIU/system-wide-evaluation
-labels; DVA, EER and GNA also lack exact-name matches. These five historical
-accounts remain unresolved; only ANC and SWE occur in the 2024 schedule.
-All 145 source accounts are now included in the 2024 export.
+The reviewed CSV maps ANC to UNAMA and SWE to the JIU from their schedule
+titles, YEA (Yemen Special Envoy) to the Office of the Special Envoy for Yemen
+from its title, and MWF (Memorial Wall for Fallen UN Peacekeepers) to DPO, the
+entity of its 2024 and 2025 annual-report rows (medium confidence: no schedule
+names the department). These are the same entities as in the overview. DVA, EER
+and GNA have no exact-name match and remain unresolved; none of them occurs in
+the 2024 or 2025 schedule. All 145 source accounts are included in the 2024 export.
 
 Organizational attribution is not proof that a contributor funded a specific
 entity expense or activity. This source still covers the **Schedule of Individual
@@ -418,7 +419,7 @@ Totals retain negative amounts. The List view includes funds with zero or negati
 
 The Technology Bank trust fund’s 2024 current-asset lines sum to $5,297,950 against a printed subtotal of $5,301,546, a difference of $3,596. The UN Peace and Development Trust Fund’s 2022 assets less liabilities are $90,000 below its printed net assets. The financial position figures retain the statement totals in both cases.
 
-The Secretariat also manages trust funds for UNEP, UNODC, UN-Habitat and ITC. Their finances are reported separately and are not included in this view.
+The Secretariat also manages trust funds for UNEP, UNODC, UN-Habitat and ITC. Their finances are reported separately and are not in the Schedules of Individual Trust Funds. Without the `additionalTrustFunds` flag (`public` and `preview` profiles), the view excludes them in every year, and the public FAQ `unep-habitat-unodc-itc` does not say that the Extrabudgetary page shows them. With the flag (`full` profile), the view adds them as the separately labelled group Separately reported entities, for the years with extracted reports (2023 and 2024, and 2025 for UNEP, UNODC and UN-Habitat; ITC’s 2025 financial report does not give its gross extrabudgetary expenditure); other years have only the schedules.
 
 Separately reported entities covers UNEP, UNODC, UN-Habitat and ITC. Entity totals use reported expenditure excluding regular-budget expenses where available; ITC uses gross extrabudgetary programme delivery. Detail uses the source’s fund, account or programme segments. Gross detail can differ from the entity total after eliminations; both are identified in the sidebar.
 

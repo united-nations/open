@@ -22,11 +22,18 @@ import {
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import { UN_FUNCTIONS } from "@/lib/functions";
+import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
 import { getSDGColor, getSDGDetail, type SDG } from "@/lib/sdgs";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type { Entity } from "@/types";
 
-type PanelKind = "entity" | "donor" | "sdg" | "function" | "country";
+type PanelKind =
+  | "entity"
+  | "donor"
+  | "assessment"
+  | "sdg"
+  | "function"
+  | "country";
 
 /**
  * The page that opens each panel kind itself. Elsewhere in the UN System
@@ -36,15 +43,17 @@ type PanelKind = "entity" | "donor" | "sdg" | "function" | "country";
 const OWNERS: Record<string, readonly PanelKind[]> = {
   "/system": ["entity"],
   "/system/organizations": ["entity"],
-  "/system/contributors": ["donor"],
-  "/system/contributors/assessments": ["entity"],
+  "/system/contributors": ["donor", "assessment"],
+  "/system/contributors/assessments": ["entity", "assessment"],
   "/system/goals": ["sdg"],
   "/system/functions": ["function"],
   "/system/locations": ["country"],
 };
 
 function useHostLink(kind: PanelKind) {
-  const [link, setLink] = useDeepLink({ hashPrefix: kind });
+  const [link, setLink] = useDeepLink({
+    hashPrefix: kind === "assessment" ? CEB_ASSESSMENTS_HASH : kind,
+  });
   const close = useCallback(() => {
     setLink(null);
     clearSidebarHash();
@@ -139,6 +148,24 @@ function DonorHost() {
   if (!name || !contributor) return null;
   return (
     <ContributorSidebar key={name} contributor={contributor} onClose={close} />
+  );
+}
+
+/**
+ * A contributor of the assessed contributions (an organization's "By
+ * contributor" rows link here by assessment id), as on Assessed
+ * Contributions: the combined contributor panel at its assessments.
+ */
+function AssessmentHost() {
+  const { link, close } = useHostLink("assessment");
+  if (!link) return null;
+  return (
+    <ContributorSidebar
+      key={`assessment:${link}`}
+      assessmentId={link}
+      initialSection="assessments"
+      onClose={close}
+    />
   );
 }
 
@@ -238,6 +265,7 @@ export function PanelHosts() {
     <>
       {!owned.includes("entity") && <EntityHost />}
       {!owned.includes("donor") && <DonorHost />}
+      {!owned.includes("assessment") && <AssessmentHost />}
       {!owned.includes("sdg") && <GoalHost />}
       {!owned.includes("function") && <FunctionHost />}
       {!owned.includes("country") && <CountryHost />}
