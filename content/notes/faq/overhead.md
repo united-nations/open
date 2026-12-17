@@ -8,7 +8,7 @@ question: "Is there a figure for overhead or administration costs?"
 datasets: [ceb-finance]
 charts: [functions-chart, locations-map]
 aliases: [overhead, administration, headquarters, indirect costs, enabling functions, bureaucracy, field, efficiency, management]
-short: "Not as one figure, because the reported costs of headquarters and regional functions (from 2023) leave out country offices, so they are not a full measure of overhead."
+short: "Not as one figure, because the reported costs of headquarters and regional functions leave out country offices, so they are not a full measure of overhead."
 see:
   - { label: "Functions", href: "/system/functions/" }
   - { label: "Locations", href: "/system/locations/" }
@@ -21,7 +21,7 @@ status: current
 ---
 Not as one figure. There is no system-wide measure of overhead that is comparable across UN organizations.
 
-CEB publishes “enabling functions” from 2023 data: indirect costs at headquarters and regional level, such as executive direction, finance, administration and human resources. It is not a full measure of overhead, because it does not include the costs of country offices. In the Locations data, global enabling functions are part of “Global”.
+CEB publishes expenses by “enabling functions” for recent years: indirect costs at headquarters and regional level, such as executive direction, finance, administration and human resources. It is not a full measure of overhead, because it does not include the costs of country offices. In the Locations data, global enabling functions are part of “Global”.
 
 Two views on this site give context:
 
