@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import ExcelJS from "exceljs";
 import { strToU8, zipSync } from "fflate";
+import { assertNoRepositoryLink } from "./repository-links.mjs";
 
 const variant = process.env.SITE_VARIANT ?? "public";
 if (!["public", "preview", "full"].includes(variant))
@@ -312,6 +313,16 @@ for (const page of DOWNLOAD_PAGES) {
           `${page.route}: README text says “spending” or “workbook”: ${text}`,
         );
 
+  // ZIP and Excel are compressed, so the served-file check cannot read them:
+  // check their text here.
+  const readmeBody = readmeText(readme);
+  assertNoRepositoryLink(readmeBody, `${page.route} README`);
+  const csvTexts = tables.map((table) => {
+    const text = csv(table);
+    assertNoRepositoryLink(text, `${page.route} ${table.name}.csv`);
+    return [table.name, text];
+  });
+
   const files = downloadFiles(page);
   const write = (file, data) => {
     const full = path.resolve("public" + file);
@@ -321,12 +332,9 @@ for (const page of DOWNLOAD_PAGES) {
   const stem = `open-un_${page.slug}`;
   const zip = zipSync(
     {
-      [`${stem}/README.txt`]: strToU8(readmeText(readme)),
+      [`${stem}/README.txt`]: strToU8(readmeBody),
       ...Object.fromEntries(
-        tables.map((table) => [
-          `${stem}/${table.name}.csv`,
-          strToU8(csv(table)),
-        ]),
+        csvTexts.map(([name, text]) => [`${stem}/${name}.csv`, strToU8(text)]),
       ),
     },
     { level: 9, mtime: new Date(generatedAt) },

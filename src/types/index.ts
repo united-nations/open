@@ -575,8 +575,8 @@ export interface EntitySpendingBreakdown {
 }
 
 // /secretariat page — budget-document treemaps distilled by python/12 from the
-// `financial-data` release of united-nations/programme-budget-data that
-// python/12 names (RELEASE); meta.source records it in each file.
+// `financial-data` release that python/12 names (RELEASE); meta.source
+// records its name in each file.
 // One flat node list per view; `parentId` gives the hierarchy.
 
 /**
@@ -985,9 +985,10 @@ export interface BudgetMeta {
   prunedNodes?: Array<{ id: string; parentId: string | null; label: string }>;
   verification?: Record<string, string>;
   source: {
-    repo: string;
+    /** A data release is named only; a source document also has its publisher and URL. */
+    repo?: string;
     release: string;
-    url: string;
+    url?: string;
     /** Release manifest checksum and verification state (budget documents). */
     manifestSha256?: string;
     dataVerification?: string;

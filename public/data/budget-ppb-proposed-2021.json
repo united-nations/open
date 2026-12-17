@@ -78,9 +78,7 @@
     "documentUrl": "https://documents.un.org/api/symbol/access?s=A%2F75%2F6%20%28Sect.%201%29&l=en&t=docx",
     "omitted": [],
     "source": {
-      "repo": "united-nations/programme-budget-data",
       "release": "financial-data-v1.11",
-      "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.11",
       "manifestSha256": "a3f678d5b2fb592a015a594e6648ed497de5037a1a3789bb1f2c9987228e99fa",
       "dataVerification": "partial",
       "releaseIntegrity": "pass",

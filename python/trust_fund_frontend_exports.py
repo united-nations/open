@@ -31,7 +31,6 @@ DEFAULT_ENTITIES = Path("public/data/entities.json")
 DEFAULT_OVERVIEW_CLASSIFICATION = Path("data/secretariat-overview-classification.json")
 DEFAULT_OUTPUT = Path("public/data")
 
-REPO_URL = "https://github.com/united-nations/transparency"
 
 UNMAPPED_CODE = "UNMAPPED"
 UNMAPPED_NAME = "Unmapped Trust Funds"
@@ -747,11 +746,8 @@ def build_entity_export(
                 "unresolved_funds": str(len(unmapped)),
                 "unresolved_fund_codes": ", ".join(sorted(unmapped["fund_code"])),
             },
-            "source": {
-                "repo": "transparency",
-                "release": "trust-fund schedule extraction",
-                "url": REPO_URL,
-            },
+            # Named, not linked: the site never refers to a repository.
+            "source": {"release": "trust-fund schedule extraction"},
         },
         "nodes": nodes,
     }

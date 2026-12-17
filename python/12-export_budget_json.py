@@ -131,10 +131,10 @@ OUT = Path("public/data")
 # It is required unless `--no-pdf-page-index` is given.
 PROGRAMME_BUDGET_DATA = Path("../programme-budget-data")
 
+# The site is self-contained: meta.source names the release, never a
+# repository or its URL (scripts/check-no-repository-links.mjs).
 RELEASE = {
-    "repo": "united-nations/programme-budget-data",
     "release": "financial-data-v1.11",
-    "url": "https://github.com/united-nations/programme-budget-data/releases/tag/financial-data-v1.11",
 }
 
 # Release verdicts that may be published, with the reason. Any other

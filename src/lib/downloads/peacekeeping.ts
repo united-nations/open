@@ -395,7 +395,8 @@ export const peacekeepingBudget: DownloadBuilder = {
       for (const calendarYear of routeStageYears(BUDGET_ROUTE, stage)) {
         const key = peacekeepingKey(calendarYear);
         const data = reader.json<BudgetData>(`budget-pko-${stage}-${key}.json`);
-        releases.add(`${data.meta.source.release}: ${data.meta.source.url}`);
+        const { release, url } = data.meta.source;
+        releases.add(url ? `${release}: ${url}` : release);
         rows.push(...budgetRows(data, stage, key, entities));
       }
     }
@@ -411,10 +412,9 @@ export const peacekeepingBudget: DownloadBuilder = {
         },
       ],
       sourceDates: [...releases].map((value) => ({
-        // Most years come from the budget data release; some from a document.
-        label: value.includes("/releases/")
-          ? "Budget data release"
-          : "Source document",
+        // Most years come from the budget data release (named, without a
+        // link); some from a source document with its URL.
+        label: value.includes("://") ? "Source document" : "Budget data release",
         value,
       })),
     };

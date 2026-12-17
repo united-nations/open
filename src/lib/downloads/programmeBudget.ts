@@ -552,7 +552,7 @@ export const programmeBudget: DownloadBuilder = {
         const data = reader.json<BudgetData>(
           `budget-ppb-${stage}-${year}.json`,
         );
-        releases.add(`${data.meta.source.release}: ${data.meta.source.url}`);
+        releases.add(data.meta.source.release);
         buildStageYear(data, stage, year, rows, sourceRows);
       }
     }
