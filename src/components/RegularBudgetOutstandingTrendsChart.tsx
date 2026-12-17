@@ -9,11 +9,11 @@ import {
   Line,
   LineChart,
   CartesianGrid,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { TREND_CHART_HEIGHT } from "@/components/charts/trendLayout";
 import {
@@ -66,7 +66,8 @@ export function outstandingMetricRows(
   includeAssessment = true,
 ) {
   const amount = outstandingAmount(snapshot, names);
-  const change = outstandingChange(amount, outstandingAmount(previous, names));
+  const previousAmount = outstandingAmount(previous, names);
+  const change = outstandingChange(amount, previousAmount);
   return [
     ...(includeShareOfTotal
       ? [
@@ -79,13 +80,24 @@ export function outstandingMetricRows(
     ...(includeAssessment
       ? [
           {
-            label: "Balance / annual assessment",
+            label: `Balance as share of ${snapshot.meta.year} assessment`,
             value: percent(
               percentageOf(
                 amount,
                 assessmentFor(files, snapshot.meta.year, names),
               ),
             ),
+          },
+        ]
+      : []),
+    // For a Member State, the change is given in amounts: a percentage on a
+    // small earlier balance (such as +793%) says little and reads as news.
+    ...(names.length > 0 && previous
+      ? [
+          {
+            label: `Outstanding at ${date(previous.meta.as_of)}`,
+            value:
+              previousAmount === null ? "Unavailable" : money(previousAmount),
           },
         ]
       : []),
@@ -96,14 +108,18 @@ export function outstandingMetricRows(
           ? "Unavailable"
           : `${change.amount > 0 ? "+" : ""}${money(change.amount)}`,
     },
-    {
-      label: "Change (%)",
-      value: change.newBalance
-        ? "New outstanding balance"
-        : change.percent === null && change.amount === 0
-          ? "–"
-          : percent(change.percent, true),
-    },
+    ...(names.length > 0
+      ? []
+      : [
+          {
+            label: "Change (%)",
+            value: change.newBalance
+              ? "New outstanding balance"
+              : change.percent === null && change.amount === 0
+                ? "–"
+                : percent(change.percent, true),
+          },
+        ]),
   ];
 }
 

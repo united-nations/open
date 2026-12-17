@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import { loadYearData } from "@/lib/data";
@@ -16,6 +16,42 @@ const STAGE_YEARS: Record<BudgetMetricKey, number[]> = PAGE_STAGES;
 
 /** Proposal first, then approval, then expenditure: the order of the cycle. */
 const COLUMNS: BudgetMetricKey[] = [...BUDGET_STAGES].reverse();
+
+/**
+ * Whether a horizontally scrolling box has content to the left or right of
+ * what is visible: the table shows a shadow on that side, so a phone reader
+ * sees that the columns continue.
+ */
+function useHorizontalOverflow() {
+  const [box, setBox] = useState<HTMLDivElement | null>(null);
+  const [edges, setEdges] = useState({
+    start: false,
+    end: false,
+    scrolls: false,
+  });
+  const update = useCallback(() => {
+    if (!box) return;
+    const start = box.scrollLeft > 1;
+    const end = box.scrollLeft + box.clientWidth < box.scrollWidth - 1;
+    const scrolls = box.scrollWidth > box.clientWidth + 1;
+    setEdges((current) =>
+      current.start === start &&
+      current.end === end &&
+      current.scrolls === scrolls
+        ? current
+        : { start, end, scrolls },
+    );
+  }, [box]);
+  useEffect(() => {
+    if (!box) return;
+    // The observer also reports the first size, at once.
+    const observer = new ResizeObserver(update);
+    observer.observe(box);
+    if (box.firstElementChild) observer.observe(box.firstElementChild);
+    return () => observer.disconnect();
+  }, [box, update]);
+  return { ref: setBox, onScroll: update, ...edges };
+}
 
 interface Row {
   id: string;
@@ -116,6 +152,7 @@ export function ProgrammeBudgetSectionTable() {
     files?: Partial<Record<BudgetMetricKey, BudgetData>>;
     error?: string;
   } | null>(null);
+  const overflow = useHorizontalOverflow();
 
   useEffect(() => {
     let active = true;
@@ -150,6 +187,9 @@ export function ProgrammeBudgetSectionTable() {
   if (stages.length === 0) return null;
   const current = loaded?.key === key ? loaded : null;
   const table = current?.files ? buildRows(current.files) : null;
+  // The row names stay in view while the amounts scroll; a shadow marks
+  // the edge once they do.
+  const stickyCell = `sticky start-0 z-10 min-w-[9.5rem] max-w-[12rem] sm:max-w-none ${overflow.start ? "shadow-[4px_0_6px_-4px_rgba(0,0,0,0.25)]" : ""}`;
 
   return (
     <section aria-labelledby="programme-budget-sections" className="mt-10">
@@ -170,77 +210,99 @@ export function ProgrammeBudgetSectionTable() {
           Loading…
         </p>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full max-w-4xl border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-gray-300 text-left text-gray-600">
-                <th scope="col" className="py-2 pe-2 font-medium">
-                  Part or section
-                </th>
-                {stages.map((stage) => {
-                  const document =
-                    current?.files?.[stage]?.meta.metrics?.[stage]
-                      ?.sourceDocument;
-                  return (
+        <div className="relative max-w-4xl">
+          {overflow.scrolls && (
+            <p className="mb-1 text-xs text-gray-500 sm:hidden">
+              Scroll sideways for all columns.
+            </p>
+          )}
+          <div
+            ref={overflow.ref}
+            onScroll={overflow.onScroll}
+            className="overflow-x-auto"
+          >
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-gray-300 text-left text-gray-600">
+                  <th
+                    scope="col"
+                    className={`${stickyCell} bg-white py-2 pe-2 font-medium`}
+                  >
+                    Part or section
+                  </th>
+                  {stages.map((stage) => {
+                    const document =
+                      current?.files?.[stage]?.meta.metrics?.[stage]
+                        ?.sourceDocument;
+                    return (
+                      <th
+                        key={stage}
+                        scope="col"
+                        className="py-2 ps-2 text-right font-medium whitespace-nowrap"
+                      >
+                        {STAGE_LABELS[stage]}
+                        {document && (
+                          <span className="block text-xs font-normal text-gray-500">
+                            {document}
+                          </span>
+                        )}
+                      </th>
+                    );
+                  })}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row) => (
+                  <tr
+                    key={row.id}
+                    className={
+                      row.tier === "part"
+                        ? "border-t border-gray-200 bg-gray-50 font-medium text-gray-900"
+                        : "text-gray-700"
+                    }
+                  >
                     <th
-                      key={stage}
-                      scope="col"
-                      className="py-2 ps-2 text-right font-medium whitespace-nowrap"
+                      scope="row"
+                      className={`${stickyCell} py-1.5 pe-2 text-left ${row.tier === "section" ? "bg-white ps-3 font-normal sm:ps-5" : "bg-gray-50 ps-1 font-medium"}`}
                     >
-                      {STAGE_LABELS[stage]}
-                      {document && (
-                        <span className="block text-xs font-normal text-gray-500">
-                          {document}
-                        </span>
-                      )}
+                      {row.label}
                     </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody>
-              {table.rows.map((row) => (
-                <tr
-                  key={row.id}
-                  className={
-                    row.tier === "part"
-                      ? "border-t border-gray-200 bg-gray-50 font-medium text-gray-900"
-                      : "text-gray-700"
-                  }
-                >
+                    {stages.map((stage) => (
+                      <td
+                        key={stage}
+                        className="py-1.5 ps-2 text-right whitespace-nowrap tabular-nums"
+                      >
+                        <Amount value={row.values[stage]} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot>
+                <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
                   <th
                     scope="row"
-                    className={`py-1.5 pe-2 text-left ${row.tier === "section" ? "ps-3 font-normal sm:ps-5" : "ps-1 font-medium"}`}
+                    className={`${stickyCell} bg-white py-2 ps-1 pe-2 text-left`}
                   >
-                    {row.label}
+                    Total (gross)
                   </th>
                   {stages.map((stage) => (
                     <td
                       key={stage}
-                      className="py-1.5 ps-2 text-right whitespace-nowrap tabular-nums"
+                      className="py-2 ps-2 text-right whitespace-nowrap tabular-nums"
                     >
-                      <Amount value={row.values[stage]} />
+                      <Amount value={table.totals[stage]} />
                     </td>
                   ))}
                 </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">
-                <th scope="row" className="py-2 ps-1 pe-2 text-left">
-                  Total (gross)
-                </th>
-                {stages.map((stage) => (
-                  <td
-                    key={stage}
-                    className="py-2 ps-2 text-right whitespace-nowrap tabular-nums"
-                  >
-                    <Amount value={table.totals[stage]} />
-                  </td>
-                ))}
-              </tr>
-            </tfoot>
-          </table>
+              </tfoot>
+            </table>
+          </div>
+          {/* Fade at the edge with more columns. */}
+          <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-y-0 end-0 w-8 bg-gradient-to-l from-white to-transparent transition-opacity ${overflow.end ? "opacity-100" : "opacity-0"}`}
+          />
         </div>
       )}
     </section>

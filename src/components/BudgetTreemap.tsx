@@ -121,6 +121,7 @@ import {
   FUNDING_SOURCES,
   fundingShade,
   unitExplanation,
+  withSectionWrapperTitles,
   type BudgetFundingSource,
   type PpbGrouping,
   type PkoLens,
@@ -944,7 +945,7 @@ export function BudgetTreemap({
       })
       .then((d: BudgetData) => {
         if (current) {
-          setData(trustFundReportingData(d));
+          setData(trustFundReportingData(withSectionWrapperTitles(d)));
           setLoadedRequest(`${dataset}-${year}`);
         }
       })
@@ -971,7 +972,8 @@ export function BudgetTreemap({
     fetch(`${basePath}/data/${dataset}-${year - 1}.json`)
       .then((res) => res.json())
       .then((d: BudgetData) => {
-        if (current) setPrevious(trustFundReportingData(d));
+        if (current)
+          setPrevious(trustFundReportingData(withSectionWrapperTitles(d)));
       })
       .catch(() => {
         if (current) setPrevious(null);
@@ -2413,8 +2415,10 @@ export function BudgetTreemap({
       <>
         {metric === "expenditure"
           ? `Expenditure in ${stageSource.dataYear ?? year}`
-          : `${metric === "approved" ? "Approved" : "Proposed"} regular budget for ${stageSource.dataYear ?? year}`}
-        , {metric === "proposed" ? "from" : "as reported in"} the proposed
+          : metric === "approved"
+            ? `Approved regular budget for ${stageSource.dataYear ?? year}: the appropriation approved by the General Assembly, without later revisions,`
+            : `Proposed regular budget for ${stageSource.dataYear ?? year}`}
+        {metric === "proposed" ? " from" : " as reported in"} the proposed
         programme budget for {stageSource.sourceEdition} (
         <a
           className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
@@ -2424,11 +2428,8 @@ export function BudgetTreemap({
         >
           {stageSource.sourceDocument}
         </a>
-        ).
-        {metric === "approved" &&
-          ` This is the appropriation approved by the General Assembly; revisions made later in ${stageSource.dataYear ?? year} are not included.`}{" "}
-        Regular-budget amounts are gross: they include Part XIV, Staff
-        assessment (section 36).
+        ). Regular-budget amounts are gross: they include Part XIV, Staff
+        assessment.
       </>
     ) : null;
 
@@ -2591,18 +2592,32 @@ export function BudgetTreemap({
             controlsClassName={CONTROL_ROW_CLASS}
             secondaryControls={
               <>
-                {stage && stages && (
-                  <div className="mt-2">
-                    <StageFallbackNotice
-                      year={calendarYear}
-                      stage={stage}
-                      stages={stages}
-                      kind={yearKind}
-                    />
-                  </div>
-                )}
-                {stageSentence && (
-                  <p className="mt-2 text-sm text-gray-600">{stageSentence}</p>
+                {stageSentence ? (
+                  // One line: a missing stage, then what is shown.
+                  <p className="mt-2 text-sm text-gray-600">
+                    {stage && stages && (
+                      <StageFallbackNotice
+                        year={calendarYear}
+                        stage={stage}
+                        stages={stages}
+                        kind={yearKind}
+                        inline
+                      />
+                    )}
+                    {stageSentence}
+                  </p>
+                ) : (
+                  stage &&
+                  stages && (
+                    <div className="mt-2">
+                      <StageFallbackNotice
+                        year={calendarYear}
+                        stage={stage}
+                        stages={stages}
+                        kind={yearKind}
+                      />
+                    </div>
+                  )
                 )}
                 {legendControls && <div className="mt-3">{legendControls}</div>}
                 <div ref={setKeyPanel} />

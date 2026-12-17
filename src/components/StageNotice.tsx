@@ -108,6 +108,7 @@ export function StageFallbackNotice({
   stage,
   stages,
   kind = "calendar",
+  inline = false,
 }: {
   /** Calendar year (peacekeeping: the year in which the cycle ends). */
   year: number;
@@ -116,6 +117,11 @@ export function StageFallbackNotice({
   /** Calendar years with figures, per stage. */
   stages: Record<BudgetStage, readonly number[]>;
   kind?: YearKind;
+  /**
+   * The first sentence of a stage line that then says what is shown: only
+   * the missing stage, as a span.
+   */
+  inline?: boolean;
 }) {
   const requested = useRequestedBudgetStage();
   if (requested === stage || !stages[stage].includes(year)) return null;
@@ -125,6 +131,12 @@ export function StageFallbackNotice({
     years.length > 0 && year > Math.max(...years)
       ? `${STAGE_LABELS[requested]} figures for ${label} are not yet published.`
       : `No ${STAGE_LABELS[requested].toLowerCase()} figures for ${label}.`;
+  if (inline)
+    return (
+      <span role="status" className="text-gray-700">
+        {missing}{" "}
+      </span>
+    );
   return (
     <p role="status" className="mb-3 text-sm text-gray-700">
       {missing}{" "}

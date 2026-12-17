@@ -82,12 +82,9 @@ export function RegularBudgetOutstandingSidebarHistory({
             </p>
           )}
           <p className="my-3 text-sm text-gray-600" data-outstanding-relation>
-            {assessment !== null
-              ? `The ${year} assessment above (${money(assessment)}) is the amount for that year only. `
-              : ""}
-            The outstanding balance is what was unpaid on the date shown,
-            including earlier years, so it can be larger than one year’s
-            assessment. The percentage compares the two.
+            The balance is what was unpaid on the date shown, including earlier
+            years, so it can be larger than one year’s assessment
+            {assessment !== null ? ` (${year}: ${money(assessment)})` : ""}.
           </p>
           <RegularBudgetOutstandingTrendsChart
             rows={rows}

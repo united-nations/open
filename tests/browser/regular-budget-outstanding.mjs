@@ -71,7 +71,7 @@ try {
   await page.getByRole("tooltip").waitFor();
   assert.match(
     await page.getByRole("tooltip").innerText(),
-    /Balance \/ annual assessment/,
+    /Balance as share of \d{4} assessment/,
   );
   await section.getByRole("button", { name: "Mexico", exact: true }).click();
   const dialog = detailPanel(page);
@@ -84,7 +84,9 @@ try {
     await dialog.innerText(),
     /Share of reported total|Historical balances and changes/,
   );
-  assert.match(await dialog.innerText(), /Change \(%\)/);
+  // A Member State's change is given in amounts, not as a percentage.
+  assert.match(await dialog.innerText(), /Change from previous year/);
+  assert.doesNotMatch(await dialog.innerText(), /Change \(%\)/);
   // The panel year control changes the page year.
   await chooseYear(panelYearSelector(dialog), "2025");
   assert.equal(await selectedYearLabel(yearSelector(page)), "2025");
@@ -324,7 +326,7 @@ try {
   await tooltip.getByText("China", { exact: true }).waitFor();
   assert.doesNotMatch(
     await tooltip.innerText(),
-    /Share of reported total|Balance \/ annual assessment|Change/,
+    /Share of reported total|Balance as share of \d{4} assessment|Change/,
   );
   // The user's eight-series comparison fits compact country rows in the viewport.
   await page.mouse.move(0, 0);

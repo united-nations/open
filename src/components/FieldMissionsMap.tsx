@@ -22,6 +22,7 @@ import {
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
+import { overviewPeacekeepingNote } from "@/lib/peacekeepingBudget";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { formatBudget } from "@/lib/entities";
@@ -341,6 +342,11 @@ export function FieldMissionsMap({
           onValueChange={(value) => setShowList(value === "list")}
         />
       </div>
+      {overview && overviewPeacekeepingNote(overview.meta.year) && (
+        <p className="mb-3 text-sm text-gray-600">
+          {overviewPeacekeepingNote(overview.meta.year)}
+        </p>
+      )}
 
       {showComposition && (
         <SecretariatGroupBar groups={model.groups} amounts={model.totals} />

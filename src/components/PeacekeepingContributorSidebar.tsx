@@ -3,7 +3,8 @@ import { SourceCalculation } from "@/components/SourceCalculation";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight, ExternalLink } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
+import Link from "next/link";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { ExpandHint } from "@/components/ExpandHint";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -27,6 +28,82 @@ import type {
 } from "@/types";
 
 import { useYearRanges } from "@/lib/useYearRanges";
+import { useYearResource } from "@/hooks/useYearResource";
+import { CEB_ASSESSMENTS_HASH, loadCebAssessments } from "@/lib/cebAssessments";
+import { isRouteEnabled, SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
+import memberStates from "@/lib/search/member-states.json";
+
+/** CEB's row for the peacekeeping accounts in its assessment data. */
+const CEB_PEACEKEEPING_ROW = "Peacekeeping Operations";
+
+/**
+ * Every name of a Member State: the peacekeeping circulars write some names
+ * differently from CEB ("United Kingdom", "Czech Republic").
+ */
+function memberStateNames(name: string): string[] {
+  const state = memberStates.memberStates.find(
+    (item) => item.name === name || item.aliases.includes(name),
+  );
+  return state ? [state.name, ...state.aliases] : [name];
+}
+
+/**
+ * This page has assessments only. Payments are in the CEB assessment data on
+ * System → Assessed Contributions, by calendar year and for all peacekeeping
+ * accounts together: say so, and link to this contributor's panel there.
+ */
+function PeacekeepingPaymentsLink({ name }: { name: string }) {
+  const { years } = useYearRanges().cebAssessments;
+  const latest = Math.max(...years);
+  const enabled = isRouteEnabled(SYSTEM_ASSESSMENTS_PATH);
+  const load = useCallback(
+    () =>
+      loadCebAssessments(latest).then(({ contributors }) => {
+        const names = memberStateNames(name);
+        return (
+          contributors.find(
+            (item) =>
+              (names.includes(item.name) ||
+                item.aliases.some((alias) => names.includes(alias))) &&
+              item.rows.some(([entity]) => entity === CEB_PEACEKEEPING_ROW),
+          )?.id ?? null
+        );
+      }),
+    [latest, name],
+  );
+  const { value: id, error } = useYearResource<string | null>(
+    `${latest}:${name}`,
+    null,
+    !enabled,
+    load,
+    null,
+  );
+  if (error)
+    return (
+      <p role="alert" className="mt-4 text-sm text-red-700">
+        The CEB assessment data could not be loaded.
+      </p>
+    );
+  return (
+    <FinancialPanelSection heading="Payments">
+      <p className="text-sm text-gray-700" data-peacekeeping-payments>
+        Payments and arrears by mission are not shown here.
+        {enabled && id && (
+          <>
+            {" "}
+            <Link
+              href={`${SYSTEM_ASSESSMENTS_PATH}/#${CEB_ASSESSMENTS_HASH}=${encodeURIComponent(id)}`}
+              className="text-un-blue-text underline underline-offset-2"
+            >
+              Peacekeeping assessments and payments of {name} by calendar year
+              (CEB data)
+            </Link>
+          </>
+        )}
+      </p>
+    </FinancialPanelSection>
+  );
+}
 
 const currency = sharedFormatBudget;
 
@@ -272,6 +349,8 @@ function PeacekeepingContributorDetails({
               </p>
             ))}
           </FinancialPanelSection>
+
+          <PeacekeepingPaymentsLink name={contributor.name} />
 
           <details
             key={`${contributor.name}-${meta.fiscal_year}`}

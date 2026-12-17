@@ -66,6 +66,9 @@ export function PeacekeepingAccountSidebar({
   const account = data?.peacekeepingSupplement?.accounts.find(
     (row) => row.code === code,
   );
+  const isSupportAccount =
+    (account ?? anyAccount)?.category === "support_account" ||
+    code === "PK-SUPPORT";
   const missionNodes =
     data?.nodes.filter((node) => node.mission === code) ?? [];
   const mission = missionNodes.find(
@@ -94,14 +97,31 @@ export function PeacekeepingAccountSidebar({
       <FinancialDetailPanel
         title={
           <DrawerTitle>
-            {account?.label ??
-              mission?.label ??
-              anyAccount?.label ??
-              "Peacekeeping support account"}
+            {/* A mission or office by its acronym, with the name below, as
+                the mission panels show it. */}
+            {isSupportAccount
+              ? (account?.label ??
+                anyAccount?.label ??
+                "Peacekeeping support account")
+              : code}
           </DrawerTitle>
         }
         titleId={titleId}
-        subtitle={account?.note}
+        subtitle={
+          isSupportAccount ? (
+            account?.note
+          ) : (
+            <>
+              {account?.label ?? mission?.label ?? anyAccount?.label}
+              {account?.note && (
+                <>
+                  <br />
+                  {account.note}
+                </>
+              )}
+            </>
+          )
+        }
         controls={
           <>
             <PanelYearSelector

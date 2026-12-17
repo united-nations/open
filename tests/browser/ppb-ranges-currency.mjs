@@ -60,7 +60,7 @@ try {
       await page
         .getByRole("status")
         .filter({
-          hasText: `No ${metric.toLowerCase()} figures for ${min - 1}. Showing expenditure.`,
+          hasText: `No ${metric.toLowerCase()} figures for ${min - 1}.`,
         })
         .first()
         .waitFor();
@@ -91,8 +91,7 @@ try {
   await page
     .getByRole("status")
     .filter({
-      hasText:
-        "Expenditure figures for 2027 are not yet published. Showing the proposed budget.",
+      hasText: "Expenditure figures for 2027 are not yet published.",
     })
     .waitFor();
   await chooseYear(selector, "2025");

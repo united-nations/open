@@ -11,6 +11,7 @@ import { fundingSources } from "@un-eosg/ui/funding-sources";
 // uses, so the two pages stay recognizable.
 
 import type {
+  BudgetData,
   BudgetFundingSource as BudgetFundingSourceType,
   BudgetNode,
 } from "@/types";
@@ -61,6 +62,42 @@ export function unitCaption(
   if (unit.entity) return unit.entity.acronym ?? unit.entity.name;
   if (unit.role === "section_scope" && section) return section.label;
   return unit.label;
+}
+
+/**
+ * Programme budget: the release generates one wrapper unit below a section
+ * that the document does not divide (for example section 36, Staff
+ * assessment), and names it "Section special-purpose allocations" or
+ * "Section programme allocations". Those are not budget terms. A wrapper
+ * without an organization that is the only unit of its section stands for
+ * the whole section, so it takes the section's title, everywhere it is shown.
+ */
+export function withSectionWrapperTitles(data: BudgetData): BudgetData {
+  if (data.meta.stream !== "ppb") return data;
+  const units: Record<string, BudgetNode[]> = {};
+  for (const node of data.nodes)
+    if (node.tier === "budget_unit" && node.parentId)
+      (units[node.parentId] ??= []).push(node);
+  const sections = new Map(
+    data.nodes
+      .filter((node) => node.tier === "section")
+      .map((node) => [node.id, node]),
+  );
+  return {
+    ...data,
+    nodes: data.nodes.map((node) => {
+      const section = node.parentId ? sections.get(node.parentId) : undefined;
+      return section &&
+        node.tier === "budget_unit" &&
+        !node.entity &&
+        (node.role === "section_scope" || node.role === "special_purpose") &&
+        units[section.id]?.length === 1
+        ? // The wrapper is the section's whole scope, not a special
+          // allocation beside its regular work (see unitExplanation).
+          { ...node, label: section.label, role: "section_scope" }
+        : node;
+    }),
+  };
 }
 
 /**

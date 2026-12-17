@@ -214,3 +214,9 @@ export function getGroupStyle(
     }
   );
 }
+
+/**
+ * Code of the staff assessment row of the Secretariat overview: budget
+ * section 36, which the source lists beside the entities.
+ */
+export const STAFF_ASSESSMENT_CODE = "STA";

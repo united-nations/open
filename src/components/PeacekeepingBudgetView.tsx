@@ -34,6 +34,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import {
   FinancialBubbleMap,
   MapBubbleLegendCircle,
@@ -77,6 +78,7 @@ import type {
 import {
   PEACEKEEPING_METRICS,
   PEACEKEEPING_SIDEBAR_HASH,
+  peacekeepingPeriod,
   type PeacekeepingMetric,
 } from "@/lib/peacekeepingBudget";
 import { useListOptions } from "@/hooks/useListOptions";
@@ -400,6 +402,67 @@ function mapTooltipPosition({ x, y }: { x: number; y: number }) {
   return roomAbove >= 240 || roomAbove >= roomBelow
     ? { left, bottom: window.innerHeight - y + gap, maxHeight: roomAbove }
     : { left, top: y + gap, maxHeight: roomBelow };
+}
+
+/**
+ * What the figures of the selected stage are, for which period and from
+ * which documents: the peacekeeping counterpart of the programme-budget
+ * stage line.
+ */
+function PeacekeepingStageSentence({
+  data,
+  metric,
+}: {
+  data: BudgetData;
+  metric: PeacekeepingMetric;
+}) {
+  const period = peacekeepingPeriod(
+    data.meta.fiscalYearEnd ?? peacekeepingCalendarYear(data.meta.year),
+  );
+  const supplement = data.peacekeepingSupplement;
+  const symbols = [
+    ...new Set(
+      [
+        ...data.nodes.map((node) => node.source),
+        ...(supplement?.accounts ?? []).flatMap((account) => [
+          account.source,
+          ...account.breakdown.map((row) => row.source),
+        ]),
+        supplement?.publishedTotal.source,
+      ]
+        .map((source) => source?.symbol)
+        .filter((symbol): symbol is string => Boolean(symbol)),
+    ),
+  ];
+  const what =
+    metric === "expenditure"
+      ? "Expenditure"
+      : metric === "approved"
+        ? "Approved resources"
+        : "Proposed resources";
+  // One document for all accounts, or several: then each panel cites its own.
+  const documents =
+    symbols.length === 1 ? (
+      <>
+        as reported in{" "}
+        <a
+          className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
+          href={`https://docs.un.org/${symbols[0]}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {symbols[0]}
+        </a>
+      </>
+    ) : (
+      "from the budget documents that each panel cites"
+    );
+  return (
+    <>
+      {what} for {period}, {documents}.
+      {data.meta.scopeWarning.startsWith("Gross") && " Amounts are gross."}
+    </>
+  );
 }
 
 export function PeacekeepingBudgetView() {
@@ -780,12 +843,31 @@ export function PeacekeepingBudgetView() {
           </div>
         }
       >
-        <StageFallbackNotice
-          year={calendarYear}
-          stage={metric}
-          stages={METRIC_YEARS}
-          kind="peacekeeping"
-        />
+        <p className="mb-3 text-sm text-gray-600" data-peacekeeping-stage>
+          <StageFallbackNotice
+            year={calendarYear}
+            stage={metric}
+            stages={METRIC_YEARS}
+            kind="peacekeeping"
+            inline
+          />
+          {current && (
+            <PeacekeepingStageSentence
+              data={current}
+              metric={displayedMetric}
+            />
+          )}{" "}
+          The UN Truce Supervision Organization and the UN Military Observer
+          Group in India and Pakistan are financed from the regular budget, so
+          they are in{" "}
+          <Link
+            href="/secretariat/programme-budget/#regular-budget=section-5"
+            className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
+          >
+            section 5 of the programme budget
+          </Link>
+          , not on this page.
+        </p>
         {showMap && hasData && <div className="mb-3">{mapSearch.field}</div>}
         {/* Filter and colour key: the control directly above the chart. */}
         <div
@@ -843,7 +925,14 @@ export function PeacekeepingBudgetView() {
                 items={visibleRows.map((row) => ({
                   id: row.code,
                   label: row.name,
-                  description: row.account?.note ?? row.code,
+                  // The acronym of every mission and office, as the
+                  // other rows show it; the support account has none.
+                  description:
+                    row.kind === "support_account"
+                      ? row.account?.note
+                      : row.account?.note
+                        ? `${row.code} · ${row.account.note}`
+                        : row.code,
                   amount: row.total,
                   value: formatBudget(row.total),
                   group: {

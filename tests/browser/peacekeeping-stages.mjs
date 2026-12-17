@@ -108,13 +108,11 @@ try {
   ]);
   await view.getByRole("radio", { name: "List" }).locator("..").click();
   await page
-    .getByText("Liquidation of the closed mission during 2024/25.", {
+    .getByText("MINUSMA · Liquidation of the closed mission during 2024/25.", {
       exact: true,
     })
     .click();
-  const liquidation = detailPanel(page, {
-    name: /Stabilization Mission in Mali/,
-  });
+  const liquidation = detailPanel(page, { name: "MINUSMA", exact: true });
   await liquidation.waitFor();
   assert.match(await liquidation.innerText(), /\$165M/);
   assert.ok(
@@ -179,8 +177,7 @@ try {
   await page
     .getByRole("status")
     .filter({
-      hasText:
-        "Expenditure figures for 2026/27 are not yet published. Showing the approved budget.",
+      hasText: "Expenditure figures for 2026/27 are not yet published.",
     })
     .waitFor();
   assert.equal(urlYear(page), 2027);
@@ -289,9 +286,7 @@ try {
   await page.goto(
     `${portalUrl}/secretariat/peacekeeping-budget/?year=2026&stage=approved#pko-mission=UNSOH`,
   );
-  const haiti = detailPanel(page, {
-    name: "United Nations Support Office in Haiti",
-  });
+  const haiti = detailPanel(page, { name: "UNSOH", exact: true });
   await haiti.getByText("$269M", { exact: true }).waitFor();
   await haiti.getByRole("button", { name: "Copy link to clipboard" }).click();
   await haiti.getByRole("status").filter({ hasText: "Link copied!" }).waitFor();
@@ -301,9 +296,7 @@ try {
   assert.equal(new URL(sharedLink).searchParams.get("stage"), "approved");
   const recipient = await browser.newPage();
   await recipient.goto(sharedLink);
-  await detailPanel(recipient, {
-    name: "United Nations Support Office in Haiti",
-  })
+  await detailPanel(recipient, { name: "UNSOH", exact: true })
     .getByText("$269M", { exact: true })
     .waitFor();
   await recipient.close();

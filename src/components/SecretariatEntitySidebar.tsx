@@ -37,6 +37,7 @@ import {
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
 import { fiscalYearFromEnd } from "@/lib/fiscalYears";
+import { STAFF_ASSESSMENT_CODE } from "@/lib/secretariatGroupings";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -156,7 +157,13 @@ export function SecretariatEntitySidebar({
   return (
     <DetailDrawer titleId={titleId} onClose={onClose} className="sm:w-[32rem]">
       <FinancialDetailPanel
-        title={<DrawerTitle>{anyEntity?.name || code}</DrawerTitle>}
+        title={
+          <DrawerTitle>
+            {code === STAFF_ASSESSMENT_CODE
+              ? "Staff assessment"
+              : anyEntity?.name || code}
+          </DrawerTitle>
+        }
         titleId={titleId}
         controls={controls}
         busy={loading}
@@ -288,8 +295,12 @@ function SecretariatEntityDetails({
       ),
     );
 
+  // Staff assessment is a budget section (36), not an entity.
+  const staffAssessment = displayed.entity.code === STAFF_ASSESSMENT_CODE;
   const fundingBreakdown: FinancialDetailPanelFundingBreakdown = {
-    heading: "Expenditure by funding source",
+    heading: staffAssessment
+      ? "Staff assessment by funding source"
+      : "Expenditure by funding source",
     state:
       displayed.entity.cells.length === 0
         ? "empty"
@@ -374,14 +385,22 @@ function SecretariatEntityDetails({
       <FinancialDetailPanel
         title={
           <DrawerTitle>
-            {displayed.entity.name || displayed.entity.code}
+            {staffAssessment
+              ? "Staff assessment"
+              : displayed.entity.name || displayed.entity.code}
           </DrawerTitle>
         }
         titleId={titleId}
         subtitle={showFundingBreakdown ? undefined : selectionScope}
         controls={controls}
         total={{
-          label: selectionScope ? "Selected expenditure" : "Total expenditure",
+          label: selectionScope
+            ? staffAssessment
+              ? "Selected staff assessment"
+              : "Selected expenditure"
+            : staffAssessment
+              ? "Staff assessment (section 36)"
+              : "Total expenditure",
           value: formatBudget(displayed.entity.total),
           details:
             selectedPriority && selectedAmount !== null ? (
@@ -399,8 +418,16 @@ function SecretariatEntityDetails({
         fundingBreakdown={showFundingBreakdown ? fundingBreakdown : undefined}
         className="bg-white sm:w-full"
       >
-        {(perimeter || estimate || fiscalYear) && (
+        {(perimeter || estimate || fiscalYear || staffAssessment) && (
           <ul className="mt-4 space-y-1 text-sm text-gray-600">
+            {staffAssessment && (
+              <li>
+                Section 36 of the programme budget, not an entity. Staff
+                assessment is credited back to Member States, so it is not
+                expenditure of a department or office. The source spreads it
+                across the priority areas.
+              </li>
+            )}
             {fiscalYear && <li>{fiscalYear}</li>}
             {perimeter && <li>{perimeter}</li>}
             {estimate && (

@@ -8,6 +8,7 @@ import { isRouteEnabled } from "@/lib/navigation";
 import { PEACEKEEPING_SIDEBAR_HASH } from "@/lib/peacekeepingBudget";
 import type { SecretariatPpbCrosswalk } from "@/lib/secretariatBudgetBreakdown";
 import { linkWithYear } from "@/lib/yearParam";
+import { STAFF_ASSESSMENT_CODE } from "@/lib/secretariatGroupings";
 import type { BudgetData } from "@/types";
 import manifest from "../../public/data/manifest.json";
 
@@ -86,7 +87,9 @@ async function viewLinks(
     const links: ViewLink[] = [];
     const entry = entries[from.code];
     // The code (such as DPPA): the panel title already gives the name.
-    const name = from.code;
+    // Staff assessment is a budget section, and its code is internal.
+    const name =
+      from.code === STAFF_ASSESSMENT_CODE ? "Staff assessment" : from.code;
     if (entry && entry.match !== "none")
       links.push(
         link(

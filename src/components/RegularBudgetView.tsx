@@ -155,8 +155,10 @@ export function RegularBudgetView() {
                 ]),
               )}
             />
+            {/* On a phone the stage line below already names the regular
+                budget; this note would be a third grey line above the chart. */}
             {metric !== "expenditure" && (
-              <span className="text-xs text-gray-500">
+              <span className="hidden text-xs text-gray-500 sm:inline">
                 Proposed and approved figures cover the regular budget only.
               </span>
             )}

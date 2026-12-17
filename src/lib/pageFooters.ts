@@ -29,7 +29,7 @@ export interface PageFooter {
   explore: readonly PageFooterLink[];
   /** Reading notes, one sentence each. */
   bullets: readonly string[];
-  /** Open UN extracts some figures from source documents automatically. */
+  /** Some figures are extracted automatically from source documents. */
   extracted: boolean;
   /** Show the notes that CEB publishes with its financial statistics. */
   cebNotes?: boolean;
@@ -135,7 +135,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The overview combines budget expenditure and financial-statement figures.",
-      "The 2025 peacekeeping figures use approved budgets.",
+      "Peacekeeping figures are for the July–June period that ends in the year shown.",
     ],
   },
   "peace-operations": {
@@ -145,7 +145,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     explore: [link("annualReport", "Explore the annual report")],
     bullets: [
       "The view includes peacekeeping operations and special political missions.",
-      "Peacekeeping figures for 2025 use approved budgets.",
+      "Peacekeeping figures are for the July–June period that ends in the year shown.",
     ],
   },
   "programme-budget": {
@@ -196,7 +196,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     ],
     bullets: [
       "Each financial year runs from 1 July to 30 June.",
-      "Budget reports give proposals. Performance reports give expenditure.",
+      "Budget reports give proposals; expenditure comes from the budget and performance reports.",
     ],
   },
   "peacekeeping-contributors": {
