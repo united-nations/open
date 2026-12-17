@@ -43,11 +43,14 @@ export function OrganizationHierarchySelect({
   selected,
   onChange,
   allLabel,
+  labels,
 }: {
   groups: HierarchicalGroup[];
   selected: string;
   onChange: (selection: string) => void;
   allLabel: string;
+  /** Display labels of organization keys, such as a year-scoped source scope. */
+  labels?: Readonly<Record<string, string>>;
 }) {
   return (
     <HierarchicalSingleSelect
@@ -58,6 +61,7 @@ export function OrganizationHierarchySelect({
         id === "all"
           ? allLabel
           : (groups.find((group) => group.id === id)?.label ??
+            labels?.[id] ??
             id.replace(/^group:/, ""))
       }
     />

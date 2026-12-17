@@ -75,3 +75,48 @@ export const sidebarNotes = (notes: readonly string[] | undefined) =>
     .filter((note) => !isProcessingNote(note) && !isMarkerNote(note))
     .map((note) => note.replace(MARKER_SENTENCE, ""))
     .filter(Boolean);
+
+/**
+ * Year-scoped scope labels of organization keys in location rows. In some
+ * years CEB's geographic "UN" code includes another organization, and the
+ * rows label the key (for example "UN Secretariat incl. peacekeeping").
+ */
+export function organizationScopeLabels(
+  rows: readonly { entityLabels?: Record<string, string> }[],
+): Record<string, string> {
+  const labels: Record<string, string> = {};
+  for (const row of rows)
+    for (const [entity, label] of Object.entries(row.entityLabels ?? {})) {
+      if (labels[entity] !== undefined && labels[entity] !== label)
+        throw new Error(`${entity}: more than one scope label in a year`);
+      labels[entity] = label;
+    }
+  return labels;
+}
+
+/** Location data text for an organization whose locations another reports. */
+export const includedLocationsText = (
+  entity: string,
+  includedIn: string,
+  year: number,
+) => `The CEB location data for ${year} report ${entity} within ${includedIn}.`;
+
+/**
+ * Label of a filtered location total. A selected organization with a scope
+ * label (or a selected group with such a member) names the scope, so that
+ * the total is not read as the plain organization's expenditure.
+ */
+export function scopedTotalLabel(
+  base: string,
+  selected: readonly string[],
+  labels: Record<string, string>,
+  group = false,
+): string {
+  const scopes = selected.flatMap((entity) =>
+    labels[entity] ? [labels[entity]] : [],
+  );
+  if (scopes.length === 0) return base;
+  return group
+    ? `${base} (includes ${scopes.join(", ")})`
+    : `${base} (${scopes.join(", ")})`;
+}

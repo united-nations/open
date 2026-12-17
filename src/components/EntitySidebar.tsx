@@ -54,6 +54,11 @@ import {
 } from "@/components/charts/FinancingInstrumentChart";
 import cebSource from "../../public/data/ceb-source.json";
 import { loadStaticData, loadYearData } from "@/lib/data";
+import {
+  includedLocationsText,
+  organizationScopeLabels,
+} from "@/lib/geographicExpenses";
+import type { FlowSpendingData } from "@/lib/systemFlows";
 import { financingTypePoint } from "@/lib/financingTypeTrend";
 import { EntityFunctions } from "@/components/EntityFunctions";
 import { getSDGNumber, getSDGLabel, getSDGColor } from "@/lib/sdgs";
@@ -319,10 +324,23 @@ export function EntitySidebar({
         : Promise.resolve({}),
     ])
       .then(
-        ([countryData, sdgData]: [
+        async ([countryData, sdgData]: [
           CountryExpense[],
           Record<string, { total: number; entities: Record<string, number> }>,
         ]) => {
+          // In some years CEB's geographic "UN" code includes another
+          // organization: its rows carry a scope label, and the included
+          // organization's locations are reported within it.
+          const scopeLabels = organizationScopeLabels(countryData);
+          const countryScope = scopeLabels[entity.entity] ?? null;
+          const countryIncludedIn =
+            !countryScope && Object.keys(scopeLabels).length > 0
+              ? ((
+                  await loadStaticData<FlowSpendingData["data"][number]>(
+                    `system-flow-spending/${selectedYear}.json`,
+                  )
+                ).entities[entity.entity]?.geographyIncludedIn ?? null)
+              : null;
           const byCountry = countryData
             .filter((country) => country.entities[entity.entity])
             .map((country) => ({
@@ -347,7 +365,7 @@ export function EntitySidebar({
           if (active)
             setBreakdownResult({
               key: breakdownKey,
-              data: { byCountry, bySDG },
+              data: { byCountry, bySDG, countryScope, countryIncludedIn },
             });
         },
       )
@@ -745,55 +763,73 @@ export function EntitySidebar({
           )}
 
           {/* Spending by Country Section */}
-          {spendingBreakdown && spendingBreakdown.byCountry.length > 0 && (
-            <div className="mt-4">
-              <FinancialPanelHeading subheading>
-                Expenditure by country
-              </FinancialPanelHeading>
-              {loadingSpending ? (
-                <p className="mt-2 text-sm text-gray-500">
-                  Loading expenditure data...
-                </p>
-              ) : (
-                <div className="mt-2 space-y-1.5">
-                  {(showAllCountries
-                    ? spendingBreakdown.byCountry
-                    : spendingBreakdown.byCountry.slice(0, 10)
-                  ).map((country) => {
-                    const maxAmount =
-                      spendingBreakdown.byCountry[0]?.amount || 1;
-                    const normalizedWidth = (country.amount / maxAmount) * 100;
-
-                    return (
-                      <FinancialPanelRankedRow
-                        key={country.iso3}
-                        label={country.name}
-                        value={formatBudgetFixed(country.amount)}
-                        onClick={() =>
-                          navigateToSidebar("country", country.iso3)
-                        }
-                      >
-                        <FinancialPanelBar
-                          percent={normalizedWidth}
-                          color="var(--color-un-blue)"
-                        />
-                      </FinancialPanelRankedRow>
-                    );
-                  })}
-
-                  {!showAllCountries &&
-                    spendingBreakdown.byCountry.length > 10 && (
-                      <button
-                        onClick={() => setShowAllCountries(true)}
-                        className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
-                      >
-                        Show all {spendingBreakdown.byCountry.length} countries
-                      </button>
+          {spendingBreakdown &&
+            (spendingBreakdown.byCountry.length > 0 ||
+              spendingBreakdown.countryIncludedIn) && (
+              <div className="mt-4">
+                <FinancialPanelHeading subheading>
+                  Expenditure by country
+                </FinancialPanelHeading>
+                {spendingBreakdown.countryScope && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    Reported as {spendingBreakdown.countryScope}.
+                  </p>
+                )}
+                {spendingBreakdown.countryIncludedIn && (
+                  <p className="mt-1 text-xs text-gray-500">
+                    {includedLocationsText(
+                      entity.entity,
+                      spendingBreakdown.countryIncludedIn,
+                      selectedYear,
                     )}
-                </div>
-              )}
-            </div>
-          )}
+                  </p>
+                )}
+                {loadingSpending ? (
+                  <p className="mt-2 text-sm text-gray-500">
+                    Loading expenditure data...
+                  </p>
+                ) : (
+                  <div className="mt-2 space-y-1.5">
+                    {(showAllCountries
+                      ? spendingBreakdown.byCountry
+                      : spendingBreakdown.byCountry.slice(0, 10)
+                    ).map((country) => {
+                      const maxAmount =
+                        spendingBreakdown.byCountry[0]?.amount || 1;
+                      const normalizedWidth =
+                        (country.amount / maxAmount) * 100;
+
+                      return (
+                        <FinancialPanelRankedRow
+                          key={country.iso3}
+                          label={country.name}
+                          value={formatBudgetFixed(country.amount)}
+                          onClick={() =>
+                            navigateToSidebar("country", country.iso3)
+                          }
+                        >
+                          <FinancialPanelBar
+                            percent={normalizedWidth}
+                            color="var(--color-un-blue)"
+                          />
+                        </FinancialPanelRankedRow>
+                      );
+                    })}
+
+                    {!showAllCountries &&
+                      spendingBreakdown.byCountry.length > 10 && (
+                        <button
+                          onClick={() => setShowAllCountries(true)}
+                          className="mt-2 text-xs text-gray-600 underline hover:text-gray-900"
+                        >
+                          Show all {spendingBreakdown.byCountry.length}{" "}
+                          countries
+                        </button>
+                      )}
+                  </div>
+                )}
+              </div>
+            )}
 
           <EntityFunctions entity={entity.entity} year={selectedYear} />
 

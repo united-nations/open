@@ -568,6 +568,10 @@ export interface CountryExpense {
 export interface EntitySpendingBreakdown {
   byCountry: { name: string; iso3: string; amount: number }[];
   bySDG: { sdg: number; amount: number }[];
+  /** Year-scoped scope label of the organization's location rows. */
+  countryScope: string | null;
+  /** The organization whose location rows include this one in the year. */
+  countryIncludedIn: string | null;
 }
 
 // /secretariat page — budget-document treemaps distilled by python/12 from the
