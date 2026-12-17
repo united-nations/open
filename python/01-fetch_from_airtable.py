@@ -138,26 +138,44 @@ category_normalizations = {
 df["category"] = df["category"].replace(category_normalizations)
 df["system_grouping"] = df["system_grouping"].replace(category_normalizations)
 
-# Reviewed corrections of Airtable names: entity -> {column: (Airtable value,
-# official name)}. Fails when Airtable changes, so a fix there removes the entry.
-NAME_CORRECTIONS = {
+# Reviewed corrections of Airtable names and descriptions: entity -> {column:
+# (Airtable value, corrected value)}, each with its source. Fails when Airtable
+# changes, so a fix there removes the entry.
+REVIEWED_CORRECTIONS = {
     # Official name: International Labour Organization (ilo.org).
     "ILO": {
         "entity_long": ("International Labor Organization", "International Labour Organization"),
         "entity_combined": ("International Labor Organization (ILO)", "International Labour Organization (ILO)"),
     },
+    # The Airtable text lost the separators between the four aims of the FAO
+    # Constitution, Preamble (https://www.fao.org/legal-services/basic-texts/en/).
+    # Only the separators are added.
+    "FAO": {
+        "entity_description": (
+            "The FAO aims to: raise levels of nutrition and standards of living secure improvements in food production and distribution better the conditions of rural people and contribute toward an expanding world economy and ensure freedom from hunger.",
+            "The FAO aims to: raise levels of nutrition and standards of living; secure improvements in food production and distribution; better the conditions of rural people; and contribute toward an expanding world economy and ensure freedom from hunger.",
+        ),
+    },
+    # The Airtable text is in the first person ("We are ..."). WFP's own
+    # third-person text, https://www.wfp.org/overview (retrieved 2026-12-17).
+    "WFP": {
+        "entity_description": (
+            "We are the world\u2019s largest humanitarian organization, saving lives in emergencies and using food assistance to build a pathway to peace, stability and prosperity for people recovering from conflict, disasters and the impact of climate change.",
+            "The World Food Programme is the world\u2019s largest humanitarian organization saving lives in emergencies and using food assistance to build a pathway to peace, stability and prosperity, for people recovering from conflict, disasters and the impact of weather extremes.",
+        ),
+    },
 }
-for entity, columns in NAME_CORRECTIONS.items():
+for entity, columns in REVIEWED_CORRECTIONS.items():
     rows = df.index[df["entity"] == entity]
     if len(rows) != 1:
-        raise ValueError(f"Name correction: {entity} is not one Airtable record")
-    for column, (airtable, official) in columns.items():
+        raise ValueError(f"Reviewed correction: {entity} is not one Airtable record")
+    for column, (airtable, corrected) in columns.items():
         if df.at[rows[0], column] != airtable:
             raise ValueError(
-                f"Name correction: Airtable {entity} {column} is {df.at[rows[0], column]!r}, "
-                f"not {airtable!r}; review NAME_CORRECTIONS"
+                f"Reviewed correction: Airtable {entity} {column} is {df.at[rows[0], column]!r}, "
+                f"not {airtable!r}; review REVIEWED_CORRECTIONS"
             )
-        df.at[rows[0], column] = official
+        df.at[rows[0], column] = corrected
 
 output_path = Path("public/data/entities.json")
 df = pd.DataFrame(include_ceb_aggregate_entities(df.to_dict(orient="records")))
