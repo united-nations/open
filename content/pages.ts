@@ -10,25 +10,41 @@ import type { PublicFaqId } from "../src/lib/noteIds";
 export const PAGES = {
   home: {
     path: "/",
-    faq: ["explore-site", "find-organization", "compare-over-time"],
+    faq: [
+      "explore-site",
+      "official-source",
+      "find-organization",
+      "compare-over-time",
+    ],
   },
   "system-organizations": {
     path: "/system/organizations",
     faq: [
       "total-un-cost",
+      "quote-safely",
+      "revenue-vs-expenditure",
       "secretariat-two-tiles",
-      "secretariat-three-totals",
-      "unep-habitat-unodc-itc",
       "world-bank-imf-excluded",
     ],
   },
   "system-contributors": {
     path: "/system/contributors",
-    faq: ["country-total", "funding-terms"],
+    faq: [
+      "country-total",
+      "contributor-change",
+      "earmarked-share",
+      "unattributed",
+      "funding-terms",
+    ],
   },
   "system-assessments": {
     path: "/system/contributors/assessments",
-    faq: ["ceb-outstanding-assessments", "funding-terms", "country-total"],
+    faq: [
+      "ceb-outstanding-assessments",
+      "outstanding-over-100",
+      "funding-terms",
+      "country-total",
+    ],
   },
   "system-locations": {
     path: "/system/locations",
@@ -36,11 +52,12 @@ export const PAGES = {
       "location-country-figure",
       "location-totals",
       "location-coverage-by-year",
+      "other-sources-differ",
     ],
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["functions"],
+    faq: ["functions", "overhead"],
   },
   "system-goals": {
     path: "/system/goals",
@@ -83,7 +100,7 @@ export const PAGES = {
   },
   "secretariat-peacekeeping-contributors": {
     path: "/secretariat/peacekeeping-budget/contributors",
-    faq: ["assessment-scale", "country-total"],
+    faq: ["peacekeeping-payments", "assessment-scale", "country-total"],
   },
   "secretariat-peace-operations": {
     path: "/secretariat/peacekeeping-budget/peace-operations",
@@ -136,4 +153,7 @@ export const GENERAL_FAQ = [
   "find-organization",
   "download-data",
   "cite-and-trust",
+  "amount-abbreviations",
+  "official-source",
+  "country-names",
 ] as const satisfies readonly PublicFaqId[];

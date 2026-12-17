@@ -8,7 +8,7 @@ question: "Why do the extrabudgetary totals of the Secretariat differ between pa
 datasets: [ceb-finance, trust-funds, arwo, ppb]
 charts: [secretariat-overview, programme-budget, trust-funds]
 aliases: [extrabudgetary, voluntary, trust funds, which number]
-short: "The four figures cover voluntary revenue, trust fund expenditure, extrabudgetary expenditure in the overview and expenditure in the programme budget documents."
+short: "Each figure counts the Secretariat’s money outside its assessed budgets at a different step or for different entities: revenue, trust fund expenditure, the overview, or the budget documents."
 see:
   - { label: "Extrabudgetary", href: "/secretariat/trust-funds/" }
   - { label: "Secretariat overview", href: "/secretariat/" }
@@ -22,9 +22,11 @@ owner: open-data
 last_checked: 2026-12-16
 status: current
 ---
-The pages use different measures. For 2025:
+Extrabudgetary money is the Secretariat’s money outside its regular and peacekeeping budgets, most of it voluntary. Each page counts it at a different step and with a different set of entities. For 2025:
 
-- **UN System pages.** CEB reports {{ceb.2025.voluntary}} in voluntary revenue for the UN Secretariat.
-- **Extrabudgetary page.** The audited trust fund schedules show {{trust-funds.2025.expenditure}} in expenditure.
-- **Secretariat overview.** The annual report data shows {{overview.2025.extrabudgetary}} in extrabudgetary expenditure.
-- **Programme budget.** The budget documents show {{ppb.2025.extrabudgetary}} in extrabudgetary expenditure. This includes {{ppb.2025.extrabudgetary-unhcr-unrwa-unwomen}} for UNHCR, UNRWA and UN Women, which the other three figures do not include.
+- **UN System pages: {{ceb.2025.voluntary}}.** Voluntary revenue that the Secretariat recorded in its accounts in the year. Revenue can be recorded when an agreement is signed, before the money is used.
+- **Extrabudgetary page: {{trust-funds.2025.expenditure}}.** Expenditure of the Secretariat’s individual trust funds, from their audited schedules.
+- **Secretariat overview: {{overview.2025.extrabudgetary}}.** Extrabudgetary expenditure in the annual-report data, which also includes UNEP, UNODC, UN-Habitat and the International Trade Centre.
+- **Programme budget: {{ppb.2025.extrabudgetary}}.** The extrabudgetary expenditure that the budget documents show for all budget sections. This includes {{ppb.2025.extrabudgetary-unhcr-unrwa-unwomen}} for UNHCR, UNRWA and UN Women, which the other three figures do not include.
+
+For the Secretariat’s own trust funds, use the Extrabudgetary page. For a comparison with other UN organizations, use the UN System pages.

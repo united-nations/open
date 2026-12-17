@@ -20,9 +20,10 @@ function need(value, what) {
 
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 
-/** USD → "$66.0bn" (digits after the point: 1 by default). */
+/** USD → "$66.0B", or "$640M" below one billion, as the site writes amounts. */
 export function bn(amount, digits = 1) {
-  return `$${(amount / 1e9).toFixed(digits)}bn`;
+  if (Math.abs(amount) < 1e9) return `$${Math.round(amount / 1e6)}M`;
+  return `$${(amount / 1e9).toFixed(digits)}B`;
 }
 
 /** "2026-12-09" → "9 December 2026". */
@@ -64,6 +65,48 @@ export function loadFaqFigures(root) {
     `ceb.${year}.peacekeeping`,
     bn(cebYear.get("Peacekeeping Operations"), 2),
   );
+  for (const [key, entity] of [
+    ["unhcr", "UNHCR"],
+    ["unrwa", "UNRWA"],
+    ["unwomen", "UN Women"],
+  ])
+    add(`ceb.${year}.${key}`, bn(cebYear.get(entity), 2));
+
+  // CEB expenses by geographic level. Regions include subregions.
+  const levels = { country: 0, region: 0, subregion: 0, global: 0 };
+  for (const row of data(`geographic-expenses-${year}.json`)) {
+    if (!(row.level in levels))
+      throw new Error(`FAQ figures: unknown location level ${row.level}`);
+    levels[row.level] += need(row.total, `location ${row.name}`);
+  }
+  add(`locations.${year}.countries`, bn(levels.country));
+  add(`locations.${year}.regions`, bn(levels.region + levels.subregion));
+  add(`locations.${year}.global`, bn(levels.global));
+
+  // Revenue by financing instrument, all organizations, as shares.
+  const pct = (part, whole) => `${Math.round((part / whole) * 100)}%`;
+  for (const revenueYear of [year]) {
+    const types = {};
+    for (const [entity, row] of Object.entries(
+      data(`entity-revenue-${revenueYear}.json`),
+    ))
+      for (const [type, amount] of Object.entries(row.by_type ?? {}))
+        types[type] =
+          (types[type] ?? 0) + need(amount, `${revenueYear} ${entity} ${type}`);
+    const total = sum(Object.values(types));
+    add(`revenue.${revenueYear}.total`, bn(total));
+    for (const [key, type] of [
+      ["assessed", "Assessed"],
+      ["core", "Voluntary un-earmarked"],
+      ["earmarked", "Voluntary earmarked"],
+      ["other", "Other"],
+    ])
+      add(
+        `revenue.${revenueYear}.${key}`,
+        pct(need(types[type], `${revenueYear} ${type}`), total),
+      );
+  }
+
   // CEB functions.
   const functions = data("function-expenses.json").data.find(
     (row) => row.year === year,
@@ -104,6 +147,21 @@ export function loadFaqFigures(root) {
     bn(sum(records.map((row) => need(row.amount, "overview expenditure")))),
   );
 
+  const peacekeeping = overview.records.filter(
+    (row) =>
+      row.arrangement?.family === "peacekeeping" &&
+      row.funding_source === "other_assessed",
+  );
+  if (!peacekeeping.length)
+    throw new Error("FAQ figures: no assessed peacekeeping records");
+  add(
+    `overview.${year}.peacekeeping`,
+    bn(
+      sum(peacekeeping.map((row) => need(row.amount, "overview peacekeeping"))),
+      2,
+    ),
+  );
+
   const ppb = data(`budget-ppb-expenditure-${year}.json`);
   if (ppb.meta?.measure !== "expenditure")
     throw new Error(`FAQ figures: budget-ppb-expenditure-${year} is not expenditure`);
@@ -141,6 +199,33 @@ export function loadFaqFigures(root) {
       throw new Error(`FAQ figures: no manifest year for ${key}`);
     return longDate(data(`${file}-${year}.json`).meta?.as_of, `${file} as_of`);
   };
+  // Year ranges, e.g. {{years.entitySpending}} → "2011–2025".
+  for (const key of [
+    "entitySpending",
+    "donors",
+    "geographicExpenses",
+    "sdgExpenses",
+    "cebAssessments",
+    "pooledFunds",
+    "ochaFunds",
+    "secretariatOverview",
+    "budgetPpb",
+    "budgetPpbApproved",
+    "budgetTrustFunds",
+    "regularBudgetContributors",
+    "regularBudgetOutstanding",
+  ]) {
+    const years = manifest[key]?.years;
+    if (
+      !Array.isArray(years) ||
+      !years.every(Number.isInteger) ||
+      !years.length
+    )
+      throw new Error(`FAQ figures: no manifest years for ${key}`);
+    const min = Math.min(...years);
+    const max = Math.max(...years);
+    add(`years.${key}`, min === max ? `${min}` : `${min}–${max}`);
+  }
   add(
     "honour-roll.as-of",
     latest("regularBudgetContributors", "regular-budget-contributors"),
@@ -153,13 +238,16 @@ export function loadFaqFigures(root) {
   return figures;
 }
 
-const TOKEN = /\{\{\s*([a-z0-9.-]+)\s*\}\}/g;
+const TOKEN = /\{\{\s*([A-Za-z0-9.-]+)\s*\}\}/g;
 
 /** Replace each `{{name}}` in `text`. `where` names the note for errors. */
 export function fillFigures(text, figures, where) {
-  return text.replace(TOKEN, (_, name) => {
+  const filled = text.replace(TOKEN, (_, name) => {
     if (!(name in figures))
       throw new Error(`${where}: unknown figure {{${name}}}`);
     return figures[name];
   });
+  if (filled.includes("{{") || filled.includes("}}"))
+    throw new Error(`${where}: a {{figure}} name is not filled: ${filled}`);
+  return filled;
 }
