@@ -1,4 +1,7 @@
 "use client";
+
+import { PanelNotFound } from "@/components/PanelNotFound";
+import { panelHashValue } from "@/lib/panelHistory";
 import { negativeAmounts } from "@/lib/negativeAmounts";
 import { NegativeAmountsNote } from "@/components/NegativeAmountsNote";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
@@ -25,7 +28,13 @@ import {
   type GeographicLevel,
 } from "@/lib/geographicExpenses";
 import type { Entity } from "@/types";
-import { useEffect, useState, useMemo, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  useMemo,
+  type ReactNode,
+} from "react";
 import { FinancialBubbleMap } from "@/components/FinancialBubbleMap";
 import { bubbleRadiusInput } from "@/lib/map-bubbles";
 import { CountrySidebar } from "@/components/CountrySidebar";
@@ -118,41 +127,53 @@ export function CountryMap({
     () => (loadedYear === selectedYear ? loadedCountryData : []),
     [loadedYear, selectedYear, loadedCountryData],
   );
+  /** A link to a location that is not in the data. */
+  const [notFound, setNotFound] = useState<string | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "country",
     onNavigateAway: () => {
       setSelectedCountry(null);
+      setNotFound(null);
       setSelectedGeography(null);
     },
   });
 
-  // Without page data for the year, the panel still opens (it shows a year
-  // notice); the country name comes from the latest country data.
+  // A location without data for the page year still opens (its panel shows
+  // a year notice): its name comes from the latest country data. A code in
+  // neither year is not in the data.
+  const openFromLatest = useCallback(
+    (iso3: string) => {
+      const latest = Math.max(...yearRanges.countryExpenses.years);
+      loadYearData<CountryExpense[]>("country-expenses", latest).then(
+        (rows) => {
+          // The reader may have opened another panel meanwhile.
+          if (panelHashValue(window.location.hash, "country") !== iso3) return;
+          const country = rows.find((row) => row.iso3 === iso3);
+          if (!country) setSelectedCountry(null);
+          else
+            setSelectedCountry({
+              iso3: country.iso3,
+              name: country.name,
+              total: country.total,
+              entities: country.entities,
+            });
+          setNotFound(country ? null : iso3);
+        },
+      );
+    },
+    [yearRanges.countryExpenses.years],
+  );
+
   useEffect(() => {
     if (!active || hasYearData || !pendingDeepLink) return;
-    let current = true;
-    const latest = Math.max(...yearRanges.countryExpenses.years);
-    loadYearData<CountryExpense[]>("country-expenses", latest).then((rows) => {
-      if (!current) return;
-      const country = rows.find((row) => row.iso3 === pendingDeepLink);
-      if (country)
-        setSelectedCountry({
-          iso3: country.iso3,
-          name: country.name,
-          total: country.total,
-          entities: country.entities,
-        });
-      setPendingDeepLink(null);
-    });
-    return () => {
-      current = false;
-    };
+    setPendingDeepLink(null);
+    openFromLatest(pendingDeepLink);
   }, [
     active,
     hasYearData,
     pendingDeepLink,
     setPendingDeepLink,
-    yearRanges.countryExpenses.years,
+    openFromLatest,
   ]);
 
   // Open sidebar when data is loaded and there's a pending deep link
@@ -163,19 +184,21 @@ export function CountryMap({
         if (loading || loadedYear !== selectedYear || countryData.length === 0)
           return;
         const country = countryData.find((c) => c.iso3 === pendingDeepLink);
+        setPendingDeepLink(null);
         if (country) {
+          setNotFound(null);
           setSelectedCountry({
             iso3: country.iso3,
             name: country.name,
             total: country.total,
             entities: country.entities,
           });
-        }
-        setPendingDeepLink(null);
+        } else openFromLatest(pendingDeepLink);
       }
     });
     return () => cancelAnimationFrame(frame);
   }, [
+    openFromLatest,
     active,
     hasYearData,
     loading,
@@ -566,6 +589,16 @@ export function CountryMap({
           row={scopedData.find((row) => row.iso3 === selectedGeography.iso3)}
           years={COUNTRY_YEARS}
           onClose={() => setSelectedGeography(null)}
+        />
+      )}
+      {active && notFound && (
+        <PanelNotFound
+          value={notFound}
+          what="location"
+          onClose={() => {
+            setNotFound(null);
+            clearSidebarHash();
+          }}
         />
       )}
       {active && selectedCountry && (

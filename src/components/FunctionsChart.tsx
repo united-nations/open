@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelNotFound } from "@/components/PanelNotFound";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
@@ -63,13 +65,17 @@ export function FunctionsChart() {
       </div>
     );
   const row = data.data.find((item) => item.year === year);
-  const sidebar = selected && (
+  const sidebar = selected ? (
     <FunctionSidebar
       key={selected}
       functionKey={selected}
       data={data}
       onClose={close}
     />
+  ) : (
+    pending !== null && (
+      <PanelNotFound value={pending} what="function" onClose={close} />
+    )
   );
   if (!row)
     return (

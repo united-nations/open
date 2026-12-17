@@ -6,6 +6,7 @@ import {
   DetailPanelControls,
   type DetailPanelAction,
 } from "@un-eosg/ui/components/detail-panel-controls";
+import { useRouter } from "next/navigation";
 import { backToPreviousPanel, usePanelTrailBack } from "@/hooks/useDeepLink";
 import { STAGE_PARAM, stageInSearch, yearInSearch } from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
@@ -26,6 +27,7 @@ export function SidebarControls({
   const share = useShareAction(shareHash, copied, setCopied);
   const close = action(closeLabel, onClose, <X className="size-4" />);
   const back = usePanelTrailBack();
+  const router = useRouter();
 
   return (
     // `contents`: the back link and the buttons are items of the panel's
@@ -37,7 +39,9 @@ export function SidebarControls({
         <button
           type="button"
           data-panel-back=""
-          onClick={backToPreviousPanel}
+          onClick={() =>
+            backToPreviousPanel((href) => router.push(href, { scroll: false }))
+          }
           aria-label={back.title ? `Back to ${back.title}` : "Back"}
           title={back.title ? `Back to ${back.title}` : "Back"}
           className="group/back order-first -ms-1 me-auto flex min-h-11 max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-sm px-1 text-sm text-un-blue focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none sm:min-h-8"

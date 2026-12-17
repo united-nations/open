@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { ExpandHint } from "@/components/ExpandHint";
+import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
+
+import { useEffect, useId, useState } from "react";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelSection,
-  FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
@@ -99,6 +101,45 @@ function measureNote(series: XBContributorSeries): string {
   if (series.entity === "UN-HABITAT")
     return "Provisional contributions and transfers covering only part of UN-Habitat’s funding.";
   return "Reported funding received; not directly comparable with the other sources.";
+}
+
+/** A listed contributor; its info button shows its sources here. */
+function XBContributorRowItem({
+  row,
+  maximum,
+  withDetails,
+}: {
+  row: XBContributorRow;
+  maximum: number;
+  withDetails: boolean;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
+  return (
+    <FinancialBreakdownRow
+      label={row.name}
+      value={formatBudget(row.amount)}
+      tooltip={row.name}
+      href={null}
+      reserveToggle={false}
+      bar={
+        <FinancialPanelBar
+          percent={maximum > 0 ? Math.max(0, (row.amount / maximum) * 100) : 0}
+          color="var(--color-un-blue)"
+        />
+      }
+      {...(withDetails && {
+        expanded,
+        onToggle: () => setExpanded(!expanded),
+        toggleKind: "details" as const,
+        controls: detailsId,
+      })}
+    >
+      <div id={detailsId} className="mt-1 mb-2 border-s border-gray-200 ps-3">
+        <ContributorDetails row={row} />
+      </div>
+    </FinancialBreakdownRow>
+  );
 }
 
 function ContributorDetails({ row }: { row: XBContributorRow }) {
@@ -325,37 +366,17 @@ export function XBContributorPanel({
                   <dd>{formatBudget(series.contributorTotal)}</dd>
                 </div>
               </dl>
-              <div className="space-y-2">
-                {(showAll ? rows : rows.slice(0, 10)).map((row) => {
-                  const rankedRow = (
-                    <FinancialPanelRankedRow
-                      label={row.name}
-                      value={formatBudget(row.amount)}
-                    >
-                      <FinancialPanelBar
-                        percent={
-                          maximum > 0
-                            ? Math.max(0, (row.amount / maximum) * 100)
-                            : 0
-                        }
-                        color="var(--color-un-blue)"
-                      />
-                    </FinancialPanelRankedRow>
-                  );
-                  return isUNODC ? (
-                    <div key={row.name}>{rankedRow}</div>
-                  ) : (
-                    <details key={row.name} className="group/xb-donor">
-                      <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                        {rankedRow}
-                      </summary>
-                      <div className="mt-2 border-l border-gray-200 ps-3">
-                        <ContributorDetails row={row} />
-                      </div>
-                    </details>
-                  );
-                })}
-              </div>
+              {!isUNODC && <ExpandHint info="its sources" />}
+              <ul className="space-y-0.5">
+                {(showAll ? rows : rows.slice(0, 10)).map((row) => (
+                  <XBContributorRowItem
+                    key={row.name}
+                    row={row}
+                    maximum={maximum}
+                    withDetails={!isUNODC}
+                  />
+                ))}
+              </ul>
               {rows.length > 10 && (
                 <button
                   type="button"

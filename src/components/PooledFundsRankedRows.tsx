@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { type PanelLinkTarget, usePanelLink } from "@/hooks/usePanelLink";
 import {
   FinancialPanelHeading,
   FinancialPanelRankedRow,
@@ -14,15 +13,13 @@ export interface PooledRankedRow {
   id: string;
   name: string;
   amount: number | null;
-  /** The panel this row opens on the current page. */
-  panel?: { kind: "entity" | "donor"; value: string };
-  /** A page this row opens (a fund on its own page), when it has no panel here. */
-  href?: string;
+  /** The panel this row opens (a fund panel, on its page if not here). */
+  target?: PanelLinkTarget & { drawer: "pooledFund" | "ochaFund" };
 }
 export function groupPooledRows(rows: PooledRankedRow[]): PooledRankedRow[] {
   const groups = new Map<string, PooledRankedRow[]>();
   for (const row of rows) {
-    const key = `${row.id}:${row.panel?.value ?? row.href ?? ""}`;
+    const key = `${row.id}:${row.target?.drawer ?? ""}`;
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
   return [...groups.values()]
@@ -47,7 +44,7 @@ export function PooledFundsRankedRows({
   color?: string;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const router = useRouter();
+  const panelLink = usePanelLink();
   const visible = groupPooledRows(rows).filter((row) => row.amount !== 0);
   if (!visible.length) return null;
   const maximum = Math.max(
@@ -61,16 +58,10 @@ export function PooledFundsRankedRows({
       )}
       {(showAll ? visible : visible.slice(0, 10)).map((row) => (
         <FinancialPanelRankedRow
-          key={`${row.id}:${row.panel?.value ?? row.href ?? ""}`}
+          key={`${row.id}:${row.target?.drawer ?? ""}`}
           label={row.name}
           value={formatPooledAmount(row.amount)}
-          onClick={
-            row.panel
-              ? () => navigateToSidebar(row.panel!.kind, row.panel!.value)
-              : row.href
-                ? () => router.push(row.href!)
-                : undefined
-          }
+          {...(row.target ? panelLink(row.target) : { href: null })}
         >
           <FinancialPanelBar
             percent={(Math.max(0, row.amount ?? 0) / maximum) * 100}

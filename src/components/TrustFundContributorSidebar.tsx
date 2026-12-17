@@ -5,18 +5,19 @@ import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
 import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
+import { BreakdownParts, partsCount } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight } from "lucide-react";
-import Link from "next/link";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import { useMemo, useState } from "react";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
 import { SidebarControls } from "@/components/SidebarControls";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
 import { YearNotice } from "@/components/YearNotice";
-import { useCarriedQuery, useGlobalYear } from "@/lib/globalYear";
+import { useGlobalYear } from "@/lib/globalYear";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -179,7 +180,7 @@ function TrustFundContributorDetails({
   controls: React.ReactNode;
   onClose: () => void;
 }) {
-  const carriedQuery = useCarriedQuery();
+  const panelLink = usePanelLink();
   const contributorSources = contributor.destinations.flatMap(
     (fund) => fund.supportingSources ?? [],
   );
@@ -195,6 +196,8 @@ function TrustFundContributorDetails({
   const trendIncomplete =
     trend?.some((point) => !("contributions" in point)) ?? false;
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
+  const partsId = (key: string) =>
+    `trust-fund-contributor-parts-${key.replace(/[^A-Za-z0-9_-]/g, "_")}`;
   const toggle = (key: string) =>
     setExpanded((current) => {
       const next = new Set(current);
@@ -356,7 +359,11 @@ function TrustFundContributorDetails({
             )}
           </FinancialPanelSection>
           <FinancialPanelSection heading="Offices and trust funds">
-            <ExpandHint detail="its funds and sources" />
+            <ExpandHint
+              open="the office or fund on the Trust Funds page"
+              parts="its funds"
+              info="the sources of a fund"
+            />
             <ul className="space-y-1">
               {groups.map((group) => {
                 const key = group.entity_id ?? "unresolved";
@@ -384,22 +391,25 @@ function TrustFundContributorDetails({
                     tooltip={group.entity_name}
                     expanded={expanded.has(key)}
                     onToggle={() => toggle(key)}
+                    controls={partsId(key)}
+                    reserveDetails
+                    {...(group.entity_id && (!isUnitemized || canLinkToFunds)
+                      ? panelLink({
+                          drawer: "trustFund",
+                          value: group.entity_id,
+                        })
+                      : { href: null })}
+                    openLabel={
+                      isUnitemized
+                        ? "open its expenditure"
+                        : "open the office's funds"
+                    }
                   >
-                    <RowDetails>
-                      <p className="font-medium text-gray-900">
-                        {group.entity_name}
-                      </p>
-                      <RowDetailsAmount
-                        label="Contributions and transfers"
-                        value={currency(group.amount)}
-                      />
-                      <SourceReferenceLinks
-                        references={group.funds.flatMap(
-                          (fund) => fund.supportingSources ?? [],
-                        )}
-                      />
-                    </RowDetails>
-                    <ul className="mt-1 space-y-1">
+                    <BreakdownParts
+                      id={partsId(key)}
+                      depth={0}
+                      label={partsCount(group.funds.length, "fund", "funds")}
+                    >
                       {[...group.funds]
                         .sort((a, b) => b.amount_usd - a.amount_usd)
                         .map((fund) => {
@@ -417,6 +427,14 @@ function TrustFundContributorDetails({
                               tooltip={label}
                               expanded={expanded.has(fundKey)}
                               onToggle={() => toggle(fundKey)}
+                              toggleKind="details"
+                              {...(fund.fund_id && canLinkToFunds
+                                ? panelLink({
+                                    drawer: "trustFund",
+                                    value: fund.fund_id,
+                                  })
+                                : { href: null })}
+                              openLabel="open the fund"
                             >
                               <RowDetails depth={1}>
                                 <p className="font-medium text-gray-900">
@@ -429,31 +447,11 @@ function TrustFundContributorDetails({
                                 <SourceReferenceLinks
                                   references={fund.supportingSources ?? []}
                                 />
-                                {fund.fund_id && canLinkToFunds && (
-                                  <Link
-                                    className="text-un-blue hover:underline"
-                                    href={`/secretariat/trust-funds/${carriedQuery}#trust-fund=${encodeURIComponent(fund.fund_id)}`}
-                                  >
-                                    Open fund details
-                                  </Link>
-                                )}
                               </RowDetails>
                             </FinancialBreakdownRow>
                           );
                         })}
-                      {group.entity_id && (!isUnitemized || canLinkToFunds) && (
-                        <li className="ps-3 pt-1">
-                          <Link
-                            className="text-sm text-un-blue hover:underline"
-                            href={`/secretariat/trust-funds/${carriedQuery}#trust-fund=${encodeURIComponent(group.entity_id)}`}
-                          >
-                            {isUnitemized
-                              ? "Open expenditure details"
-                              : "Open office details"}
-                          </Link>
-                        </li>
-                      )}
-                    </ul>
+                    </BreakdownParts>
                   </FinancialBreakdownRow>
                 );
               })}

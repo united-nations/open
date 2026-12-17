@@ -1,5 +1,6 @@
 "use client";
 import { fundStatementLine } from "@/lib/trustFundStatement";
+import { BreakdownParts, partsCount } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
@@ -19,8 +20,7 @@ import { Fragment, useEffect, useId, useMemo, useState } from "react";
 import { budgetNodeAggregate } from "@/lib/sources/budgetSrc";
 import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
-import { ArrowRight, ChevronRight } from "lucide-react";
-import { deepLinkHref } from "@/lib/deepLinks";
+import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelSection,
@@ -36,6 +36,7 @@ import {
   type FinancingInstrumentDataPoint,
 } from "@/components/charts/FinancingInstrumentChart";
 import { navigateToSidebar, usePanelTrailBack } from "@/hooks/useDeepLink";
+import { type PanelLinkProps, usePanelLink } from "@/hooks/usePanelLink";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -260,7 +261,10 @@ function FundPosition({
   );
 }
 
-/** A contributor row that opens to show its amount and sources. */
+/**
+ * A contributor row: it opens the contributor's panel; its info button
+ * shows the amount and sources for this fund here.
+ */
 function SourcedRow({
   label,
   amount,
@@ -272,8 +276,8 @@ function SourcedRow({
   amount: number;
   maximum: number;
   references: BudgetNodeSource[];
-  /** The row's own panel on another page. */
-  link?: { href: string; label: string };
+  /** The contributor's panel. */
+  link: PanelLinkProps;
 }) {
   const [expanded, setExpanded] = useState(false);
   return (
@@ -288,55 +292,76 @@ function SourcedRow({
         />
       }
       tooltip={label}
+      {...link}
+      openLabel="open all its contributions"
+      reserveToggle={false}
       expanded={expanded}
       onToggle={() => setExpanded(!expanded)}
+      toggleKind="details"
     >
       <RowDetails>
         <RowDetailsAmount label={label} value={formatBudget(amount)} />
         <SourceReferenceLinks references={references} />
-        {link && (
-          <Link
-            href={link.href}
-            className="inline-flex items-center gap-1 text-un-blue hover:underline"
-          >
-            {link.label}
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-          </Link>
-        )}
       </RowDetails>
     </FinancialBreakdownRow>
   );
 }
 
-/** The same expandable row primitive used by the Programme Budget sidebar. */
+/**
+ * The fund hierarchy, as in the Programme Budget sidebar: a row opens the
+ * panel of its account (amounts, position and sources there); its chevron
+ * shows its parts here.
+ */
 function TrustFundHierarchy({
   nodes,
   childrenByParent,
   hashPrefix,
   depth = 0,
   maximum,
-  showFinancialPosition = true,
 }: {
   nodes: BudgetNode[];
   childrenByParent: Record<string, BudgetNode[]>;
   hashPrefix: string;
   depth?: number;
   maximum?: number;
-  showFinancialPosition?: boolean;
 }) {
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const panelLink = usePanelLink();
   const scale = maximum ?? Math.max(0, ...nodes.map((node) => node.amount));
-  return (
-    <ul className={depth === 0 ? "space-y-1" : "mt-1 space-y-1"}>
+  const anyParts = nodes.some((node) => childrenByParent[node.id]?.length);
+  const anyGroupingFacts = nodes.some(
+    (node) => node.detailGrouping && !childrenByParent[node.id]?.length,
+  );
+  const partsId = (id: string) => `trust-fund-parts-${id.replace(/\s+/g, "_")}`;
+  // Parts sit in the list of BreakdownParts; the top level has its own list.
+  const items = (
+    <>
       {[...nodes]
         .sort((a, b) => b.amount - a.amount)
         .map((child) => {
           const descendants = childrenByParent[child.id] ?? [];
           const hasChildren = descendants.length > 0;
-          const position = showFinancialPosition
-            ? child.financialPosition
-            : undefined;
           const isExpanded = expanded.has(child.id);
+          // A printed grouping has no panel of its own: its facts show here,
+          // above its parts, or behind its info button without parts.
+          const grouping = Boolean(child.detailGrouping);
+          const facts = grouping && (
+            <>
+              <SourceReferenceLinks
+                references={child.supportingSources ?? []}
+              />
+              {child.financialPosition && (
+                <FundPosition position={child.financialPosition} />
+              )}
+            </>
+          );
+          const toggle = () =>
+            setExpanded((current) => {
+              const next = new Set(current);
+              if (next.has(child.id)) next.delete(child.id);
+              else next.add(child.id);
+              return next;
+            });
           return (
             <FinancialBreakdownRow
               key={child.id}
@@ -355,64 +380,68 @@ function TrustFundHierarchy({
                   color="var(--color-un-blue)"
                 />
               }
-              expanded={isExpanded}
-              onToggle={() =>
-                setExpanded((current) => {
-                  const next = new Set(current);
-                  if (next.has(child.id)) next.delete(child.id);
-                  else next.add(child.id);
-                  return next;
-                })
-              }
               tooltip={child.label}
+              // A printed grouping has no panel of its own.
+              {...(child.detailGrouping
+                ? { href: null }
+                : panelLink({
+                    hash: hashPrefix,
+                    value: child.id,
+                    step: "down",
+                  }))}
+              openLabel="open its amounts and sources"
+              reserveToggle={depth > 0 || anyParts}
+              reserveDetails={anyGroupingFacts}
+              {...(hasChildren
+                ? {
+                    expanded: isExpanded,
+                    controls: partsId(child.id),
+                    onToggle: toggle,
+                  }
+                : grouping && {
+                    expanded: isExpanded,
+                    controls: partsId(child.id),
+                    onToggle: toggle,
+                    toggleKind: "details" as const,
+                  })}
             >
-              {isExpanded && (
-                <>
+              {isExpanded && !hasChildren && grouping && (
+                <div id={partsId(child.id)}>
                   <RowDetails depth={depth}>
-                    <p className="font-medium text-gray-900">{child.label}</p>
                     <RowDetailsAmount
                       label={child.sourceMeasure}
                       value={formatBudget(child.amount)}
                     />
-                    <SourceReferenceLinks
-                      references={child.supportingSources ?? []}
-                    />
-                    {!hasChildren && (
-                      <button
-                        type="button"
-                        className="text-un-blue underline"
-                        onClick={() =>
-                          navigateToSidebar(hashPrefix, child.id, "down")
-                        }
-                      >
-                        Open account details
-                      </button>
-                    )}
+                    {facts}
                   </RowDetails>
-                  {position && (
-                    <div
-                      style={{ paddingInlineStart: `${(depth + 1) * 0.75}rem` }}
-                    >
-                      <FundPosition position={position} />
-                    </div>
-                  )}
-                  {hasChildren && (
-                    <TrustFundHierarchy
-                      nodes={descendants}
-                      childrenByParent={childrenByParent}
-                      hashPrefix={hashPrefix}
-                      depth={depth + 1}
-                      maximum={scale}
-                      showFinancialPosition={showFinancialPosition}
-                    />
-                  )}
-                </>
+                </div>
+              )}
+              {isExpanded && hasChildren && (
+                <BreakdownParts
+                  id={partsId(child.id)}
+                  depth={depth}
+                  label={
+                    <>
+                      {partsCount(descendants.length, "part", "parts")}
+                      {facts}
+                    </>
+                  }
+                >
+                  <TrustFundHierarchy
+                    nodes={descendants}
+                    childrenByParent={childrenByParent}
+                    hashPrefix={hashPrefix}
+                    depth={depth + 1}
+                    maximum={scale}
+                  />
+                </BreakdownParts>
               )}
             </FinancialBreakdownRow>
           );
         })}
-    </ul>
+    </>
   );
+  return depth === 0 ? <ul className="space-y-1">{items}</ul> : items;
 }
 
 export function TrustFundSidebar({
@@ -656,6 +685,7 @@ function TrustFundDetails({
     ? fundStatementLine(contributors, codes)
     : null;
   const trailBack = usePanelTrailBack();
+  const panelLink = usePanelLink();
   let backNode = nodes.find((item) => item.id === node.parentId);
   while (backNode?.detailGrouping)
     backNode = nodes.find((item) => item.id === backNode?.parentId);
@@ -840,42 +870,39 @@ function TrustFundDetails({
                   entity total.
                 </p>
               )}
-              {isSeparate && <ExpandHint detail="its parts and sources" />}
+              {isSeparate && (
+                <ExpandHint open="its amounts and sources" parts="its parts" />
+              )}
               {isSeparate ? (
                 <TrustFundHierarchy
                   nodes={children}
                   childrenByParent={childrenByParent}
                   hashPrefix={hashPrefix}
-                  showFinancialPosition={showFinancialPosition}
                 />
               ) : (
                 <div className="space-y-3">
                   {children.map((child) => (
-                    <button
+                    <FinancialPanelRankedRow
                       key={child.id}
-                      type="button"
-                      className="block w-full text-left"
-                      onClick={() =>
-                        navigateToSidebar(hashPrefix, child.id, "down")
-                      }
+                      label={child.code ?? child.label}
+                      title={child.label}
+                      value={formatBudget(child.amount)}
+                      {...panelLink({
+                        hash: hashPrefix,
+                        value: child.id,
+                        step: "down",
+                      })}
                     >
-                      <FinancialPanelRankedRow
-                        label={child.code ?? child.label}
-                        title={child.label}
-                        value={formatBudget(child.amount)}
-                      >
-                        <FinancialPanelBar
-                          percent={
-                            children[0].amount > 0
-                              ? (Math.max(0, child.amount) /
-                                  children[0].amount) *
-                                100
-                              : 0
-                          }
-                          color="var(--color-un-blue)"
-                        />
-                      </FinancialPanelRankedRow>
-                    </button>
+                      <FinancialPanelBar
+                        percent={
+                          children[0].amount > 0
+                            ? (Math.max(0, child.amount) / children[0].amount) *
+                              100
+                            : 0
+                        }
+                        color="var(--color-un-blue)"
+                      />
+                    </FinancialPanelRankedRow>
                   ))}
                 </div>
               )}
@@ -920,7 +947,10 @@ function TrustFundDetails({
                 </p>
               ) : (
                 <>
-                  <ExpandHint detail="its sources" />
+                  <ExpandHint
+                    open="all its contributions"
+                    info="its sources for this fund"
+                  />
                   <ul className="space-y-1">
                     {(showAllContributors
                       ? donorRows
@@ -932,14 +962,11 @@ function TrustFundDetails({
                         amount={donor.amount}
                         maximum={maximum}
                         references={donor.references}
-                        link={{
-                          href: deepLinkHref({
-                            drawer: "trustFundContributor",
-                            value: donor.name,
-                            year,
-                          }),
-                          label: `All contributions of ${donor.name}`,
-                        }}
+                        link={panelLink({
+                          drawer: "trustFundContributor",
+                          value: donor.name,
+                          year,
+                        })}
                       />
                     ))}
                   </ul>

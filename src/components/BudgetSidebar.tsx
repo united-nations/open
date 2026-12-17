@@ -2,8 +2,8 @@
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
 import { RowDetailsAmount } from "@/components/RowDetails";
-import { navigateToSidebar, PANEL_LINK_ATTRIBUTE } from "@/hooks/useDeepLink";
-import { panelHash } from "@/lib/panelHistory";
+import { usePanelLink } from "@/hooks/usePanelLink";
+import { BreakdownParts } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -216,6 +216,7 @@ function BudgetHierarchy({
   childrenByParent: Record<string, BudgetNode[]>;
   hashPrefix: string;
 }) {
+  const panelLink = usePanelLink();
   const [expandedIds, setExpandedIds] = useState<Set<string>>(
     () => new Set(openedRows.get(panelId)),
   );
@@ -247,7 +248,6 @@ function BudgetHierarchy({
       // aria-controls splits at spaces, and some node ids contain them.
       const childListId = `${idPrefix}-${child.id.replace(/\s+/g, "_")}-parts`;
       const fullName = child.entity?.name ?? child.label;
-      const hash = panelHash(hashPrefix, child.id);
       const fundingValues = positiveFundingValues(child);
       const fundingTotal = fundingValues.reduce(
         (sum, [, amount]) => sum + amount,
@@ -303,23 +303,12 @@ function BudgetHierarchy({
           tooltip={fullName}
           depth={depth}
           // Printed groups (UNEP) open only in place: they have no panel.
-          href={child.detailGrouping ? null : hash}
-          onOpen={(event) => {
-            if (
-              event.button !== 0 ||
-              event.metaKey ||
-              event.ctrlKey ||
-              event.shiftKey ||
-              event.altKey
-            )
-              return;
-            event.preventDefault();
-            navigateToSidebar(hashPrefix, child.id, "down");
-          }}
+          {...(child.detailGrouping
+            ? { href: null }
+            : panelLink({ hash: hashPrefix, value: child.id, step: "down" }))}
           openLabel="open its funding and sources"
           // A list without any parts needs no chevron column.
           reserveToggle={depth > 0 || anyTopParts}
-          linkProps={{ [PANEL_LINK_ATTRIBUTE]: hash }}
           {...(hasDescendants && {
             expanded: isExpanded,
             onToggle: () => toggle(child.id),
@@ -327,25 +316,13 @@ function BudgetHierarchy({
           })}
         >
           {isExpanded && (
-            <div
+            <BreakdownParts
               id={childListId}
-              className="relative"
-              style={{ "--depth": depth } as React.CSSProperties}
+              depth={depth}
+              label={partsCountLabel(descendants)}
             >
-              {/* A guide line from the centre of the open chevron down along
-                its parts. The chevron column is 2.5rem wide, 2rem from sm. */}
-              <span
-                aria-hidden="true"
-                className="absolute start-[calc(var(--depth)*0.75rem_+_1.25rem)] top-0 bottom-1 w-px bg-gray-200 sm:start-[calc(var(--depth)*0.75rem_+_1rem)]"
-              />
-              {/* In line with the labels of the parts. */}
-              <p className="ps-[calc(var(--depth)*0.75rem_+_3.625rem)] pt-0.5 text-xs text-gray-500 sm:ps-[calc(var(--depth)*0.75rem_+_3.125rem)]">
-                {partsCountLabel(descendants)}
-              </p>
-              <ul className="mt-0.5 space-y-0.5">
-                {rows(descendants, depth + 1, child.amount)}
-              </ul>
-            </div>
+              {rows(descendants, depth + 1, child.amount)}
+            </BreakdownParts>
           )}
         </FinancialBreakdownRow>
       );
@@ -580,6 +557,9 @@ function BudgetDetailSidebar({
   meta: BudgetMeta;
   yearControl: React.ReactNode;
 }) {
+  const panelLink = usePanelLink();
+  const up = (id: string) =>
+    panelLink({ hash: hashPrefix, value: id, step: "up" });
   // Programme budget approved and proposed files hold the regular budget
   // only; the proposed label names the recosting basis (meta.basis).
   const metricLabel =
@@ -722,22 +702,15 @@ function BudgetDetailSidebar({
                     />
                   )}
                   <a
-                    href={panelHash(hashPrefix, item.id)}
+                    href={up(item.id).href}
+                    {...up(item.id).linkProps}
                     onClick={(event) => {
-                      if (
-                        event.button !== 0 ||
-                        event.metaKey ||
-                        event.ctrlKey ||
-                        event.shiftKey ||
-                        event.altKey
-                      )
-                        return;
-                      event.preventDefault();
+                      // Show the way back down to the item left.
                       revealRows(
                         item.id,
                         path.slice(index + 1).map((step) => step.id),
                       );
-                      navigateToSidebar(hashPrefix, item.id, "up");
+                      up(item.id).onOpen(event);
                     }}
                     className="text-un-blue underline decoration-un-blue/40 underline-offset-2 hover:decoration-un-blue"
                   >
@@ -951,14 +924,14 @@ function BudgetDetailSidebar({
                 {breakdownHeading}
               </FinancialPanelHeading>
               <ExpandHint
-                detail={
+                open="its funding and sources"
+                parts={
                   breakdownNodes.some(
                     (row) => budgetPartsOf(row, childrenByParent).length > 0,
                   )
                     ? "its parts"
-                    : null
+                    : undefined
                 }
-                openDetail="its funding and sources"
               />
               {childNodes.length > 0 && (
                 <>

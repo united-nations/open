@@ -3,10 +3,10 @@
 import { useYearFiles } from "@/hooks/useYearFiles";
 import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
+import { BreakdownParts, partsCount } from "@/components/BreakdownParts";
 import { ExpandHint } from "@/components/ExpandHint";
 
-import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { useId, useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -42,7 +42,7 @@ import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { formatBudget } from "@/lib/entities";
 import { cycleLabel, peacekeepingCalendarYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { deepLinkHref } from "@/lib/deepLinks";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import type {
   BudgetData,
   BudgetNodeSource,
@@ -158,6 +158,12 @@ function missionTrendYear(data: BudgetData, code: string, year: number) {
   return { point, sources, hasTotal };
 }
 
+/**
+ * A budget group, as rows in the Programme Budget panel: a class has no panel
+ * of its own, so no row is a link. The group's chevron shows its classes here
+ * (with the group's sources above them); a class's info button shows its
+ * sources. A group without classes has the info button instead.
+ */
 function CostClassBreakdownRow({
   metricLabel,
   label,
@@ -176,10 +182,11 @@ function CostClassBreakdownRow({
   color: string;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const partsId = useId();
   const bar = (value: number | null) => (
     <span
       aria-hidden="true"
-      className="relative h-1.5 overflow-hidden rounded-sm bg-gray-100"
+      className="relative block h-1.5 w-full overflow-hidden rounded-sm bg-gray-100"
     >
       <span
         className="absolute inset-y-0 start-0 rounded-sm bg-un-blue"
@@ -190,71 +197,103 @@ function CostClassBreakdownRow({
       />
     </span>
   );
-  const details = (
-    value: number | null,
-    kind: string,
-    sources: BudgetNodeSource[],
-    depth: number,
-  ) => (
-    <RowDetails depth={depth}>
-      <p className="text-gray-500">{kind}</p>
-      <RowDetailsAmount
-        label={metricLabel}
-        value={value === null ? "Unavailable" : formatBudget(value)}
+  const value = amount === null ? "—" : formatBudget(amount);
+  if (lines.length === 0)
+    return (
+      <SourcesRow
+        label={label}
+        value={value}
+        bar={bar(amount)}
+        depth={0}
+        references={references}
+        details={
+          <RowDetailsAmount
+            label={metricLabel}
+            value={amount === null ? "Unavailable" : value}
+          />
+        }
       />
-      <SourceReferenceLinks references={sources} />
-    </RowDetails>
-  );
+    );
   return (
     <FinancialBreakdownRow
       label={label}
-      value={amount === null ? "—" : formatBudget(amount)}
+      value={value}
       bar={bar(amount)}
       tooltip={label}
+      href={null}
+      reserveDetails
       expanded={expanded}
       onToggle={() => setExpanded(!expanded)}
+      controls={partsId}
     >
-      {details(amount, "Budget group", references, 0)}
-      <ul className="mt-1 space-y-1">
-        {lines.map((line, index) => (
-          <CostLineRow
-            key={`${line.label}-${index}`}
-            line={line}
-            bar={bar(line.amount)}
-            details={details(
-              line.amount,
-              `Class · ${label}`,
-              line.references ?? [],
-              1,
+      <BreakdownParts
+        id={partsId}
+        depth={0}
+        label={
+          <>
+            {partsCount(lines.length, "class", "classes")}
+            {references.length > 0 && (
+              <SourceReferenceLinks references={references} />
             )}
+          </>
+        }
+      >
+        {lines.map((line, index) => (
+          <SourcesRow
+            key={`${line.label}-${index}`}
+            label={line.label}
+            value={formatBudget(line.amount)}
+            bar={bar(line.amount)}
+            depth={1}
+            references={line.references ?? []}
           />
         ))}
-      </ul>
+      </BreakdownParts>
     </FinancialBreakdownRow>
   );
 }
 
-function CostLineRow({
-  line,
+/** A row without a panel or parts: its info button shows its sources. */
+function SourcesRow({
+  label,
+  value,
   bar,
+  depth,
+  references,
   details,
 }: {
-  line: CostItem;
+  label: string;
+  value: string;
   bar: ReactNode;
-  details: ReactNode;
+  depth: number;
+  references: BudgetNodeSource[];
+  details?: ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const detailsId = useId();
   return (
     <FinancialBreakdownRow
-      label={line.label}
-      value={formatBudget(line.amount)}
+      label={label}
+      value={value}
       bar={bar}
-      tooltip={line.label}
-      depth={1}
-      expanded={expanded}
-      onToggle={() => setExpanded(!expanded)}
+      tooltip={label}
+      depth={depth}
+      href={null}
+      reserveToggle
+      reserveDetails
+      {...(references.length > 0 && {
+        expanded,
+        onToggle: () => setExpanded(!expanded),
+        toggleKind: "details" as const,
+        controls: detailsId,
+      })}
     >
-      {details}
+      <div id={detailsId}>
+        <RowDetails depth={depth}>
+          {details}
+          <SourceReferenceLinks references={references} />
+        </RowDetails>
+      </div>
     </FinancialBreakdownRow>
   );
 }
@@ -282,6 +321,7 @@ export function MissionAssessments({
     keys.includes(key) ? [key] : [],
   );
   const [showAll, setShowAll] = useState(false);
+  const panelLink = usePanelLink();
   if (files.error) throw new Error(files.error);
   const data = files.files?.[0]?.data;
   if (!data) return null;
@@ -317,24 +357,20 @@ export function MissionAssessments({
       <ul className="mt-3 space-y-1">
         {shown.map((row) => (
           <li key={row.name}>
-            <Link
-              href={deepLinkHref({
+            <FinancialPanelRankedRow
+              label={row.name}
+              value={formatBudget(row.amount)}
+              {...panelLink({
                 drawer: "peacekeepingContributor",
                 value: row.name,
                 year: calendarYear,
               })}
-              className="block rounded-sm hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue"
             >
-              <FinancialPanelRankedRow
-                label={row.name}
-                value={formatBudget(row.amount)}
-              >
-                <FinancialPanelBar
-                  percent={largest > 0 ? (row.amount / largest) * 100 : 0}
-                  color="var(--color-un-blue)"
-                />
-              </FinancialPanelRankedRow>
-            </Link>
+              <FinancialPanelBar
+                percent={largest > 0 ? (row.amount / largest) * 100 : 0}
+                color="var(--color-un-blue)"
+              />
+            </FinancialPanelRankedRow>
           </li>
         ))}
       </ul>
@@ -548,7 +584,7 @@ export function PeacekeepingMissionSidebar({
               <FinancialPanelSection
                 heading={`${metricLabel} by budget group and class`}
               >
-                <ExpandHint detail="its classes and sources" />
+                <ExpandHint parts="its classes" info="its sources" />
                 <ul className="mt-3 space-y-1">
                   {classRows.map(({ key, amount, lines }) => (
                     <CostClassBreakdownRow

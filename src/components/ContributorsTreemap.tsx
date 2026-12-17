@@ -28,6 +28,8 @@ import {
   type GroupedTreemapRow,
 } from "@un-eosg/ui/components/grouped-treemap";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { PanelNotFound } from "@/components/PanelNotFound";
+import { panelHashValue } from "@/lib/panelHistory";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
 import { YearNotice } from "@/components/YearNotice";
 import {
@@ -129,40 +131,52 @@ export function ContributorsTreemap() {
   const [loadedYear, setLoadedYear] = useState<number | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "donor",
-    onNavigateAway: () => setSelectedContributor(null),
+    onNavigateAway: () => {
+      setSelectedContributor(null);
+      setNotFound(null);
+    },
   });
+  /** A link to a contributor that is not in the data. */
+  const [notFound, setNotFound] = useState<string | null>(null);
   const [assessmentLink, setAssessmentLink] = useDeepLink({
     hashPrefix: CEB_ASSESSMENTS_HASH,
   });
   const assessmentId = assessmentLink ?? undefined;
 
-  // Without data for the page year, the panel still opens (it shows a year
-  // notice); the contributor's identity comes from the latest year.
+  // A contributor without data for the page year still opens (its panel
+  // shows a year notice), as on the other System pages: its identity comes
+  // from the latest year. A name in neither year is not in the data.
+  const openFromLatest = useCallback(
+    (name: string) => {
+      loadYearData<Record<string, ContributorData>>(
+        "donors",
+        Math.max(...years),
+      ).then((data) => {
+        // The reader may have opened another panel meanwhile.
+        if (panelHashValue(window.location.hash, "donor") !== name) return;
+        const info = Object.hasOwn(data, name) ? data[name] : undefined;
+        if (!info) setSelectedContributor(null);
+        else
+          setSelectedContributor({
+            ...info,
+            name,
+            category:
+              info.category ||
+              (isGovernmentDonor(info.status)
+                ? "Government"
+                : "Non-Government"),
+          });
+        setNotFound(info ? null : name);
+      });
+    },
+    [years],
+  );
+
   useEffect(() => {
     if (hasYearData || !pendingDeepLink) return;
-    let current = true;
-    loadYearData<Record<string, ContributorData>>(
-      "donors",
-      Math.max(...years),
-    ).then((data) => {
-      if (!current) return;
-      const info = Object.hasOwn(data, pendingDeepLink)
-        ? data[pendingDeepLink]
-        : undefined;
-      if (info)
-        setSelectedContributor({
-          ...info,
-          name: pendingDeepLink,
-          category:
-            info.category ||
-            (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
-        });
-      setPendingDeepLink(null);
-    });
-    return () => {
-      current = false;
-    };
-  }, [hasYearData, pendingDeepLink, setPendingDeepLink, years]);
+    setPendingDeepLink(null);
+    openFromLatest(pendingDeepLink);
+  }, [hasYearData, pendingDeepLink, setPendingDeepLink, openFromLatest]);
 
   useEffect(() => {
     if (!loading && pendingDeepLink && contributors.length > 0) {
@@ -170,10 +184,14 @@ export function ContributorsTreemap() {
       const contributor = contributors.find(
         (candidate) => candidate.name === pendingDeepLink,
       );
-      if (contributor) setSelectedContributor(contributor);
       setPendingDeepLink(null);
+      if (contributor) {
+        setNotFound(null);
+        setSelectedContributor(contributor);
+      } else openFromLatest(pendingDeepLink);
     }
   }, [
+    openFromLatest,
     contributors,
     loading,
     pendingDeepLink,
@@ -230,6 +248,7 @@ export function ContributorsTreemap() {
   const open = useCallback(
     (contributor: Contributor) => {
       setAssessmentLink(null);
+      setNotFound(null);
       setSelectedContributor(
         contributors.find((item) => item.name === contributor.name) ??
           contributor,
@@ -632,6 +651,16 @@ export function ContributorsTreemap() {
         </div>
       )}
 
+      {notFound && !assessmentId && (
+        <PanelNotFound
+          value={notFound}
+          what="contributor"
+          onClose={() => {
+            setNotFound(null);
+            clearSidebarHash();
+          }}
+        />
+      )}
       {(selectedContributor || assessmentId) && (
         <ContributorSidebar
           key={assessmentLink ?? selectedContributor?.name}

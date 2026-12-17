@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useReducer,
   useCallback,
   useEffect,
   useRef,
@@ -56,17 +57,21 @@ function writePanelHash(
   endPanelLanding();
   const hash = panelHash(type, value);
   const left = window.location.hash;
+  // A page that writes the open panel's hash again (to normalize the address
+  // once its data loads) opens nothing new: the trail stays.
+  if (hash !== left || hash !== trailHash)
+    setPanelTrail(
+      nextPanelTrail(currentTrail(), {
+        current: left,
+        next: hash,
+        inPanel: userActionInPanel || step !== undefined,
+        title: openPanelTitle(),
+        path: window.location.pathname,
+        search: window.location.search,
+        step,
+      }),
+    );
   trailHash = hash;
-  setPanelTrail(
-    nextPanelTrail(panelTrail, {
-      current: left,
-      next: hash,
-      inPanel: userActionInPanel || step !== undefined,
-      title: openPanelTitle(),
-      path: window.location.pathname,
-      step,
-    }),
-  );
   // A link inside a panel replaces the panel, and with it the link that had
   // focus: move focus into the new panel, so that keyboard and screen-reader
   // users know where they are. A step up returns to the row of the item left.
@@ -117,6 +122,14 @@ let panelTrail: readonly PanelTrailEntry[] = [];
  */
 let trailHash: string | null = null;
 const trailListeners = new Set<() => void>();
+
+/**
+ * The trail of the open panel: empty when the reader did not reach it
+ * through the trail (a deep link, the page navigation, a chart selection).
+ */
+function currentTrail(): readonly PanelTrailEntry[] {
+  return window.location.hash === trailHash ? panelTrail : NO_TRAIL;
+}
 
 function setPanelTrail(next: readonly PanelTrailEntry[]) {
   if (next === panelTrail) return;
@@ -204,9 +217,65 @@ export function usePanelTrailBack(): PanelTrailEntry | null {
     () => panelTrail,
     () => NO_TRAIL,
   );
+  // A panel on another page renders before the router writes the new
+  // address: look again after the next frame.
+  const [, recheck] = useReducer((count: number) => count + 1, 0);
+  useEffect(() => {
+    const frame = requestAnimationFrame(recheck);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   if (typeof window === "undefined") return null;
   if (window.location.hash !== trailHash) return null;
-  return panelTrailBack(trail, window.location.pathname);
+  return panelTrailBack(trail);
+}
+
+/** The scroll position of each page that a panel link left, for Back. */
+const leftScroll = new Map<string, number>();
+
+/**
+ * Scroll to `y` once the page is tall enough (its data loads after the
+ * route changes), or after 3 s at the latest.
+ */
+function restoreScroll(y: number) {
+  const start = performance.now();
+  const step = () => {
+    const tall =
+      document.documentElement.scrollHeight >= y + window.innerHeight;
+    if (tall || performance.now() - start > 3000) {
+      window.scrollTo({ top: y, behavior: "instant" });
+      return;
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+/**
+ * Open the panel `hash` on another page from inside the open panel: the
+ * open panel goes on the trail, so the back button of the next panel
+ * returns to it. `navigate` goes there with the router (a client navigation
+ * keeps the trail in memory).
+ */
+export function openPanelOnPage(hash: string, navigate: () => void) {
+  endPanelLanding();
+  const left = window.location.hash;
+  leftScroll.set(
+    window.location.pathname + window.location.search,
+    window.scrollY,
+  );
+  setPanelTrail(
+    nextPanelTrail(currentTrail(), {
+      current: left,
+      next: hash,
+      inPanel: true,
+      title: openPanelTitle(),
+      path: window.location.pathname,
+      search: window.location.search,
+    }),
+  );
+  trailHash = hash;
+  if (isPanelHash(left)) focusPanelAfterStep(null);
+  navigate();
 }
 
 /**
@@ -214,13 +283,26 @@ export function usePanelTrailBack(): PanelTrailEntry | null {
  * every switch between panels, so browser Back still closes the panel. This
  * write does not record the panel that is left (the click is inside a panel).
  */
-export function backToPreviousPanel() {
-  const entry = panelTrailBack(panelTrail, window.location.pathname);
+export function backToPreviousPanel(navigate: (href: string) => void) {
+  const entry = panelTrailBack(currentTrail());
   if (!entry) return;
   endPanelLanding();
   focusPanelAfterStep(window.location.hash);
   trailHash = entry.hash;
   setPanelTrail(panelTrail.slice(0, -1));
+  // A panel on the page that a link to another page left: go back there.
+  if (entry.path !== window.location.pathname) {
+    // The router adds the base path that the recorded path has.
+    const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+    const path =
+      base && entry.path.startsWith(base)
+        ? entry.path.slice(base.length)
+        : entry.path;
+    navigate(`${path}${entry.search}${entry.hash}`);
+    const y = leftScroll.get(entry.path + entry.search);
+    if (y !== undefined) restoreScroll(y);
+    return;
+  }
   window.history.replaceState(
     pushedByPanel() ? { [PANEL_HISTORY_KEY]: true } : null,
     "",

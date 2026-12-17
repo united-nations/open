@@ -1,10 +1,10 @@
 "use client";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import { SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
 import { revenueCoverage } from "@/lib/revenueCoverage";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
 import { useYearResource } from "@/hooks/useYearResource";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 import {
@@ -115,6 +115,7 @@ export function ContributorSidebar({
   initialSection,
   onClose,
 }: ContributorSidebarProps) {
+  const panelLink = usePanelLink();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -443,9 +444,10 @@ export function ContributorSidebar({
                                 key={contrib.entity}
                                 label={contrib.entity}
                                 value={formatBudgetFixed(contrib.total)}
-                                onClick={() =>
-                                  navigateToSidebar("entity", contrib.entity)
-                                }
+                                {...panelLink({
+                                  drawer: "organization",
+                                  value: contrib.entity,
+                                })}
                               >
                                 <Tooltip delayDuration={200}>
                                   <TooltipTrigger asChild>

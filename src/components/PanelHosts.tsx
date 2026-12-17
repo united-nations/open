@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect } from "react";
+import { useCallback } from "react";
+import { PanelNotFound } from "@/components/PanelNotFound";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
 import { CountrySidebar } from "@/components/CountrySidebar";
 import { EntitySidebar } from "@/components/EntitySidebar";
@@ -61,21 +62,6 @@ function useHostLink(kind: PanelKind) {
   return { link, close, setLink };
 }
 
-/**
- * A link to an item without data opens no panel. Remove its hash (replace, no
- * history entry), so the invisible panel does not take a Back press.
- */
-function useClearUnknown(
-  unknown: boolean,
-  setLink: (value: string | null) => void,
-) {
-  useEffect(() => {
-    if (!unknown) return;
-    setLink(null);
-    clearSidebarHash("replace");
-  }, [unknown, setLink]);
-}
-
 function LoadError({ what }: { what: string }) {
   return (
     <p
@@ -90,28 +76,37 @@ function LoadError({ what }: { what: string }) {
 function EntityHost() {
   const { link, close } = useHostLink("entity");
   const name = link ?? "";
-  const load = useCallback(async () => {
+  const ranges = useYearRanges();
+  const latest = Math.max(...ranges.entitySpending.years);
+  // As on the Organizations page: an organization of the directory, or one
+  // with reported expenditure (latest year) outside it; else not in the data.
+  const load = useCallback(async (): Promise<Entity | null> => {
     const directory = await loadStaticData<Entity[]>("entities.json");
-    return normalizeEntityForDisplay(
-      directory.find(({ entity }) => entity === name) ??
-        createUncategorizedEntity(name),
+    const listed = directory.find(({ entity }) => entity === name);
+    if (listed) return normalizeEntityForDisplay(listed);
+    const expenditure = await loadYearData<{ entity: string }[]>(
+      "entity-spending",
+      latest,
     );
-  }, [name]);
-  const { value: entity, error } = useYearResource<Entity | null>(
-    name,
-    null,
-    !name,
-    load,
-    null,
-  );
+    return expenditure.some(({ entity }) => entity === name)
+      ? normalizeEntityForDisplay(createUncategorizedEntity(name))
+      : null;
+  }, [name, latest]);
+  const {
+    value: entity,
+    error,
+    loading,
+  } = useYearResource<Entity | null>(name, null, !name, load, null);
   if (error) return <LoadError what="Organization" />;
+  if (name && !loading && !entity)
+    return <PanelNotFound value={name} what="organization" onClose={close} />;
   if (!name || !entity) return null;
   return <EntitySidebar key={name} entity={entity} onClose={close} />;
 }
 
 function DonorHost() {
   const ranges = useYearRanges();
-  const { link, close, setLink } = useHostLink("donor");
+  const { link, close } = useHostLink("donor");
   const name = link ?? "";
   // Only the contributor's identity is read here; the panel loads the data
   // of the page year itself. The identity comes from the page year, else
@@ -143,8 +138,9 @@ function DonorHost() {
     error,
     loading,
   } = useYearResource<Contributor | null>(name, null, !name, load, null);
-  useClearUnknown(!!name && !loading && !error && !contributor, setLink);
   if (error) return <LoadError what="Contributor" />;
+  if (name && !loading && !contributor)
+    return <PanelNotFound value={name} what="contributor" onClose={close} />;
   if (!name || !contributor) return null;
   return (
     <ContributorSidebar key={name} contributor={contributor} onClose={close} />
@@ -170,7 +166,7 @@ function AssessmentHost() {
 }
 
 function GoalHost() {
-  const { link, close, setLink } = useHostLink("sdg");
+  const { link, close } = useHostLink("sdg");
   const number = link ? Number(link) : NaN;
   const load = useCallback(() => loadStaticData<SDG[]>("sdgs.json"), []);
   const { value: goals, error } = useYearResource<SDG[] | null>(
@@ -182,11 +178,9 @@ function GoalHost() {
   );
   const sdg =
     goals && !Number.isNaN(number) ? getSDGDetail(number, goals) : undefined;
-  useClearUnknown(
-    link !== null && (Number.isNaN(number) || (goals !== null && !sdg)),
-    setLink,
-  );
   if (error) return <LoadError what="Goal" />;
+  if (link !== null && (Number.isNaN(number) || (goals !== null && !sdg)))
+    return <PanelNotFound value={link} what="goal" onClose={close} />;
   if (!sdg) return null;
   return (
     <SDGModal
@@ -200,10 +194,11 @@ function GoalHost() {
 
 function FunctionHost() {
   const { data, error } = useFunctionExpenses();
-  const { link, close, setLink } = useHostLink("function");
+  const { link, close } = useHostLink("function");
   const definition = UN_FUNCTIONS.find((item) => item.key === link);
-  useClearUnknown(link !== null && !definition, setLink);
   if (error && link) return <LoadError what="Function" />;
+  if (link !== null && !definition)
+    return <PanelNotFound value={link} what="function" onClose={close} />;
   if (!link || !data) return null;
   if (!definition) return null;
   return (
@@ -218,7 +213,7 @@ function FunctionHost() {
 
 function CountryHost() {
   const ranges = useYearRanges();
-  const { link, close, setLink } = useHostLink("country");
+  const { link, close } = useHostLink("country");
   const iso3 = link ?? "";
   // Only the country's name is read here; the panel loads the data of the
   // page year itself. The name comes from the page year, else from the
@@ -251,8 +246,9 @@ function CountryHost() {
     load,
     null,
   );
-  useClearUnknown(!!iso3 && !loading && !error && !country, setLink);
   if (error) return <LoadError what="Country" />;
+  if (iso3 && !loading && !country)
+    return <PanelNotFound value={iso3} what="location" onClose={close} />;
   if (!iso3 || !country) return null;
   return <CountrySidebar key={iso3} country={country} onClose={close} />;
 }

@@ -1,4 +1,5 @@
 "use client";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
 import { useYearResource } from "@/hooks/useYearResource";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
@@ -34,7 +35,6 @@ import {
   getFinancingInstrumentLabel,
 } from "@/lib/financingInstruments";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
 import {
   FinancialPanelHeading,
   FinancialPanelTotalRow,
@@ -107,6 +107,7 @@ export function EntitySidebar({
   initialSection,
   onClose,
 }: EntitySidebarProps) {
+  const panelLink = usePanelLink();
   const [impactResult, setImpactResult] = useState<{
     entity: string;
     data: Impact[];
@@ -696,9 +697,10 @@ export function EntitySidebar({
                           title={contrib.donor}
                           label={contrib.donor}
                           value={formatBudgetFixed(contrib.total)}
-                          onClick={() =>
-                            navigateToSidebar("donor", contrib.donor)
-                          }
+                          {...panelLink({
+                            drawer: "donor",
+                            value: contrib.donor,
+                          })}
                         >
                           <Tooltip delayDuration={200}>
                             <TooltipTrigger asChild>
@@ -804,9 +806,10 @@ export function EntitySidebar({
                           key={country.iso3}
                           label={country.name}
                           value={formatBudgetFixed(country.amount)}
-                          onClick={() =>
-                            navigateToSidebar("country", country.iso3)
-                          }
+                          {...panelLink({
+                            drawer: "country",
+                            value: country.iso3,
+                          })}
                         >
                           <FinancialPanelBar
                             percent={normalizedWidth}
@@ -866,9 +869,10 @@ export function EntitySidebar({
                         key={item.sdg}
                         label={getSDGLabel(item.sdg)}
                         value={formatBudgetFixed(item.amount)}
-                        onClick={() =>
-                          navigateToSidebar("sdg", String(item.sdg))
-                        }
+                        {...panelLink({
+                          drawer: "goal",
+                          value: String(item.sdg),
+                        })}
                         badge={
                           <FinancialPanelGoalBadge
                             label={item.sdg <= 0 ? "—" : String(item.sdg)}

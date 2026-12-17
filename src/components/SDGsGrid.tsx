@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelNotFound } from "@/components/PanelNotFound";
 import { viewOptionIcons } from "@/components/viewOptionIcons";
 import { isNarrowScreen } from "@/hooks/useNarrowDefault";
 import { BIG_CHART_HEIGHT_CLASS } from "@/components/charts/treemapSizing";
@@ -242,6 +244,8 @@ export default function SDGsGrid({
     return Number.isInteger(num) && num >= -1 && num <= 17 ? num : null;
   }, []);
 
+  // The link as written, to say when it names no goal.
+  const [goalLink, setGoalLink] = useDeepLink({ hashPrefix: "sdg" });
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink<number | null>({
     hashPrefix: "sdg",
     transform: parseSDGNumber,
@@ -504,21 +508,38 @@ export default function SDGsGrid({
     />
   );
 
-  const modal = selectedSDG && (
-    <SDGModal
-      key={selectedSDG.number}
-      sdg={selectedSDG}
+  const goalNotFound =
+    !selectedSDG &&
+    goalLink !== null &&
+    sdgs.length > 0 &&
+    (parseSDGNumber(goalLink) === null ||
+      !getSDGDetail(parseSDGNumber(goalLink)!, sdgs));
+  const modal = goalNotFound ? (
+    <PanelNotFound
+      value={goalLink!}
+      what="goal"
       onClose={() => {
-        setSelectedSDG(null);
+        setGoalLink(null);
         clearSidebarHash();
       }}
-      color={getSDGColor(selectedSDG.number)}
-      entityExpenses={
-        loadedYear === selectedYear
-          ? expensesData?.[getSDGKey(selectedSDG.number)]?.entities
-          : undefined
-      }
     />
+  ) : (
+    selectedSDG && (
+      <SDGModal
+        key={selectedSDG.number}
+        sdg={selectedSDG}
+        onClose={() => {
+          setSelectedSDG(null);
+          clearSidebarHash();
+        }}
+        color={getSDGColor(selectedSDG.number)}
+        entityExpenses={
+          loadedYear === selectedYear
+            ? expensesData?.[getSDGKey(selectedSDG.number)]?.entities
+            : undefined
+        }
+      />
+    )
   );
 
   if (!hasYearData)
