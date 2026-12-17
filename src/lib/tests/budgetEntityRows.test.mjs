@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { entityRowsBelow, unitCaption, unitExplanation } = await moduleAt(
+const { entityRowsBelow, unitCaption } = await moduleAt(
   "src/lib/budgetGroupings.ts",
 );
 const { RESIDUAL_TOLERANCE } = await moduleAt("src/lib/budgetResidual.ts");
@@ -69,8 +69,6 @@ test("tiles without an entity show the section, never a generated wrapper label"
       const section = byId[unit.parentId];
       const caption = unitCaption(unit, section);
       assert.doesNotMatch(caption, generated, `${name}: ${unit.label}`);
-      if (unit.role === "section_scope" || unit.role === "special_purpose")
-        assert.ok(unitExplanation(unit, section), `${name}: ${caption}`);
     }
   }
 });

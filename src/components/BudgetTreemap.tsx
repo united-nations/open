@@ -218,8 +218,6 @@ interface SharedBudgetLeafData {
   node: BudgetNode;
   sidebarNodeId: string;
   note?: string;
-  /** One sentence on what a tile that is not an entity stands for. */
-  explanation?: string;
 }
 
 type SharedBudgetRow = GroupedTreemapRow<
@@ -2032,25 +2030,16 @@ export function BudgetTreemap({
             });
             continue;
           }
-          const explanation = unit.entity
-            ? undefined
-            : (unitExplanation(unit, section) ?? undefined);
-          const unitLeaf = leaf(
-            unit,
-            unitCaption(unit, section),
-            color,
-            unit.id,
-            `${section.id}::${unit.id}`,
-            explanation,
-          );
+          const caption = unitCaption(unit, section);
           leaves.push({
-            ...unitLeaf,
-            // A short caption still offers the section's printed name.
+            ...leaf(unit, caption, color, unit.id, `${section.id}::${unit.id}`),
+            // A short section caption still offers the section's printed name.
             fullLabel:
-              explanation && unitLeaf.label !== section.label
+              !unit.entity &&
+              caption !== unit.label &&
+              caption !== section.label
                 ? section.label
                 : undefined,
-            data: { node: unit, sidebarNodeId: unit.id, explanation },
           });
         }
         const unitLayout = childLayout(
@@ -2739,42 +2728,6 @@ export function BudgetTreemap({
               </>
             }
             summaries={sharedProgrammeSummaries}
-            renderTooltip={
-              usesSharedProgrammeBudget
-                ? ({ leaf, row, breadcrumb }) => (
-                    <FinancialTooltip
-                      title={leaf.label}
-                      parents={breadcrumb
-                        .filter((label) => label !== leaf.label)
-                        .map((label, index) => ({
-                          label,
-                          color: index === 0 ? row.color : undefined,
-                        }))}
-                      total={{
-                        label: "Total",
-                        value: leaf.valueLabel ?? formatBudget(leaf.value),
-                      }}
-                      rows={leaf.segments
-                        ?.filter((segment) => Number.isFinite(segment.value))
-                        .map((segment) => ({
-                          label: segment.label,
-                          value:
-                            segment.valueLabel ?? formatBudget(segment.value),
-                          color: segment.color,
-                          share:
-                            segment.value >= 0 && leaf.value > 0
-                              ? segment.value / leaf.value
-                              : undefined,
-                        }))}
-                      notes={
-                        leaf.data?.explanation ? (
-                          <p>{leaf.data.explanation}</p>
-                        ) : undefined
-                      }
-                    />
-                  )
-                : undefined
-            }
             totalLabel="Total"
             plotClassName={BIG_CHART_HEIGHT_CLASS}
             showLeafValues

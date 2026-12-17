@@ -45,15 +45,15 @@ export function buildOrderedStyles(
 export const partStyles: Record<string, SystemGroupingStyle> = budgetPartStyles;
 
 /**
- * A budget section that the budget does not divide among entities, as the
- * taxonomy names it: a short tile caption and one sentence for the tooltip.
+ * The short tile caption of a budget section that the budget does not divide
+ * among entities, where its printed name is too long for a tile.
  */
-export function sectionWithoutEntity(
+export function sectionCaption(
   section: BudgetNode | undefined,
-): { caption: string; explanation: string } | undefined {
-  const sections: Record<string, { caption: string; explanation: string }> =
-    secretariatTaxonomies.budget_sections_without_entity;
-  return section?.code ? sections[section.code] : undefined;
+): string | undefined {
+  const captions: Record<string, string> =
+    secretariatTaxonomies.budget_section_captions;
+  return section?.code ? captions[section.code] : undefined;
 }
 
 /**
@@ -76,7 +76,7 @@ export function unitCaption(
     section &&
     (unit.role === "section_scope" || unit.role === "special_purpose")
   ) {
-    return sectionWithoutEntity(section)?.caption ?? section.label;
+    return sectionCaption(section) ?? section.label;
   }
   return unit.label;
 }
@@ -89,22 +89,12 @@ export function unitCaption(
  * the document says" and "this is what is left once the named parts are taken
  * out".
  */
-export function unitExplanation(
-  unit: BudgetNode,
-  section?: BudgetNode,
-): string | null {
+export function unitExplanation(unit: BudgetNode): string | null {
   if (unit.entity?.relationship === "section_owner") {
     return secretariatTaxonomies.budget_unit_explanations.section_owner;
   }
   if (unit.isRemainder) {
     return secretariatTaxonomies.budget_unit_explanations.remainder;
-  }
-  if (
-    !unit.entity &&
-    (unit.role === "section_scope" || unit.role === "special_purpose")
-  ) {
-    const known = sectionWithoutEntity(section);
-    if (known) return known.explanation;
   }
   if (unit.role === "section_scope") {
     return secretariatTaxonomies.budget_unit_explanations.section_scope;
