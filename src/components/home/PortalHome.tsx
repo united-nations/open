@@ -44,9 +44,9 @@ export function PortalHome() {
       </p>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
         This site brings together financial data that the UN publishes: the
-        Financial Statistics of the UN System Chief Executives Board for Coordination (CEB) for
-        the UN System, and the budget documents and financial reports of the UN
-        Secretariat
+        Financial Statistics of the UN System Chief Executives Board for
+        Coordination (CEB) for the UN System, and the budget documents and
+        financial reports of the UN Secretariat
         {FEATURES.pooledFunds
           ? ", with pooled-fund data from the Multi-Partner Trust Fund Office Gateway and the OCHA Pooled Funds Data Hub"
           : ""}
@@ -63,7 +63,7 @@ export function PortalHome() {
       <HomeKeyFigures />
 
       <div
-        className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-y-0"
+        className="mt-6 grid grid-cols-1 gap-6 sm:mt-10 md:grid-cols-2 md:gap-y-0"
         style={columnStyle}
       >
         {sections.map((section) => (

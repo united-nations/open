@@ -11,7 +11,7 @@
  * annual report and in CEB. Peacekeeping datasets are keyed by the first
  * year of the cycle, so their key is the calendar year minus one.
  */
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { withoutPanelMarker } from "@/lib/panelHistory";
 import { pageYears } from "@/lib/pageYears";
@@ -83,8 +83,25 @@ const currentPath = () =>
   window.location.pathname.slice(basePath.length) || "/";
 const readYear = () => yearInSearch(window.location.search, currentPath());
 const readRequestedStage = () => stageInSearch(window.location.search);
-const readStage = () =>
-  effectiveStage(currentPath(), readYear(), readRequestedStage());
+
+/*
+ * A client-side route change renders the new page before Next writes its URL
+ * to the history (pushState sends no event). So the default year comes from
+ * the pathname that usePathname gives for the render, never from
+ * window.location.pathname. The query is read from window.location: it is
+ * the same in that render when the link carries the reader's year and stage
+ * (YearLink); for other links, the effect below reads it again once the URL
+ * is written. useSearchParams would make every year consumer render in the
+ * browser only (a Suspense boundary in the static export).
+ */
+let syncedHref = "";
+function useSyncAfterNavigation() {
+  useEffect(() => {
+    if (window.location.href === syncedHref) return;
+    syncedHref = window.location.href;
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  });
+}
 
 /**
  * The selected calendar year. The static HTML is built with the page's
@@ -92,21 +109,33 @@ const readStage = () =>
  */
 export function useGlobalYear(): number {
   const pathname = usePathname() ?? "/";
-  return useSyncExternalStore(subscribe, readYear, () =>
-    defaultYearOf(pathname),
+  useSyncAfterNavigation();
+  return useSyncExternalStore(
+    subscribe,
+    () => yearInSearch(window.location.search, pathname),
+    () => defaultYearOf(pathname),
   );
 }
 
 /** The budget stage the page shows (see effectiveStage). */
 export function useBudgetStage(): BudgetStage {
   const pathname = usePathname() ?? "/";
-  return useSyncExternalStore(subscribe, readStage, () =>
-    effectiveStage(pathname, defaultYearOf(pathname), DEFAULT_STAGE),
+  useSyncAfterNavigation();
+  return useSyncExternalStore(
+    subscribe,
+    () =>
+      effectiveStage(
+        pathname,
+        yearInSearch(window.location.search, pathname),
+        readRequestedStage(),
+      ),
+    () => effectiveStage(pathname, defaultYearOf(pathname), DEFAULT_STAGE),
   );
 }
 
 /** The budget stage in the URL (or the default), with or without figures. */
 export function useRequestedBudgetStage(): BudgetStage {
+  useSyncAfterNavigation();
   return useSyncExternalStore(
     subscribe,
     readRequestedStage,
@@ -143,6 +172,7 @@ function readCarried(): string {
  * between data pages, so that the year and stage stay when the tab changes.
  */
 export function useCarriedQuery(): string {
+  useSyncAfterNavigation();
   return useSyncExternalStore(subscribe, readCarried, () => "");
 }
 

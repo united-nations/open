@@ -24,6 +24,7 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, contributorAggregate } from "@/lib/sources/cebSrc";
 import {
+  calculatedBalanceKind,
   contributorOriginLabel,
   contributorFinancingPoint,
   Contributor,
@@ -192,11 +193,16 @@ function coverageGapNote(years: number[], government: boolean): string | null {
 /** One line that explains a calculated balance, in place of the contributor text. */
 function calculatedBalanceText(contributor: Contributor): string | null {
   if (contributor.record_kind !== "calculated_balance") return null;
-  if (contributor.name === "Unattributed")
-    return "Calculated remainder: revenue that organizations reported in their totals but not under any contributor or contributor category.";
-  if (contributor.name.endsWith("(not itemized)"))
-    return "Calculated remainder: the part of a category total that organizations reported without naming the contributors.";
-  throw new Error(`Unknown calculated balance: ${contributor.name}`);
+  switch (calculatedBalanceKind(contributor.name)) {
+    case "unattributed":
+      return "Calculated remainder: revenue that organizations reported in their totals but not under any contributor or contributor category.";
+    case "not-itemized":
+      return "Calculated remainder: the part of a category total that organizations reported without naming the contributors.";
+    case null:
+      // A new balance name fails the data check
+      // (src/lib/tests/calculatedBalances.test.mjs); the panel stays usable.
+      return "Calculated remainder between the totals that organizations reported and their contributor detail.";
+  }
 }
 
 function formatShare(share: number): string {

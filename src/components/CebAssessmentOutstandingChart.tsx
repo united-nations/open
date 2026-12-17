@@ -29,7 +29,7 @@ import {
   REGULAR_BUDGET_OUTSTANDING_SECTION,
 } from "@/lib/regularBudgetOutstanding";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 
@@ -270,12 +270,12 @@ export function CebAssessmentOutstandingChart() {
               <>
                 {" "}
                 For the UN regular budget by Member State, see{" "}
-                <Link
+                <YearLink
                   href={`${REGULAR_BUDGET_CONTRIBUTORS_PATH}#${REGULAR_BUDGET_OUTSTANDING_SECTION}`}
                   className="text-un-blue-text underline underline-offset-2"
                 >
                   outstanding contributions by Member State
-                </Link>
+                </YearLink>
                 .
               </>
             )}

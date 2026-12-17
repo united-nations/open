@@ -4,7 +4,7 @@ import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
 import { ChevronRight, ExternalLink } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { ExpandHint } from "@/components/ExpandHint";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -91,13 +91,13 @@ function PeacekeepingPaymentsLink({ name }: { name: string }) {
         {enabled && id && (
           <>
             {" "}
-            <Link
+            <YearLink
               href={`${SYSTEM_ASSESSMENTS_PATH}/#${CEB_ASSESSMENTS_HASH}=${encodeURIComponent(id)}`}
               className="text-un-blue-text underline underline-offset-2"
             >
               Peacekeeping assessments and payments of {name} by calendar year
               (CEB data)
-            </Link>
+            </YearLink>
           </>
         )}
       </p>

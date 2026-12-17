@@ -26,7 +26,12 @@ import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
-import { loadUninfoCountry, loadYearData, UninfoCountryFull } from "@/lib/data";
+import {
+  loadStaticData,
+  loadUninfoCountry,
+  loadYearData,
+  UninfoCountryFull,
+} from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
 import { UninfoProjectTable } from "@/components/UninfoProjectTable";
 import { ResultsFramework } from "@/components/ResultsFramework";
@@ -95,20 +100,25 @@ const EXPENDITURE_TREND_SERIES: FinancingSeries[] = [
   },
 ];
 
-/** Expenditure totals by country code for each year, shared by all panels. */
-const yearTotals = new Map<number, Promise<Map<string, number>>>();
+interface CountryTrends {
+  meta: { years: number[] };
+  /** Country code → expenditure by year; null where the year has no row. */
+  countries: Record<string, { year: number; expenditure: number | null }[]>;
+}
 
-function countryTotals(year: number): Promise<Map<string, number>> {
-  let totals = yearTotals.get(year);
-  if (!totals) {
-    totals = loadYearData<CountryData[]>("country-expenses", year).then(
-      (rows) => new Map(rows.map((row) => [row.iso3, row.total])),
-    );
+/** The expenditure trends of all countries (country-trends.json), shared by all panels. */
+let countryTrends: Promise<CountryTrends> | null = null;
+
+function loadCountryTrends(): Promise<CountryTrends> {
+  if (!countryTrends) {
+    const request = loadStaticData<CountryTrends>("country-trends.json");
     // A failed request is not cached, so the next panel tries again.
-    totals.catch(() => yearTotals.delete(year));
-    yearTotals.set(year, totals);
+    request.catch(() => {
+      if (countryTrends === request) countryTrends = null;
+    });
+    countryTrends = request;
   }
-  return totals;
+  return countryTrends;
 }
 
 /**
@@ -125,15 +135,21 @@ function useCountryTrend(iso3: string, years: readonly number[]) {
   useEffect(() => {
     let active = true;
     const ascending = [...years].sort((a, b) => a - b);
-    Promise.all(ascending.map(countryTotals)).then(
-      (totals) => {
+    loadCountryTrends().then(
+      (trends) => {
         if (!active) return;
+        const byYear = new Map(
+          (trends.countries[iso3] ?? []).map((point) => [
+            point.year,
+            point.expenditure,
+          ]),
+        );
         setResult({
           key,
           error: false,
-          data: ascending.map((year, index) => ({
+          data: ascending.map((year) => ({
             year: String(year),
-            expenditure: totals[index].get(iso3) ?? null,
+            expenditure: byYear.get(year) ?? null,
           })),
         });
       },

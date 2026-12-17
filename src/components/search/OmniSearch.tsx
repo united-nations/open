@@ -50,7 +50,7 @@ import {
   targetRoute,
   type LinkTarget,
 } from "@/lib/deepLinks";
-import { STAGE_PARAM, useGlobalYear } from "@/lib/globalYear";
+import { STAGE_PARAM, defaultYearOf, useCarriedQuery } from "@/lib/globalYear";
 import { YEAR_PARAM } from "@/lib/yearParam";
 import { isDrawerEnabled, isNoteEnabled } from "@/lib/featureFlags";
 import { isRouteEnabled } from "@/lib/navigation";
@@ -93,7 +93,12 @@ interface HitTarget {
   label: string;
   /** True if the target is on the page the reader is on. */
   onPage: boolean;
-  /** Undefined: the target has data for the reader's year (or is a page). */
+  /**
+   * The year the target opens on: the reader's `?year=` (carried to the
+   * target), else the target page's own default year.
+   */
+  year: number;
+  /** Undefined: the target has data for `year` (or is a page). */
   otherYear?: number;
 }
 
@@ -125,15 +130,21 @@ function usableIndex(index: SearchIndex): PreparedRecord[] {
 }
 
 /**
- * The data views of a record for the reader's year and page. Targets with
+ * The data views of a record for the year each view opens on (see
+ * HitTarget.year) and the reader's page. Targets with
  * the same label (a name spelled differently in other years, a budget line
  * with a new id) are one view: the target with data for the year, else the
  * latest one. Views on the current page come first.
  */
-function hitOf(record: SearchRecord, year: number, route: string): Hit {
+function hitOf(
+  record: SearchRecord,
+  yearOf: (route: string) => number,
+  route: string,
+): Hit {
   const views = new Map<string, HitTarget & { latest: number }>();
   for (const target of record.targets) {
     const link = toLinkTarget(target);
+    const year = yearOf(targetRoute(link));
     const label =
       target[0] === "page"
         ? target[2]
@@ -146,6 +157,7 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
       target: link,
       label,
       onPage: targetRoute(link) === route,
+      year,
       otherYear: hasYear ? undefined : latest,
       latest,
     };
@@ -160,6 +172,7 @@ function hitOf(record: SearchRecord, year: number, route: string): Hit {
     target: view.target,
     label: view.label,
     onPage: view.onPage,
+    year: view.year,
     otherYear: view.otherYear,
   }));
   // Stable: the index order stays within each group.
@@ -212,7 +225,12 @@ export function OmniSearch() {
   /** A result was chosen: the opened page or panel keeps the focus. */
   const chose = useRef(false);
   const input = useRef<HTMLInputElement>(null);
-  const year = useGlobalYear();
+  // The reader's year when the URL sets it; it is carried to the target.
+  const carriedYear = new URLSearchParams(useCarriedQuery()).get(YEAR_PARAM);
+  const yearOf = (target: string) =>
+    carriedYear && /^\d{4}$/.test(carriedYear)
+      ? Number(carriedYear)
+      : defaultYearOf(target);
   const route = (usePathname() ?? "/").replace(/\/+$/, "");
 
   const loading = useRef(false);
@@ -354,7 +372,7 @@ export function OmniSearch() {
       ? group.records
       : group.records.slice(0, PER_GROUP);
     for (const record of records)
-      hitsById.set(record.id, hitOf(record, year, route));
+      hitsById.set(record.id, hitOf(record, yearOf, route));
     return { ...group, records };
   });
   const selectedId = value.startsWith("hit:") ? value.slice(4) : null;
@@ -516,7 +534,7 @@ export function OmniSearch() {
                           )}
                           {!more && single.otherYear !== undefined && (
                             <span className="block text-xs text-muted-foreground">
-                              {otherYearNote(year, single.otherYear)}
+                              {otherYearNote(single.year, single.otherYear)}
                             </span>
                           )}
                         </span>
@@ -540,7 +558,7 @@ export function OmniSearch() {
                               title={
                                 item.otherYear === undefined
                                   ? undefined
-                                  : otherYearNote(year, item.otherYear)
+                                  : otherYearNote(item.year, item.otherYear)
                               }
                               className={`rounded-full border px-2.5 py-0.5 text-xs hover:bg-accent ${
                                 item.otherYear === undefined
@@ -573,7 +591,7 @@ export function OmniSearch() {
                               {item.label}
                               {item.otherYear !== undefined && (
                                 <span className="block text-xs text-muted-foreground">
-                                  {otherYearNote(year, item.otherYear)}
+                                  {otherYearNote(item.year, item.otherYear)}
                                 </span>
                               )}
                             </span>

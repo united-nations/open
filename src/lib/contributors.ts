@@ -70,6 +70,19 @@ export interface ContributorData {
   financingIncomplete?: boolean;
 }
 
+/**
+ * The kind of a calculated balance, by its exported name: "Unattributed", or
+ * "{category} (not itemized)". Null for any other name (a build check,
+ * src/lib/tests/calculatedBalances.test.mjs, fails on one).
+ */
+export function calculatedBalanceKind(
+  name: string,
+): "unattributed" | "not-itemized" | null {
+  if (name === "Unattributed") return "unattributed";
+  if (name.endsWith("(not itemized)")) return "not-itemized";
+  return null;
+}
+
 export const contributorOriginLabel = (kind?: ContributorRecordKind): string =>
   kind === "reported_aggregate"
     ? "Reported aggregate"

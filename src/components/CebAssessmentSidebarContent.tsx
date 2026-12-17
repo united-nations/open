@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { SHOW_REGULAR_BUDGET_OUTSTANDING } from "@/lib/featureFlags";
 import { loadYearData } from "@/lib/data";
 import {
@@ -75,14 +75,14 @@ function RegularBudgetMemberLink({ name }: { name: string }) {
   if (!member) return null;
   return (
     <p className="text-sm" data-regular-budget-link>
-      <Link
+      <YearLink
         href={`${REGULAR_BUDGET_CONTRIBUTORS_PATH}#regular-budget-contributor=${encodeURIComponent(name)}`}
         className="text-un-blue-text underline underline-offset-2"
       >
         UN regular budget: honour-roll status
         {SHOW_REGULAR_BUDGET_OUTSTANDING && " and outstanding balance"} of{" "}
         {name}
-      </Link>
+      </YearLink>
     </p>
   );
 }
@@ -256,9 +256,26 @@ export function CebAssessmentSidebarContent({
               <FinancialPanelHeading subheading>
                 By {byContributor ? "contributor" : "organization"}
               </FinancialPanelHeading>
-              <div className="flex justify-end gap-2 text-right text-xs font-medium text-gray-600">
+              <div className="flex justify-end gap-3 text-right text-xs font-medium text-gray-600">
                 <span className="w-16">Assessment</span>
-                <span className="w-14">Paid %</span>
+                <span className="flex min-w-14 justify-end whitespace-nowrap [&>*]:py-0 [&>*]:font-medium [&>*]:text-gray-600">
+                  <LegendLabel
+                    label="Paid %"
+                    color="currentColor"
+                    explanation={
+                      <span data-paid-percent-note>
+                        Paid % is the amount that the organization reported as
+                        received in {year} towards its {year} assessment,
+                        divided by that assessment. Payments received after the
+                        reporting period are not included, so a low share or 0%
+                        can also mean that the payment came later.
+                      </span>
+                    }
+                    variant="inline"
+                    showMarker={false}
+                    tooltipWidth={320}
+                  />
+                </span>
               </div>
               {visibleEntities.map(
                 ({
@@ -402,12 +419,9 @@ export function CebAssessmentSidebarContent({
                   Show all {entities.length} {breakdown}
                 </button>
               )}
-              <p className="text-xs text-gray-600" data-paid-percent-note>
-                Paid % is the amount that the organization reported as received
-                in {year} towards its {year} assessment, divided by that
-                assessment. Payments received after the reporting period are not
-                included, so a low share or 0% can also mean that the payment
-                came later.
+              <p className="text-xs text-gray-600">
+                Paid %: share of the {year} assessment received in {year}; later
+                payments are not included.
               </p>
             </div>
           ) : (
@@ -437,12 +451,12 @@ export function CebAssessmentSidebarContent({
             byContributor &&
             selected?.name === "UN Secretariat" && (
               <p className="text-sm">
-                <Link
+                <YearLink
                   href={`${REGULAR_BUDGET_CONTRIBUTORS_PATH}#${REGULAR_BUDGET_OUTSTANDING_SECTION}`}
                   className="text-un-blue-text underline underline-offset-2"
                 >
                   Regular-budget balances by Member State
-                </Link>
+                </YearLink>
               </p>
             )}
           {coverageNotes.map((note) => (

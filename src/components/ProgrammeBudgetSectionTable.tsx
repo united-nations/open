@@ -1,12 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import { formatBudget } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import { loadYearData } from "@/lib/data";
 import { BUDGET_STAGES, STAGE_LABELS, useGlobalYear } from "@/lib/globalYear";
 import { pageYears } from "@/lib/pageYears";
-import { budgetPartStyles } from "@/lib/secretariatGroupings";
+import {
+  comparePartCodes,
+  compareSectionCodes,
+} from "@/lib/programmeBudgetOrder";
 import type { BudgetData, BudgetMetricKey, BudgetNode } from "@/types";
 
 const PAGE_STAGES = pageYears("/secretariat/programme-budget")?.stages;
@@ -56,6 +60,8 @@ function useHorizontalOverflow() {
 interface Row {
   id: string;
   tier: "part" | "section";
+  /** The part of a section row. */
+  partId: string | null;
   label: string;
   values: Partial<Record<BudgetMetricKey, number>>;
 }
@@ -65,20 +71,6 @@ function regularBudget(node: BudgetNode, stage: BudgetMetricKey) {
   return (
     node.metricValues?.[stage]?.regular_budget ?? node.values?.regular_budget
   );
-}
-
-/** "29A" → [29, "A"], for the order of the budget document. */
-function sectionKey(code: string | null): [number, string] {
-  const match = /^(\d+)(.*)$/.exec(code ?? "");
-  if (!match) throw new Error(`Programme budget: section code ${code}`);
-  return [Number(match[1]), match[2]];
-}
-
-function partOrder(node: BudgetNode) {
-  const order = budgetPartStyles[node.code ?? ""]?.order;
-  if (order === undefined)
-    throw new Error(`Programme budget: unknown part ${node.code}`);
-  return order;
 }
 
 /** Parts and sections of every stage file, in the order of the budget document. */
@@ -100,28 +92,29 @@ function buildRows(files: Partial<Record<BudgetMetricKey, BudgetData>>) {
       const row = rows.get(node.id) ?? {
         id: node.id,
         tier: node.tier,
-        label:
-          node.tier === "part"
-            ? `Part ${node.code}: ${node.label}`
-            : `Section ${node.code}: ${node.label}`,
+        partId: node.tier === "section" ? node.parentId : null,
+        label: "",
         values: {},
       };
+      // The stages come proposal first: the label of the latest edition
+      // that has the row (a title can change between editions).
+      row.label =
+        node.tier === "part"
+          ? `Part ${node.code}: ${node.label}`
+          : `Section ${node.code}: ${node.label}`;
       row.values[stage] = regularBudget(node, stage);
       rows.set(node.id, row);
     }
   }
   const ordered: Row[] = [];
-  for (const part of [...parts.values()].sort(
-    (a, b) => partOrder(a) - partOrder(b),
+  // Unknown codes go last (a data check fails on them).
+  for (const part of [...parts.values()].sort((a, b) =>
+    comparePartCodes(a.code, b.code),
   )) {
     ordered.push(rows.get(part.id)!);
     const children = [...sections.values()]
       .filter((section) => section.parentId === part.id)
-      .sort((a, b) => {
-        const [na, sa] = sectionKey(a.code);
-        const [nb, sb] = sectionKey(b.code);
-        return na - nb || sa.localeCompare(sb);
-      });
+      .sort((a, b) => compareSectionCodes(a.code, b.code));
     for (const section of children) ordered.push(rows.get(section.id)!);
   }
   return { rows: ordered, totals };
@@ -153,6 +146,14 @@ export function ProgrammeBudgetSectionTable() {
     error?: string;
   } | null>(null);
   const overflow = useHorizontalOverflow();
+  /** Parts whose sections are shown; parts only by default. */
+  const [openParts, setOpenParts] = useState<ReadonlySet<string>>(new Set());
+  const togglePart = (id: string) =>
+    setOpenParts((current) => {
+      const next = new Set(current);
+      if (!next.delete(id)) next.add(id);
+      return next;
+    });
 
   useEffect(() => {
     let active = true;
@@ -189,7 +190,16 @@ export function ProgrammeBudgetSectionTable() {
   const table = current?.files ? buildRows(current.files) : null;
   // The row names stay in view while the amounts scroll; a shadow marks
   // the edge once they do.
-  const stickyCell = `sticky start-0 z-10 min-w-[9.5rem] max-w-[12rem] sm:max-w-none ${overflow.start ? "shadow-[4px_0_6px_-4px_rgba(0,0,0,0.25)]" : ""}`;
+  const stickyCell = `sticky start-0 z-10 min-w-[7rem] max-w-[8.5rem] sm:min-w-[9.5rem] sm:max-w-none ${overflow.start ? "shadow-[4px_0_6px_-4px_rgba(0,0,0,0.25)]" : ""}`;
+  const partIds = table
+    ? table.rows.filter((row) => row.tier === "part").map((row) => row.id)
+    : [];
+  const partsWithSections = new Set(
+    table?.rows.flatMap((row) => (row.partId ? [row.partId] : [])),
+  );
+  const allOpen =
+    partsWithSections.size > 0 &&
+    [...partsWithSections].every((id) => openParts.has(id));
 
   return (
     <section aria-labelledby="programme-budget-sections" className="mt-10">
@@ -197,9 +207,9 @@ export function ProgrammeBudgetSectionTable() {
         Regular budget {year} by section
       </ChartHeading>
       <p className="mb-3 text-sm text-gray-600">
-        In the order of the budget document. Amounts are gross: they include
-        Part XIV, Staff assessment. A dash means the document has no figure for
-        that row.
+        In the order of the budget document. Open a part to see its sections.
+        Amounts are gross: they include Part XIV, Staff assessment. A dash means
+        the document has no figure for that row.
       </p>
       {current?.error ? (
         <p role="alert" className="text-sm text-red-700">
@@ -211,18 +221,30 @@ export function ProgrammeBudgetSectionTable() {
         </p>
       ) : (
         <div className="relative max-w-4xl">
-          {overflow.scrolls && (
-            <p className="mb-1 text-xs text-gray-500 sm:hidden">
-              Scroll sideways for all columns.
-            </p>
-          )}
+          <div className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <button
+              type="button"
+              onClick={() =>
+                setOpenParts(allOpen ? new Set() : new Set(partIds))
+              }
+              className="text-sm text-un-blue underline-offset-2 hover:underline"
+            >
+              {allOpen ? "Hide all sections" : "Show all sections"}
+            </button>
+            {overflow.scrolls && (
+              <p className="text-xs text-gray-500 sm:hidden">
+                Scroll sideways for all columns.
+              </p>
+            )}
+          </div>
+          {/* Scrolls both ways, so that the column headings stay in view. */}
           <div
             ref={overflow.ref}
             onScroll={overflow.onScroll}
-            className="overflow-x-auto"
+            className="max-h-[75vh] overflow-auto"
           >
-            <table className="w-full border-collapse text-sm">
-              <thead>
+            <table className="w-full border-collapse text-xs sm:text-sm">
+              <thead className="sticky top-0 z-20 bg-white">
                 <tr className="border-b border-gray-300 text-left text-gray-600">
                   <th
                     scope="col"
@@ -238,7 +260,7 @@ export function ProgrammeBudgetSectionTable() {
                       <th
                         key={stage}
                         scope="col"
-                        className="py-2 ps-2 text-right font-medium whitespace-nowrap"
+                        className="py-2 ps-2 text-right align-bottom font-medium"
                       >
                         {STAGE_LABELS[stage]}
                         {document && (
@@ -252,31 +274,53 @@ export function ProgrammeBudgetSectionTable() {
                 </tr>
               </thead>
               <tbody>
-                {table.rows.map((row) => (
-                  <tr
-                    key={row.id}
-                    className={
-                      row.tier === "part"
-                        ? "border-t border-gray-200 bg-gray-50 font-medium text-gray-900"
-                        : "text-gray-700"
-                    }
-                  >
-                    <th
-                      scope="row"
-                      className={`${stickyCell} py-1.5 pe-2 text-left ${row.tier === "section" ? "bg-white ps-3 font-normal sm:ps-5" : "bg-gray-50 ps-1 font-medium"}`}
+                {table.rows
+                  .filter((row) => !row.partId || openParts.has(row.partId))
+                  .map((row) => (
+                    <tr
+                      key={row.id}
+                      className={
+                        row.tier === "part"
+                          ? "border-t border-gray-200 bg-gray-50 font-medium text-gray-900"
+                          : "text-gray-700"
+                      }
                     >
-                      {row.label}
-                    </th>
-                    {stages.map((stage) => (
-                      <td
-                        key={stage}
-                        className="py-1.5 ps-2 text-right whitespace-nowrap tabular-nums"
+                      <th
+                        scope="row"
+                        className={`${stickyCell} py-1.5 pe-2 text-left ${row.tier === "section" ? "bg-white ps-5 font-normal sm:ps-7" : "bg-gray-50 ps-1 font-medium"}`}
                       >
-                        <Amount value={row.values[stage]} />
-                      </td>
-                    ))}
-                  </tr>
-                ))}
+                        {row.tier === "part" &&
+                        partsWithSections.has(row.id) ? (
+                          <button
+                            type="button"
+                            aria-expanded={openParts.has(row.id)}
+                            onClick={() => togglePart(row.id)}
+                            className="flex w-full items-start gap-1 text-left font-medium hover:text-un-blue"
+                          >
+                            <ChevronRight
+                              aria-hidden="true"
+                              className={`mt-0.5 size-4 shrink-0 transition-transform ${openParts.has(row.id) ? "rotate-90" : ""}`}
+                            />
+                            <span>{row.label}</span>
+                          </button>
+                        ) : (
+                          <span
+                            className={row.tier === "part" ? "block ps-5" : ""}
+                          >
+                            {row.label}
+                          </span>
+                        )}
+                      </th>
+                      {stages.map((stage) => (
+                        <td
+                          key={stage}
+                          className="py-1.5 ps-2 text-right whitespace-nowrap tabular-nums"
+                        >
+                          <Amount value={row.values[stage]} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
               </tbody>
               <tfoot>
                 <tr className="border-t-2 border-gray-300 font-semibold text-gray-900">

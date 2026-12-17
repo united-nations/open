@@ -4,7 +4,7 @@ import { viewOptionIcons } from "@/components/viewOptionIcons";
 
 import { SectionHeading, ChartHeading } from "@/components/ContentHeading";
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 import {
   GroupedTreemap,
@@ -309,12 +309,12 @@ export function RegularBudgetOutstandingView({
           situation presentations. A balance includes earlier years, so it can
           be larger than one year’s assessment. For balances of other UN
           organizations, see{" "}
-          <Link
+          <YearLink
             href={SYSTEM_ASSESSMENTS_PATH}
             className="text-un-blue-text underline underline-offset-2"
           >
             System assessed contributions
-          </Link>
+          </YearLink>
           .
         </p>
         {snapshot && <NewerOutstandingSnapshot rows={rows} year={year} />}

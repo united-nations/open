@@ -36,6 +36,7 @@ const portalChecks = [
   "sidebar-text",
   "data-integrity-fixes",
   "secretariat-sidebar-years",
+  "tab-default-years",
   ...(profiles[process.env.SITE_VARIANT ?? "public"].regularBudgetOutstanding
     ? ["regular-budget-outstanding"]
     : ["regular-budget-contributors-visibility"]),

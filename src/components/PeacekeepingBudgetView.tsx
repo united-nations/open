@@ -34,7 +34,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { createPortal } from "react-dom";
-import Link from "next/link";
+import { YearLink } from "@/components/YearLink";
 import {
   FinancialBubbleMap,
   MapBubbleLegendCircle,
@@ -860,12 +860,12 @@ export function PeacekeepingBudgetView() {
           The UN Truce Supervision Organization and the UN Military Observer
           Group in India and Pakistan are financed from the regular budget, so
           they are in{" "}
-          <Link
+          <YearLink
             href="/secretariat/programme-budget/#regular-budget=section-5"
             className="underline decoration-gray-400 underline-offset-2 hover:text-un-blue"
           >
             section 5 of the programme budget
-          </Link>
+          </YearLink>
           , not on this page.
         </p>
         {showMap && hasData && <div className="mb-3">{mapSearch.field}</div>}

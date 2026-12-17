@@ -155,6 +155,33 @@ def export_country_expenses(country: pd.DataFrame):
         with open(OUT / f"country-expenses-{year}.json", "w") as f:
             json.dump(data, f, indent=2)
         print(f"country-expenses-{year}.json: {len(data)} countries")
+    export_country_trends(country)
+
+
+def build_country_trends(country: pd.DataFrame) -> dict:
+    """Expenditure by country and year, the totals of country-expenses-{year}.json.
+
+    A year in which a country has no reported row is unavailable (null), not
+    zero. Same country keys as the yearly files (ISO3, or `country:Name`).
+    """
+    years = [int(year) for year in sorted(country["year"].unique())]
+    # Summed as in export_country_expenses, so the totals agree to the cent.
+    totals = {(iso3, year): round(group["amount"].sum(), 2)
+              for year in years
+              for iso3, group in country[country["year"] == year].groupby("iso3")}
+    return {
+        "meta": {"years": years},
+        "countries": {
+            iso3: [{"year": year, "expenditure": totals.get((iso3, year))} for year in years]
+            for iso3 in sorted(country["iso3"].unique())
+        },
+    }
+
+
+def export_country_trends(country: pd.DataFrame):
+    output = build_country_trends(country)
+    (OUT / "country-trends.json").write_text(json.dumps(output, indent=2, allow_nan=False) + "\n")
+    print(f"country-trends.json: {len(output['countries'])} countries, {len(output['meta']['years'])} years")
 
 if __name__ == "__main__":
     print("Loading data...")

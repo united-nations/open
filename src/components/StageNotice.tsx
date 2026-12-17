@@ -57,7 +57,7 @@ export function StageNotice({
   const message =
     year > Math.max(...years)
       ? `${STAGE_LABELS[stage]} figures for ${label} are not yet published.`
-      : `No ${STAGE_LABELS[stage]} figures for ${label}.`;
+      : `No ${STAGE_LABELS[stage].toLowerCase()} figures for ${label}.`;
   return (
     <div
       role="status"
@@ -72,7 +72,7 @@ export function StageNotice({
             onClick={() => setBudgetStage(other)}
             className={BUTTON_CLASS}
           >
-            Show {STAGE_LABELS[other]} {label}
+            Show {STAGE_LABELS[other].toLowerCase()} {label}
           </button>
         ))}
         {nearestYears(years, year).map((item) => (
@@ -82,7 +82,7 @@ export function StageNotice({
             onClick={() => setGlobalYear(item)}
             className={BUTTON_CLASS}
           >
-            Show {STAGE_LABELS[stage]} {yearLabel(item, kind)}
+            Show {STAGE_LABELS[stage].toLowerCase()} {yearLabel(item, kind)}
           </button>
         ))}
       </p>

@@ -19,3 +19,14 @@ export function linkWithYear(
 ): string {
   return withYear(`${pathname}${currentSearch}${hash}`, year);
 }
+
+/**
+ * `href` with the carried `?year=…&stage=…` (from useCarriedQuery) set, before
+ * any `#` fragment; other keys of `href` stay.
+ */
+export function withCarried(href: string, carried: string): string {
+  let result = href;
+  for (const [key, value] of new URLSearchParams(carried))
+    result = withQueryParam(result, key, value);
+  return result;
+}
