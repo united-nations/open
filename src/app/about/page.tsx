@@ -1,3 +1,4 @@
+import { CebPeacekeepingTimingNote } from "@/components/CebPeacekeepingTimingNote";
 import type { Metadata } from "next";
 import { DISCLAIMER_PARAGRAPHS, UN_TERMS_OF_USE } from "@/lib/disclaimer";
 import { SectionHeading } from "@/components/ContentHeading";
@@ -59,8 +60,12 @@ export default function AboutPage() {
               label="assessments and receipts"
             />{" "}
             and reports outstanding balances in its{" "}
-            <PageSourceLink source="financialSituationTable" />.
+            <PageSourceLink source="financialSituationTable" />. IRMCT is not
+            shown, because its payment data is unavailable. For some earlier
+            years, some payment amounts are not reported; in each year they
+            concern less than 1% of total assessments.
           </p>
+          <CebPeacekeepingTimingNote />
           {SHOW_STAFF && (
             <p id="personnel-methodology" className="scroll-mt-20">
               <PageSourceLink source="personnel" /> gives year-end staff counts
@@ -175,10 +180,10 @@ export default function AboutPage() {
                   Programme budget: a wrong year header (A/76/6, table 8.32) is
                   read as the year that the related tables give, the 2021
                   proposed section 31 total comes from the annex, and the 2024
-                  extrabudgetary expenditure of the International, Impartial
-                  and Independent Mechanism, printed as 6 582.27 in A/80/6
-                  (Sect. 8), is read as 6,582.7 thousand, as its subtotal and
-                  total give. The detail panels link to the source page of each
+                  extrabudgetary expenditure of the International, Impartial and
+                  Independent Mechanism, printed as 6 582.27 in A/80/6 (Sect.
+                  8), is read as 6,582.7 thousand, as its subtotal and total
+                  give. The detail panels link to the source page of each
                   corrected figure.
                 </li>
                 <li>
