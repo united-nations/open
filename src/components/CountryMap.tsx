@@ -30,6 +30,7 @@ import {
   CountryFinancialTooltip,
 } from "@/components/CountryTreemap";
 import { YearNotice } from "@/components/YearNotice";
+import { UnknownValueNotice } from "@/components/UnknownValueNotice";
 import {
   useDeepLink,
   replaceToSidebar,
@@ -46,6 +47,7 @@ import { useGlobalYear } from "@/lib/globalYear";
 import { loadYearData } from "@/lib/data";
 import { useViewportMapHeight } from "@/hooks/useViewportMapHeight";
 import { useListOptions } from "@/hooks/useListOptions";
+import { withListedTotals } from "@/lib/listGroupTotals";
 
 type CountryExpense = GeographicExpense;
 interface GeographicMapPoint {
@@ -114,6 +116,8 @@ export function CountryMap({
     () => (loadedYear === selectedYear ? loadedCountryData : []),
     [loadedYear, selectedYear, loadedCountryData],
   );
+  /** A #country= link with no location in the data. */
+  const [unknownCountry, setUnknownCountry] = useState<string | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "country",
     onNavigateAway: () => {
@@ -138,6 +142,12 @@ export function CountryMap({
           total: country.total,
           entities: country.entities,
         });
+      else {
+        setUnknownCountry(
+          `No location with the code “${pendingDeepLink}” is in the data. Select a location on the map, or search for one.`,
+        );
+        clearSidebarHash();
+      }
       setPendingDeepLink(null);
     });
     return () => {
@@ -160,12 +170,18 @@ export function CountryMap({
           return;
         const country = countryData.find((c) => c.iso3 === pendingDeepLink);
         if (country) {
+          setUnknownCountry(null);
           setSelectedCountry({
             iso3: country.iso3,
             name: country.name,
             total: country.total,
             entities: country.entities,
           });
+        } else {
+          setUnknownCountry(
+            `No location with the code “${pendingDeepLink}” is in the data for ${selectedYear}. Select a location on the map, or search for one.`,
+          );
+          clearSidebarHash();
         }
         setPendingDeepLink(null);
       }
@@ -287,6 +303,7 @@ export function CountryMap({
 
   const handleClick = (d: GeographicMapPoint | undefined) => {
     if (d && d.data) {
+      setUnknownCountry(null);
       if (d.data.level !== "country" || !/^[A-Z]{3}$/.test(d.data.iso3)) {
         setSelectedGeography({
           iso3: d.data.iso3,
@@ -306,6 +323,7 @@ export function CountryMap({
   };
 
   const handleTreemapClick = (country: CountryExpense) => {
+    setUnknownCountry(null);
     if (country.level !== "country" || !/^[A-Z]{3}$/.test(country.iso3)) {
       setSelectedGeography({
         iso3: country.iso3,
@@ -368,6 +386,12 @@ export function CountryMap({
         pending={hasYearData && loadedYear !== selectedYear}
         requestKey={selectedYear}
       />
+      {unknownCountry && (
+        <UnknownValueNotice
+          message={unknownCountry}
+          onDismiss={() => setUnknownCountry(null)}
+        />
+      )}
       <ChartFrame
         header={
           <ChartHeader
@@ -466,32 +490,49 @@ export function CountryMap({
           <RankedDetailList
             {...listOptions}
             label="Expenditure by location"
-            items={filteredData
-              .filter((row) => Object.keys(row.entities).length > 0)
-              .map((row) => {
-                const region = row.region || "Unknown";
-                const style = getRegionStyle(region);
-                const subregion = geographicSubregion(row);
-                return {
-                  id: row.iso3,
-                  label: row.name,
-                  description: GEOGRAPHIC_LEVELS.find(
-                    (level) => level.key === row.level,
-                  )?.label,
-                  amount: row.total,
-                  value: formatBudget(row.total),
-                  group: {
-                    key: region,
-                    label: style.label,
+            items={withListedTotals(
+              filteredData
+                .filter((row) => Object.keys(row.entities).length > 0)
+                .map((row) => {
+                  const region = row.region || "Unknown";
+                  const style = getRegionStyle(region);
+                  const subregion = geographicSubregion(row);
+                  // A regional or subregional row is the amount reported at
+                  // that level, not the total of its countries.
+                  const levelLabel = (
+                    {
+                      region:
+                        "regional, not assigned to a subregion or country",
+                      subregion: "subregional, not assigned to a country",
+                    } as Partial<Record<GeographicLevel, string>>
+                  )[row.level];
+                  return {
+                    id: row.iso3,
+                    label: levelLabel
+                      ? `${row.name} (${levelLabel})`
+                      : row.name,
+                    description: levelLabel
+                      ? undefined
+                      : GEOGRAPHIC_LEVELS.find(
+                          (level) => level.key === row.level,
+                        )?.label,
+                    amount: row.total,
+                    value: formatBudget(row.total),
+                    group: {
+                      key: region,
+                      label: style.label,
+                      color: style.color,
+                    },
+                    subgroup: subregion
+                      ? { key: subregion, label: subregion }
+                      : undefined,
                     color: style.color,
-                  },
-                  subgroup: subregion
-                    ? { key: subregion, label: subregion }
-                    : undefined,
-                  color: style.color,
-                  onOpen: () => handleTreemapClick(row),
-                };
-              })}
+                    onOpen: () => handleTreemapClick(row),
+                  };
+                }),
+              listOptions.filter,
+              formatBudget,
+            )}
           />
         ) : showMap ? (
           <div className="relative">

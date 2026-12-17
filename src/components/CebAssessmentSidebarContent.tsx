@@ -420,7 +420,10 @@ export function CebAssessmentSidebarContent({
               <FinancialPanelHeading subheading>
                 Payments by year received
               </FinancialPanelHeading>
-              <CebAssessmentTrendsChart data={reported} />
+              <CebAssessmentTrendsChart
+                data={reported}
+                accessibleTableLabel="Assessments and payments by year received"
+              />
               <p className="text-xs text-gray-600">
                 Figures reflect the amounts reported for each year. Coverage can
                 vary between years.

@@ -51,9 +51,12 @@ const unknownLabel = "Payment status unknown";
 export function CebAssessmentTrendsChart({
   data,
   height = 225,
+  accessibleTableLabel = "Assessments and payments by year",
 }: {
   data: AssessmentTrendPoint[];
   height?: number;
+  /** Names the chart and caption of its table for screen readers. */
+  accessibleTableLabel?: string;
 }) {
   const hasUnknown = data.some(({ unknownCurrent }) => unknownCurrent > 0);
   const plot = data.map(
@@ -101,7 +104,11 @@ export function CebAssessmentTrendsChart({
         )}
         <LegendLabel {...measures.prior} color={colors.prior} />
       </div>
-      <ResponsiveContainer width="100%" height={height}>
+      <ResponsiveContainer
+        width="100%"
+        height={height}
+        label={accessibleTableLabel}
+      >
         <ComposedChart
           data={plot}
           margin={TREND_CHART_MARGIN}
@@ -231,6 +238,37 @@ export function CebAssessmentTrendsChart({
           />
         </ComposedChart>
       </ResponsiveContainer>
+      <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <caption>{accessibleTableLabel}, nominal US dollars</caption>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>{measures.assessed.label}</th>
+              <th>{measures.current.label}</th>
+              {hasUnknown && <th>{unknownLabel}</th>}
+              <th>{measures.prior.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((point) => (
+              <tr key={point.year}>
+                <th scope="row">{point.year}</th>
+                <td>{formatAssessmentAmount(point.assessed)}</td>
+                <td>{formatAssessmentAmount(point.current)}</td>
+                {hasUnknown && (
+                  <td>
+                    {point.assessed.value === null
+                      ? "Unknown"
+                      : formatBudget(point.unknownCurrent)}
+                  </td>
+                )}
+                <td>{formatAssessmentAmount(point.prior)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -272,6 +310,7 @@ export function CebSystemAssessmentTrends() {
       <CebAssessmentTrendsChart
         data={value.points}
         height={TREND_CHART_HEIGHT}
+        accessibleTableLabel="Reported assessments and payments by year"
       />
       <p className="text-sm text-gray-600">
         Totals include the amounts available for each year. Changes reflect
