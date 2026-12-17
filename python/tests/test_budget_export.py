@@ -450,8 +450,18 @@ class ReaderLabelsTest(unittest.TestCase):
             found = {n["entity"]["id"]: n["entity"]["acronym"] for n in data["nodes"]
                      if n.get("entity") and n["entity"]["id"] in reviewed}
             with self.subTest(name=name):
-                self.assertGreaterEqual(len(found), 4)
+                self.assertGreaterEqual(len(found), 3)
                 self.assertEqual(found, {entity: reviewed[entity][1] for entity in found})
+
+    def test_un_women_acronym_in_every_ppb_file(self):
+        import glob
+        import json
+        import budget_source_exceptions as exceptions
+        for path in sorted(glob.glob(str(ROOT / "public/data/budget-ppb-*.json"))):
+            acronyms = {n["entity"]["acronym"] for n in json.loads(Path(path).read_text())["nodes"]
+                        if n.get("entity") and n["entity"]["id"] == exceptions.UN_WOMEN_ENTITY}
+            with self.subTest(path=Path(path).name):
+                self.assertEqual(acronyms, {"UN Women"})
 
     def test_no_pipeline_notes(self):
         import glob

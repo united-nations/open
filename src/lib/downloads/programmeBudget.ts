@@ -138,7 +138,7 @@ const PROGRAMME_BUDGET_COLUMNS: readonly Column[] = [
     key: "separate_budget",
     type: "text",
     description:
-      "UN-Women (section 17), UNHCR (section 25) or UNRWA (section 26), which have budgets of their own. The page can leave out their extrabudgetary expenditure.",
+      "UN Women (section 17), UNHCR (section 25) or UNRWA (section 26), which have budgets of their own. The page can leave out their extrabudgetary expenditure.",
   },
   {
     key: "regular_budget_usd",

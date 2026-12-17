@@ -17,7 +17,7 @@ const years = fs
   .filter(Boolean)
   .map(Number);
 
-test("the sections are UN-Women, UNHCR and UNRWA in every year", () => {
+test("the sections are UN Women, UNHCR and UNRWA in every year", () => {
   const acronyms = { 17: /UN.?Women/i, 25: /UNHCR/, 26: /UNRWA/ };
   for (const year of years.filter((year) => year >= 2019)) {
     for (const code of Object.keys(SEPARATE_BUDGET_SECTIONS)) {

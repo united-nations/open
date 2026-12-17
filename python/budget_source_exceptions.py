@@ -1578,21 +1578,29 @@ def group_a75_special_political_missions(payload, metric, financial, citation_so
 
 
 # --------------------------------------------------------------------------
-# Entity acronyms of PPB 2026 (A/80/6)
+# Entity acronyms of PPB 2026 (A/80/6), and UN Women in every edition
 # --------------------------------------------------------------------------
 
-# The entity dimension of edition 2026 gives five entities other acronyms than
+# The entity dimension of edition 2026 gives four entities other acronyms than
 # the other six editions, which use the System Chart short names. The tile
 # caption shows the acronym, so the same office would change its name for one
-# year. Only `entity.acronym` changes; the citations keep the printed labels.
-# edition -> entity id -> (release acronym, acronym of the other editions).
+# year. Only `entity.acronym` changes; the citations and the section label
+# keep the printed labels ("17. UN-Women").
+# UN Women: the site's display name is "UN Women" (System Chart short name,
+# python/utils.py ENTITY_MAPPING), which edition 2026 already gives; the other
+# editions give "UN-Women" as printed in the budget documents.
+# edition -> entity id -> (release acronym, displayed acronym).
+UN_WOMEN_ENTITY = 'entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f'
 REVIEWED_ENTITY_ACRONYMS = {
     2026: {
         'entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f': ('OSRSG-CAAC', 'SRSG-CAAC'),
         'entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2': ('OSRSG-SVC', 'SRSG-SVC'),
         'entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19': ('OSRSG-VAC', 'SRSG-VAC'),
         'entity:office-of-the-victims-rights-advocate:5e396287da': ('VRA', 'OVRA'),
-        'entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f': ('UN Women', 'UN-Women'),
+    },
+    **{
+        edition: {UN_WOMEN_ENTITY: ('UN-Women', 'UN Women')}
+        for edition in (2021, 2022, 2023, 2024, 2025, 2027)
     },
 }
 

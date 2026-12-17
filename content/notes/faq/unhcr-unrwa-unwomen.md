@@ -4,7 +4,7 @@ kind: faq
 audience: public
 group: who-is-counted
 rank: 2
-question: "Why do UNHCR, UNRWA and UN-Women appear in the Secretariat’s budget?"
+question: "Why do UNHCR, UNRWA and UN Women appear in the Secretariat’s budget?"
 datasets: [ceb-finance, ppb, arwo]
 charts: [entities-treemap, programme-budget, secretariat-overview]
 aliases: [UNHCR, UNRWA, UN-Women, UN Women, double counting, sections 17 25 26, grants]
