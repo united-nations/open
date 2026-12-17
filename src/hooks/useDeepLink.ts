@@ -1,6 +1,10 @@
 "use client";
 
 import {
+  holdSidePanelSpace,
+  releaseSidePanelSpace,
+} from "@un-eosg/ui/components/detail-drawer";
+import {
   useReducer,
   useCallback,
   useEffect,
@@ -57,6 +61,8 @@ function writePanelHash(
   endPanelLanding();
   const hash = panelHash(type, value);
   const left = window.location.hash;
+  // One panel replaces another: keep its space until the next one opens.
+  if (isPanelHash(left) && hash !== left) holdSidePanelSpace();
   // A page that writes the open panel's hash again (to normalize the address
   // once its data loads) opens nothing new: the trail stays.
   if (hash !== left || hash !== trailHash)
@@ -198,7 +204,12 @@ function openPanelTitle(): string {
   const drawer = document.querySelector("[data-detail-drawer]");
   const id = drawer?.getAttribute("aria-labelledby");
   const title = id ? document.getElementById(id) : null;
-  return title?.textContent?.trim() ?? "";
+  if (!title) return "";
+  // Without decoration such as a goal's number badge.
+  const copy = title.cloneNode(true) as HTMLElement;
+  for (const node of copy.querySelectorAll("[data-title-decoration]"))
+    node.remove();
+  return copy.textContent?.trim() ?? "";
 }
 
 function subscribeToPanelTrail(onChange: () => void) {
@@ -259,6 +270,7 @@ function restoreScroll(y: number) {
 export function openPanelOnPage(hash: string, navigate: () => void) {
   endPanelLanding();
   const left = window.location.hash;
+  if (isPanelHash(left)) holdSidePanelSpace();
   leftScroll.set(
     window.location.pathname + window.location.search,
     window.scrollY,
@@ -279,6 +291,17 @@ export function openPanelOnPage(hash: string, navigate: () => void) {
 }
 
 /**
+ * Show the open panel on its own page (the page of its chart): the trail
+ * stays, as the panel stays the same, and its space too.
+ */
+export function openPanelOnOwnPage(navigate: () => void) {
+  endPanelLanding();
+  holdSidePanelSpace();
+  focusPanelAfterStep(null);
+  navigate();
+}
+
+/**
  * Return to the previous panel of the trail. The entry is replaced, as for
  * every switch between panels, so browser Back still closes the panel. This
  * write does not record the panel that is left (the click is inside a panel).
@@ -287,6 +310,7 @@ export function backToPreviousPanel(navigate: (href: string) => void) {
   const entry = panelTrailBack(currentTrail());
   if (!entry) return;
   endPanelLanding();
+  holdSidePanelSpace();
   focusPanelAfterStep(window.location.hash);
   trailHash = entry.hash;
   setPanelTrail(panelTrail.slice(0, -1));
@@ -337,6 +361,7 @@ export function markPanelUserAction() {
  */
 export function clearSidebarHash(mode: "auto" | "replace" = "auto") {
   endPanelLanding();
+  releaseSidePanelSpace();
   setPanelTrail([]);
   const action = closeHistoryAction(
     window.location.hash,

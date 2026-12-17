@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 import { usePanelLink } from "@/hooks/usePanelLink";
 import { useSidebarSectionScroll } from "@/hooks/useSidebarSectionScroll";
 import { useYearResource } from "@/hooks/useYearResource";
@@ -459,6 +461,11 @@ export function EntitySidebar({
           </>
         }
       >
+        <PanelOwnPageLink
+          drawer="organization"
+          value={entity.entity}
+          name={entity.entity}
+        />
         {/* Content */}
         <div className="relative space-y-6">
           <DelayedChartLoading

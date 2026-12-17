@@ -5,12 +5,18 @@ import type { MouseEvent } from "react";
 import { useCallback } from "react";
 import {
   navigateToSidebar,
+  openPanelOnOwnPage,
   openPanelOnPage,
   PANEL_LINK_ATTRIBUTE,
   type PanelStep,
 } from "@/hooks/useDeepLink";
 import { DRAWERS, type DrawerKind } from "@/lib/deepLinks";
 import { useCarriedQuery } from "@/lib/globalYear";
+import {
+  SYSTEM_CONTRIBUTOR_NAV,
+  SYSTEM_NAV,
+  type SectionNavItem,
+} from "@/lib/navigation";
 import { panelHash } from "@/lib/panelHistory";
 
 /**
@@ -121,4 +127,59 @@ export function usePanelLink(): (target: PanelLinkTarget) => PanelLinkProps {
 /** The props of a plain `<a>` that is a row link (custom rows, prose). */
 export function rowLink({ href, onOpen, linkProps }: PanelLinkProps) {
   return { href, onClick: onOpen, ...linkProps };
+}
+
+/** The name of a page in the tab rows, e.g. "Organizations". */
+function pageLabel(route: string): string {
+  const pages: readonly SectionNavItem[] = [
+    ...SYSTEM_NAV,
+    ...SYSTEM_CONTRIBUTOR_NAV,
+  ];
+  const page = pages.find((item) => item.href === route);
+  if (!page) throw new Error(`No page in the System tabs for ${route}`);
+  return page.label;
+}
+
+/** A System panel that opens in place on every System page. */
+export type SystemPanelKind =
+  | "organization"
+  | "donor"
+  | "assessment"
+  | "goal"
+  | "function"
+  | "country";
+
+/**
+ * The link from a System panel that is open in place on another page to the
+ * page of its own chart (for UNICEF, the Organizations page), or null on that
+ * page. The year and stage stay; the panel stays open.
+ */
+export function useOwnPageLink(
+  drawer: SystemPanelKind,
+  value: string,
+): {
+  href: string;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+  page: string;
+} | null {
+  const pathname = usePathname();
+  const router = useRouter();
+  const carried = useCarriedQuery();
+  const route = routeOf(DRAWERS[drawer].route);
+  const current = routeOf(pathname);
+  // /system shows the Organizations page.
+  if (current === route || (current === "/system" && drawer === "organization"))
+    return null;
+  const params = new URLSearchParams(carried);
+  const query = params.size ? `?${params}` : "";
+  const path = `${route}/${query}${panelHash(DRAWERS[drawer].hash, value)}`;
+  return {
+    href: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`,
+    page: pageLabel(route),
+    onClick: (event) => {
+      if (!plainClick(event)) return;
+      event.preventDefault();
+      openPanelOnOwnPage(() => router.push(path));
+    },
+  };
 }

@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 import { usePanelLink, rowLink } from "@/hooks/usePanelLink";
 import { PanelLinkArrow } from "@/components/PanelLinkArrow";
 import { useYearResource } from "@/hooks/useYearResource";
@@ -148,6 +150,8 @@ export default function SDGModal({
             <span className="min-w-0">{sdg.shortTitle}</span>
             {sdg.number > 0 && (
               <span
+                // Not part of the name on a back button ("Back to Zero Hunger").
+                data-title-decoration=""
                 className="flex size-6 shrink-0 items-center justify-center font-bold text-white"
                 style={{ backgroundColor: color }}
               >
@@ -168,6 +172,11 @@ export default function SDGModal({
           </>
         }
       >
+        <PanelOwnPageLink
+          drawer="goal"
+          value={String(sdg.number)}
+          name={sdg.shortTitle}
+        />
         <div className="relative space-y-6">
           <DelayedChartLoading
             pending={loadingYear}

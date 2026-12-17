@@ -1,5 +1,7 @@
 "use client";
 
+import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
+
 import { PanelNotFound } from "@/components/PanelNotFound";
 import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
@@ -236,6 +238,11 @@ export function FunctionSidebar({
           </>
         }
       >
+        <PanelOwnPageLink
+          drawer="function"
+          value={functionKey}
+          name={definition.label}
+        />
         <div className="space-y-6">
           <p className="text-sm">{definition.description}</p>
           {!row && (

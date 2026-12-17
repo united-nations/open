@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 import { usePanelLink, rowLink } from "@/hooks/usePanelLink";
 import { PanelLinkArrow } from "@/components/PanelLinkArrow";
 import { Src, SrcAggregate } from "@/components/sources/Sourced";
@@ -179,6 +181,11 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
           </>
         }
       >
+        <PanelOwnPageLink
+          drawer="country"
+          value={country.iso3}
+          name={country.name}
+        />
         <div className="relative space-y-6">
           <DelayedChartLoading
             pending={loadingYear}

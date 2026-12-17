@@ -1,4 +1,6 @@
 "use client";
+
+import { PanelOwnPageLink } from "@/components/PanelOwnPageLink";
 import { usePanelLink } from "@/hooks/usePanelLink";
 import { SHOW_POOLED_FUNDS } from "@/lib/featureFlags";
 import { PooledFundsProfileSection } from "@/components/PooledFundsProfileSection";
@@ -270,6 +272,11 @@ export function ContributorSidebar({
           </>
         }
       >
+        <PanelOwnPageLink
+          drawer={assessmentId ? "assessment" : "donor"}
+          value={assessmentId ?? title}
+          name={title}
+        />
         <div className="relative space-y-6">
           {!hasYearData && (
             <YearNotice
