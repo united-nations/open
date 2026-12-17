@@ -62,7 +62,7 @@ exports 404 HTML at those URLs).
 The `uninfo` flag controls data loading, sidebar sections, and source disclosures
 in Locations and Goals; it is enabled only in `full`. The `additionalTrustFunds`
 flag adds separately reported UNEP, UNODC, UN-Habitat and ITC data to the
-Extrabudgetary page for the years that have it (2023 and 2024). It is disabled in
+Extrabudgetary page for the years that have it (2023 and 2024; 2025 without ITC). It is disabled in
 `public` and `preview`: those profiles use only the Secretariat Volume I
 schedules, and the page intro does not name the four entities.
 The parent `trustFunds` flag controls the whole route.
