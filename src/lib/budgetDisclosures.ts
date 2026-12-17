@@ -24,6 +24,10 @@ export const BUDGET_LINEAGE_SENTENCES: readonly string[] = [
   "The value is source-bound, but this gate does not certify a complete lower allocation.",
   "This parent is the exact sum of the source-bound immediate children currently displayed.",
   "Derived USD sum of the displayed section coverage; no printed all-source Part parent is claimed.",
+  "The expenditure total is source-linked; this fast view does not assert a complete lower allocation schedule.",
+  "This conversion does not establish complete lower-level allocations.",
+  "Derived USD sum of displayed Part coverage; Section 13 CHF and every incomplete child remain explicit residue.",
+  "Derived USD sum of displayed Part coverage; Section 13 CHF is included as a USD equivalent; incomplete child breakdowns remain explicit.",
 ];
 
 /** The release note without the producer's lineage sentences; undefined when nothing is left. */

@@ -3,6 +3,7 @@ import {
   assessmentTotals,
   CEB_ASSESSMENT_COLORS,
 } from "@/lib/cebAssessments";
+import { withPrintedLabels } from "@/lib/budgetLabels";
 import { CEB_ASSESSMENT_YEAR_RANGE } from "@/lib/useYearRanges";
 import { UN_FUNCTIONS, type FunctionExpenses } from "@/lib/functions";
 import {
@@ -139,7 +140,9 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       `secretariat-overview-${year("secretariatOverview")}.json`,
     ),
     FEATURES.programmeBudget
-      ? readData<BudgetData>(`budget-ppb-expenditure-${year("budgetPpb")}.json`)
+      ? readData<BudgetData>(
+          `budget-ppb-expenditure-${year("budgetPpb")}.json`,
+        ).then(withPrintedLabels)
       : null,
     FEATURES.peacekeepingBudget
       ? readData<BudgetData>(`budget-pko-expenditure-${year("budgetPko")}.json`)

@@ -1,3 +1,6 @@
+import type { BudgetData } from "@/types";
+import { withPrintedLabels } from "@/lib/budgetLabels";
+
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 // Share concurrent requests while leaving long-lived data caching to callers.
@@ -17,10 +20,13 @@ async function loadData<T>(filename: string, error: string): Promise<T> {
 }
 
 export function loadYearData<T>(dataset: string, year: number): Promise<T> {
-  return loadData(
+  const request = loadData<T>(
     `${dataset}-${year}.json`,
     `Failed to load ${dataset} data for year ${year}`,
   );
+  return dataset.startsWith("budget-ppb-")
+    ? request.then((data) => withPrintedLabels(data as BudgetData) as T)
+    : request;
 }
 
 export function loadStaticData<T>(filename: string): Promise<T> {

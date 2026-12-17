@@ -4,6 +4,7 @@ import {
   exceedingParents,
   RESIDUAL_TOLERANCE,
 } from "@/lib/budgetResidual";
+import { loadYearData } from "@/lib/data";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { ColorKeyPanelContext } from "@/components/ColorKeyDisclosure";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
@@ -126,7 +127,6 @@ import {
   fundingShade,
   entityRowsBelow,
   unitCaption,
-  unitExplanation,
   type BudgetFundingSource,
   type PpbGrouping,
   type PkoLens,
@@ -143,8 +143,6 @@ import {
   BUDGET_ROUNDING_TOLERANCE,
   budgetBreakdownOutcome,
 } from "@/lib/budgetDisclosures";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 /** Gap between two bands, in pixels. */
 const BAND_GAP = 2;
@@ -981,12 +979,8 @@ export function BudgetTreemap({
     setLoading(true);
     // The year before stays on screen until the new one arrives, so that moving
     // the slider does not flash an empty box.
-    fetch(`${basePath}/data/${dataset}-${year}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Budget request failed: ${res.status}`);
-        return res.json();
-      })
-      .then((d: BudgetData) => {
+    loadYearData<BudgetData>(dataset, year)
+      .then((d) => {
         if (current) {
           setData(trustFundReportingData(d));
           setLoadedRequest(`${dataset}-${year}`);
@@ -1012,9 +1006,8 @@ export function BudgetTreemap({
       return;
     }
     let current = true;
-    fetch(`${basePath}/data/${dataset}-${year - 1}.json`)
-      .then((res) => res.json())
-      .then((d: BudgetData) => {
+    loadYearData<BudgetData>(dataset, year - 1)
+      .then((d) => {
         if (current) setPrevious(trustFundReportingData(d));
       })
       .catch(() => {
@@ -3267,9 +3260,6 @@ export function BudgetTreemap({
                       hierarchy.
                     </p>
                   )}
-                  {unitExplanation(tooltip.tile.node) && (
-                    <p>{unitExplanation(tooltip.tile.node)}</p>
-                  )}
                   {isPko && tooltip.tile.node.costClass && (
                     <p>
                       {COST_CLASS_LABELS[tooltip.tile.node.costClass] ??
@@ -3338,9 +3328,6 @@ export function BudgetTreemap({
                   <p>
                     This entity also appears elsewhere in the budget hierarchy.
                   </p>
-                )}
-                {unitExplanation(tooltip.tile.node) && (
-                  <p>{unitExplanation(tooltip.tile.node)}</p>
                 )}
                 {isPko && tooltip.tile.node.costClass && (
                   <p>

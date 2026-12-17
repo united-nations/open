@@ -69,30 +69,6 @@ export function unitCaption(
   return unit.label;
 }
 
-/**
- * What a budget unit is, in one sentence, for the tooltip and the sidebar.
- *
- * A tile drawn from a heading the fascicle prints needs no explanation. The
- * generated ones do: the reader is owed the difference between "this is what
- * the document says" and "this is what is left once the named parts are taken
- * out".
- */
-export function unitExplanation(unit: BudgetNode): string | null {
-  if (unit.entity?.relationship === "section_owner") {
-    return secretariatTaxonomies.budget_unit_explanations.section_owner;
-  }
-  if (unit.isRemainder) {
-    return secretariatTaxonomies.budget_unit_explanations.remainder;
-  }
-  if (unit.role === "section_scope") {
-    return secretariatTaxonomies.budget_unit_explanations.section_scope;
-  }
-  if (unit.unitType === "special_purpose") {
-    return secretariatTaxonomies.budget_unit_explanations.special_purpose;
-  }
-  return null;
-}
-
 /** One step of {@link entityRowsBelow}: a printed row, or what its parent prints beyond its rows. */
 export type EntityRowBelow =
   | { row: BudgetNode }
@@ -138,15 +114,6 @@ export function entityRowsBelow(
   return unit.entity ? null : expand(unit);
 }
 
-/**
- * On what grounds the release ties an organization to a row. Every one of these
- * carries a link to the paragraph it was read from, which is why the page can
- * name the entity at all.
- */
-export const ENTITY_RELATIONSHIP_NOTES: Record<string, string> =
-  secretariatTaxonomies.entity_relationship_notes;
-
-/** Everything a tile can be searched by, including names it does not display. */
 /** The three peacekeeping cost classes, in the order the fascicles print them. */
 const costClassVisuals: Record<
   string,

@@ -72,3 +72,19 @@ test("tiles without an entity show the section, never a generated wrapper label"
     }
   }
 });
+
+const { withPrintedLabels } = await moduleAt("src/lib/budgetLabels.ts");
+
+test("no generated budget-unit label reaches a reader", () => {
+  const generated = /^Section(-wide| programme| special-purpose)/;
+  for (const name of ppbFiles) {
+    const data = JSON.parse(fs.readFileSync(`public/data/${name}`, "utf8"));
+    const { nodes } = withPrintedLabels(data);
+    const byId = Object.fromEntries(nodes.map((node) => [node.id, node]));
+    for (const node of nodes) {
+      assert.doesNotMatch(node.label, generated, `${name}: ${node.id}`);
+      if (node.tier === "budget_unit" && !node.entity && byId[node.parentId])
+        assert.ok(node.label.length > 0, `${name}: ${node.id}`);
+    }
+  }
+});
