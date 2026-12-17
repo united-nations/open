@@ -45,18 +45,6 @@ export function buildOrderedStyles(
 export const partStyles: Record<string, SystemGroupingStyle> = budgetPartStyles;
 
 /**
- * The short tile caption of a budget section that the budget does not divide
- * among entities, where its printed name is too long for a tile.
- */
-export function sectionCaption(
-  section: BudgetNode | undefined,
-): string | undefined {
-  const captions: Record<string, string> =
-    secretariatTaxonomies.budget_section_captions;
-  return section?.code ? captions[section.code] : undefined;
-}
-
-/**
  * What to write on a budget-unit tile.
  *
  * The unit is the same kind of thing in every section, but it is not always
@@ -64,8 +52,8 @@ export function sectionCaption(
  * organization is what the tile is: the acronym if it has one, because a tile is
  * a few centimetres wide and "UNHCR" is read where the full name is truncated.
  * A generated wrapper standing for the section as a whole is the section, so it
- * takes the section's name (short, where the taxonomy gives one). Only a
- * remainder or a printed heading keeps its own wording.
+ * takes the section's printed name. Only a remainder or a printed heading
+ * keeps its own wording.
  */
 export function unitCaption(
   unit: BudgetNode,
@@ -76,7 +64,7 @@ export function unitCaption(
     section &&
     (unit.role === "section_scope" || unit.role === "special_purpose")
   ) {
-    return sectionCaption(section) ?? section.label;
+    return section.label;
   }
   return unit.label;
 }
@@ -206,13 +194,6 @@ export const COST_CLASS_KEYS = [
 export type CostClassKey = (typeof COST_CLASS_KEYS)[number];
 
 /** Short captions for the tiles of a mission band. */
-export const COST_CLASS_SHORT: Record<string, string> = Object.fromEntries(
-  secretariatTaxonomies.cost_classes.map(({ key, short_label }) => [
-    key,
-    short_label,
-  ]),
-);
-
 export const COST_CLASS_LABELS: Record<string, string> = Object.fromEntries(
   secretariatTaxonomies.cost_classes.map(({ key, label }) => [key, label]),
 );

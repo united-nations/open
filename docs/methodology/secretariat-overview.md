@@ -1,6 +1,6 @@
 # Secretariat overview
 
-The Overview shows resources by department, office, mission and General Assembly priority. It uses the financial compilation prepared for the Secretary-General’s [UN Secretariat annual report](<https://www.un.org/en/annualreport>).
+The Overview shows resources by department, office, mission and priority area. It uses the financial compilation prepared for the Secretary-General’s [UN Secretariat annual report](<https://www.un.org/en/annualreport>).
 
 The compilation brings together the following sources:
 

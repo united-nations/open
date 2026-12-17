@@ -54,7 +54,7 @@ import { cn } from "@/lib/utils";
 import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import {
   COST_CLASS_KEYS,
-  COST_CLASS_SHORT,
+  COST_CLASS_LABELS,
   type CostClassKey,
 } from "@/lib/budgetGroupings";
 import {
@@ -272,7 +272,7 @@ function MissionTooltip({ mission }: { mission: MissionRow }) {
               color,
             }))
           : COST_CLASS_KEYS.map((key) => ({
-              label: COST_CLASS_SHORT[key] ?? key,
+              label: COST_CLASS_LABELS[key] ?? key,
               value:
                 mission.classes[key] === null
                   ? "Not published"
@@ -323,7 +323,7 @@ function MissionCostClassTreemap({
           : [
               {
                 key: costClass,
-                label: COST_CLASS_SHORT[costClass] ?? costClass,
+                label: COST_CLASS_LABELS[costClass] ?? costClass,
                 amount,
               },
             ];

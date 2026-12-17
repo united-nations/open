@@ -118,7 +118,7 @@ import {
 import {
   BUDGET_FUNDING_SOURCES,
   COST_CLASS_BAND_COLORS,
-  COST_CLASS_SHORT,
+  COST_CLASS_LABELS,
   costClassStyles,
   fiscalYearLabel,
   FUNDING_SHADE_OPACITY,
@@ -135,7 +135,6 @@ import {
   BAND_PALETTE,
   budgetPartStyles,
   PART_BAND_COLORS,
-  PART_SHORT_NAMES,
   TRUST_FUND_SOURCE_COLORS,
   TRUST_FUND_GROUP_COLORS,
 } from "@/lib/secretariatGroupings";
@@ -345,7 +344,7 @@ function remainderNode(
     completeness: "incomplete",
     isRemainder: true,
     note: [
-      "Published parent amount not assigned to the displayed lower-level source placements.",
+      "Part of the printed total that the rows below it do not show.",
       ...exceededFundingSources(parent, children).map(
         ([source, excess]) =>
           `For ${fundingSources[source].label.toLowerCase()}, the items exceed the published amount by ${formatBudget(excess)}; this tile does not show that difference.`,
@@ -716,8 +715,8 @@ export function buildEntityProjection(
         ? { ...aggregate.entity, relationship: "entity_aggregate" }
         : undefined,
       note: named
-        ? "Sum of published section or budget-unit amounts that the source-evidenced entity dimension assigns to this organization."
-        : "Published amounts that cannot be assigned to one organization without guessing.",
+        ? "Sum of the printed amounts that the budget shows under this entity."
+        : "Printed amounts that the budget does not show under one entity.",
     };
     nodes.push(node);
     sidebarNodes.push(node);
@@ -756,7 +755,7 @@ export function buildEntityProjection(
           label:
             placement.section.tier === "section"
               ? `Section ${placement.section.code}: ${placement.section.label}`
-              : "Programme-budget reconciliation remainder",
+              : "Not assigned to a budget section",
           amount: placement.amount,
           basis: "derived_entity_projection",
           values: placement.values,
@@ -1377,7 +1376,7 @@ export function BudgetTreemap({
           built.push({
             key: part.id,
             caption: code,
-            name: PART_SHORT_NAMES[code] ?? part.label,
+            name: part.label,
             total,
             variance: percentChange(part.amount, previousAmounts[part.id]),
             groups,
@@ -1447,7 +1446,7 @@ export function BudgetTreemap({
           built.push({
             key: part.id,
             caption: code,
-            name: PART_SHORT_NAMES[code] ?? part.label,
+            name: part.label,
             total: part.amount,
             variance: tile.variance,
             groups: [{ key: part.id, total: part.amount, tiles: [tile] }],
@@ -1473,7 +1472,7 @@ export function BudgetTreemap({
         built.push({
           key: part.id,
           caption: code,
-          name: PART_SHORT_NAMES[code] ?? part.label,
+          name: part.label,
           total,
           variance: percentChange(part.amount, previousAmounts[part.id]),
           groups: groups.sort((a, b) => b.total - a.total),
@@ -2030,17 +2029,15 @@ export function BudgetTreemap({
             });
             continue;
           }
-          const caption = unitCaption(unit, section);
-          leaves.push({
-            ...leaf(unit, caption, color, unit.id, `${section.id}::${unit.id}`),
-            // A short section caption still offers the section's printed name.
-            fullLabel:
-              !unit.entity &&
-              caption !== unit.label &&
-              caption !== section.label
-                ? section.label
-                : undefined,
-          });
+          leaves.push(
+            leaf(
+              unit,
+              unitCaption(unit, section),
+              color,
+              unit.id,
+              `${section.id}::${unit.id}`,
+            ),
+          );
         }
         const unitLayout = childLayout(
           section.amount,
@@ -2125,7 +2122,7 @@ export function BudgetTreemap({
 
       rows.push({
         key: part.id,
-        label: `${part.code ? `Part ${part.code}: ` : ""}${PART_SHORT_NAMES[part.code ?? ""] ?? part.label}`,
+        label: `${part.code ? `Part ${part.code}: ` : ""}${part.label}`,
         value: part.amount,
         color,
         data: part,
@@ -2813,18 +2810,6 @@ export function BudgetTreemap({
         </div>
       )}
 
-      {isAlignedPpb &&
-        ppbGrouping === "entity" &&
-        entityProjection.unassignedAmount > 0 && (
-          <p className="mb-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-            {formatBudget(entityProjection.namedAmount)} is assigned to named
-            entities. {formatBudget(entityProjection.unassignedAmount)} remains
-            “Not assigned to a single entity” because the source identifies a
-            shared programme, accounting category, or unreconciled lower
-            breakdown rather than one owner.
-          </p>
-        )}
-
       {withheldBreakdowns > 0 && (
         <p className="mb-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           Open the marked tiles to see the individual amounts in the source.
@@ -3287,7 +3272,7 @@ export function BudgetTreemap({
                   )}
                   {isPko && tooltip.tile.node.costClass && (
                     <p>
-                      {COST_CLASS_SHORT[tooltip.tile.node.costClass] ??
+                      {COST_CLASS_LABELS[tooltip.tile.node.costClass] ??
                         tooltip.tile.node.costClass}
                     </p>
                   )}
@@ -3359,7 +3344,7 @@ export function BudgetTreemap({
                 )}
                 {isPko && tooltip.tile.node.costClass && (
                   <p>
-                    {COST_CLASS_SHORT[tooltip.tile.node.costClass] ??
+                    {COST_CLASS_LABELS[tooltip.tile.node.costClass] ??
                       tooltip.tile.node.costClass}
                   </p>
                 )}
