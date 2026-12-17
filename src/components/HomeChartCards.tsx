@@ -9,8 +9,11 @@ import { UN_FUNCTIONS, type FunctionExpenses } from "@/lib/functions";
 import {
   TRUST_FUND_CONTRIBUTOR_GROUP_STYLES,
   trustFundReportingData,
+  trustFundScheduleGroups,
 } from "@/lib/trustFundReporting";
 import { FEATURES } from "@/lib/featureFlags";
+import { DEFAULT_YEAR } from "@/lib/yearParam";
+import { UNCATEGORIZED_SYSTEM_GROUP } from "@/lib/entities";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { cache } from "react";
@@ -19,14 +22,22 @@ import { ArrowRight } from "lucide-react";
 import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
+import { squarifyDense, type Rect as TreemapBounds } from "@/lib/treemapLayout";
 import {
-  layoutGroups,
-  squarifyDense,
-  type Rect as TreemapBounds,
-} from "@/lib/treemapLayout";
+  BIG_CHART_HEIGHT,
+  TREEMAP_ROW_BAND_HEIGHT,
+} from "@/components/charts/treemapSizing";
+import { pooledFundColor } from "@/lib/pooledFunds";
+import { OCHA_TYPES } from "@/lib/ochaFunds";
+import {
+  fixedPooledFundsScale,
+  fixedScalePlotHeight,
+  POOLED_FUNDS_MAX_PLOT_HEIGHT,
+  SHARED_FUND_COLOR,
+} from "@/lib/pooledFundsOverlap";
 import { HOME_MAP_LAND_PATH, projectHomeMapPoint } from "@/lib/home-map";
 import { getFinancingInstrumentColor } from "@/lib/financingInstruments";
-import { FUNDING_SHADE_OPACITY } from "@/lib/budgetGroupings";
+import { fundingShade } from "@/lib/budgetGroupings";
 import { SDG_COLORS } from "@/lib/sdgs";
 import {
   REGULAR_BUDGET_STATUS_ORDER,
@@ -39,6 +50,7 @@ import {
   PART_BAND_COLORS,
   budgetPartStyles,
   priorityAreaColor,
+  TRUST_FUND_GROUP_COLORS,
   TRUST_FUND_SOURCE_COLORS,
 } from "@/lib/secretariatGroupings";
 import type {
@@ -47,14 +59,22 @@ import type {
   BudgetFundingSource,
   Entity,
   SecretariatEntitiesData,
+  SecretariatGroup,
   SecretariatOverviewData,
   RegularBudgetContributorsData,
   PeacekeepingContributorsData,
   TrustFundContributorsData,
   PooledFundsIndex,
+  PooledFundsOverviewData,
 } from "@/types";
+import type { OchaIndex } from "@/types/ocha";
 
 type Tile = {
+  /**
+   * The children are subgroups, laid out in the given order (the page's
+   * subgroupOrder "input"); their own children are the leaves.
+   */
+  subgroups?: boolean;
   label: string;
   value: number;
   color?: string;
@@ -85,20 +105,38 @@ type Trend = {
   years: { year: number; values: (number | null)[] }[];
   series: { label: string; color: string }[];
 };
+/**
+ * How the page's GroupedTreemap arranges its rows (its `layout` prop):
+ * - `value`: largest row first; the trailing rows whose tiles would be too
+ *   short merge into one "Other" row (the default);
+ * - `input`: the given order, every row on its own (no merging);
+ * - `ordered-bands`: the given order; neighbours too small for their own
+ *   strip share one strip side by side (`orderedBands`, `minBandHeight`).
+ */
+type RowArrangement = "value" | "input" | "ordered-bands";
+/** One treemap with row label bands: a row is a tile, its leaves its children. */
+type RowPanel = {
+  rows: Tile[];
+  arrangement: RowArrangement;
+  /** Plot height in page pixels (pages with a fixed scale); default the full height. */
+  plotHeight?: number;
+  /** The page's `rowGap` in pixels; without one, GroupedTreemap uses 0.4% of the plot height. */
+  rowGap?: number;
+};
 type Preview = {
   tiles?: Tile[];
+  /** Treemaps with row bands; two panels sit side by side, as on the page. */
+  panels?: RowPanel[];
+  /** Page pixels that the thumbnail height shows; default BIG_CHART_HEIGHT. */
+  frameHeight?: number;
   countries?: Country[];
   goals?: boolean;
   trend?: Trend;
-  bands?:
-    | "categories"
-    | "programme"
-    | "entities"
-    | "trust-funds"
-    | "payment-status"
-    | "contributor-groups";
+  /** Dense treemaps without row labels (`showRowLabels={false}` pages). */
+  bands?: "entities";
 };
 type Rect = Tile & TreemapBounds & { key?: string };
+type Band = TreemapBounds & { key: string; color?: string };
 
 // Read the existing exports on the server so these navigation thumbnails add
 // neither chart-library JavaScript nor multi-megabyte data fetches to the page.
@@ -111,8 +149,13 @@ async function readData<T>(filename: string): Promise<T> {
 
 const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
   const manifest =
-    await readData<Record<string, { default: number }>>("manifest.json");
+    await readData<Record<string, { default: number; years?: number[] }>>(
+      "manifest.json",
+    );
   const year = (key: string) => manifest[key].default;
+  // Pages that follow the global year open on DEFAULT_YEAR.
+  const pageYear = (key: string) =>
+    manifest[key].years?.includes(DEFAULT_YEAR) ? DEFAULT_YEAR : year(key);
   const [
     entities,
     spending,
@@ -129,6 +172,8 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     peacekeepingContributors,
     trustFundContributors,
     pooledFunds,
+    ochaFunds,
+    pooledOverview,
   ] = await Promise.all([
     readData<Entity[]>("entities.json"),
     readData<{ entity: string; amount: number }[]>(
@@ -161,7 +206,7 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     ).then(assessmentsForDisplay),
     FEATURES.programmeBudget
       ? readData<RegularBudgetContributorsData>(
-          `regular-budget-contributors-${year("regularBudgetContributors")}.json`,
+          `regular-budget-contributors-${pageYear("regularBudgetContributors")}.json`,
         )
       : null,
     FEATURES.peacekeepingBudget
@@ -177,48 +222,14 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
     FEATURES.pooledFunds
       ? readData<PooledFundsIndex>("pooled-funds.json")
       : null,
+    FEATURES.pooledFunds ? readData<OchaIndex>("ocha-funds.json") : null,
+    FEATURES.pooledFunds
+      ? readData<PooledFundsOverviewData>("pooled-funds-overview.json")
+      : null,
   ]);
   const entityGroups = new Map(
     entities.map((entity) => [entity.entity, entity.system_grouping]),
   );
-  const categories = new Map<string, number>();
-  for (const row of spending) {
-    const category = entityGroups.get(row.entity) ?? "Uncategorized";
-    categories.set(category, (categories.get(category) ?? 0) + row.amount);
-  }
-  const budgetTiles = (
-    data: BudgetData,
-    tier: string,
-    source?: BudgetFundingSource,
-  ) =>
-    data.nodes
-      .filter((node) => node.tier === tier)
-      .sort((a, b) =>
-        tier === "part"
-          ? (budgetPartStyles[a.code ?? ""]?.order ?? 999) -
-            (budgetPartStyles[b.code ?? ""]?.order ?? 999)
-          : b.amount - a.amount,
-      )
-      .map(
-        (node, index): Tile => ({
-          label: node.entity?.acronym ?? node.code ?? node.label,
-          value: source ? (node.values?.[source] ?? 0) : node.amount,
-          color:
-            (tier === "part"
-              ? PART_BAND_COLORS[node.code ?? ""]?.bg
-              : undefined) ??
-            `var(--color-${PALETTE[index % PALETTE.length].bgColor.slice(3)})`,
-        }),
-      );
-  const priorities = new Map<string, number>();
-  for (const entity of overview.entities) {
-    for (const cell of entity.cells) {
-      const priority = entity.split_across_priorities
-        ? cell.priority_area
-        : entity.primary_priority;
-      priorities.set(priority, (priorities.get(priority) ?? 0) + cell.amount);
-    }
-  }
   const missionLocations = new Map(
     (missionMetadata?.locations ?? []).map((location) => [
       location.code,
@@ -246,21 +257,13 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
   );
   return {
     "/system/organizations": {
-      bands: "categories",
-      tiles: [...categories].map(([category, value]) => ({
-        label: getSystemGroupingStyle(category).label,
-        value,
-        color: getSystemGroupingStyle(category).hexColor,
-        children: spending
-          .filter(
-            (row) =>
-              (entityGroups.get(row.entity) ?? "Uncategorized") === category &&
-              Number.isFinite(row.amount) &&
-              row.amount > 0,
-          )
-          .map((row) => ({ label: row.entity, value: row.amount }))
-          .sort((a, b) => b.value - a.value),
-      })),
+      panels: [
+        {
+          arrangement: "ordered-bands",
+          rowGap: ROW_GAP,
+          rows: organizationRows(spending, entityGroups),
+        },
+      ],
     },
     "/system/contributors": {
       trend: {
@@ -281,58 +284,56 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       tiles: assessmentPreviewTiles(assessments),
     },
     "/system/locations": { countries },
-    "/system/functions": {
-      trend: {
-        years: functions.data
-          .filter((row) => row.year >= functions.meta.classificationStartYear)
-          .sort((a, b) => a.year - b.year)
-          .map((row) => ({
-            year: row.year,
-            values: UN_FUNCTIONS.map((item) => row.functions[item.key] ?? null),
-          })),
-        series: UN_FUNCTIONS.map((item) => ({
-          label: item.label,
-          color: item.color,
-        })),
-      },
-    },
+    "/system/functions": { trend: functionsTrend(functions) },
     "/system/goals": {
       goals: true,
     },
-    "/system/pooled-funds": {
-      trend: {
-        years: (pooledFunds?.annual ?? []).map((annual) => ({
-          year: annual.year,
-          values: [annual.totals.deposits ?? null],
-        })),
-        series: [{ label: "MPTF Office deposits", color: "#009edb" }],
-      },
-    },
+    "/system/pooled-funds":
+      pooledFunds && ochaFunds && pooledOverview
+        ? pooledFundPanels(
+            pooledFunds,
+            ochaFunds,
+            pooledOverview.meta.sharedFunds,
+            pageYear("pooledFunds"),
+          )
+        : {},
     "/secretariat": {
-      bands: "categories",
-      tiles: [...priorities].map(([priority, value]) => ({
-        label: priority,
-        value,
-        color: priorityAreaColor(priority),
-      })),
+      panels: [
+        {
+          arrangement: "ordered-bands",
+          rowGap: ROW_GAP,
+          rows: overviewRows(overview),
+        },
+      ],
     },
     "/secretariat/programme-budget": {
-      bands: "programme",
-      tiles: programme ? budgetTiles(programme, "part", "regular_budget") : [],
+      panels: programme
+        ? [
+            {
+              arrangement: "ordered-bands",
+              rowGap: ROW_GAP,
+              rows: programmeRows(programme),
+            },
+          ]
+        : [],
     },
     "/secretariat/programme-budget/contributors": {
-      bands: "payment-status",
-      tiles: REGULAR_BUDGET_STATUS_ORDER.map((status) =>
-        contributorBand(
-          REGULAR_BUDGET_STATUS_STYLES[status],
-          (regularContributors?.contributors ?? [])
-            .filter((contributor) => contributor.payment_status === status)
-            .map((contributor) => ({
-              label: contributor.name,
-              value: contributor.assessment_amount,
-            })),
-        ),
-      ),
+      panels: [
+        {
+          arrangement: "input",
+          rows: REGULAR_BUDGET_STATUS_ORDER.map((status) =>
+            contributorBand(
+              REGULAR_BUDGET_STATUS_STYLES[status],
+              (regularContributors?.contributors ?? [])
+                .filter((contributor) => contributor.payment_status === status)
+                .map((contributor) => ({
+                  label: contributor.name,
+                  value: contributor.assessment_amount,
+                })),
+            ),
+          ),
+        },
+      ],
     },
     "/secretariat/peacekeeping-budget": {
       countries: peacekeepingPoints,
@@ -360,21 +361,53 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
         : [],
     },
     "/secretariat/trust-funds": {
-      bands: "trust-funds",
-      tiles: trustFundTiles(funds),
+      panels: funds
+        ? [
+            {
+              arrangement: "value",
+              rowGap: ROW_GAP,
+              rows: trustFundRows(funds),
+            },
+          ]
+        : [],
     },
     "/secretariat/trust-funds/contributors": {
-      bands: "contributor-groups",
-      tiles: Object.entries(TRUST_FUND_CONTRIBUTOR_GROUP_STYLES).map(
-        ([group, style]) =>
-          contributorBand(
-            style,
-            trustFundFlows.filter((flow) => flow.group === group),
+      panels: [
+        {
+          arrangement: "value",
+          rows: Object.entries(TRUST_FUND_CONTRIBUTOR_GROUP_STYLES).map(
+            ([group, style]) =>
+              contributorBand(
+                style,
+                trustFundFlows.filter((flow) => flow.group === group),
+              ),
           ),
-      ),
+        },
+      ],
     },
   };
 });
+
+/**
+ * The current CEB classification only. The legacy Other function ends before
+ * it, so it is not a series here: a series without values would make every
+ * year a gap and leave the thumbnail empty.
+ */
+function functionsTrend(functions: FunctionExpenses): Trend {
+  const years = functions.data
+    .filter((row) => row.year >= functions.meta.classificationStartYear)
+    .sort((a, b) => a.year - b.year);
+  const shown = UN_FUNCTIONS.filter((item) =>
+    years.some((row) => row.functions[item.key] != null),
+  );
+  return {
+    years: years.map((row) => ({
+      year: row.year,
+      values: shown.map((item) => row.functions[item.key] ?? null),
+    })),
+    series: shown.map((item) => ({ label: item.label, color: item.color })),
+  };
+}
 
 function contributorBand(
   style: { label: string; color: string; borderColor?: string },
@@ -392,6 +425,7 @@ function contributorBand(
   return {
     label: style.label,
     value: children.reduce((sum, tile) => sum + tile.value, 0),
+    color: style.color,
     children,
   };
 }
@@ -438,9 +472,281 @@ function assessmentPreviewTiles(data: CebAssessmentsData): Tile[] {
   ];
 }
 
-function trustFundTiles(data: BudgetData | null): Tile[] {
-  if (!data) return [];
-  const shade = Math.round(FUNDING_SHADE_OPACITY.extrabudgetary * 100);
+/** Organizations page: system groupings, largest first, in ordered bands. */
+function organizationRows(
+  spending: { entity: string; amount: number }[],
+  entityGroups: Map<string, string>,
+): Tile[] {
+  const groups = new Map<string, Tile[]>();
+  for (const row of spending) {
+    if (!Number.isFinite(row.amount) || row.amount <= 0) continue;
+    const group = entityGroups.get(row.entity) || UNCATEGORIZED_SYSTEM_GROUP;
+    groups.set(group, [
+      ...(groups.get(group) ?? []),
+      { label: row.entity, value: row.amount },
+    ]);
+  }
+  const order = (row: Tile) => getSystemGroupingStyle(row.label).order;
+  return [...groups]
+    .map(([group, leaves]) => ({
+      label: group,
+      value: leaves.reduce((sum, leaf) => sum + leaf.value, 0),
+      color: getSystemGroupingStyle(group).hexColor,
+      children: leaves,
+    }))
+    .sort((a, b) => b.value - a.value || order(a) - order(b));
+}
+
+/**
+ * Secretariat overview: priority areas in the source order; an entity split
+ * across areas has one tile in each, as on the page.
+ */
+function overviewRows(overview: SecretariatOverviewData): Tile[] {
+  const groupOrder = (
+    Object.keys(overview.meta.groups) as SecretariatGroup[]
+  ).sort(
+    (a, b) => overview.meta.groups[a].order - overview.meta.groups[b].order,
+  );
+  return overview.meta.priorities.map((priority) => {
+    const tiles = overview.entities
+      .flatMap((entity) => {
+        const cells = entity.split_across_priorities
+          ? entity.cells.filter((cell) => cell.priority_area === priority)
+          : entity.primary_priority === priority
+            ? entity.cells
+            : [];
+        const value = cells.reduce((sum, cell) => sum + cell.amount, 0);
+        return value > 0
+          ? [{ label: entity.code, value, group: entity.group }]
+          : [];
+      })
+      .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
+    const row = {
+      label: priority,
+      value: 0,
+      color: priorityAreaColor(priority),
+    };
+    // With entity categories (full profile), the page groups each row by
+    // category, in the categories' order.
+    return FEATURES.secretariatEntityCategories
+      ? {
+          ...row,
+          subgroups: true,
+          children: groupOrder.flatMap((group) => {
+            const children = tiles.filter((tile) => tile.group === group);
+            return children.length
+              ? [
+                  {
+                    label: group,
+                    value: children.reduce((sum, tile) => sum + tile.value, 0),
+                    children,
+                  },
+                ]
+              : [];
+          }),
+        }
+      : { ...row, children: tiles };
+  });
+}
+
+/**
+ * Programme budget: parts in their budget order, each with its entities (the
+ * page's default grouping). The page opens on the regular budget.
+ */
+function programmeRows(data: BudgetData): Tile[] {
+  const source: BudgetFundingSource = "regular_budget";
+  const amount = (node: BudgetData["nodes"][number]) =>
+    node.values?.[source] ?? 0;
+  const children = budgetChildren(data);
+  return data.nodes
+    .filter((node) => node.tier === "part")
+    .sort(
+      (a, b) =>
+        (budgetPartStyles[a.code ?? ""]?.order ?? 999) -
+        (budgetPartStyles[b.code ?? ""]?.order ?? 999),
+    )
+    .map((part, index) => ({
+      label: part.code ?? part.label,
+      value: amount(part),
+      color:
+        PART_BAND_COLORS[part.code ?? ""]?.bg ??
+        `var(--color-${PALETTE[index % PALETTE.length].bgColor.slice(3)})`,
+      // Each section is a subgroup with its entities inside, as on the page.
+      // A section's tiles fill its own area: units that add up to less leave
+      // a residual tile; units that add up to more share the section's area.
+      subgroups: true,
+      children: (children.get(part.id) ?? [])
+        .filter((section) => section.tier === "section" && amount(section) > 0)
+        .map((section): Tile => {
+          const units = (children.get(section.id) ?? []).filter(
+            (unit) => unit.tier === "budget_unit" && amount(unit) > 0,
+          );
+          const unitTotal = units.reduce((sum, unit) => sum + amount(unit), 0);
+          const owned =
+            section.entity?.relationship === "section_owner" || !units.length;
+          return {
+            label: section.id,
+            value: amount(section),
+            children: owned
+              ? undefined
+              : [
+                  ...units.map((unit) => ({
+                    label: unit.id,
+                    value: amount(unit),
+                  })),
+                  ...(unitTotal < amount(section)
+                    ? [
+                        {
+                          label: `${section.id}::residual`,
+                          value: amount(section) - unitTotal,
+                        },
+                      ]
+                    : []),
+                ],
+          };
+        }),
+    }));
+}
+
+/** Trust funds: the schedule groups (the page's default grouping) with their funds. */
+function trustFundRows(data: BudgetData): Tile[] {
+  const scheduleRows = trustFundScheduleGroups(data).map((group) => {
+    const color = fundingShade(
+      TRUST_FUND_GROUP_COLORS[group.code] ?? "#495057",
+      "extrabudgetary",
+    );
+    return {
+      label: `schedule:${group.code}`,
+      value: group.amount,
+      color,
+      children: group.funds.map((fund) => ({
+        label: fund.id,
+        value: fund.amount,
+      })),
+    };
+  });
+  // The separately reported entities (full profile) are one more row, with
+  // each entity as a subgroup of its funds.
+  const separate = data.meta.sourceGroups?.find(
+    (group) => group.id === "separate_entities",
+  );
+  if (!FEATURES.additionalTrustFunds || !separate) return scheduleRows;
+  const color = fundingShade(
+    TRUST_FUND_SOURCE_COLORS.separate_entities,
+    "extrabudgetary",
+  );
+  const children = budgetChildren(data);
+  return [
+    ...scheduleRows,
+    {
+      label: "separate_entities",
+      value: separate.amount ?? 0,
+      color,
+      subgroups: true,
+      children: data.nodes
+        .filter(
+          (node) =>
+            node.tier === "budget_unit" &&
+            node.sourceGroup === "separate_entities" &&
+            node.amount > 0,
+        )
+        .map((entity) => {
+          const funds = (children.get(entity.id) ?? [])
+            .filter((fund) => fund.tier === "detail" && fund.amount > 0)
+            .sort((a, b) => b.amount - a.amount);
+          return {
+            label: entity.id,
+            value: entity.amount,
+            children: funds.length
+              ? funds.map((fund) => ({ label: fund.id, value: fund.amount }))
+              : undefined,
+          };
+        })
+        .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label)),
+    },
+  ];
+}
+
+/**
+ * Pooled funds: the two portfolios side by side, each on the page's default
+ * measure, at the page's one fixed scale, so their sizes compare.
+ */
+function pooledFundPanels(
+  mptf: PooledFundsIndex,
+  ocha: OchaIndex,
+  sharedFunds: Record<string, string>,
+  year: number,
+): Preview {
+  const mptfAnnual = mptf.annual.find((row) => row.year === year);
+  const ochaAnnual = ocha.annual.find((row) => row.year === year);
+  if (!mptfAnnual || !ochaAnnual)
+    throw new Error(`Pooled fund data has no ${year} summary for the preview`);
+  const shared = Object.entries(sharedFunds).filter(
+    ([mptfId, ochaId]) =>
+      (mptfAnnual.funds[mptfId]?.deposits ?? 0) > 0 &&
+      (ochaAnnual.funds[ochaId]?.paid ?? 0) > 0,
+  );
+  const sharedMptf = new Set(shared.map(([mptfId]) => mptfId));
+  const sharedOcha = new Set(shared.map(([, ochaId]) => ochaId));
+  const mptfFunds = Object.entries(mptfAnnual.funds).filter(
+    ([, fund]) => (fund.deposits ?? 0) > 0,
+  );
+  const ochaFunds = Object.entries(ochaAnnual.funds).filter(
+    ([, fund]) => (fund.paid ?? 0) > 0,
+  );
+  const mptfRows = [
+    ...new Set(mptfFunds.map(([, fund]) => fund.category ?? "Not specified")),
+  ].map((category) => ({
+    label: category,
+    value: 0,
+    color: pooledFundColor(category),
+    children: mptfFunds
+      .filter(([, fund]) => (fund.category ?? "Not specified") === category)
+      .map(([id, fund]) => ({
+        label: id,
+        value: fund.deposits!,
+        borderColor: sharedMptf.has(id) ? SHARED_FUND_COLOR : undefined,
+      })),
+  }));
+  const ochaRows = (["CERF", "CBPF"] as const).map((type) => ({
+    label: type,
+    value: 0,
+    color: OCHA_TYPES[type].color,
+    children: ochaFunds
+      .filter(([id]) => ocha.funds[id].type === type)
+      .map(([id, fund]) => ({
+        label: id,
+        value: fund.paid!,
+        borderColor: sharedOcha.has(id) ? SHARED_FUND_COLOR : undefined,
+      })),
+  }));
+  const scale = fixedPooledFundsScale(mptf, ocha);
+  const panel = (rows: Tile[]): RowPanel => {
+    const drawn = rows.filter((row) => row.children?.length);
+    return {
+      arrangement: "value",
+      rows: drawn,
+      plotHeight: fixedScalePlotHeight(
+        drawn
+          .flatMap((row) => row.children ?? [])
+          .reduce((sum, leaf) => sum + leaf.value, 0),
+        drawn.length,
+        {
+          maxTotal: scale.maxTotal,
+          maxRows: scale.maxRows,
+          maxHeight: POOLED_FUNDS_MAX_PLOT_HEIGHT,
+          band: TREEMAP_ROW_BAND_HEIGHT,
+        },
+      ),
+    };
+  };
+  return {
+    frameHeight: POOLED_FUNDS_MAX_PLOT_HEIGHT,
+    panels: [panel(mptfRows), panel(ochaRows)],
+  };
+}
+
+function budgetChildren(data: BudgetData) {
   const children = new Map<string, BudgetData["nodes"]>();
   for (const node of data.nodes) {
     if (node.parentId) {
@@ -449,70 +755,7 @@ function trustFundTiles(data: BudgetData | null): Tile[] {
       children.set(node.parentId, siblings);
     }
   }
-  const groups = data.meta.sourceGroups ?? [
-    {
-      id: "volume_i" as const,
-      label: "UN Secretariat trust-fund schedules",
-      amount: data.meta.total,
-    },
-  ];
-  return groups.flatMap((group) => {
-    if (group.amount === null || group.amount <= 0) return [];
-    const color = `color-mix(in srgb, ${TRUST_FUND_SOURCE_COLORS[group.id]} ${shade}%, white)`;
-    return [
-      {
-        label: group.label,
-        value: group.amount,
-        color,
-        children: data.nodes
-          .filter(
-            (node) =>
-              node.tier === "budget_unit" &&
-              (node.sourceGroup ?? "volume_i") === group.id &&
-              node.amount > 0,
-          )
-          .map((node) => ({
-            label: node.entity?.acronym ?? node.code ?? node.label,
-            value: node.amount,
-            color,
-            // Gross detail shares subdivide the net entity area; they are never
-            // added to the entity/source amounts used by the preview layout.
-            children: (children.get(node.id) ?? [])
-              .filter((child) => child.tier === "detail" && child.amount > 0)
-              .sort((a, b) => b.amount - a.amount)
-              .map((child) => ({ label: child.label, value: child.amount })),
-          })),
-      },
-    ];
-  });
-}
-
-function layoutTrustFundBands(groups: Tile[]): Rect[] {
-  const total = groups.reduce((sum, group) => sum + group.value, 0);
-  if (total <= 0) return [];
-  let y = 0;
-  return groups.flatMap((group) => {
-    const height = (group.value / total) * 168;
-    const rects = squarifyDense(
-      [...(group.children ?? [])]
-        .sort((a, b) => b.value - a.value)
-        .map((tile) => ({ value: tile.value, data: tile })),
-      0,
-      y,
-      320,
-      height,
-    ).map(
-      (rect): Rect => ({
-        ...rect.data,
-        x: rect.x,
-        y: rect.y,
-        width: rect.width,
-        height: rect.height,
-      }),
-    );
-    y += height;
-    return rects;
-  });
+  return children;
 }
 
 function layoutDensePreview(
@@ -528,138 +771,262 @@ function layoutDensePreview(
     height,
   ).map((rect) => ({
     ...rect.data,
-    x: rect.x * 3.2,
-    y: rect.y * 1.68,
-    width: rect.width * 3.2,
-    height: rect.height * 1.68,
+    x: rect.x,
+    y: rect.y,
+    width: rect.width,
+    height: rect.height,
   }));
 }
 
-function layoutContributorBands(
-  groups: Tile[],
-  preserveOrder: boolean,
-): Rect[] {
-  const groupsByLabel = new Map(groups.map((group) => [group.label, group]));
-  // Payment statuses stay in legend order. Trust-fund categories follow their
-  // positive amounts, with small categories sharing the bottom band.
-  const rows = layoutGroups(
-    groups.map((group) => ({ key: group.label, total: group.value })),
-    100,
-    100,
-    0.4,
-    preserveOrder ? 0 : 5,
-  );
-  return rows.flatMap((row) =>
-    layoutDensePreview(groupsByLabel.get(row.key)?.children ?? [], row).map(
-      (tile) => ({ ...tile, key: `${row.key}:${tile.label}` }),
-    ),
-  );
-}
+const VIEW_WIDTH = 320;
+const VIEW_HEIGHT = 168;
+/** Gap between the two side-by-side panels, in page pixels (`gap-x-10`). */
+const PANEL_GAP = 40;
+/** The pages' `minBandHeight` and `minRowContentHeight`, in page pixels. */
+const MIN_ROW_CONTENT = 28;
+/** The `rowGap` that most data pages set, in page pixels. */
+const ROW_GAP = 3;
 
-// Reproduce the programme page's orderedBands/minBandHeight rule at thumbnail
-// scale: retain part order, combine adjacent small parts, and merge a short tail.
-function layoutProgrammeBands(tiles: Tile[]): Rect[] {
-  const total = tiles.reduce((sum, tile) => sum + tile.value, 0);
-  if (total <= 0) return [];
-  const minimum = (total * (28 + 3)) / 720;
-  const bands: Tile[][] = [];
-  for (let start = 0; start < tiles.length; ) {
-    const band: Tile[] = [];
-    let value = 0;
-    do {
-      band.push(tiles[start]);
-      value += tiles[start].value;
-      start++;
-    } while (start < tiles.length && value < minimum);
-    if (value < minimum && bands.length) bands[bands.length - 1].push(...band);
-    else bands.push(band);
+type LayoutRow = { tile: Tile; leaves: Tile[]; value: number };
+
+/**
+ * A thumbnail of GroupedTreemap's banded layout: a label band above each
+ * strip, and tile areas in proportion to their values in the rest. It works
+ * in page pixels (`unit` is thumbnail units per pixel) so that the band
+ * height and the merge thresholds are the page's; leaves use the same
+ * balanced split as the page.
+ */
+function layoutRowPanel(
+  { rows, arrangement, rowGap: pageRowGap }: RowPanel,
+  bounds: TreemapBounds,
+  unit: number,
+): { bands: Band[]; tiles: Rect[] } {
+  const positive = (tiles: Tile[]) =>
+    tiles.filter((tile) => Number.isFinite(tile.value) && tile.value > 0);
+  let items: LayoutRow[] = rows
+    .map((tile) => {
+      const leaves = tile.subgroups
+        ? positive(tile.children ?? [])
+        : positive(tile.children ?? [tile]).sort(
+            (a, b) => b.value - a.value || a.label.localeCompare(b.label),
+          );
+      return {
+        tile,
+        leaves,
+        value: leaves.reduce((sum, leaf) => sum + leaf.value, 0),
+      };
+    })
+    .filter((item) => item.value > 0);
+  if (arrangement === "value")
+    items.sort(
+      (a, b) => b.value - a.value || a.tile.label.localeCompare(b.tile.label),
+    );
+  const total = items.reduce((sum, item) => sum + item.value, 0);
+  if (total <= 0 || bounds.width <= 0 || bounds.height <= 0)
+    return { bands: [], tiles: [] };
+  const band = TREEMAP_ROW_BAND_HEIGHT * unit;
+  const minContent = MIN_ROW_CONTENT * unit;
+  const rowGap =
+    pageRowGap === undefined ? bounds.height * 0.004 : pageRowGap * unit;
+
+  let strips: LayoutRow[][];
+  if (arrangement === "value") {
+    const kept = separateRowCount(
+      items.map((item) => item.value),
+      bounds.height,
+      band,
+      rowGap,
+      minContent,
+    );
+    if (kept < items.length) {
+      const merged = items.slice(kept);
+      // The other row keeps each merged row as a block of its own colour.
+      items = [
+        ...items.slice(0, kept),
+        {
+          tile: {
+            label: "Other",
+            value: 0,
+            color: "var(--color-shuttle-gray)",
+          },
+          leaves: merged.map((item) => ({
+            ...item.tile,
+            value: item.value,
+            children: item.leaves,
+          })),
+          value: merged.reduce((sum, item) => sum + item.value, 0),
+        },
+      ];
+    }
+    strips = items.map((item) => [item]);
+  } else if (arrangement === "ordered-bands") {
+    // Neighbours too small for their own strip share one, side by side.
+    const net = Math.max(1, bounds.height - items.length * (band + rowGap));
+    const minimum = ((minContent + rowGap) / net) * total;
+    strips = [];
+    for (let start = 0; start < items.length; ) {
+      let end = start;
+      let value = 0;
+      do value += items[end++].value;
+      while (end < items.length && value < minimum);
+      const strip = items.slice(start, end);
+      if (value < minimum && strips.length)
+        strips[strips.length - 1].push(...strip);
+      else strips.push(strip);
+      start = end;
+    }
+  } else {
+    strips = items.map((item) => [item]);
   }
-  let y = 0;
-  return bands.flatMap((band) => {
-    const value = band.reduce((sum, tile) => sum + tile.value, 0);
-    const height = (value / total) * 168;
-    let x = 0;
-    const rects = band.map((tile): Rect => {
-      const width = (tile.value / value) * 320;
-      const rect = { ...tile, x, y, width, height };
-      x += width;
-      return rect;
+
+  const gap = Math.min(
+    rowGap,
+    strips.length > 1 ? bounds.height / (strips.length * 4) : 0,
+  );
+  const net = Math.max(
+    0,
+    bounds.height - strips.length * band - (strips.length - 1) * gap,
+  );
+  const bands: Band[] = [];
+  const tiles: Rect[] = [];
+  let y = bounds.y;
+  strips.forEach((strip, stripIndex) => {
+    const stripValue = strip.reduce((sum, item) => sum + item.value, 0);
+    const contentHeight =
+      stripIndex === strips.length - 1
+        ? Math.max(0, bounds.y + bounds.height - y - band)
+        : (stripValue / total) * net;
+    const gapX =
+      strip.length > 1 ? Math.min(gap, bounds.width / (strip.length * 4)) : 0;
+    const available = bounds.width - (strip.length - 1) * gapX;
+    let x = bounds.x;
+    strip.forEach((item, index) => {
+      const width =
+        index === strip.length - 1
+          ? Math.max(0, bounds.x + bounds.width - x)
+          : (item.value / stripValue) * available;
+      bands.push({
+        key: item.tile.label,
+        x,
+        y,
+        width,
+        height: band,
+        color: item.tile.color,
+      });
+      tiles.push(
+        ...layoutDensePreview(
+          item.leaves.map((leaf) => ({
+            ...leaf,
+            color: leaf.color ?? item.tile.color,
+          })),
+          { x, y: y + band, width, height: contentHeight },
+        ).map((tile) => ({ ...tile, key: `${item.tile.label}:${tile.label}` })),
+      );
+      x += width + gapX;
     });
-    y += height;
-    return rects;
+    y += band + contentHeight + gap;
   });
+  return { bands, tiles };
 }
 
-function MiniTreemap({
-  tiles,
-  bands,
-}: {
-  tiles: Tile[];
-  bands?: Preview["bands"];
-}) {
-  const positiveTiles = tiles.filter(
-    (tile) => Number.isFinite(tile.value) && tile.value > 0,
-  );
-  // Organization pages use descending category strips with a compact bottom
-  // corner for small groups; programme parts preserve their semantic order.
-  // Reuse the existing percentage-coordinate band layout for these silhouettes.
-  const orderedTiles =
-    bands === "programme" ||
-    bands === "trust-funds" ||
-    bands === "entities" ||
-    bands === "payment-status"
-      ? positiveTiles
-      : positiveTiles.sort((a, b) => b.value - a.value);
-  const rects =
-    bands === "trust-funds"
-      ? layoutTrustFundBands(orderedTiles)
-      : bands === "payment-status" || bands === "contributor-groups"
-        ? layoutContributorBands(orderedTiles, bands === "payment-status")
-        : bands === "programme"
-          ? layoutProgrammeBands(orderedTiles)
-          : bands === "categories"
-            ? layoutGroups(
-                orderedTiles.map((tile) => ({
-                  key: tile.label,
-                  total: tile.value,
-                })),
-                100,
-                100,
-                0,
-                5,
-              ).map(
-                (rect): Rect => ({
-                  ...orderedTiles.find((tile) => tile.label === rect.key)!,
-                  x: rect.x * 3.2,
-                  y: rect.y * 1.68,
-                  width: rect.width * 3.2,
-                  height: rect.height * 1.68,
-                }),
-              )
-            : layoutDensePreview(orderedTiles, {
-                x: 0,
-                y: 0,
-                width: 100,
-                height: 100,
-              });
+/**
+ * How many rows (largest first) keep their own strip; the rest merge into
+ * one other row. The rule of GroupedTreemap's `chooseSeparateRowCount`: the
+ * shortest separate row's tiles must reach `minContent`; a single short row
+ * is never merged.
+ */
+function separateRowCount(
+  values: number[],
+  height: number,
+  band: number,
+  rowGap: number,
+  minContent: number,
+): number {
+  const count = values.length;
+  const total = values.reduce((sum, value) => sum + value, 0);
+  if (count === 0 || total <= 0) return count;
+  for (let kept = count; kept > 1; kept -= 1) {
+    if (count - kept === 1) continue;
+    const strips = kept === count ? count : kept + 1;
+    const net = height - strips * band - (strips - 1) * rowGap;
+    const shortest = kept === count ? count - 2 : kept - 1;
+    if (shortest < 0 || (values[shortest] / total) * net >= minContent)
+      return kept;
+  }
+  return Math.min(1, count);
+}
+
+function MiniTreemap({ preview }: { preview: Preview }) {
+  const bands: Band[] = [];
+  const rects: Rect[] = [];
+  if (preview.panels) {
+    // The thumbnail height shows `frameHeight` page pixels; panels sit side
+    // by side at the top, as the page's columns do.
+    const unit = VIEW_HEIGHT / (preview.frameHeight ?? BIG_CHART_HEIGHT);
+    const count = preview.panels.length;
+    const gap = count > 1 ? PANEL_GAP * unit : 0;
+    const width = (VIEW_WIDTH - (count - 1) * gap) / count;
+    preview.panels.forEach((panel, index) => {
+      const layout = layoutRowPanel(
+        panel,
+        {
+          x: index * (width + gap),
+          y: 0,
+          width,
+          height: Math.min(
+            VIEW_HEIGHT,
+            (panel.plotHeight ?? BIG_CHART_HEIGHT) * unit,
+          ),
+        },
+        unit,
+      );
+      bands.push(...layout.bands);
+      rects.push(...layout.tiles);
+    });
+  } else {
+    // Dense pages without row labels keep their largest-first order.
+    const tiles = (preview.tiles ?? []).filter(
+      (tile) => Number.isFinite(tile.value) && tile.value > 0,
+    );
+    rects.push(
+      ...layoutDensePreview(
+        preview.bands === "entities"
+          ? tiles
+          : tiles.sort((a, b) => b.value - a.value),
+        { x: 0, y: 0, width: VIEW_WIDTH, height: VIEW_HEIGHT },
+      ),
+    );
+  }
   return (
     <svg
-      viewBox="0 0 320 168"
+      viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
       className="h-full w-full"
       aria-hidden="true"
       focusable="false"
     >
+      {/* The row label band: the page's colour bar, without its text. */}
+      {bands.map((band) => (
+        <rect
+          key={`band:${band.key}`}
+          x={band.x + 1}
+          y={band.y + band.height * 0.25}
+          width={Math.min(1.5, band.width)}
+          height={band.height * 0.5}
+          rx="0.75"
+          fill={band.color}
+        />
+      ))}
       {rects.map((tile) => (
         <g key={tile.key ?? tile.label}>
           <rect
-            x={tile.x + 1}
-            y={tile.y + 1}
-            width={Math.max(0, tile.width - 2)}
-            height={Math.max(0, tile.height - 2)}
-            rx="1.5"
+            x={tile.x + 0.5}
+            y={tile.y + 0.5}
+            width={Math.max(0, tile.width - 1)}
+            height={Math.max(0, tile.height - 1)}
+            rx="1"
             fill={tile.color}
             stroke={tile.borderColor}
-            strokeWidth={tile.borderColor ? 2 : undefined}
+            strokeWidth={tile.borderColor ? 1.5 : undefined}
           />
           {tile.assessment &&
             (() => {
@@ -700,21 +1067,20 @@ function MiniTreemap({
             })()}
           {tile.children &&
             squarifyDense(
-              tile.children.map((child) => ({
-                value: child.value,
-                data: child.label,
-              })),
-              tile.x + 1,
-              tile.y + 1,
-              Math.max(0, tile.width - 2),
-              Math.max(0, tile.height - 2),
-            ).map((organization) => (
+              tile.children
+                .filter((child) => child.value > 0)
+                .map((child) => ({ value: child.value, data: child })),
+              tile.x + 0.5,
+              tile.y + 0.5,
+              Math.max(0, tile.width - 1),
+              Math.max(0, tile.height - 1),
+            ).map((child) => (
               <rect
-                key={organization.data}
-                x={organization.x}
-                y={organization.y}
-                width={organization.width}
-                height={organization.height}
+                key={child.data.label}
+                x={child.x}
+                y={child.y}
+                width={child.width}
+                height={child.height}
                 fill="none"
                 stroke="white"
                 strokeWidth="0.75"
@@ -907,10 +1273,7 @@ export async function HomeChartCards({
                   ) : preview.countries ? (
                     <MiniMap countries={preview.countries} />
                   ) : (
-                    <MiniTreemap
-                      tiles={preview.tiles ?? []}
-                      bands={preview.bands}
-                    />
+                    <MiniTreemap preview={preview} />
                   )}
                 </div>
               )}

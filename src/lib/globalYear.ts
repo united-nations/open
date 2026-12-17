@@ -10,9 +10,9 @@
  */
 import { useSyncExternalStore } from "react";
 import { withoutPanelMarker } from "@/lib/panelHistory";
-import { YEAR_PARAM } from "@/lib/yearParam";
+import { DEFAULT_YEAR, YEAR_PARAM } from "@/lib/yearParam";
 
-export const DEFAULT_YEAR = 2025;
+export { DEFAULT_YEAR };
 export const STAGE_PARAM = "stage";
 export const BUDGET_STAGES = ["expenditure", "approved", "proposed"] as const;
 export type BudgetStage = (typeof BUDGET_STAGES)[number];
