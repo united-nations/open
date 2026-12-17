@@ -6,7 +6,8 @@
     "Moldova": "Republic of Moldova",
     "Korea": "Republic of Korea",
     "Holy See (Vatican City State)": "Holy See",
-    "European Commission": "European Union"
+    "European Commission": "European Union",
+    "NORAD": "Norway"
   },
   "organizations": {
     "International Labour Organization": "ILO",
@@ -28,5 +29,12 @@
     "Scotland",
     "UN and Other Agencies"
   ],
-  "_note": "Reviewed 2026-12-16. contributors: OCHA spellings; Member State spellings also resolve through python/utils.py. 'Korea' in the CBPF data is the Republic of Korea (CBPF donor lists). reviewedNonMemberStateNames: names that OCHA types 'Member State' but are not a Member State; 33-export_ocha.py fails on any other such name. 'European Commission' links to the CEB contributor 'European Union' (category EU and European Commission; review P02, 2026-12-16); it stays in reviewedNonMemberStateNames because OCHA types it 'Member State'."
+  "_note": "Reviewed 2026-12-16. contributors: OCHA spellings; Member State spellings also resolve through python/utils.py. 'Korea' in the CBPF data is the Republic of Korea (CBPF donor lists). reviewedNonMemberStateNames: names that OCHA types 'Member State' but are not a Member State; 33-export_ocha.py fails on any other such name. 'European Commission' links to the CEB contributor 'European Union' (category EU and European Commission; review P02, 2026-12-16); it stays in reviewedNonMemberStateNames because OCHA types it 'Member State'. 'NORAD' (reviewed 2026-12-17) is the Norwegian Agency for Development Cooperation, a Norwegian government agency that works on behalf of the Norwegian Ministry of Foreign Affairs; OCHA lists part of Norway's 2025 CERF contribution (USD 1,965,601.97, code 25-DC-NOR-415, formerly under 'Norway') under this name, so it counts as Norway (see _citations).",
+  "_citations": {
+    "NORAD": {
+      "label": "Norad, About Norad: 'Norad is the Norwegian Agency for Development Cooperation.'",
+      "url": "https://www.norad.no/en/about-norad/",
+      "accessed": "2026-12-17"
+    }
+  }
 }
