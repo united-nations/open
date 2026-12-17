@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import {
+  isPanelHash,
   closeHistoryAction,
   decodePanelValue,
   endPanelLanding,
@@ -47,19 +48,30 @@ function pushedByPanel() {
  * Write a panel hash with the shared policy: push when a panel opens, replace
  * when another item is selected while it is open.
  */
-function writePanelHash(type: string, value: string | number) {
+function writePanelHash(
+  type: string,
+  value: string | number,
+  step?: PanelStep,
+) {
   endPanelLanding();
   const hash = panelHash(type, value);
+  const left = window.location.hash;
   trailHash = hash;
   setPanelTrail(
     nextPanelTrail(panelTrail, {
-      current: window.location.hash,
+      current: left,
       next: hash,
-      inPanel: userActionInPanel,
+      inPanel: userActionInPanel || step !== undefined,
       title: openPanelTitle(),
       path: window.location.pathname,
+      step,
     }),
   );
+  // A link inside a panel replaces the panel, and with it the link that had
+  // focus: move focus into the new panel, so that keyboard and screen-reader
+  // users know where they are. A step up returns to the row of the item left.
+  if ((userActionInPanel || step !== undefined) && isPanelHash(left))
+    focusPanelAfterStep(step === "up" ? left : null);
   const action = nextHistoryAction(window.location.hash, hash);
   if (action === "push") {
     window.history.pushState({ [PANEL_HISTORY_KEY]: true }, "", hash);
@@ -73,9 +85,20 @@ function writePanelHash(type: string, value: string | number) {
   window.dispatchEvent(new Event(PANEL_HASH_EVENT));
 }
 
+/**
+ * How a link inside a panel relates the next item to the open one: "down"
+ * opens a part of it (the back button then returns), "up" opens an item that
+ * holds it (see nextPanelTrail).
+ */
+export type PanelStep = "down" | "up";
+
 /** Open a sidebar and notify hash listeners (they open the panel). */
-export function navigateToSidebar(type: string, value: string | number) {
-  writePanelHash(type, value);
+export function navigateToSidebar(
+  type: string,
+  value: string | number,
+  step?: PanelStep,
+) {
+  writePanelHash(type, value, step);
   window.dispatchEvent(new HashChangeEvent("hashchange"));
 }
 
@@ -104,6 +127,58 @@ function setPanelTrail(next: readonly PanelTrailEntry[]) {
 if (typeof window !== "undefined")
   // Back and Forward leave the panel chain.
   window.addEventListener("popstate", () => setPanelTrail([]));
+
+/** Marks a row link that opens the panel with this hash (see focusPanelAfterStep). */
+export const PANEL_LINK_ATTRIBUTE = "data-panel-link";
+
+/**
+ * After a step from inside a panel, wait for the next panel to replace it and
+ * focus it, or the row link in it that opens `returnTo` (the panel that was
+ * left), so that the reader is back on the row that they opened.
+ */
+function focusPanelAfterStep(returnTo: string | null) {
+  const before = document.querySelector("[data-detail-drawer]");
+  const started = performance.now();
+  let replacedAt: number | null = null;
+  const tick = () => {
+    const drawer = document.querySelector<HTMLElement>("[data-detail-drawer]");
+    const replaced = drawer !== null && drawer !== before;
+    const row =
+      replaced && returnTo
+        ? drawer.querySelector<HTMLElement>(
+            `[${PANEL_LINK_ATTRIBUTE}="${CSS.escape(returnTo)}"]`,
+          )
+        : null;
+    const now = performance.now();
+    if (replaced && replacedAt === null) replacedAt = now;
+    if (row) {
+      row.focus({ preventScroll: true });
+      row.scrollIntoView({ block: "nearest" });
+      return;
+    }
+    // Without a row to return to (a panel without row links, or a row
+    // that is not shown), focus the panel itself once it is there. Rows
+    // render with the panel, so a few frames are enough to look for one.
+    if (
+      replaced &&
+      (!returnTo ||
+        !drawer.querySelector(`[${PANEL_LINK_ATTRIBUTE}]`) ||
+        now - replacedAt! > 150)
+    ) {
+      if (!drawer.contains(document.activeElement))
+        drawer.focus({ preventScroll: true });
+      return;
+    }
+    if (now - started > 3000) {
+      // The panel did not remount: focus it if focus fell to the page.
+      if (drawer && !drawer.contains(document.activeElement))
+        drawer.focus({ preventScroll: true });
+      return;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
 
 /** The visible title of the open detail panel. */
 function openPanelTitle(): string {
@@ -143,6 +218,7 @@ export function backToPreviousPanel() {
   const entry = panelTrailBack(panelTrail, window.location.pathname);
   if (!entry) return;
   endPanelLanding();
+  focusPanelAfterStep(window.location.hash);
   trailHash = entry.hash;
   setPanelTrail(panelTrail.slice(0, -1));
   window.history.replaceState(

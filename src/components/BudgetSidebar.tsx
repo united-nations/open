@@ -1,7 +1,9 @@
 "use client";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
 import { InfoHint } from "@/components/InfoHint";
-import { RowDetails, RowDetailsAmount } from "@/components/RowDetails";
+import { RowDetailsAmount } from "@/components/RowDetails";
+import { navigateToSidebar, PANEL_LINK_ATTRIBUTE } from "@/hooks/useDeepLink";
+import { panelHash } from "@/lib/panelHistory";
 import { ExpandHint } from "@/components/ExpandHint";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { SourceCalculation } from "@/components/SourceCalculation";
@@ -16,7 +18,7 @@ import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FundingSourceLabel } from "@un-eosg/ui/components/funding-source-label";
 
-import { ChevronRight, Info } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import {
   FinancialPanelHeading,
@@ -41,7 +43,8 @@ import {
   uniqueBudgetSources,
 } from "@/lib/budgetSourceCollection";
 import { SourceReferenceList } from "@/components/SourceReferenceList";
-import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
+import { DetailDrawer } from "@/components/DetailDrawer";
+import { PanelTitleRow } from "@/components/PanelTitleRow";
 import { SidebarControls } from "@/components/SidebarControls";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -140,213 +143,215 @@ function maximumHierarchyAmount(
   );
 }
 
+/**
+ * The parts of a breakdown row that it can open. A single part that only
+ * repeats its row (same amount, no parts of its own) adds nothing to open.
+ */
+function budgetPartsOf(
+  node: BudgetNode,
+  childrenByParent: Record<string, BudgetNode[]>,
+): BudgetNode[] {
+  const parts = childrenByParent[node.id] ?? [];
+  const repeatsRow =
+    parts.length === 1 &&
+    Math.abs(parts[0].amount - node.amount) < 0.5 &&
+    (childrenByParent[parts[0].id] ?? []).length === 0;
+  return repeatsRow ? [] : parts;
+}
+
+/** Plural names of row kinds, for the line above an opened list of parts. */
+const KIND_PLURALS: Record<string, string> = {
+  programme: "programmes",
+  component: "components",
+  subprogramme: "subprogrammes",
+  allocation: "allocations",
+  section: "sections",
+  mission: "missions",
+  class: "cost classes",
+  item: "cost items",
+};
+
+/** "9 subprogrammes", or "9 parts" when the parts are of different kinds. */
+function partsCountLabel(parts: BudgetNode[]): string {
+  const kinds = new Set(parts.map((part) => part.kind));
+  const [kind] = kinds;
+  const plural = kinds.size === 1 ? KIND_PLURALS[kind] : undefined;
+  if (parts.length === 1)
+    return `1 ${(kinds.size === 1 && KIND_NAMES[kind]?.toLowerCase()) || "part"}`;
+  return `${parts.length} ${plural ?? "parts"}`;
+}
+
+/**
+ * The rows that the reader opened in a breakdown, per panel item, for the
+ * session: a step back to the panel shows the same rows again, so focus can
+ * return to the row that the reader followed.
+ */
+const openedRows = new Map<string, Set<string>>();
+
+/** Before a step up to `panelId`: open the rows that lead to the row left. */
+function revealRows(panelId: string, ids: string[]) {
+  openedRows.set(
+    panelId,
+    new Set([...(openedRows.get(panelId) ?? []), ...ids]),
+  );
+}
+
+/**
+ * The parts of a budget item. Each row has one meaning for each control:
+ * the chevron (only on rows with parts) opens the parts in place, so the
+ * levels stay comparable on one scale; the row itself is a link to the
+ * item's own panel, with its funding split, trend and sources.
+ */
 function BudgetHierarchy({
   metric = "expenditure",
+  panelId,
   nodes,
   childrenByParent,
-  depth = 0,
-  scaleMaximum,
-  parentAmount,
+  hashPrefix,
 }: {
   metric?: BudgetMetricKey;
+  /** The id of the panel item, to remember the opened rows. */
+  panelId: string;
   nodes: BudgetNode[];
   childrenByParent: Record<string, BudgetNode[]>;
-  depth?: number;
-  scaleMaximum?: number;
-  parentAmount?: number;
+  hashPrefix: string;
 }) {
-  // Two separate kinds of opening: the arrow opens the rows below a row in
-  // the hierarchy; the info icon opens a row's own funding and sources.
-  const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
-  const [detailIds, setDetailIds] = useState<Set<string>>(() => new Set());
+  const [expandedIds, setExpandedIds] = useState<Set<string>>(
+    () => new Set(openedRows.get(panelId)),
+  );
   const idPrefix = useId();
+  const toggle = (id: string) =>
+    setExpandedIds((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      openedRows.set(panelId, next);
+      return next;
+    });
   // One quantitative scale for the entire expanded subtree, so bar lengths
   // remain directly comparable across hierarchy levels.
-  const commonMaximum =
-    scaleMaximum ?? maximumHierarchyAmount(nodes, childrenByParent);
+  const commonMaximum = maximumHierarchyAmount(nodes, childrenByParent);
   const scaledWidth = (amount: number) =>
     commonMaximum > 0
       ? Math.min(100, Math.max(0, (amount / commonMaximum) * 100))
       : 0;
 
-  return (
-    <ul className={depth === 0 ? "space-y-1" : "mt-1 space-y-1"}>
-      {nodes.map((child) => {
-        const descendants = childrenByParent[child.id] ?? [];
-        const hasDescendants = descendants.length > 0;
-        const isExpanded = expandedIds.has(child.id);
-        const detailsOpen = detailIds.has(child.id);
-        const toggle = (setter: typeof setExpandedIds) => () =>
-          setter((current) => {
-            const next = new Set(current);
-            if (next.has(child.id)) next.delete(child.id);
-            else next.add(child.id);
-            return next;
-          });
-        // aria-controls splits at spaces, and some node ids contain them.
-        const elementId = `${idPrefix}-${child.id.replace(/\s+/g, "_")}`;
-        const detailsId = `${elementId}-details`;
-        const childListId = `${elementId}-parts`;
-        const fullName = child.entity?.name ?? child.label;
-        const kindLabel = KIND_NAMES[child.kind] ?? child.kind;
-        const badge =
-          child.kind === "subprogramme" ? (
-            <span
-              aria-label="Subprogramme"
-              className="flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-xs text-muted-foreground"
-            >
-              SP
-            </span>
-          ) : undefined;
-        const fundingValues = positiveFundingValues(child);
-        const fundingTotal = fundingValues.reduce(
-          (sum, [, amount]) => sum + amount,
-          0,
-        );
-        const bar = (
-          <span className="flex min-h-6 w-full items-center focus-visible:outline-2 focus-visible:outline-un-blue">
-            <span className="relative block h-1.5 w-full overflow-hidden rounded-sm">
-              {depth > 0 && parentAmount !== undefined && (
-                <span
-                  className="absolute inset-y-0 start-0 rounded-sm bg-gray-200"
-                  style={{ width: `${scaledWidth(parentAmount)}%` }}
-                />
-              )}
+  const anyTopParts = nodes.some(
+    (node) => budgetPartsOf(node, childrenByParent).length > 0,
+  );
+  const rows = (list: BudgetNode[], depth: number, parentAmount?: number) =>
+    list.map((child) => {
+      const descendants = budgetPartsOf(child, childrenByParent);
+      const hasDescendants = descendants.length > 0;
+      const isExpanded = hasDescendants && expandedIds.has(child.id);
+      // aria-controls splits at spaces, and some node ids contain them.
+      const childListId = `${idPrefix}-${child.id.replace(/\s+/g, "_")}-parts`;
+      const fullName = child.entity?.name ?? child.label;
+      const hash = panelHash(hashPrefix, child.id);
+      const fundingValues = positiveFundingValues(child);
+      const fundingTotal = fundingValues.reduce(
+        (sum, [, amount]) => sum + amount,
+        0,
+      );
+      const bar = (
+        <span aria-hidden="true" className="block w-full">
+          <span className="relative block h-1.5 w-full overflow-hidden rounded-sm">
+            {depth > 0 && parentAmount !== undefined && (
               <span
-                className="absolute inset-y-0 start-0 flex overflow-hidden rounded-sm bg-un-blue"
-                style={{ width: `${scaledWidth(child.amount)}%` }}
-              >
-                {fundingValues.map(([source, amount]) => (
-                  <span
-                    key={source}
-                    className="h-full"
-                    style={{
-                      width: `${(amount / fundingTotal) * 100}%`,
-                      backgroundColor: FUNDING_TREEMAP_COLORS[source],
-                    }}
-                  />
-                ))}
-              </span>
+                className="absolute inset-y-0 start-0 rounded-sm bg-gray-200"
+                style={{ width: `${scaledWidth(parentAmount)}%` }}
+              />
+            )}
+            <span
+              className="absolute inset-y-0 start-0 flex overflow-hidden rounded-sm bg-un-blue"
+              style={{ width: `${scaledWidth(child.amount)}%` }}
+            >
+              {fundingValues.map(([source, amount]) => (
+                <span
+                  key={source}
+                  className="h-full"
+                  style={{
+                    width: `${(amount / fundingTotal) * 100}%`,
+                    backgroundColor: FUNDING_TREEMAP_COLORS[source],
+                  }}
+                />
+              ))}
             </span>
           </span>
-        );
-        // A parent's details sit below its "Funding and sources" line, one
-        // level in; a leaf's details sit right below the leaf.
-        const details = (detailsDepth: number) => (
-          <RowDetails depth={detailsDepth} id={detailsId}>
-            <p className="text-gray-500">{kindLabel}</p>
-            <p className="font-medium text-gray-900">{fullName}</p>
-            <RowDetailsAmount label="Total" value={formatBudgetNode(child)} />
-            {fundingValues.length === 0 ? (
-              <p>Funding-source breakdown unavailable.</p>
-            ) : (
-              fundingValues.map(([source, amount]) => (
-                <RowDetailsAmount
-                  key={source}
-                  label={
-                    <span className="inline-flex items-center gap-1.5">
-                      <span
-                        aria-hidden="true"
-                        className="size-2 rounded-full"
-                        style={{
-                          backgroundColor: FUNDING_TREEMAP_COLORS[source],
-                        }}
-                      />
-                      {FUNDING_SOURCES[source].label}
-                      {fundingTotal > 0 && amount >= 0 && (
-                        <span className="text-gray-500">
-                          {Math.round((amount / fundingTotal) * 100)}%
-                        </span>
-                      )}
-                    </span>
-                  }
-                  value={formatBudgetFunding(child, source)}
-                />
-              ))
-            )}
-            <SourceReferenceLinks
-              references={collectBudgetNodeSources(child, metric)}
-            />
-          </RowDetails>
-        );
-        return (
-          <FinancialBreakdownRow
-            key={child.id}
-            label={fullName}
-            badge={badge}
-            value={
+        </span>
+      );
+      return (
+        <FinancialBreakdownRow
+          key={child.id}
+          label={fullName}
+          value={
+            <span
+              {...partsAttrs(
+                partsId("budget-node", metric, child.id, child.amount),
+                () =>
+                  budgetNodeAggregate(
+                    child,
+                    metric,
+                    childrenByParent[child.id],
+                  ),
+              )}
+            >
+              {formatBudgetNode(child)}
+            </span>
+          }
+          bar={bar}
+          tooltip={fullName}
+          depth={depth}
+          // Printed groups (UNEP) open only in place: they have no panel.
+          href={child.detailGrouping ? null : hash}
+          onOpen={(event) => {
+            if (
+              event.button !== 0 ||
+              event.metaKey ||
+              event.ctrlKey ||
+              event.shiftKey ||
+              event.altKey
+            )
+              return;
+            event.preventDefault();
+            navigateToSidebar(hashPrefix, child.id, "down");
+          }}
+          openLabel="open its funding and sources"
+          // A list without any parts needs no chevron column.
+          reserveToggle={depth > 0 || anyTopParts}
+          linkProps={{ [PANEL_LINK_ATTRIBUTE]: hash }}
+          {...(hasDescendants && {
+            expanded: isExpanded,
+            onToggle: () => toggle(child.id),
+            controls: childListId,
+          })}
+        >
+          {isExpanded && (
+            <div
+              id={childListId}
+              className="relative"
+              style={{ "--depth": depth } as React.CSSProperties}
+            >
+              {/* A guide line from the centre of the open chevron down along
+                its parts. The chevron column is 2.5rem wide, 2rem from sm. */}
               <span
-                {...partsAttrs(
-                  partsId("budget-node", metric, child.id, child.amount),
-                  () =>
-                    budgetNodeAggregate(
-                      child,
-                      metric,
-                      childrenByParent[child.id],
-                    ),
-                )}
-              >
-                {formatBudgetNode(child)}
-              </span>
-            }
-            bar={bar}
-            tooltip={fullName}
-            depth={depth}
-            {...(hasDescendants
-              ? {
-                  toggleKind: "parts" as const,
-                  expanded: isExpanded,
-                  onToggle: toggle(setExpandedIds),
-                  controls: childListId,
-                }
-              : {
-                  toggleKind: "details" as const,
-                  expanded: detailsOpen,
-                  onToggle: toggle(setDetailIds),
-                  controls: detailsId,
-                })}
-          >
-            {hasDescendants ? (
-              <div id={childListId} className="relative">
-                {/* A guide line from the open row down along its parts. */}
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 bottom-1 w-px bg-gray-200"
-                  style={{ insetInlineStart: `${depth * 0.75 + 0.625}rem` }}
-                />
-                <div style={{ paddingInlineStart: `${(depth + 1) * 0.75}rem` }}>
-                  <button
-                    type="button"
-                    aria-expanded={detailsOpen}
-                    aria-controls={detailsOpen ? detailsId : undefined}
-                    onClick={toggle(setDetailIds)}
-                    className="group flex min-h-8 items-center gap-2 rounded-sm px-1 py-0.5 text-start text-xs text-gray-600 hover:bg-muted hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-un-blue sm:gap-3"
-                  >
-                    <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-un-blue/10 text-un-blue group-hover:bg-un-blue group-hover:text-un-white">
-                      <Info aria-hidden="true" className="size-3.5" />
-                    </span>
-                    Funding and sources
-                    <span className="sr-only"> of {fullName}</span>
-                  </button>
-                </div>
-                {detailsOpen && details(depth + 1)}
-                <BudgetHierarchy
-                  metric={metric}
-                  nodes={descendants}
-                  childrenByParent={childrenByParent}
-                  depth={depth + 1}
-                  scaleMaximum={commonMaximum}
-                  parentAmount={child.amount}
-                />
-              </div>
-            ) : (
-              detailsOpen && details(depth)
-            )}
-          </FinancialBreakdownRow>
-        );
-      })}
-    </ul>
-  );
+                aria-hidden="true"
+                className="absolute start-[calc(var(--depth)*0.75rem_+_1.25rem)] top-0 bottom-1 w-px bg-gray-200 sm:start-[calc(var(--depth)*0.75rem_+_1rem)]"
+              />
+              {/* In line with the labels of the parts. */}
+              <p className="ps-[calc(var(--depth)*0.75rem_+_3.625rem)] pt-0.5 text-xs text-gray-500 sm:ps-[calc(var(--depth)*0.75rem_+_3.125rem)]">
+                {partsCountLabel(descendants)}
+              </p>
+              <ul className="mt-0.5 space-y-0.5">
+                {rows(descendants, depth + 1, child.amount)}
+              </ul>
+            </div>
+          )}
+        </FinancialBreakdownRow>
+      );
+    });
+
+  return <ul className="space-y-0.5">{rows(nodes, 0)}</ul>;
 }
 
 const sameYear = (year: number) => year;
@@ -466,24 +471,21 @@ export function BudgetPanelShell({
       className="overflow-y-auto sm:w-2/3 sm:min-w-[400px] md:w-1/2 lg:w-1/3 lg:min-w-[500px]"
     >
       <div className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h2
-              id={titleId}
-              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
-            >
-              <DrawerTitle>{title}</DrawerTitle>
-            </h2>
-          </div>
-          <div className="flex items-center gap-2">
-            {yearControl}
-            <SidebarControls
-              shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
-              onClose={onClose}
-              closeLabel="Close sidebar"
-            />
-          </div>
-        </div>
+        <PanelTitleRow
+          titleId={titleId}
+          title={title}
+          className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
+          controls={
+            <>
+              {yearControl}
+              <SidebarControls
+                shareHash={`${hashPrefix}=${encodeURIComponent(id)}`}
+                onClose={onClose}
+                closeLabel="Close sidebar"
+              />
+            </>
+          }
+        />
       </div>
       <div className="px-6 pt-4 pb-6 sm:px-8 sm:pt-5 sm:pb-8">{children}</div>
     </DetailDrawer>
@@ -526,6 +528,41 @@ function BudgetDisclosureItem({ item }: { item: BudgetDisclosure }) {
   }
 }
 
+/** Tiers of the rows below a budget unit or mission, which get a path line. */
+const PART_TIERS = new Set(["detail", "class", "item"]);
+
+/**
+ * The items that hold `node`, from the budget unit or mission down to its
+ * parent, for the path line of its panel. Printed groups (no panel of their
+ * own) and wrappers that only repeat their parent are left out, as in the
+ * breakdown.
+ */
+function budgetPath(
+  node: BudgetNode,
+  childrenByParent: Record<string, BudgetNode[]>,
+): BudgetNode[] {
+  if (!PART_TIERS.has(node.tier)) return [];
+  const byId = new Map<string, BudgetNode>();
+  for (const list of Object.values(childrenByParent))
+    for (const item of list) byId.set(item.id, item);
+  const path: BudgetNode[] = [];
+  const seen = new Set<string>([node.id]);
+  let current = node.parentId ? byId.get(node.parentId) : undefined;
+  while (current && !seen.has(current.id)) {
+    seen.add(current.id);
+    const holder = current.parentId ? byId.get(current.parentId) : undefined;
+    const onlyChild =
+      PART_TIERS.has(current.tier) &&
+      holder !== undefined &&
+      (childrenByParent[holder.id] ?? []).length === 1 &&
+      Math.abs(holder.amount - current.amount) < 0.5;
+    if (!current.detailGrouping && !onlyChild) path.unshift(current);
+    if (!PART_TIERS.has(current.tier)) break;
+    current = holder;
+  }
+  return path;
+}
+
 function BudgetDetailSidebar({
   node,
   parent,
@@ -557,6 +594,10 @@ function BudgetDetailSidebar({
             "Expenditure");
 
   const childNodes = childrenByParent[node.id] ?? [];
+  const path = useMemo(
+    () => budgetPath(node, childrenByParent),
+    [node, childrenByParent],
+  );
   let breakdownNodes = childNodes;
   const visitedWrappers = new Set<string>();
   while (breakdownNodes.length === 1) {
@@ -650,30 +691,69 @@ function BudgetDetailSidebar({
     >
       {/* Header */}
       <div className="sticky top-0 z-10 border-b border-gray-300 bg-white px-6 pt-4 pb-2 sm:px-8 sm:pt-6 sm:pb-3">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex-1">
-            <h2
-              id={titleId}
-              className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
-            >
-              <DrawerTitle>
-                {node.tier === "mission" ? (node.code ?? node.label) : heading}
-              </DrawerTitle>
-            </h2>
-            <p className="mt-1 text-sm text-gray-600">
-              {node.entity?.acronym ? `${node.entity.acronym} · ` : ""}
-              {subtitle()} · {meta.fiscalYear}
-            </p>
-          </div>
-          <div className="flex items-center gap-2">
-            {yearControl}
-            <SidebarControls
-              shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
-              onClose={onClose}
-              closeLabel="Close sidebar"
-            />
-          </div>
-        </div>
+        <PanelTitleRow
+          titleId={titleId}
+          title={node.tier === "mission" ? (node.code ?? node.label) : heading}
+          className="text-xl leading-tight font-semibold tracking-tight text-gray-900"
+          controls={
+            <>
+              {yearControl}
+              <SidebarControls
+                shareHash={`${hashPrefix}=${encodeURIComponent(node.id)}`}
+                onClose={onClose}
+                closeLabel="Close sidebar"
+              />
+            </>
+          }
+        />
+        {path.length > 0 ? (
+          <nav
+            aria-label="Place in the budget"
+            className="mt-1 text-sm text-gray-600"
+          >
+            <span>{KIND_NAMES[node.kind] ?? meta.scopeLabel} in </span>
+            <ol className="inline">
+              {path.map((item, index) => (
+                <li key={item.id} className="inline">
+                  {index > 0 && (
+                    <ChevronRight
+                      aria-hidden="true"
+                      className="mx-0.5 inline size-3.5 align-[-0.15em] text-gray-400"
+                    />
+                  )}
+                  <a
+                    href={panelHash(hashPrefix, item.id)}
+                    onClick={(event) => {
+                      if (
+                        event.button !== 0 ||
+                        event.metaKey ||
+                        event.ctrlKey ||
+                        event.shiftKey ||
+                        event.altKey
+                      )
+                        return;
+                      event.preventDefault();
+                      revealRows(
+                        item.id,
+                        path.slice(index + 1).map((step) => step.id),
+                      );
+                      navigateToSidebar(hashPrefix, item.id, "up");
+                    }}
+                    className="text-un-blue underline decoration-un-blue/40 underline-offset-2 hover:decoration-un-blue"
+                  >
+                    {item.entity?.name ?? item.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <span> · {meta.fiscalYear}</span>
+          </nav>
+        ) : (
+          <p className="mt-1 text-sm text-gray-600">
+            {node.entity?.acronym ? `${node.entity.acronym} · ` : ""}
+            {subtitle()} · {meta.fiscalYear}
+          </p>
+        )}
       </div>
 
       {/* Content */}
@@ -873,12 +953,12 @@ function BudgetDetailSidebar({
               <ExpandHint
                 detail={
                   breakdownNodes.some(
-                    (row) => (childrenByParent[row.id] ?? []).length > 0,
+                    (row) => budgetPartsOf(row, childrenByParent).length > 0,
                   )
                     ? "its parts"
                     : null
                 }
-                infoDetail="its funding and sources"
+                openDetail="its funding and sources"
               />
               {childNodes.length > 0 && (
                 <>
@@ -890,8 +970,10 @@ function BudgetDetailSidebar({
                           ? meta.measure
                           : "expenditure"
                       }
+                      panelId={node.id}
                       nodes={breakdownNodes}
                       childrenByParent={childrenByParent}
+                      hashPrefix={hashPrefix}
                     />
                   </div>
                   {Math.abs(childGap) > Math.abs(node.amount) * 0.001 && (

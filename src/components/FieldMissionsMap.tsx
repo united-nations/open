@@ -9,7 +9,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useNarrowDefault } from "@/hooks/useNarrowDefault";
 import { DotDensityMap } from "@undp/data-viz/DotDensityMap";
 import { SecretariatGroupBar } from "@/components/SecretariatStackedBar";
-import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
+import { DetailDrawer } from "@/components/DetailDrawer";
+import { PanelTitleRow } from "@/components/PanelTitleRow";
 import { SidebarControls } from "@/components/SidebarControls";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { RankedDetailList } from "@/components/RankedDetailList";
@@ -320,23 +321,25 @@ export function FieldMissionsMap({
       className="overflow-y-auto sm:w-[32rem]"
     >
       <div className="p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h2 id="field-mission-title" className="text-xl font-bold">
-            <DrawerTitle>
-              {selectedLocation
-                ? `${selectedMission} · ${selectedLocation.name}`
-                : selectedMission}
-            </DrawerTitle>
-          </h2>
-          <div className="flex items-center gap-2">
-            <PanelYearSelector years={selectedMissionYears ?? years.years} />
-            <SidebarControls
-              onClose={closeMission}
-              closeLabel="Close mission details"
-              shareHash={`field-mission=${encodeURIComponent(selectedMission)}`}
-            />
-          </div>
-        </div>
+        <PanelTitleRow
+          titleId="field-mission-title"
+          className="text-xl font-bold"
+          title={
+            selectedLocation
+              ? `${selectedMission} · ${selectedLocation.name}`
+              : selectedMission
+          }
+          controls={
+            <>
+              <PanelYearSelector years={selectedMissionYears ?? years.years} />
+              <SidebarControls
+                onClose={closeMission}
+                closeLabel="Close mission details"
+                shareHash={`field-mission=${encodeURIComponent(selectedMission)}`}
+              />
+            </>
+          }
+        />
         <div className="mt-2">{missionBody(selectedMission)}</div>
       </div>
     </DetailDrawer>

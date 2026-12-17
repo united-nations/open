@@ -36,3 +36,38 @@ test("the trail is capped", () => {
   assert.equal(trail.length, PANEL_TRAIL_MAX);
   assert.equal(trail.at(-1).hash, `#entity=E${PANEL_TRAIL_MAX + 4}`);
 });
+
+test("a step down to a part of the open item is recorded", () => {
+  const trail = write([], "#regular-budget=ECA", "#regular-budget=ECA~pow");
+  assert.deepEqual(trail, []);
+  const down = nextPanelTrail([], {
+    current: "#regular-budget=ECA",
+    next: "#regular-budget=ECA~pow",
+    inPanel: true,
+    title: "ECA",
+    path,
+    step: "down",
+  });
+  assert.deepEqual(down, [{ hash: "#regular-budget=ECA", title: "ECA", path }]);
+});
+
+test("a step up cuts the trail back and records nothing", () => {
+  const trail = [
+    { hash: "#entity=UNDP", title: "UNDP", path },
+    { hash: "#regular-budget=ECA", title: "ECA", path },
+    { hash: "#regular-budget=ECA~pow", title: "Programme of work", path },
+  ];
+  const up = (next) =>
+    nextPanelTrail(trail, {
+      current: "#regular-budget=ECA~pow~stats",
+      next,
+      inPanel: true,
+      title: "Statistics",
+      path,
+      step: "up",
+    });
+  assert.deepEqual(up("#regular-budget=ECA"), trail.slice(0, 1));
+  assert.deepEqual(up("#regular-budget=ECA~pow"), trail.slice(0, 2));
+  // An item that the reader did not come from leaves the trail as it is.
+  assert.equal(up("#regular-budget=OTHER"), trail);
+});

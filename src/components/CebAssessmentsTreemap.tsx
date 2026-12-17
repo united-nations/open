@@ -116,8 +116,10 @@ export function CebAssessmentsTreemap() {
       borderFraction:
         layoutValue > assessed ? assessed / layoutValue : undefined,
       paleFill: fill < layoutValue,
-      // The label can cross from the paid fill into the unpaid white area.
-      labelHalo: darkFillBehindLabel && fill < layoutValue,
+      // White text gets a halo: it sits on paid-fill segments of several
+      // colours, and it can cross into the unpaid white area. The treemap
+      // drops the halo on a dimmed tile, whose text is dark.
+      labelHalo: darkFillBehindLabel,
       textColor: darkFillBehindLabel ? "#fff" : "var(--color-gray-900)",
       valueLabel,
       listValueLabel: assessedAmount,
@@ -260,7 +262,7 @@ export function CebAssessmentsTreemap() {
         selectedId={selectedId}
         // Reverse decorative fills only; keep tooltips in measure order. The
         // fractional assessment outline follows the fill up from the bottom.
-        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
+        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto`}
         totalLabel={measures.assessed.label}
         summaries={[
           {

@@ -19,7 +19,8 @@ import { Fragment, useEffect, useId, useMemo, useState } from "react";
 import { budgetNodeAggregate } from "@/lib/sources/budgetSrc";
 import { partsAttrs, partsId } from "@/lib/sources/parts";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { deepLinkHref } from "@/lib/deepLinks";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelSection,
@@ -34,7 +35,7 @@ import {
   FinancingInstrumentChart,
   type FinancingInstrumentDataPoint,
 } from "@/components/charts/FinancingInstrumentChart";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { navigateToSidebar, usePanelTrailBack } from "@/hooks/useDeepLink";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -265,11 +266,14 @@ function SourcedRow({
   amount,
   maximum,
   references,
+  link,
 }: {
   label: string;
   amount: number;
   maximum: number;
   references: BudgetNodeSource[];
+  /** The row's own panel on another page. */
+  link?: { href: string; label: string };
 }) {
   const [expanded, setExpanded] = useState(false);
   return (
@@ -290,6 +294,15 @@ function SourcedRow({
       <RowDetails>
         <RowDetailsAmount label={label} value={formatBudget(amount)} />
         <SourceReferenceLinks references={references} />
+        {link && (
+          <Link
+            href={link.href}
+            className="inline-flex items-center gap-1 text-un-blue hover:underline"
+          >
+            {link.label}
+            <ArrowRight aria-hidden="true" className="size-3.5" />
+          </Link>
+        )}
       </RowDetails>
     </FinancialBreakdownRow>
   );
@@ -368,7 +381,9 @@ function TrustFundHierarchy({
                       <button
                         type="button"
                         className="text-un-blue underline"
-                        onClick={() => navigateToSidebar(hashPrefix, child.id)}
+                        onClick={() =>
+                          navigateToSidebar(hashPrefix, child.id, "down")
+                        }
                       >
                         Open account details
                       </button>
@@ -640,6 +655,7 @@ function TrustFundDetails({
   const statementLine = contributors
     ? fundStatementLine(contributors, codes)
     : null;
+  const trailBack = usePanelTrailBack();
   let backNode = nodes.find((item) => item.id === node.parentId);
   while (backNode?.detailGrouping)
     backNode = nodes.find((item) => item.id === backNode?.parentId);
@@ -751,12 +767,17 @@ function TrustFundDetails({
         className="bg-white sm:w-full"
       >
         <>
+          {/* A step down from the parent has the back link of the panel
+            header; a deep link to the child gets this link up instead. */}
           {node.sourceGroup === "separate_entities" &&
-            backNode?.tier === "budget_unit" && (
+            backNode?.tier === "budget_unit" &&
+            !trailBack && (
               <button
                 type="button"
                 className="mb-3 text-sm text-un-blue underline"
-                onClick={() => navigateToSidebar(hashPrefix, backNode!.id)}
+                onClick={() =>
+                  navigateToSidebar(hashPrefix, backNode!.id, "up")
+                }
               >
                 Back to {backNode.label}
               </button>
@@ -834,7 +855,9 @@ function TrustFundDetails({
                       key={child.id}
                       type="button"
                       className="block w-full text-left"
-                      onClick={() => navigateToSidebar(hashPrefix, child.id)}
+                      onClick={() =>
+                        navigateToSidebar(hashPrefix, child.id, "down")
+                      }
                     >
                       <FinancialPanelRankedRow
                         label={child.code ?? child.label}
@@ -909,6 +932,14 @@ function TrustFundDetails({
                         amount={donor.amount}
                         maximum={maximum}
                         references={donor.references}
+                        link={{
+                          href: deepLinkHref({
+                            drawer: "trustFundContributor",
+                            value: donor.name,
+                            year,
+                          }),
+                          label: `All contributions of ${donor.name}`,
+                        }}
                       />
                     ))}
                   </ul>

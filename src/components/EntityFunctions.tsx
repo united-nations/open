@@ -5,6 +5,7 @@ import {
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { UN_FUNCTIONS } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
 
@@ -51,6 +52,7 @@ export function EntityFunctions({
           <FinancialPanelRankedRow
             key={item.key}
             label={item.label}
+            onClick={() => navigateToSidebar("function", item.key)}
             value={
               amounts[item.key] === undefined
                 ? "—"
