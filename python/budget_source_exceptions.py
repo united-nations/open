@@ -209,11 +209,16 @@ INTRODUCTION_ROWS = json.loads(
 # Sect. 8 fascicle names them as not included (from A/77/6 it also gives the
 # amount). The child takes the id and label of the unit that A/81/6 prints for
 # 2025 ("... (combined expenditure)"), so that it can be followed across
-# years. Each label names the courts that the footnote of the same document
-# prints: two in A/75/6 (2019) and A/80/6 (2024), three with the Special
-# Tribunal for Lebanon in A/76/6 to A/79/6 (2020-2023). In the approved stage
-# the amount is the Tribunal's appropriation that the footnote gives. (metric, year) -> (id suffix, label,
-# unit type, Sect. 8 symbol, pdf page of the footnote).
+# years. The label names two courts for 2019, 2020 and 2024 expenditure and
+# three, with the Special Tribunal for Lebanon, for 2021-2023. For 2020 the
+# A/76/6 (Sect. 8) footnote (p. 110) names three courts, but it is about the
+# 2022 resources: General Assembly resolution 74/263 (special subjects of the
+# 2020 programme budget, sections V and VI, pp. 2-4) approves 2020 subventions
+# only for the ECCC and the RSCSL (up to 2,537,000 dollars) and does not name
+# the Tribunal, so the 2020 row cites the resolution (SECTION8_BASIS_TEXT).
+# In the approved stage the amount is the Tribunal's appropriation that the
+# footnote gives. (metric, year) -> (id suffix, label, unit type, cited
+# symbol, pdf page of the citation).
 SECTION8_COURTS_ID = 'extraordinary-chambers-in-the-courts-of-cambodia-and-efd2f77'
 SECTION8_TWO_COURTS = (
     'Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone '
@@ -231,7 +236,7 @@ SECTION8_COURT_NAMES = {
 }
 SECTION8_NOT_ITEMIZED = {
     ('expenditure', 2019): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/75/6 (Sect. 8)', 98),
-    ('expenditure', 2020): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/76/6 (Sect. 8)', 110),
+    ('expenditure', 2020): (SECTION8_COURTS_ID, SECTION8_TWO_COURTS, 'combined_entity', 'A/RES/74/263', 2),
     ('expenditure', 2021): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/77/6 (Sect. 8)', 96),
     ('expenditure', 2022): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/78/6 (Sect. 8)', 96),
     ('expenditure', 2023): (SECTION8_COURTS_ID, SECTION8_THREE_COURTS, 'combined_entity', 'A/79/6 (Sect. 8)', 80),
@@ -240,11 +245,23 @@ SECTION8_NOT_ITEMIZED = {
     ('approved', 2023): ('special-tribunal-for-lebanon', 'Special Tribunal for Lebanon', 'entity', 'A/78/6 (Sect. 8)', 96),
 }
 
+# Basis notes of rows whose citation is not the Sect. 8 footnote.
+SECTION8_BASIS_TEXT = {
+    ('expenditure', 2020): (
+        'Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia '
+        'and the Residual Special Court for Sierra Leone. The Introduction includes it in the Section 8 '
+        'total. The section document does not include these courts. General Assembly resolution 74/263 '
+        '(sections V and VI) approves subventions for 2020 to these two courts.'
+    ),
+}
+
 
 def section8_identity(metric, year):
     """Id suffix, label, unit type and basis note of the Section 8 courts row."""
     suffix, label, unit_type, symbol, page = SECTION8_NOT_ITEMIZED[(metric, year)]
-    if unit_type == 'entity':
+    if (metric, year) in SECTION8_BASIS_TEXT:
+        text = SECTION8_BASIS_TEXT[(metric, year)]
+    elif unit_type == 'entity':
         text = (f'The Introduction includes the {year} appropriation for the {label} in the Section 8 '
                 'total. The section document does not include it; a footnote to its table of posts '
                 'gives the appropriation.')

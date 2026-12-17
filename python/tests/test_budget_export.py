@@ -431,9 +431,13 @@ class ReaderLabelsTest(unittest.TestCase):
                 self.assertEqual((node["basisNote"]["symbol"], node["basisNote"]["pdfPage"]), (symbol, page))
                 self.assertNotIn("$", node["basisNote"]["text"])
                 self.assertFalse(any("not-itemized" in n["id"] for n in data["nodes"] if n["parentId"] == "section-8"))
-                # The label names the courts of the footnote of the same
-                # document: A/76/6 (2020 expenditure) names three.
-                three = (metric == "expenditure" and 2020 <= year <= 2023)
+                # Three courts only for 2021-2023 expenditure. The A/76/6
+                # footnote names three but is about 2022 resources; 2020
+                # cites A/RES/74/263, which funds the two other courts.
+                three = (metric == "expenditure" and 2021 <= year <= 2023)
+                if (metric, year) == ("expenditure", 2020):
+                    self.assertEqual((symbol, page), ("A/RES/74/263", 2))
+                    self.assertIn("resolution 74/263", node["basisNote"]["text"])
                 self.assertEqual(label == exceptions.SECTION8_THREE_COURTS, three)
                 if label == exceptions.SECTION8_TWO_COURTS:
                     self.assertEqual((node["id"], node["label"]), (courts, label_2025))

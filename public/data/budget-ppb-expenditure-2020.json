@@ -28381,7 +28381,7 @@
       "tier": "budget_unit",
       "kind": "allocation",
       "code": null,
-      "label": "Extraordinary Chambers in the Courts of Cambodia, Residual Special Court for Sierra Leone and Special Tribunal for Lebanon (combined expenditure)",
+      "label": "Extraordinary Chambers in the Courts of Cambodia and Residual Special Court for Sierra Leone (combined expenditure)",
       "amount": 9397300,
       "basis": "derived",
       "values": {
@@ -28485,9 +28485,9 @@
       "unitType": "combined_entity",
       "role": "source_node",
       "basisNote": {
-        "text": "Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia, the Residual Special Court for Sierra Leone and the Special Tribunal for Lebanon. The Introduction includes it in the Section 8 total. The section document does not include these courts and names them in a footnote to its table of posts.",
-        "symbol": "A/76/6 (Sect. 8)",
-        "pdfPage": 110
+        "text": "Combined regular-budget expenditure of the Extraordinary Chambers in the Courts of Cambodia and the Residual Special Court for Sierra Leone. The Introduction includes it in the Section 8 total. The section document does not include these courts. General Assembly resolution 74/263 (sections V and VI) approves subventions for 2020 to these two courts.",
+        "symbol": "A/RES/74/263",
+        "pdfPage": 2
       },
       "fundingBreakdownTotal": 9397300
     },
