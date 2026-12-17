@@ -7,6 +7,7 @@ import {
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
 import { UN_FUNCTIONS } from "@/lib/functions";
+import { FunctionDefinitionsHint } from "@/components/FunctionDefinitionsHint";
 import { formatBudget } from "@/lib/entities";
 
 export function EntityFunctions({
@@ -23,7 +24,9 @@ export function EntityFunctions({
     return (
       <section className="mt-4 space-y-2">
         <FinancialPanelHeading subheading>
-          Expenditure by function
+          <FunctionDefinitionsHint>
+            Expenditure by function
+          </FunctionDefinitionsHint>
         </FinancialPanelHeading>
         <p className="text-sm text-slate-600">
           {error
@@ -40,7 +43,9 @@ export function EntityFunctions({
   return (
     <section className="mt-4 space-y-2">
       <FinancialPanelHeading subheading>
-        Expenditure by function
+        <FunctionDefinitionsHint>
+          Expenditure by function
+        </FunctionDefinitionsHint>
       </FinancialPanelHeading>
       {year < 2018 && (
         <p className="text-sm text-slate-600">

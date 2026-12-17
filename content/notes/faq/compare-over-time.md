@@ -3,14 +3,14 @@ id: compare-over-time
 kind: faq
 audience: public
 group: using-data
-rank: 7
+rank: 3
 question: "Can I compare organizations or contributors over the years?"
 datasets: [site]
 charts: [entity-trends]
 aliases: [compare, trend, over time, history, change, years, growth]
 short: "Yes: the trend charts show how amounts change over the years, and you can select several organizations or contributors to compare them."
 owner: open-data
-last_checked: 2026-12-11
+last_checked: 2026-12-17
 status: current
 ---
 Yes. Most data pages have trend charts that show how the amounts change over the years.

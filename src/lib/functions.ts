@@ -1,31 +1,36 @@
-/** CEB Standard II categories, using UN accent tokens separate from SDG and UN80 swatches. */
+/**
+ * CEB Standard II categories, using UN accent tokens separate from SDG and UN80 swatches.
+ * Descriptions follow the definitions of CEB Data Standards, Standard II
+ * (page 12) and its user guidance (programming countries, peace operations).
+ */
 export const UN_FUNCTIONS = [
   {
     key: "development",
     label: "Development Assistance",
     color: "var(--color-un-green-shade)",
-    description: "Activities supporting development in UN programme countries.",
+    description:
+      "Activities specifically aimed at promoting the sustainable development of programming countries (countries covered by a UN Resident Coordinator), with the focus on long-term impact.",
   },
   {
     key: "humanitarian",
     label: "Humanitarian Assistance",
     color: "var(--color-un-purple)",
     description:
-      "Activities to save lives, alleviate suffering and protect human dignity during emergencies and their aftermath.",
+      "Material or logistical assistance for humanitarian purposes, typically in response to humanitarian crises, including natural and man-made disasters. The primary objective is to save lives, alleviate suffering and maintain human dignity.",
   },
   {
     key: "peace",
     label: "Peace Operations",
     color: "var(--color-un-yellow-shade)",
     description:
-      "United Nations peacekeeping operations and special political missions.",
+      "Activities that deploy civilian, police and military personnel to help countries torn by conflict create conditions for lasting peace: the UN peacekeeping operations and political missions mandated by the Security Council.",
   },
   {
     key: "global",
     label: "Global Agenda and Specialised Assistance",
     color: "var(--color-un-gray-shade)",
     description:
-      "Global and regional activities outside the other functions, and support for sustainable development in non-programme countries.",
+      "Activities that address global and regional challenges without a direct link to development assistance, humanitarian assistance and peace operations, or that support sustainable development, with the focus on long-term impact, in countries that are not programming countries.",
   },
   {
     key: "legacy-other",

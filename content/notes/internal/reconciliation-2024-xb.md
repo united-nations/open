@@ -4,7 +4,6 @@ kind: method
 audience: internal
 datasets: [ceb-finance, arwo, trust-funds]
 short: "The bridge from CEB UN voluntary revenue ($3.2bn) to the overview extrabudgetary figure ($4.9bn) does not close with the steps in the FAQ draft."
-uses: [extrabudgetary-four-figures]
 owner: open-data
 last_checked: 2026-12-06
 status: current

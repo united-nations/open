@@ -4,7 +4,6 @@ kind: limitation
 audience: internal
 datasets: [ceb-finance, trust-funds]
 short: "CERF grants ($529m) and regular-budget grants to other organizations ($228m), 2024, are from Vol. I. Repo data has only CERF total expenses ($580.9m)."
-uses: [total-un-cost]
 owner: open-data
 last_checked: 2026-12-06
 status: current

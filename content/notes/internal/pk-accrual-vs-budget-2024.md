@@ -4,7 +4,6 @@ kind: method
 audience: internal
 datasets: [ceb-finance, pk-budget]
 short: "CEB UN-DPO $7.34bn against peacekeeping budget expenditure $6.19bn, FY 2023/24. The item amounts come from Vol. II, not from repo data."
-uses: [un-dpo]
 owner: open-data
 last_checked: 2026-12-06
 status: current

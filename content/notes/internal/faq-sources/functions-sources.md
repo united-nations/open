@@ -3,7 +3,7 @@ id: functions-sources
 kind: method
 audience: internal
 datasets: [ceb-finance]
-short: "Review sources for the question functions. Internal; never shown."
+short: "Review sources for the function definitions (formerly the question functions). Internal; never shown."
 owner: open-data
 last_checked: 2026-12-13
 status: current

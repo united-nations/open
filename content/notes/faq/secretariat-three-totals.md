@@ -8,7 +8,7 @@ question: "Why do the UN Secretariat totals differ between pages?"
 datasets: [ceb-finance, arwo, ppb]
 charts: [entities-treemap, secretariat-overview, programme-budget]
 aliases: [Secretariat total, which number, accounts, annual report, budget documents, regular budget]
-short: "The pages use figures from audited accounts, the Secretariat annual report and the programme budget documents."
+short: "Each total measures something different: the audited accounts (UN System pages), the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget)."
 see:
   - { label: "UN Secretariat in the Organizations chart", href: "/system/organizations/#entity=UN%20Secretariat" }
   - { label: "Secretariat overview", href: "/secretariat/" }
@@ -19,11 +19,13 @@ sources:
   - { label: "Report of the Secretary-General on the Work of the Organization", url: "https://www.un.org/en/annualreport" }
 uses: [arwo-scope, ceb-accrual-basis, regular-budget-definition, un-dpo-definition]
 owner: open-data
-last_checked: 2026-12-16
+last_checked: 2026-12-17
 status: current
 ---
-The pages use different sources. For 2025:
+Each total measures something different:
 
-- **UN System pages.** CEB reports {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations, from audited accounts.
-- **Secretariat overview.** The annual report data shows {{overview.2025.total}}. This total combines budget expenditure and financial-statement figures.
-- **Programme budget.** The budget documents show {{ppb.2025.regular-budget}} in regular-budget expenditure.
+- **UN System pages: UN Secretariat and Peacekeeping Operations.** Expenses from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.
+- **Secretariat overview.** The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for the July–June year that ends in the year shown.
+- **Programme budget page.** Regular-budget expenditure only, from the budget documents, gross of staff assessment.
+
+Do not add these totals together or compare them as if they measured the same thing.
