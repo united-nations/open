@@ -7,6 +7,7 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, functionsAggregate } from "@/lib/sources/cebSrc";
 import { ChartHeading } from "@/components/ContentHeading";
+import { FunctionDefinitionsHint } from "@/components/FunctionDefinitionsHint";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -92,6 +93,11 @@ export function FunctionsChart() {
     );
   return (
     <>
+      <p className="mb-2 text-sm text-gray-600">
+        <FunctionDefinitionsHint>
+          What the functions mean
+        </FunctionDefinitionsHint>
+      </p>
       {row.year < data.meta.classificationStartYear && (
         <p className="mb-3 text-sm text-gray-600">
           Before 2018, CEB used a different classification. The legacy Other
