@@ -148,7 +148,9 @@ export function loadFaqFigures(root) {
   );
 
   const peacekeeping = overview.records.filter(
-    (row) => row.group === "pko" && row.funding_source === "other_assessed",
+    (row) =>
+      row.arrangement?.family === "peacekeeping" &&
+      row.funding_source === "other_assessed",
   );
   if (!peacekeeping.length)
     throw new Error("FAQ figures: no assessed peacekeeping records");

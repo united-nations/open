@@ -91,7 +91,7 @@ export async function HomeKeyFigures() {
               <span className="block text-lg font-semibold text-gray-900 tabular-nums sm:text-2xl">
                 {figure.value}
               </span>
-              <span className="mt-0.5 block text-xs leading-4 text-gray-600 group-hover:text-un-blue-text sm:hidden">
+              <span className="mt-0.5 block text-xs leading-4 [overflow-wrap:anywhere] hyphens-auto text-gray-600 group-hover:text-un-blue-text sm:hidden">
                 {figure.shortLabel}
               </span>
               <span className="mt-1 hidden text-sm leading-5 text-gray-600 group-hover:text-un-blue-text sm:block">
