@@ -4,6 +4,8 @@
  */
 import { withQueryParam } from "@/lib/urlParams";
 export const YEAR_PARAM = "year";
+/** The year of a page without `?year=`. */
+export const DEFAULT_YEAR = 2025;
 
 /** Returns path?search#hash with `year` set; other keys stay. */
 export function withYear(href: string, year: number): string {

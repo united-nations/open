@@ -77,16 +77,6 @@ export const PRIORITY_AREA_DISPLAY_ORDER: readonly string[] = [
 const PART_LABELS: Array<[string, string]> =
   secretariatTaxonomies.budget_parts.map(({ code, label }) => [code, label]);
 
-// Short names for the part bands of the treemap, from ../budget-explorer, whose
-// treemap this page's layout follows. The long descriptions above are too wide
-// for the label column beside the bands.
-export const PART_SHORT_NAMES: Record<string, string> = Object.fromEntries(
-  [
-    ...secretariatTaxonomies.special_budget_parts,
-    ...secretariatTaxonomies.budget_parts,
-  ].map(({ code, short_label }) => [code, short_label]),
-);
-
 /**
  * Band fill and hover colors, as hex rather than theme classes, because the
  * treemap paints them inline. Parts I-IX are the UN palette from globals.css;

@@ -14,7 +14,6 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { CebAssessmentTrendsChart } from "@/components/CebAssessmentTrendsChart";
 import { PageSourceLink } from "@/components/PageSources";
 import { useYearResource } from "@/hooks/useYearResource";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
@@ -29,7 +28,6 @@ import {
   formatAssessmentAmount,
   loadCebAssessments,
   sumAssessments,
-  systemAssessmentTrendPoint,
 } from "@/lib/cebAssessments";
 import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -118,14 +116,10 @@ export function CebAssessmentSidebarContent({
     ),
   );
   const visibleEntities = showAllEntities ? entities : entities.slice(0, 10);
-  const reported = (history ?? []).map(systemAssessmentTrendPoint);
   const totals = sumAssessments(selectedRows);
   const unknown = entities.reduce(
     (sum, entity) => sum + entity.unknownCurrent,
     0,
-  );
-  const hasHistory = reported.some(({ assessed, current, prior }) =>
-    [assessed, current, prior].some(({ value }) => value !== null),
   );
 
   return (
@@ -363,18 +357,6 @@ export function CebAssessmentSidebarContent({
             <p className="text-sm text-gray-600">
               No assessment data for {year}.
             </p>
-          )}
-          {hasHistory && (
-            <div className="space-y-2">
-              <FinancialPanelHeading subheading>
-                Payments by year received
-              </FinancialPanelHeading>
-              <CebAssessmentTrendsChart data={reported} />
-              <p className="text-xs text-gray-600">
-                Figures reflect the amounts reported for each year. Coverage can
-                vary between years.
-              </p>
-            </div>
           )}
           {coverageNotes.map((note) => (
             <p key={note} className="text-xs text-gray-600">

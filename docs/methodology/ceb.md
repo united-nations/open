@@ -71,30 +71,54 @@ Run `uv run python/25-export_ceb_assessments.py` followed by
 `uv run python/99-generate_manifest.py`. The annual files record the source file
 URL and SHA-256. The exporter can also read a local copy of the file (see its `--help`).
 
-The portal displays every year of the source, 2020–2025 (owner decision of
-December 2026; from 13 December 2026 until then only 2024 and 2025 were shown).
-The display excludes IRMCT in all years and ICAO in 2024 from assessments,
-receipts and outstanding balances, including totals, trends and assessment
-details, because of unavailable payment data. The CEB file of 18 November 2026
-does not add their payments: IRMCT has blank payment fields in 2022 and 2024
-and reported zeros in 2025 despite unavailable collection data, and ICAO still
-has blank same-year receipts for 36 contributors in 2024, covering
-$2,120,072.24 in assessments. ICAO is included in the other years. Original
-observations remain in the downloads. Among included organizations, the
-treemap, sidebars and trend sum all reported values for each measure,
-including receipts reported on rows with blank assessments. Blank values
-remain unknown, and partial totals indicate missing observations.
-After the exclusions, the assessment and receipt displays cover 26
-organizations in 2020, 29 in 2021, 2022 and 2023, and 27 in 2024 and 2025.
-Organizations of the 2020–2025 series without rows in a year: 2020 ISA,
-UNCCD, UNITAID, UNITAR; 2021 and 2022 UNITAR; 2023 ISA; 2024 PAHO, UNITAR;
-2025 UNITAID, UNITAR, UNOPS. The earlier years have more blank payment
-fields, which the display shows as unknown: same-year receipts are blank, for
-example, for ICAO in 2021 (40 rows) and 2023 (34), FAO (47), WHO (42),
-UNCCD (96) and all UNFCCC rows in 2022, and WMO (59), UNFCCC (90) and PAHO
-(13) in 2023; UNEP 2023 has receipts but blank assessments. These
-organization-years are not excluded. Changes over time can reflect differences
-in reporting coverage. Totals sum reported organization figures.
+Display scope (owner decision of 17 December 2026). The system trend shows
+every year of the source, 2020–2025. The treemap, the contributor and
+organization sidebars, the downloads and the search index show 2024 and 2025
+only (`CEB_ASSESSMENT_DETAIL_YEARS`). Earlier years have larger gaps inside
+some organizations (for example, all UNFCCC same-year receipts in 2022). The
+sidebars have no trend chart. IRMCT is excluded from every view in all years:
+it has no rows for 2020, 2021 and 2023, blank payment fields in 2022 and 2024,
+and literal zeros in 2025 although members paid (see the review below). No
+other organization is excluded. Original observations remain in the annual
+exports. Among included organizations, the views sum all reported values for
+each measure, including receipts reported on rows with blank assessments.
+
+The trend leaves out blank same-year payments (no "unknown" area). Its note
+gives the largest share of any year's assessments with blank same-year
+payments, rounded up: 0.6% (2022). By year, after excluding IRMCT: 2020 0.00%,
+2021 0.03% (ICAO, ITU), 2022 0.56% (WHO, UNFCCC, FAO, UNCCD), 2023 0.23% (WMO,
+PAHO, ICAO, UNFCCC), 2024 0.02% (ICAO), 2025 none. The page throws an error,
+and a test fails, if the share passes `MAX_UNKNOWN_PAYMENT_SHARE` (1%).
+After the exclusion, the views cover 26 organizations in 2020, 29 in 2021,
+2022 and 2023, 28 in 2024 and 27 in 2025. Organizations of the 2020–2025
+series without rows in a year: 2020 ISA, UNCCD, UNITAID, UNITAR; 2021 and
+2022 UNITAR; 2023 ISA; 2024 PAHO, UNITAR; 2025 UNITAID, UNITAR, UNOPS.
+
+External check of the blank same-year payments (December 2026). Each case was
+compared with the organization's official per-member status of contributions
+at 31 December. In each, the blank rows are members with nothing received
+towards that year's assessment in that year, and the CEB totals match the
+official totals when blanks count as zero. The CEB printed collection rates
+(Table 7, A/77/507, A/79/494, A/81/408) also match.
+
+- ICAO 2021, 2023, 2024: Docs 10175, 10210, 10216, Table B, pp. IV-3 to IV-5.
+  In 2021 the source swaps the payments of Dominica and the Dominican Republic.
+- WHO 2022: [A76/21](https://apps.who.int/gb/ebwha/pdf_files/WHA76/A76_21-en.pdf), Annex 1.
+- PAHO 2023: [CE174/21](https://paho.org/sites/default/files/2024-06/ce174-21-e-assessed-contributions-report.pdf), Annexes A and B.
+- FAO 2022: [FC 195/INF/2](https://www.fao.org/3/nl232en/nl232en.pdf), Appendix B.
+- WMO 2023: Q4 2023 report on the financial situation of WMO (04252/2024/GS/FIN).
+- UNCCD 2022: status of contributions as of 31 December 2022 (94 of 96 blank
+  rows unpaid; the Russian Federation is shown as paid but was unpaid).
+- UNFCCC 2023 blanks are unpaid (FCCC/SBI/2023/INF.6, FCCC/SBI/2024/INF.5).
+  UNFCCC 2022 is different: Parties paid (FCCC/SBI/2022/INF.9; 77% received
+  by 31 December per FCCC/SBI/2023/6), and the 2022 assessed values are EUR,
+  not USD. 2022 is outside the detail years.
+- IRMCT: assessment notices ST/ADM/SER.B/1040, 1054, 1069 and 1085; the
+  Controller's October 2025 briefing lists China, Germany, Japan and Andorra
+  as fully paid at 30 September 2025. In 2024 the source has no United States
+  row, and for 48 members the assessed value is the staff-assessment credit.
+- UNEP's same-year rate in the source is 20–30 points above CEB's printed
+  Table 7 rate in every year, 2024 and 2025 included. Not yet explained.
 
 The source file of 18 November 2026 (`...-2020-2025.xlsx`, which replaces the
 earlier `...-2020-2021-2022-2023-2024-2025.xlsx`) adds the UN Secretariat
@@ -155,8 +179,7 @@ The overview keeps dates in tooltips. A separate half-width plot covers the same
 (2020–2025) and has a searchable organization selector, initially showing the UN
 Secretariat. It reuses the sidebar plot, preserves missing observations as gaps,
 and displays repeated balances as separate points without connecting them across
-reports. IRMCT remains excluded throughout this trend and ICAO is excluded only
-in 2024. Reporting dates and source citations appear in point tooltips. Sidebars
+reports. IRMCT remains excluded throughout this trend. Reporting dates and source citations appear in point tooltips. Sidebars
 show dates next to the balance. The plots reuse the Secretariat outstanding-dues
 colour. A small collapsed expander below the ranked chart and in sidebars
 shows the selected year's original CEB Table 7 footnotes, with markers
@@ -773,19 +796,19 @@ checks after changing the export contract.
 
 ## Assessments, receipts and outstanding balances
 
-The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/>) report assessments and receipts in nominal US dollars for the organizations and contributors covered. The portal keeps these figures separate from assessed revenue in CEB Financial Statistics. The portal shows 2020–2025 and sums the reported amounts for each measure, including payments on rows with blank assessment amounts. Blank values are unknown. A total is marked partial if some observations are missing. The Committee on Contributions publishes regular-budget payment dates in its [honour rolls](<https://www.un.org/en/ga/contributions/previous_honourrolls.shtml>).
+The [CEB assessments and receipts](<https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/>) report assessments and receipts in nominal US dollars for the organizations and contributors covered. The portal keeps these figures separate from assessed revenue in CEB Financial Statistics. The trend over time shows 2020–2025. The details by contributor and organization show 2024 and 2025. The portal sums the reported amounts for each measure, including payments on rows with blank assessment amounts. Blank values are unknown. In the details, a total is marked partial if some observations are missing. The Committee on Contributions publishes regular-budget payment dates in its [honour rolls](<https://www.un.org/en/ga/contributions/previous_honourrolls.shtml>).
 
 The organization and contributor views use the same assessment observations, grouped by organization or by contributor. Unknown payment amounts are calculated for each contributor and organization before aggregation. The treemap uses assessed amounts to size tiles and can expand them to show positive earlier-year payments. The list and totals include reported amounts that have no tile area.
 
-After the exclusions below, the assessment and payment views cover 26 to 29 organizations a year. Several organizations report partial figures. Changes over time can reflect differences in reporting coverage.
+After the exclusion below, the views cover 26 to 29 organizations a year. Changes over time can reflect differences in reporting coverage.
 
-The portal excludes IRMCT in all years and ICAO in 2024 from assessments, payments and outstanding-balance displays, including totals, trends and assessment details, because of unavailable payment data. IRMCT’s payment fields are blank in 2024 and recorded as zeros in 2025 despite unavailable collection data. ICAO has blank same-year payment fields for 36 contributors in 2024 and is included in 2025. The original observations remain in the data downloads.
+The portal excludes IRMCT in all years from assessments, payments and outstanding-balance displays, because its payment data is unavailable. In earlier years, some payment amounts are not reported for some contributors to some organizations. In each year they concern less than 0.6% of total assessments. The trend does not show these amounts.
 
 Totals sum the organizations’ reported figures.
 
-The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. Grey shows assessed amounts with blank current-year receipts. CEB groups earlier-year receipts together by year received.
+The reported trend shows receipts in the year CEB records them, with payments toward that year and earlier years shown separately. CEB groups earlier-year receipts together by year received.
 
-Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend and ICAO is excluded in 2024. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
+Reported outstanding assessments come from Table 7 of CEB’s reports on the budgetary and financial situation of the UN system. They include current and prior assessment years. The portal preserves CEB’s reported amounts and displays the original table footnotes for the selected year below the charts. A separate organization-filtered trend shows reported balances for 2020–2025, with reporting dates and source citations in tooltips. IRMCT is excluded throughout this trend. Missing balances remain gaps, and separate reported balances are shown as separate points without connecting them across reports.
 
 Outstanding-balance sources: [A/77/507 (2020–2021)](<https://unsceb.org/assets/media/reports/report-3755-A77507-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-5-Oct-2022.pdf#page=140>), [A/79/494 (2022–2023)](<https://unsceb.org/assets/media/reports/report-3825-A79494-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2024.pdf#page=29>), and [A/81/408 (2024–2025)](<https://www.unsceb.org/assets/media/reports/report-3983-A81408-Budgetary-and-financial-situation-of-the-organizations-of-the-UN-system-2026.pdf#page=28>).
 

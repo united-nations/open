@@ -11,9 +11,12 @@ const {
   sumAssessments,
   systemAssessmentTrendPoint,
   unknownCurrentAssessments,
+  CEB_ASSESSMENT_DETAIL_YEARS,
+  MAX_UNKNOWN_PAYMENT_SHARE,
+  maxUnknownPaymentShare,
 } = await moduleAt("src/lib/cebAssessments.ts");
 
-test("excludes IRMCT in both years and ICAO only in 2024 without altering source observations", () => {
+test("excludes IRMCT in every year without altering source observations", () => {
   const contributors = [
     {
       id: "C01:X",
@@ -32,30 +35,26 @@ test("excludes IRMCT in both years and ICAO only in 2024 without altering source
       rows: [["IRMCT", 100, null, null]],
     },
   ];
-  for (const year of [2024, 2025]) {
+  for (const year of [2020, 2024, 2025]) {
     const input = { year, contributors };
     const original = structuredClone(input);
     const displayed = assessmentsForDisplay(input);
     assert.deepEqual(displayed.contributors, [
       {
         ...contributors[0],
-        rows:
-          year === 2024
-            ? [["Another organization", 400, 0, 25]]
-            : [
-                ["ICAO", 200, null, null],
-                ["Another organization", 400, 0, 25],
-              ],
+        rows: [
+          ["ICAO", 200, null, null],
+          ["Another organization", 400, 0, 25],
+        ],
       },
     ]);
     assert.deepEqual(input, original);
   }
 });
 
-test("every manifest year is shown, without IRMCT and ICAO 2024", () => {
-  // Owner decision (December 2026): earlier years are not filtered out.
+test("detail shows 2024 and 2025; the trend shows every year with small gaps", () => {
   // CEB's file of 18 November 2026 drops ITC 2024 and UN Women 2025.
-  const counts = { 2020: 26, 2021: 29, 2022: 29, 2023: 29, 2024: 27, 2025: 27 };
+  const counts = { 2020: 26, 2021: 29, 2022: 29, 2023: 29, 2024: 28, 2025: 27 };
   const manifest = JSON.parse(
     fs.readFileSync("public/data/manifest.json", "utf8"),
   );
@@ -63,6 +62,8 @@ test("every manifest year is shown, without IRMCT and ICAO 2024", () => {
     manifest.cebAssessments.years,
     Object.keys(counts).map(Number),
   );
+  assert.deepEqual(CEB_ASSESSMENT_DETAIL_YEARS, [2024, 2025]);
+  const points = [];
   for (const [year, count] of Object.entries(counts)) {
     const source = JSON.parse(
       fs.readFileSync(`public/data/ceb-assessments-${year}.json`, "utf8"),
@@ -71,16 +72,11 @@ test("every manifest year is shown, without IRMCT and ICAO 2024", () => {
     const groups = assessmentOrganizationGroups(displayed.contributors);
     assert.equal(groups.length, count, year);
     assert.ok(groups.every(({ id }) => id !== "IRMCT"));
-    assert.equal(
-      groups.some(({ id }) => id === "ICAO"),
-      year !== "2024",
-    );
-    // 2024 and 2025 have no blank same-year payments after the exclusions;
-    // earlier years have some (shown as unknown, not zero).
-    const unknown = assessmentTotals(displayed.contributors).unknownCurrent;
-    if (year >= "2024") assert.equal(unknown, 0, year);
-    else if (year !== "2020") assert.ok(unknown > 0, year);
+    points.push(systemAssessmentTrendPoint(displayed));
   }
+  // The note under the trend chart gives this share, rounded up ("0.6%").
+  const share = maxUnknownPaymentShare(points);
+  assert.ok(share > 0 && share <= MAX_UNKNOWN_PAYMENT_SHARE, String(share));
 });
 
 test("preserves partial totals, reported zeroes, and signed adjustments", () => {

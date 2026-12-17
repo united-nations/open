@@ -1,6 +1,7 @@
 /** Table builder for /secretariat/programme-budget. */
 import { BUDGET_FUNDING_SOURCES } from "@/lib/budgetGroupings";
 import { budgetNoteText } from "@/lib/budgetDisclosures";
+import { withPrintedLabels } from "@/lib/budgetLabels";
 import type { BudgetStage } from "@/lib/globalYear";
 import { SEPARATE_BUDGET_SECTIONS } from "@/lib/separateBudgets";
 import {
@@ -549,8 +550,8 @@ export const programmeBudget: DownloadBuilder = {
     const releases = new Set<string>();
     for (const stage of STAGES) {
       for (const year of routeStageYears(ROUTE, stage)) {
-        const data = reader.json<BudgetData>(
-          `budget-ppb-${stage}-${year}.json`,
+        const data = withPrintedLabels(
+          reader.json<BudgetData>(`budget-ppb-${stage}-${year}.json`),
         );
         releases.add(data.meta.source.release);
         buildStageYear(data, stage, year, rows, sourceRows);

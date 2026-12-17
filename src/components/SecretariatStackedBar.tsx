@@ -21,7 +21,6 @@ export const SECRETARIAT_GROUP_GRAYS = [
 export interface SecretariatStackedBarSegment {
   key: string;
   label: string;
-  shortLabel?: string;
   amount: number;
   color: string;
   textColor?: string;
@@ -94,12 +93,7 @@ export function SecretariatStackedBar({
               positiveTotal > 0 ? (segment.amount / positiveTotal) * 100 : 0;
             const active = !selected || selected === segment.key;
             const description = `${segment.label}: ${formatBudget(segment.amount)} (${formatPercent(share)})`;
-            const visibleLabel =
-              share >= 12
-                ? segment.label
-                : share >= 3
-                  ? segment.shortLabel
-                  : undefined;
+            const visibleLabel = share >= 12 ? segment.label : undefined;
             const content = visibleLabel && (
               <span
                 className={cn(
@@ -191,7 +185,6 @@ export function SecretariatGroupBar({
     .map(([key, definition], index) => ({
       key,
       label: definition.label,
-      shortLabel: key === "spm" ? "SPM" : undefined,
       amount: amounts[key],
       color: SECRETARIAT_GROUP_GRAYS[index % SECRETARIAT_GROUP_GRAYS.length],
       // The two darker grays take white text; the colours repeat every four.

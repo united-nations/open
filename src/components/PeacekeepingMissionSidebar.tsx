@@ -35,7 +35,6 @@ import {
   COST_CLASS_BAND_COLORS,
   COST_CLASS_KEYS,
   COST_CLASS_LABELS,
-  COST_CLASS_SHORT,
   fiscalYearLabel,
   type CostClassKey,
 } from "@/lib/budgetGroupings";
@@ -59,7 +58,7 @@ import {
 const COST_CLASS_TREND_SERIES: FinancingSeries[] = COST_CLASS_KEYS.map(
   (key) => ({
     key,
-    label: COST_CLASS_SHORT[key] ?? COST_CLASS_LABELS[key] ?? key,
+    label: COST_CLASS_LABELS[key] ?? key,
     color: COST_CLASS_BAND_COLORS[key]?.bg ?? "#6b7280",
   }),
 );

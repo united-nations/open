@@ -4,6 +4,7 @@ import {
   exceedingParents,
   RESIDUAL_TOLERANCE,
 } from "@/lib/budgetResidual";
+import { loadYearData } from "@/lib/data";
 import { useChartSearch } from "@/hooks/useChartSearch";
 import { ColorKeyPanelContext } from "@/components/ColorKeyDisclosure";
 import { CONTROL_ROW_CLASS } from "@/lib/controlRow";
@@ -123,13 +124,14 @@ import {
 import {
   BUDGET_FUNDING_SOURCES,
   COST_CLASS_BAND_COLORS,
-  COST_CLASS_SHORT,
+  COST_CLASS_LABELS,
   costClassStyles,
   fiscalYearLabel,
   FUNDING_SHADE_OPACITY,
   FUNDING_SOURCES,
   fundingShade,
-  unitExplanation,
+  entityRowsBelow,
+  unitCaption,
   type BudgetFundingSource,
   type PpbGrouping,
   type PkoLens,
@@ -138,7 +140,6 @@ import {
   BAND_PALETTE,
   budgetPartStyles,
   PART_BAND_COLORS,
-  PART_SHORT_NAMES,
   TRUST_FUND_SOURCE_COLORS,
   TRUST_FUND_GROUP_COLORS,
 } from "@/lib/secretariatGroupings";
@@ -148,8 +149,6 @@ import {
   activeBudgetOmissions,
   budgetBreakdownOutcome,
 } from "@/lib/budgetDisclosures";
-
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 /** Gap between two bands, in pixels. */
 const BAND_GAP = 2;
@@ -365,7 +364,7 @@ function remainderNode(
     completeness: "incomplete",
     isRemainder: true,
     note: [
-      "Published parent amount not assigned to the displayed lower-level source placements.",
+      "Part of the printed total that the rows below it do not show.",
       ...exceededFundingSources(parent, children).map(
         ([source, excess]) =>
           `For ${fundingSources[source].label.toLowerCase()}, the items exceed the published amount by ${formatBudget(excess)}; this tile does not show that difference.`,
@@ -609,8 +608,34 @@ export function buildEntityProjection(
       const unitFundingTotals: Partial<Record<BudgetFundingSource, number>> =
         {};
       for (const unit of units) {
-        add(part, section, unit.entity, unit.amount, unit.values, unit);
         addFundingValues(unitFundingTotals, unit.values);
+        // Printed rows below a unit without an entity, each naming one
+        // (the special political missions), count for their entities.
+        const rows = entityRowsBelow(unit, children);
+        if (!rows) {
+          add(part, section, unit.entity, unit.amount, unit.values, unit);
+          continue;
+        }
+        for (const step of rows) {
+          if ("row" in step) {
+            add(
+              part,
+              section,
+              step.row.entity,
+              step.row.amount,
+              step.row.values,
+              step.row,
+            );
+            continue;
+          }
+          const remainder = remainderNode(
+            step.remainderOf,
+            step.rows,
+            `${step.remainderOf.id}::unassigned-entity`,
+            "Not itemized in the source",
+          );
+          add(part, section, undefined, remainder.amount, remainder.values);
+        }
       }
       const residual = section.amount - unitsTotal;
       if (residual > 0) {
@@ -710,8 +735,8 @@ export function buildEntityProjection(
         ? { ...aggregate.entity, relationship: "entity_aggregate" }
         : undefined,
       note: named
-        ? "Sum of published section or budget-unit amounts that the source-evidenced entity dimension assigns to this organization."
-        : "Published amounts that cannot be assigned to one organization without guessing.",
+        ? "Sum of the printed amounts that the budget shows under this entity."
+        : "Printed amounts that the budget does not show under one entity.",
     };
     nodes.push(node);
     sidebarNodes.push(node);
@@ -750,7 +775,7 @@ export function buildEntityProjection(
           label:
             placement.section.tier === "section"
               ? `Section ${placement.section.code}: ${placement.section.label}`
-              : "Programme-budget reconciliation remainder",
+              : "Not assigned to a budget section",
           amount: placement.amount,
           basis: "derived_entity_projection",
           values: placement.values,
@@ -976,12 +1001,8 @@ export function BudgetTreemap({
     setLoading(true);
     // The year before stays on screen until the new one arrives, so that moving
     // the slider does not flash an empty box.
-    fetch(`${basePath}/data/${dataset}-${year}.json`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`Budget request failed: ${res.status}`);
-        return res.json();
-      })
-      .then((d: BudgetData) => {
+    loadYearData<BudgetData>(dataset, year)
+      .then((d) => {
         if (current) {
           setData(trustFundReportingData(d));
           setLoadedRequest(`${dataset}-${year}`);
@@ -1007,9 +1028,8 @@ export function BudgetTreemap({
       return;
     }
     let current = true;
-    fetch(`${basePath}/data/${dataset}-${year - 1}.json`)
-      .then((res) => res.json())
-      .then((d: BudgetData) => {
+    loadYearData<BudgetData>(dataset, year - 1)
+      .then((d) => {
         if (current) setPrevious(trustFundReportingData(d));
       })
       .catch(() => {
@@ -1366,7 +1386,7 @@ export function BudgetTreemap({
           built.push({
             key: part.id,
             caption: code,
-            name: PART_SHORT_NAMES[code] ?? part.label,
+            name: part.label,
             total,
             variance: percentChange(part.amount, previousAmounts[part.id]),
             groups,
@@ -1436,7 +1456,7 @@ export function BudgetTreemap({
           built.push({
             key: part.id,
             caption: code,
-            name: PART_SHORT_NAMES[code] ?? part.label,
+            name: part.label,
             total: part.amount,
             variance: tile.variance,
             groups: [{ key: part.id, total: part.amount, tiles: [tile] }],
@@ -1462,7 +1482,7 @@ export function BudgetTreemap({
         built.push({
           key: part.id,
           caption: code,
-          name: PART_SHORT_NAMES[code] ?? part.label,
+          name: part.label,
           total,
           variance: percentChange(part.amount, previousAmounts[part.id]),
           groups: groups.sort((a, b) => b.total - a.total),
@@ -1943,48 +1963,94 @@ export function BudgetTreemap({
         0,
       );
 
-      const subgroups = sections.map((section) => {
+      const subgroups = sections.flatMap((section) => {
+        const sectionLabel = `Section ${section.code ?? ""}: ${section.label}`;
         if (ppbGrouping === "section") {
-          return {
-            key: section.id,
-            label: `Section ${section.code ?? ""}: ${section.label}`,
-            data: section,
-            labelVisibility: "tooltip-only" as const,
-            leaves: [leaf(section, section.label, color)],
-          };
+          return [
+            {
+              key: section.id,
+              label: sectionLabel,
+              data: section,
+              labelVisibility: "tooltip-only" as const,
+              leaves: [leaf(section, section.label, color)],
+            },
+          ];
         }
 
         // A section with an evidenced owner belongs wholly to that entity.
         // Retain the section as the invisible intermediate grouping.
         if (section.entity?.relationship === "section_owner") {
-          return {
-            key: section.id,
-            label: `Section ${section.code ?? ""}: ${section.label}`,
-            data: section,
-            labelVisibility: "tooltip-only" as const,
-            leaves: [
-              leaf(
-                section,
-                section.entity.acronym ?? section.entity.name,
-                color,
-              ),
-            ],
-          };
+          return [
+            {
+              key: section.id,
+              label: sectionLabel,
+              data: section,
+              labelVisibility: "tooltip-only" as const,
+              leaves: [
+                leaf(
+                  section,
+                  section.entity.acronym ?? section.entity.name,
+                  color,
+                ),
+              ],
+            },
+          ];
         }
 
         const units = (childrenOf[section.id] ?? []).filter(
           (node) => node.tier === "budget_unit" && node.amount > 0,
         );
         const unitTotal = units.reduce((sum, unit) => sum + unit.amount, 0);
-        const leaves = units.map((unit) =>
-          leaf(
-            unit,
-            unit.entity?.acronym ?? unit.entity?.name ?? unit.label,
-            color,
-            unit.id,
-            `${section.id}::${unit.id}`,
-          ),
-        );
+        type SharedLeaf = ReturnType<typeof leaf>;
+        const leaves: SharedLeaf[] = [];
+        // A unit without an entity whose printed rows each name one (the
+        // special political missions) is drawn as those rows. They form their
+        // own block in the section, so they stay together; the block has no
+        // visible label, and the tooltip names it.
+        const blocks: { unit: BudgetNode; leaves: SharedLeaf[] }[] = [];
+        for (const unit of units) {
+          const rows = entityRowsBelow(unit, childrenOf);
+          if (rows) {
+            blocks.push({
+              unit,
+              leaves: rows.map((step) => {
+                if ("row" in step) {
+                  return leaf(
+                    step.row,
+                    unitCaption(step.row, undefined),
+                    color,
+                    step.row.id,
+                    `${section.id}::${step.row.id}`,
+                  );
+                }
+                const remainder = remainderNode(
+                  step.remainderOf,
+                  step.rows,
+                  `${step.remainderOf.id}::unassigned-entity`,
+                  "Not itemized in the source",
+                );
+                return leaf(
+                  remainder,
+                  remainder.label,
+                  color,
+                  step.remainderOf.id,
+                  `${section.id}::${remainder.id}`,
+                  remainder.note,
+                );
+              }),
+            });
+            continue;
+          }
+          leaves.push(
+            leaf(
+              unit,
+              unitCaption(unit, section),
+              color,
+              unit.id,
+              `${section.id}::${unit.id}`,
+            ),
+          );
+        }
         const unitLayout = childLayout(
           section.amount,
           units.map((unit) => unit.amount),
@@ -2009,19 +2075,30 @@ export function BudgetTreemap({
             ),
           );
         }
-        return {
-          key: section.id,
-          label: `Section ${section.code ?? ""}: ${section.label}`,
-          data: section,
-          labelVisibility: "tooltip-only" as const,
-          // Units keep their true share; a residual has its own tile.
-          leaves: leaves.map((item) => ({
+        // Units keep their true share; a residual has its own tile.
+        const scaled = (items: SharedLeaf[]) =>
+          items.map((item) => ({
             ...item,
             layoutValue: item.data?.node.isRemainder
               ? item.value
               : item.value * unitLayout.scale,
+          }));
+        return [
+          {
+            key: section.id,
+            label: sectionLabel,
+            data: section,
+            labelVisibility: "tooltip-only" as const,
+            leaves: scaled(leaves),
+          },
+          ...blocks.map((block) => ({
+            key: `${section.id}::${block.unit.id}`,
+            label: `${sectionLabel} › ${block.unit.label}`,
+            data: section,
+            labelVisibility: "tooltip-only" as const,
+            leaves: scaled(block.leaves),
           })),
-        };
+        ].filter((subgroup) => subgroup.leaves.length > 0);
       });
 
       const sectionLayout = childLayout(
@@ -2057,7 +2134,7 @@ export function BudgetTreemap({
 
       rows.push({
         key: part.id,
-        label: `${part.code ? `Part ${part.code}: ` : ""}${PART_SHORT_NAMES[part.code ?? ""] ?? part.label}`,
+        label: `${part.code ? `Part ${part.code}: ` : ""}${part.label}`,
         value: part.amount,
         color,
         data: part,
@@ -2745,18 +2822,6 @@ export function BudgetTreemap({
         </div>
       )}
 
-      {isAlignedPpb &&
-        ppbGrouping === "entity" &&
-        entityProjection.unassignedAmount > 0 && (
-          <p className="mb-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900">
-            {formatBudget(entityProjection.namedAmount)} is assigned to named
-            entities. {formatBudget(entityProjection.unassignedAmount)} remains
-            “Not assigned to a single entity” because the source identifies a
-            shared programme, accounting category, or unreconciled lower
-            breakdown rather than one owner.
-          </p>
-        )}
-
       {withheldBreakdowns > 0 && (
         <p className="mb-3 border-l-2 border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-900">
           Open the marked tiles to see the individual amounts in the source.
@@ -3244,12 +3309,9 @@ export function BudgetTreemap({
                       hierarchy.
                     </p>
                   )}
-                  {unitExplanation(tooltip.tile.node) && (
-                    <p>{unitExplanation(tooltip.tile.node)}</p>
-                  )}
                   {isPko && tooltip.tile.node.costClass && (
                     <p>
-                      {COST_CLASS_SHORT[tooltip.tile.node.costClass] ??
+                      {COST_CLASS_LABELS[tooltip.tile.node.costClass] ??
                         tooltip.tile.node.costClass}
                     </p>
                   )}
@@ -3320,12 +3382,9 @@ export function BudgetTreemap({
                     This entity also appears elsewhere in the budget hierarchy.
                   </p>
                 )}
-                {unitExplanation(tooltip.tile.node) && (
-                  <p>{unitExplanation(tooltip.tile.node)}</p>
-                )}
                 {isPko && tooltip.tile.node.costClass && (
                   <p>
-                    {COST_CLASS_SHORT[tooltip.tile.node.costClass] ??
+                    {COST_CLASS_LABELS[tooltip.tile.node.costClass] ??
                       tooltip.tile.node.costClass}
                   </p>
                 )}
