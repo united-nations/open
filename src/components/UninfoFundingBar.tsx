@@ -70,7 +70,7 @@ export function UninfoFundingBar({
       bgColor: availColor,
     },
     {
-      label: "Spent",
+      label: "Expenditure",
       fullLabel: "Expenditure",
       key: "spent" as const,
       pct: spentPct,

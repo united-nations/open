@@ -23,4 +23,4 @@ The budget documents print the extrabudgetary expenditure of the International T
 
 The rates are 0.9952 for 2019, 0.9379 for 2020, 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024.
 
-The Trust funds page shows the “gross extrabudgetary expenditures” of the International Trade Centre that the financial overview of its financial report gives. For 2023 and 2024, these are a little lower than the overview's converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.
+The Extrabudgetary page shows the “gross extrabudgetary expenditures” of the International Trade Centre that the financial overview of its financial report gives. For 2023 and 2024, these are a little lower than the overview's converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.

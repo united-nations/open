@@ -112,17 +112,6 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
       "Date in the header of the source table, which can differ from as_of.",
   },
   {
-    key: "accounting_basis",
-    type: "text",
-    description:
-      "gross or net, where the basis of the balance has been checked. Empty otherwise.",
-  },
-  {
-    key: "accounting_basis_note",
-    type: "text",
-    description: "Note on the accounting basis of the balance.",
-  },
-  {
     key: "source_document",
     type: "text",
     description: "Document symbol of the CEB report.",
@@ -137,7 +126,6 @@ const OUTSTANDING_COLUMNS: readonly Column[] = [
     type: "integer",
     description: "Page of the PDF where the figure appears.",
   },
-  { key: "notes", type: "text", description: "Notes on the source row." },
   ROW_TYPE_COLUMN,
 ];
 
@@ -235,12 +223,9 @@ const assessments: DownloadBuilder = {
           as_of: record.asOf,
           as_of_basis: record.asOfBasis,
           reported_header_as_of: record.reportedHeaderAsOf,
-          accounting_basis: record.accountingBasis?.kind ?? null,
-          accounting_basis_note: record.accountingBasis?.note ?? null,
           source_document: data.source.symbol,
           source_url: outstandingSourceUrl(data, record),
           source_page: record.pdfPage,
-          notes: record.notes.join(" ") || null,
           row_type: "reported_named",
         });
       }
