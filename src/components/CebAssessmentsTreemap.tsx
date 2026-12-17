@@ -3,6 +3,7 @@ import { useChartSearch } from "@/hooks/useChartSearch";
 
 import { useCallback, useState } from "react";
 import { GroupedTreemap } from "@un-eosg/ui/components/grouped-treemap";
+import { CebPeacekeepingTimingNote } from "@/components/CebPeacekeepingTimingNote";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatPercent } from "@un-eosg/ui/format-budget";
@@ -295,10 +296,15 @@ export function CebAssessmentsTreemap() {
         showLeafValues
         formatValue={formatBudget}
         footer={
-          data && unavailable.length > 0 ? (
-            <p className="text-sm text-gray-600">
-              No data is available for {year} on: {unavailable.join(", ")}.
-            </p>
+          data ? (
+            <div className="space-y-2">
+              {unavailable.length > 0 && (
+                <p className="text-sm text-gray-600">
+                  No data is available for {year} on: {unavailable.join(", ")}.
+                </p>
+              )}
+              <CebPeacekeepingTimingNote className="text-sm" />
+            </div>
           ) : undefined
         }
         emptyContent={

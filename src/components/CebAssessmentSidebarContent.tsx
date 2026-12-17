@@ -30,6 +30,10 @@ import {
 } from "@/lib/cebAssessments";
 import { formatBudget } from "@/lib/contributors";
 import { useYearRanges } from "@/lib/useYearRanges";
+import {
+  CEB_PEACEKEEPING,
+  CebPeacekeepingTimingNote,
+} from "@/components/CebPeacekeepingTimingNote";
 
 const colors = CEB_ASSESSMENT_COLORS;
 
@@ -87,6 +91,11 @@ export function CebAssessmentSidebarContent({
   const selectedRows = selected?.rows ?? [];
   const coverageNotes = assessmentCoverageNotes(year, selectedRows);
   const byContributor = breakdown === "contributors";
+  // The organization panel of peacekeeping, or a contributor panel with a
+  // peacekeeping row.
+  const showPeacekeepingNote = byContributor
+    ? selected?.name === CEB_PEACEKEEPING
+    : selectedRows.some(([entity]) => entity === CEB_PEACEKEEPING);
   const groups = byContributor
     ? (selected?.contributors ?? []).map((contributor) => ({
         entity: contributor.name,
@@ -366,6 +375,9 @@ export function CebAssessmentSidebarContent({
               {note}
             </p>
           ))}
+          {showPeacekeepingNote && (
+            <CebPeacekeepingTimingNote className="text-xs" />
+          )}
           <p className="text-xs text-gray-600">
             Source: <PageSourceLink source="cebAssessments" />.
           </p>
