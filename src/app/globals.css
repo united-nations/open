@@ -379,6 +379,15 @@ html:has([data-detail-drawer-layout="modal"]) {
   min-width: 0;
 }
 
+/* With a back link (SidebarControls), the controls row takes the full
+   width at the top of the header: the back link at its start, the panel
+   buttons at its end, and the title on its own line below. A long name
+   of the previous panel is cut with an ellipsis, not the buttons. */
+[data-detail-drawer] div:has(> h2) > div:has([data-panel-back]) {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
 /* Print the page at full width; the side panel is screen-only. */
 @media print {
   html[data-detail-panel="side"] body {

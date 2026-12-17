@@ -28,35 +28,44 @@ export function SidebarControls({
   const back = usePanelTrailBack();
 
   return (
-    <div className="relative flex items-center gap-2">
+    // `contents`: the back link and the buttons are items of the panel's
+    // controls row, so the back link can take its start (see globals.css).
+    <div className="contents">
       {back && (
-        // Same look as the controls of @un-eosg/ui, which has no slot for it.
+        // Back to the previous panel: at the start of the header, as in a
+        // browser, and named by its destination, so it needs no tooltip.
         <button
           type="button"
+          data-panel-back=""
           onClick={backToPreviousPanel}
           aria-label={back.title ? `Back to ${back.title}` : "Back"}
           title={back.title ? `Back to ${back.title}` : "Back"}
-          className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none sm:size-8"
+          className="group/back order-first -ms-1 me-auto flex min-h-11 max-w-full min-w-0 cursor-pointer items-center gap-1.5 rounded-sm px-1 text-sm text-un-blue focus-visible:ring-2 focus-visible:ring-un-blue/50 focus-visible:outline-none sm:min-h-8"
         >
-          <ArrowLeft className="size-4" aria-hidden />
+          <ArrowLeft className="size-4 shrink-0" aria-hidden />
+          <span className="truncate group-hover/back:underline">
+            {back.title || "Back"}
+          </span>
         </button>
       )}
-      <DetailPanelControls
-        share={share}
-        resize={{
-          expandLabel: "Expand to full width",
-          collapseLabel: "Restore sidebar width",
-        }}
-        close={close}
-      />
-      {copied && (
-        <span
-          role="status"
-          className="absolute end-0 top-full mt-2 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm whitespace-nowrap text-slate-800 shadow-lg"
-        >
-          Link copied!
-        </span>
-      )}
+      <div className="relative flex shrink-0 items-center gap-2">
+        <DetailPanelControls
+          share={share}
+          resize={{
+            expandLabel: "Expand to full width",
+            collapseLabel: "Restore sidebar width",
+          }}
+          close={close}
+        />
+        {copied && (
+          <span
+            role="status"
+            className="absolute end-0 top-full mt-2 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-sm whitespace-nowrap text-slate-800 shadow-lg"
+          >
+            Link copied!
+          </span>
+        )}
+      </div>
     </div>
   );
 }
