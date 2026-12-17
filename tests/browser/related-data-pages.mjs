@@ -37,6 +37,7 @@ for (const budget of budgets) {
     budget,
     ...contributorsFor.filter((href) => href !== `${budget}/contributors`),
     contributors,
+    ...(budget === programme ? [assessments] : []),
   ];
 }
 

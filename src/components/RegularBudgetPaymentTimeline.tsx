@@ -54,7 +54,7 @@ function PaymentDeadlineLabel({ viewBox }: LabelProps) {
       textAnchor="start"
       dominantBaseline="middle"
     >
-      Payment deadline
+      End of 30-day due period
     </text>
   );
 }

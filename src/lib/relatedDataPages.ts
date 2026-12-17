@@ -102,6 +102,14 @@ for (const page of financingPages) {
       links: contributorPages.filter((href) => href !== `${page}/contributors`),
     },
     { heading: "Who funds the wider UN System", links: [contributors] },
+    ...(page === programme
+      ? [
+          {
+            heading: "Amounts assessed and paid across the UN System",
+            links: [assessments],
+          },
+        ]
+      : []),
   ];
 }
 

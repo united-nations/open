@@ -176,7 +176,7 @@ export function RegularBudgetOutstandingView({
           value: row.amount,
           color: "var(--color-au-chico)",
           data: row,
-          accessibleDescription: `${percent(row.share)} of reported total. Autumn snapshot ${snapshot?.meta.as_of}`,
+          accessibleDescription: `${percent(row.share)} of reported total. Balance at ${snapshot?.meta.as_of}`,
           onActivate: () => onSelect(row.name, year),
         },
       ],
@@ -284,18 +284,12 @@ export function RegularBudgetOutstandingView({
                 value={view}
                 onValueChange={setView}
               />
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="text-sm whitespace-nowrap text-gray-600"
-                  title={date(snapshot.meta.as_of)}
-                >
-                  {new Intl.DateTimeFormat("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    timeZone: "UTC",
-                  }).format(new Date(`${snapshot.meta.as_of}T00:00:00Z`))}
+              <p className="text-sm text-gray-600" data-outstanding-as-of>
+                Outstanding at{" "}
+                <span className="font-medium whitespace-nowrap text-gray-900">
+                  {date(snapshot.meta.as_of)}
                 </span>
-              </div>
+              </p>
               <dl
                 className="ml-auto flex items-center gap-6 text-right"
                 data-outstanding-summary

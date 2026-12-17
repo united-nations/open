@@ -27,6 +27,15 @@ import { OUTSTANDING_TOTAL_COLOR } from "@/lib/regularBudgetOutstanding";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { useGlobalYear } from "@/lib/globalYear";
 
+function mostCommon(values: readonly string[]): string | null {
+  const counts = new Map<string, number>();
+  for (const value of values) counts.set(value, (counts.get(value) ?? 0) + 1);
+  let best: string | null = null;
+  for (const [value, count] of counts)
+    if (best === null || count > (counts.get(best) ?? 0)) best = value;
+  return best;
+}
+
 export function CebAssessmentOutstandingChart() {
   const { years } = useYearRanges().cebAssessmentOutstanding;
   const year = useGlobalYear();
@@ -72,6 +81,9 @@ export function CebAssessmentOutstandingChart() {
   const span = max - min || 1;
   const zero = (-min / span) * 100;
   const visible = showAll ? rows : rows.slice(0, 10);
+  // The date of most balances goes under the list; rows with another date
+  // show their own.
+  const commonDate = mostCommon(rows.map(outstandingDate));
   return (
     <section
       aria-labelledby="ceb-outstanding-title"
@@ -140,8 +152,16 @@ export function CebAssessmentOutstandingChart() {
                         className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
                         aria-label={`${record.label}: ${value}. ${percent} of annual assessments. ${outstandingDate(record)}. Open organization details`}
                       >
-                        <span className="min-w-0 text-sm font-medium break-words hyphens-auto max-[359px]:text-[13px] sm:truncate sm:text-xs">
-                          {record.label}
+                        <span className="min-w-0 text-sm font-medium break-words hyphens-auto max-[359px]:text-[13px] sm:text-xs">
+                          <span className="block sm:truncate">
+                            {record.label}
+                          </span>
+                          {commonDate &&
+                            outstandingDate(record) !== commonDate && (
+                              <span className="block font-normal text-gray-600">
+                                at {outstandingDate(record)}
+                              </span>
+                            )}
                         </span>
                         <span
                           className="relative hidden h-2 sm:block"
@@ -230,6 +250,11 @@ export function CebAssessmentOutstandingChart() {
             >
               Show all {rows.length} reported balances
             </button>
+          )}
+          {commonDate && (
+            <p className="text-xs text-gray-600" data-outstanding-date>
+              Balances at {commonDate}, unless another date is shown.
+            </p>
           )}
           <CebAssessmentOutstandingNotes data={data} />
         </>

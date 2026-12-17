@@ -212,7 +212,7 @@ export function RegularBudgetContributorsTreemap() {
                       <LegendLabel
                         key={status}
                         label={`${style.label} (${statusCount(data, status)})`}
-                        color={style.color}
+                        color={style.swatch}
                         selected={!hiddenGroups.includes(status)}
                         onToggle={() =>
                           setHiddenGroups((current) =>

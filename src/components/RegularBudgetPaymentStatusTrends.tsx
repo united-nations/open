@@ -13,32 +13,21 @@ import { useEffect, useMemo, useState } from "react";
 import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumentChart";
 import { loadYearData } from "@/lib/data";
 import { useYearRanges } from "@/lib/useYearRanges";
+import {
+  REGULAR_BUDGET_STATUS_ORDER,
+  REGULAR_BUDGET_STATUS_STYLES,
+} from "@/lib/regularBudgetContributors";
 import type {
   RegularBudgetContributorsData,
   RegularBudgetPaymentStatus,
 } from "@/types";
 
-const STATUS_SERIES: Array<{
-  key: RegularBudgetPaymentStatus;
-  label: string;
-  color: string;
-}> = [
-  {
-    key: "paid_on_time",
-    label: "Paid in full on time",
-    color: "var(--color-un-green-shade)",
-  },
-  {
-    key: "paid_late",
-    label: "Paid in full after due date",
-    color: "var(--color-un-green)",
-  },
-  {
-    key: "not_paid_in_full",
-    label: "Not listed as paid in full",
-    color: "var(--color-un-green-tint)",
-  },
-];
+const STATUS_SERIES = REGULAR_BUDGET_STATUS_ORDER.map((key) => ({
+  key,
+  label: REGULAR_BUDGET_STATUS_STYLES[key].label,
+  color: REGULAR_BUDGET_STATUS_STYLES[key].color,
+  swatch: REGULAR_BUDGET_STATUS_STYLES[key].swatch,
+}));
 
 function coversFullCalendarYear(row: RegularBudgetContributorsData): boolean {
   const coverageEnd = Date.parse(`${row.meta.as_of}T00:00:00Z`);
@@ -176,7 +165,7 @@ export function RegularBudgetPaymentStatusTrends({
             <LegendLabel
               key={item.key}
               label={item.label}
-              color={item.color}
+              color={item.swatch}
               selected={!hidden.includes(item.key)}
               onToggle={() =>
                 setHidden((current) =>
