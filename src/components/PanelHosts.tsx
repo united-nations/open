@@ -43,7 +43,7 @@ type PanelKind =
 const OWNERS: Record<string, readonly PanelKind[]> = {
   "/system": ["entity"],
   "/system/organizations": ["entity"],
-  "/system/contributors": ["donor"],
+  "/system/contributors": ["donor", "assessment"],
   "/system/contributors/assessments": ["entity", "assessment"],
   "/system/goals": ["sdg"],
   "/system/functions": ["function"],

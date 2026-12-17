@@ -27,9 +27,8 @@ type Selection =
 
 /** An organization from the directory, for its panel. */
 async function directoryEntity(id: string): Promise<Entity> {
-  const directory = await loadStaticData<Entity[]>("entities.json").catch(
-    () => [],
-  );
+  // A failed load is an error of the panel, not an unknown organization.
+  const directory = await loadStaticData<Entity[]>("entities.json");
   return normalizeEntityForDisplay(
     directory.find(({ entity }) => entity === id) ??
       createUncategorizedEntity(id),

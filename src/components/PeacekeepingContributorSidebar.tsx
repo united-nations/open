@@ -376,11 +376,19 @@ function MissionAssessmentRows({
   // Missions that the Peacekeeping budget page shows in this cycle: only
   // they link there (a closed mission can still have assessments).
   const [linkable, setLinkable] = useState<ReadonlySet<string> | null>(null);
+  const [linkError, setLinkError] = useState<unknown>(null);
+  // A failed load is an error of the panel: it must not hide the links.
+  if (linkError) throw linkError;
   useEffect(() => {
     let active = true;
-    peacekeepingPageCodes(calendarYear).then((codes) => {
-      if (active) setLinkable(codes);
-    });
+    peacekeepingPageCodes(calendarYear).then(
+      (codes) => {
+        if (active) setLinkable(codes);
+      },
+      (error: unknown) => {
+        if (active) setLinkError(error);
+      },
+    );
     return () => {
       active = false;
     };
