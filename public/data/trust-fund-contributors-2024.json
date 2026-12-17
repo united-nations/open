@@ -9,7 +9,7 @@
     "adjustment_total_usd": 15926738,
     "unallocated_residual_usd": -3,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 0,
+    "unresolved_entity_amount_usd": 501756,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
       "url": "https://digitallibrary.un.org/record/4087012"
@@ -56941,10 +56941,10 @@
         {
           "fund_code": "MWF",
           "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
-          "entity_code": "DPO",
-          "entity_name": "Department of Peace Operations",
-          "entity_id": "trust-fund-entity:DPO",
-          "mapping_status": "mapped",
+          "entity_code": "UNMAPPED",
+          "entity_name": "Unmapped Trust Funds",
+          "entity_id": "trust-fund-entity:UNMAPPED",
+          "mapping_status": "unresolved",
           "flows": [
             {
               "type": "voluntary_contribution",

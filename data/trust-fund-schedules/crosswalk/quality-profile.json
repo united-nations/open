@@ -9,8 +9,8 @@
     "ppb_entity_dimension": "data/references/programme-budget-data-ppb-entities"
   },
   "input_checks": {
-    "named_rows": 795,
-    "distinct_labels": 175,
+    "named_rows": 797,
+    "distinct_labels": 177,
     "distinct_entities": 81,
     "entity_ambiguous_labels": 0,
     "priority_ambiguous_labels": 0,
@@ -43,13 +43,13 @@
   },
   "mapping": {
     "total_funds": 159,
-    "mapped_funds": 156,
-    "mapped_share": 0.9811320754716981,
+    "mapped_funds": 155,
+    "mapped_share": 0.9748427672955975,
     "exact_normalized_name": 131,
     "curated_alias": 19,
     "high_confidence": 154,
-    "medium_confidence": 2,
-    "unresolved_funds": 3,
+    "medium_confidence": 1,
+    "unresolved_funds": 4,
     "distinct_audited_entities": 79,
     "ppb_entity_id_funds": 0,
     "ppb_entity_id_share": 0.0
@@ -60,12 +60,6 @@
       "fund_name": "Trust Fund Central Emergency Response Fund Loan Component",
       "audited_entity_code": "OCHA",
       "mapping_reason": "The loan component is part of the Central Emergency Response Fund administered by OCHA but the old extract does not itemize the zero-expense loan component separately."
-    },
-    {
-      "fund_code": "MWF",
-      "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
-      "audited_entity_code": "DPO",
-      "mapping_reason": "The schedule title (schedule 6.29: 2024 PDF p. 421, 2025 PDF p. 426) names the Memorial Wall for Fallen UN Peacekeepers, a memorial of peacekeeping operations. The 2024 and 2025 annual-report rows for this fund are DPO in the overview. No schedule names the administering department, so confidence is medium."
     }
   ],
   "expense_fingerprint_diagnostic": {
@@ -138,6 +132,13 @@
       "candidate_entity_code": "MICT",
       "confidence": "low",
       "mapping_reason": "The Rwanda Tribunal title suggests the residual mechanism but the fund is dormant in the overlap and has no named row in the old extract."
+    },
+    {
+      "fund_code": "MWF",
+      "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
+      "candidate_entity_code": "DPO",
+      "confidence": "low",
+      "mapping_reason": "The memorial for fallen peacekeepers suggests DPO, and the 2024 and 2025 annual-report rows for this fund are DPO in the overview, but no schedule (schedule 6.29: 2024 PDF p. 421, 2025 PDF p. 426) names the administering department. The fund is shown under Unmapped Trust Funds."
     }
   ],
   "value_coverage": [
@@ -285,41 +286,41 @@
       "calendar_year": 2024,
       "measure": "expenses",
       "total_usd": 3198967527,
-      "mapped_usd": 3198967527,
-      "unmapped_usd": 0,
+      "mapped_usd": 3198967511,
+      "unmapped_usd": 16,
       "absolute_total_usd": 3201815333,
-      "absolute_mapped_usd": 3201815333,
-      "mapped_absolute_share": 1.0
+      "absolute_mapped_usd": 3201815317,
+      "mapped_absolute_share": 0.9999999950028349
     },
     {
       "calendar_year": 2024,
       "measure": "voluntary_contributions",
       "total_usd": 2999202065,
-      "mapped_usd": 2999202065,
-      "unmapped_usd": 0,
+      "mapped_usd": 2998700309,
+      "unmapped_usd": 501756,
       "absolute_total_usd": 3047520529,
-      "absolute_mapped_usd": 3047520529,
-      "mapped_absolute_share": 1.0
+      "absolute_mapped_usd": 3047018773,
+      "mapped_absolute_share": 0.9998353559901483
     },
     {
       "calendar_year": 2025,
       "measure": "expenses",
       "total_usd": 2907674519,
-      "mapped_usd": 2907674519,
-      "unmapped_usd": 0,
+      "mapped_usd": 2907674317,
+      "unmapped_usd": 202,
       "absolute_total_usd": 2909141297,
-      "absolute_mapped_usd": 2909141297,
-      "mapped_absolute_share": 1.0
+      "absolute_mapped_usd": 2909141095,
+      "mapped_absolute_share": 0.9999999305637027
     },
     {
       "calendar_year": 2025,
       "measure": "voluntary_contributions",
       "total_usd": 2430595967,
-      "mapped_usd": 2430595967,
-      "unmapped_usd": 0,
+      "mapped_usd": 2430580967,
+      "unmapped_usd": 15000,
       "absolute_total_usd": 2441030591,
-      "absolute_mapped_usd": 2441030591,
-      "mapped_absolute_share": 1.0
+      "absolute_mapped_usd": 2441015591,
+      "mapped_absolute_share": 0.9999938550544777
     }
   ],
   "limitations": [

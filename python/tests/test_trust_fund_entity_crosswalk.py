@@ -40,6 +40,24 @@ class TrustFundEntityCrosswalkTests(unittest.TestCase):
         self.assertFalse(result.loc["AMB", "approved_for_aggregation"])
         self.assertEqual(result.loc["OLD", "audited_entity_code"], "KEEP")
 
+    def test_reviewed_unresolved_fund_is_not_mapped_from_arwo(self) -> None:
+        existing = pd.DataFrame([
+            {"fund_code": "MWF", "fund_name": "Memorial Fund", "approved_for_aggregation": False, "audited_entity_code": None},
+        ])
+        rows = pd.DataFrame([
+            {"NOTE": "Memorial Fund", "ENTITY": "DPO", "SOURCE_TYPE": "Voluntary", "PRIORITY_AREA": "P",
+             "PART_ID": "I", "PART_DESCRIPTION": "Part", "SECTION_ID": "1", "SECTION_DESCRIPTION": "Section", "YEAR": 2024, "AMOUNT": 10}
+        ])
+        facts = pd.DataFrame(columns=["fund_code", "statement_type", "line_item", "calendar_year", "period_year", "amount_usd"])
+        with tempfile.TemporaryDirectory() as directory:
+            workbook = Path(directory) / "arwo.xlsx"
+            workbook.write_bytes(b"source fingerprint")
+            with patch.object(crosswalk.pd, "read_excel", return_value=rows):
+                kept = crosswalk.extend_from_arwo(existing, workbook, facts, {}, frozenset({"MWF"}))
+                mapped = crosswalk.extend_from_arwo(existing, workbook, facts, {})
+        self.assertFalse(kept.set_index("fund_code").loc["MWF", "approved_for_aggregation"])
+        self.assertTrue(mapped.set_index("fund_code").loc["MWF", "approved_for_aggregation"])
+
     def test_name_normalization_is_presentation_only(self) -> None:
         self.assertEqual(
             crosswalk.normalize_fund_name(" Trust Fund: A & B (UNHQ) "),

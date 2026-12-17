@@ -548,8 +548,13 @@ def quality_profile(
 def extend_from_arwo(
     crosswalk: pd.DataFrame, workbook: Path, facts: pd.DataFrame,
     ppb_index: dict[str, dict[str, Any]],
+    reviewed_unresolved: frozenset[str] = frozenset(),
 ) -> pd.DataFrame:
-    """Resolve only previously missing mappings with unique exact-name evidence."""
+    """Resolve only previously missing mappings with unique exact-name evidence.
+
+    Funds that the reviewed CSV keeps unresolved (`reviewed_unresolved`) stay
+    unresolved: the review decision outranks an annual-report name match.
+    """
     import hashlib
 
     result = crosswalk.copy()
@@ -560,7 +565,8 @@ def extend_from_arwo(
     frame["normalized_fund_name"] = frame["NOTE"].map(normalize_fund_name)
     frame["audited_entity_code"] = frame["ENTITY"].map(normalize_entity)
     digest = hashlib.sha256(workbook.read_bytes()).hexdigest()
-    for index, fund in result.loc[~result["approved_for_aggregation"].astype(bool)].iterrows():
+    open_funds = ~result["approved_for_aggregation"].astype(bool) & ~result["fund_code"].isin(reviewed_unresolved)
+    for index, fund in result.loc[open_funds].iterrows():
         matches = frame.loc[frame["normalized_fund_name"].eq(normalize_fund_name(fund["fund_name"]))]
         if matches.empty or matches["audited_entity_code"].nunique() != 1 or matches["PRIORITY_AREA"].nunique() != 1:
             continue
@@ -621,7 +627,8 @@ def main() -> int:
     review = pd.read_csv(args.review)
     ppb_index = load_ppb_dimension(args.ppb_entities)
     crosswalk = build_crosswalk(funds, facts, voluntary, review, ppb_index)
-    crosswalk = extend_from_arwo(crosswalk, args.arwo_workbook, facts, ppb_index)
+    reviewed_unresolved = frozenset(review.loc[review["decision"].eq("unresolved"), "fund_code"])
+    crosswalk = extend_from_arwo(crosswalk, args.arwo_workbook, facts, ppb_index, reviewed_unresolved)
     profile = quality_profile(
         crosswalk,
         old_profile,
