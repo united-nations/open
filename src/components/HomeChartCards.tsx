@@ -50,7 +50,6 @@ import type {
   BudgetFundingSource,
   Entity,
   SecretariatEntitiesData,
-  SecretariatGroup,
   SecretariatOverviewData,
   RegularBudgetContributorsData,
   PeacekeepingContributorsData,
@@ -478,55 +477,24 @@ function organizationRows(
 }
 
 /**
- * Secretariat overview: priority areas in the source order; an entity split
- * across areas has one tile in each, as on the page.
+ * Secretariat overview: one box per priority area, in the source order and
+ * in the page's ordered bands. Its size is the sum of the entity tiles that
+ * the page draws in that area (an entity split across areas counts in each).
  */
 function overviewRows(overview: SecretariatOverviewData): Tile[] {
-  const groupOrder = (
-    Object.keys(overview.meta.groups) as SecretariatGroup[]
-  ).sort(
-    (a, b) => overview.meta.groups[a].order - overview.meta.groups[b].order,
-  );
-  return overview.meta.priorities.map((priority) => {
-    const tiles = overview.entities
-      .flatMap((entity) => {
-        const cells = entity.split_across_priorities
-          ? entity.cells.filter((cell) => cell.priority_area === priority)
-          : entity.primary_priority === priority
-            ? entity.cells
-            : [];
-        const value = cells.reduce((sum, cell) => sum + cell.amount, 0);
-        return value > 0
-          ? [{ label: entity.code, value, group: entity.group }]
+  return overview.meta.priorities.map((priority) => ({
+    label: priority,
+    value: overview.entities.reduce((sum, entity) => {
+      const cells = entity.split_across_priorities
+        ? entity.cells.filter((cell) => cell.priority_area === priority)
+        : entity.primary_priority === priority
+          ? entity.cells
           : [];
-      })
-      .sort((a, b) => b.value - a.value || a.label.localeCompare(b.label));
-    const row = {
-      label: priority,
-      value: 0,
-      color: priorityAreaColor(priority),
-    };
-    // With entity categories (full profile), the page groups each row by
-    // category, in the categories' order.
-    return FEATURES.secretariatEntityCategories
-      ? {
-          ...row,
-          subgroups: true,
-          children: groupOrder.flatMap((group) => {
-            const children = tiles.filter((tile) => tile.group === group);
-            return children.length
-              ? [
-                  {
-                    label: group,
-                    value: children.reduce((sum, tile) => sum + tile.value, 0),
-                    children,
-                  },
-                ]
-              : [];
-          }),
-        }
-      : { ...row, children: tiles };
-  });
+      const value = cells.reduce((total, cell) => total + cell.amount, 0);
+      return value > 0 ? sum + value : sum;
+    }, 0),
+    color: priorityAreaColor(priority),
+  }));
 }
 
 /**
