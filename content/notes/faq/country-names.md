@@ -13,7 +13,7 @@ owner: open-data
 last_checked: 2026-12-16
 status: current
 ---
-Country and area names follow the source data. Each source uses its own list of names, so the same country can appear in a short form on one page and in its full name on another.
+Country and area names follow the source data. Each source uses its own list of names, so the same country can appear with different names on different pages, for example “Türkiye” and “Turkey”, or “Czechia” and “Czech Republic”.
 
 The designations used and the presentation of material on this site, including its maps, do not imply the expression of any opinion whatsoever concerning the legal status of any country, territory, city or area or of its authorities, or concerning the delimitation of its frontiers or boundaries.
 

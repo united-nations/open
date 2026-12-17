@@ -234,7 +234,7 @@ export function RegularBudgetOutstandingView({
           value: row.amount,
           color: "var(--color-au-chico)",
           data: row,
-          accessibleDescription: `${percent(row.share)} of reported total. Autumn snapshot ${snapshot?.meta.as_of}`,
+          accessibleDescription: `${percent(row.share)} of reported total. Balance at ${snapshot?.meta.as_of}`,
           onActivate: () => onSelect(row.name, year),
         },
       ],
@@ -264,8 +264,7 @@ export function RegularBudgetOutstandingView({
               "Country balance divided by the reported total at this snapshot",
             relative:
               "Accumulated outstanding balance divided by the annual assessment; can exceed 100%",
-            change:
-              "Balance minus the preceding year’s autumn balance; not cash paid",
+            change: "Balance minus the preceding year’s balance; not cash paid",
             percent:
               "Change divided by the preceding year’s balance; undefined when that balance was zero",
           }[key]

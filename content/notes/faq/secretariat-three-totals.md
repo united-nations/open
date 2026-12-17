@@ -26,6 +26,6 @@ Each total measures something different. For 2025:
 
 - **UN System pages: {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations.** These are expenses from the audited financial statements, as reported to CEB. They cover all sources of money, but leave out units with their own statements, such as UNEP and UNODC. Use them to compare the Secretariat with other UN organizations.
 - **Secretariat overview: {{overview.2025.total}}.** All expenditure in the data for the Secretary-General’s annual report, by department, office and mission. It adds UNEP, UNODC, UN-Habitat, the International Trade Centre and the Residual Mechanism for Criminal Tribunals, and it uses budget figures for the regular budget and peacekeeping.
-- **Programme budget: {{ppb.2025.regular-budget}}.** Regular-budget expenditure only, from the budget documents. It is gross: it includes staff assessment, which is credited back to Member States.
+- **Programme budget: {{ppb.2025.regular-budget}}.** Regular-budget expenditure only, from the budget documents. It is gross: it includes staff assessment, whose income is credited to Member States through the Tax Equalization Fund.
 
 The totals should not be compared as if they measured the same thing.

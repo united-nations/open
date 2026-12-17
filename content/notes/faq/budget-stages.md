@@ -25,6 +25,6 @@ Each budget goes through three stages, and each stage is published in a differen
 - **Approved:** the amount that the General Assembly approves, after review by its Advisory Committee on Administrative and Budgetary Questions (ACABQ) and its Fifth Committee. For the regular budget, the General Assembly usually approves the budget in December of the year before. The approved amount shown is the one that the next proposed programme budget reports; revisions that the General Assembly makes later in the year are not included.
 - **Expenditure:** the amount used in the year, reported on the budget basis.
 
-The figures for one year therefore come from several documents. For example, for 2024 the proposal is in A/78/6, the approved amount is reported in A/79/6 and the expenditure in A/80/6. The amounts are gross: they include staff assessment, which is credited back to Member States.
+The figures for one year therefore come from several documents. For example, for 2024 the proposal is in A/78/6, the approved amount is reported in A/79/6 and the expenditure in A/80/6. The amounts are gross: they include staff assessment, whose income is credited to Member States through the Tax Equalization Fund.
 
 For peacekeeping, the year runs from 1 July to 30 June. Approved amounts come from the General Assembly’s decisions for each operation and expenditure from the performance reports. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.

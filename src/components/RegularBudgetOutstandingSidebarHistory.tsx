@@ -94,8 +94,8 @@ export function RegularBudgetOutstandingSidebarHistory({
             showShareOfTotal={false}
           />
           <p className="mt-3 text-sm text-gray-600">
-            Balances are autumn snapshots. The honour roll has a separate
-            reporting date.
+            Each balance is dated, usually 30 September. The honour roll has its
+            own date.
           </p>
           {snapshot && (
             <p className="mt-3 text-sm">

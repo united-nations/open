@@ -23,7 +23,7 @@ Not as one figure. There is no system-wide measure of overhead that is comparabl
 
 CEB publishes “enabling functions” from 2023 data: indirect costs at headquarters and regional level, such as executive direction, finance, administration and human resources. It is not a full measure of overhead, because it does not include the costs of country offices. In the Locations data, global enabling functions are part of “Global”.
 
-Two views on this site come close:
+Two views on this site give context:
 
 - **Locations** shows how much organizations reported for countries, for regions and for global work, which includes headquarters.
 - **Functions** shows expenditure by type of work. The four functions classify all expenditure, including administration, so they do not separate overhead.

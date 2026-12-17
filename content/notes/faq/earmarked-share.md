@@ -21,8 +21,6 @@ For 2025, UN System organizations recorded {{revenue.2025.total}} in revenue:
 - **Voluntary earmarked:** {{revenue.2025.earmarked}}
 - **Voluntary core:** {{revenue.2025.core}}
 - **Assessed:** {{revenue.2025.assessed}}
-- **Other revenue:** {{revenue.2025.other}}, for example from sales of goods and services and investment income.
+- **Revenue from other activities:** {{revenue.2025.other}}, for example from sales of goods and services and investment income.
 
-For 2015, the shares were {{revenue.2015.earmarked}} earmarked, {{revenue.2015.core}} core, {{revenue.2015.assessed}} assessed and {{revenue.2015.other}} other, of {{revenue.2015.total}}. Fewer organizations reported in 2015, so the two years are not fully comparable.
-
-The trend chart on the Contributors page shows the shares for every year, and the panel of each organization shows its own mix.
+The shares change from year to year. The trend chart on the Contributors page shows them for every year in its percentage view, and the panel of each organization shows its own mix. Not every organization reports every year, so compare years with care.

@@ -15,7 +15,7 @@ export function peacekeepingPeriod(calendarYear: number): string {
 
 /**
  * Years of the Secretariat overview whose peacekeeping figures are approved
- * budget allocations (apportionments), not expenditure
+ * budgets, not expenditure
  * (content/notes/budget/overview-2025-apportionments.md). The overview year
  * is the calendar year in which the July–June period ends.
  */
@@ -24,6 +24,6 @@ const OVERVIEW_PEACEKEEPING_APPROVED_YEARS: readonly number[] = [2025];
 /** The note on the peacekeeping basis of an overview year, or null. */
 export function overviewPeacekeepingNote(year: number): string | null {
   return OVERVIEW_PEACEKEEPING_APPROVED_YEARS.includes(year)
-    ? `Peacekeeping figures for ${year} (${peacekeepingPeriod(year)}) are approved budget allocations (apportionments), not expenditure.`
+    ? `Peacekeeping figures for ${year} (${peacekeepingPeriod(year)}) are approved budgets, not expenditure.`
     : null;
 }

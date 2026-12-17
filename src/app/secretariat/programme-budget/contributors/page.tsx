@@ -32,8 +32,8 @@ export default function ContributorsPage() {
         title="Who funds the regular budget?"
         description={
           SHOW_REGULAR_BUDGET_OUTSTANDING
-            ? "Member States pay for the UN regular budget through assessed contributions: amounts that the General Assembly sets for each Member State with an agreed scale. Compare the assessments, track payment status and explore outstanding balances over time."
-            : "Member States pay for the UN regular budget through assessed contributions: amounts that the General Assembly sets for each Member State with an agreed scale. Compare the assessments and track payment status over time."
+            ? "Member States pay for the UN regular budget through assessed contributions, based on budgets that the General Assembly approves and a scale of assessments that it sets. Compare the assessments, track payment status and explore outstanding balances over time."
+            : "Member States pay for the UN regular budget through assessed contributions, based on budgets that the General Assembly approves and a scale of assessments that it sets. Compare the assessments and track payment status over time."
         }
       />
       <section id="programme-budget-contributors" aria-label="Contributors">

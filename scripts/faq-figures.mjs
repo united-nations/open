@@ -84,7 +84,7 @@ export function loadFaqFigures(root) {
 
   // Revenue by financing instrument, all organizations, as shares.
   const pct = (part, whole) => `${Math.round((part / whole) * 100)}%`;
-  for (const revenueYear of [2015, year]) {
+  for (const revenueYear of [year]) {
     const types = {};
     for (const [entity, row] of Object.entries(
       data(`entity-revenue-${revenueYear}.json`),

@@ -18,7 +18,7 @@ status: current
 ---
 They are calculated remainders, not contributors:
 
-- **“{category} (not itemized)”**, for example “Government (not itemized)”, is the part of a category total that an organization reported without naming the contributors.
+- **“Government (not itemized)”** and similar rows for other categories are the part of a category total that an organization reported without naming the contributors.
 - **“Unattributed”** is the part of an organization’s total revenue that it did not report under any contributor or category.
 
 Both can be negative when the reported details add up to more than the total. How large they are depends on how much detail organizations reported in each year. For 2011 and 2012, no government contributor detail is available, so government contributions for those years are inside Unattributed.

@@ -364,13 +364,13 @@ export function RegularBudgetOutstandingTrendsChart({
         series.every((item) => outstandingAmount(row, item.names) === 0),
       ) && (
         <p className="text-sm text-gray-600">
-          No outstanding balance at any available autumn snapshot.
+          No outstanding balance at any available reporting date.
         </p>
       )}
       <div className="sr-only">
         <table>
           <caption>
-            Outstanding regular-budget contributions at each autumn snapshot, US
+            Outstanding regular-budget contributions at each reporting date, US
             dollars
           </caption>
           <thead>

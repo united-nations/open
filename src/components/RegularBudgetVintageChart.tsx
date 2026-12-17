@@ -49,7 +49,7 @@ function useVintageEstimate() {
 }
 
 /**
- * Outstanding regular-budget balance at each autumn snapshot, split by the
+ * Outstanding regular-budget balance at each reporting date, split by the
  * year of assessment. An estimate: see python/30.
  */
 export function RegularBudgetVintageChart({
@@ -90,7 +90,7 @@ export function RegularBudgetVintageChart({
   return (
     <div className="space-y-3" data-outstanding-vintage>
       <p className="text-sm text-gray-600">
-        {subject}. Balance at each autumn snapshot, split by the year in which
+        {subject}. Balance at each reporting date, split by the year in which
         the amount was assessed.
       </p>
       {planNotes.map((note) => (

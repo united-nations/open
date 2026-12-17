@@ -423,9 +423,9 @@ function SecretariatEntityDetails({
             {staffAssessment && (
               <li>
                 Section 36 of the programme budget, not an entity. Staff
-                assessment is credited back to Member States, so it is not
-                expenditure of a department or office. The source spreads it
-                across the priority areas.
+                assessment income is credited to Member States through the Tax
+                Equalization Fund, so it is not expenditure of a department or
+                office. The source spreads it across the priority areas.
               </li>
             )}
             {fiscalYear && <li>{fiscalYear}</li>}
