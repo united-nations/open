@@ -88,7 +88,17 @@ export function CebAssessmentsTreemap() {
       ? Math.min(contributor.paidWithinAssessment, assessed - unknownFill)
       : 0;
     const layoutValue = Math.max(assessed, fill + unknownFill + priorFill);
-    const darkFillBehindLabel = fill > 0;
+    // Fills grow from the bottom, the dark same-year payments first. A
+    // label sits on that dark fill at the bottom of the tile (white text),
+    // or, when a third or more of the tile is white or there is no dark
+    // fill, at the top in dark text: a tall, mostly unpaid tile then shows
+    // its name on the first screen. A light backing keeps a top label
+    // readable where it reaches into a fill.
+    const whiteShare =
+      layoutValue > 0
+        ? (layoutValue - fill - unknownFill - priorFill) / layoutValue
+        : 1;
+    const darkFillBehindLabel = fill > 0 && whiteShare < 1 / 3;
     const currentAmount = formatAssessmentAmount(contributor.current);
     const priorAmount = formatAssessmentAmount(contributor.prior);
     const assessedAmount = formatAssessmentAmount(contributor.assessed);
@@ -211,6 +221,17 @@ export function CebAssessmentsTreemap() {
               }
             />
             <LegendLabel
+              label={`Not covered by payments received in ${year}`}
+              explanation={`The white part of a tile: the part of the ${year} assessment that the payments shown do not cover.`}
+              color="#fff"
+              marker={
+                <span
+                  aria-hidden="true"
+                  className="size-2.5 shrink-0 border border-gray-400 bg-white"
+                />
+              }
+            />
+            <LegendLabel
               {...measures.current}
               color={colors.current}
               selected={showCurrent}
@@ -260,7 +281,7 @@ export function CebAssessmentsTreemap() {
         selectedId={selectedId}
         // Reverse decorative fills only; keep tooltips in measure order. The
         // fractional assessment outline follows the fill up from the bottom.
-        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
+        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto [&_button[style*='--color-gray-900']_span[aria-hidden].h-full.items-end]:items-start [&_button[style*='--color-gray-900']_span[aria-hidden].h-full.items-end>span]:rounded-sm [&_button[style*='--color-gray-900']_span[aria-hidden].h-full.items-end>span]:bg-white/85 [&_button[style*='--color-gray-900']_span[aria-hidden].h-full.items-end>span]:px-0.5 [&_button:not([style*='--color-gray-900'])]:[text-shadow:0_1px_2px_rgba(0,0,0,.85),0_0_1px_rgba(0,0,0,.85)]`}
         totalLabel={measures.assessed.label}
         summaries={[
           {

@@ -191,7 +191,7 @@ try {
   await chooseYear(panelYearSelector(dialog), "2011");
   await page
     .getByText(
-      "No contribution data available for Private Donors / Private Sector in 2011.",
+      "No contributions from Private Donors / Private Sector are recorded for 2011.",
       { exact: true },
     )
     .waitFor();

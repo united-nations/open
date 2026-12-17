@@ -87,6 +87,19 @@ try {
     fullPage: true,
   });
 
+  // A shared link for a year without government detail opens the panel and
+  // says where the amounts are.
+  await page.goto(portalUrl + "/system/contributors/?year=2012#donor=Germany", {
+    waitUntil: "networkidle",
+  });
+  await detailPanel(page)
+    .getByText(/no government contributor detail for 2012/)
+    .waitFor();
+  await detailPanel(page)
+    .getByRole("button", { name: "Show Unattributed", exact: true })
+    .click();
+  await page.waitForURL(/#donor=Unattributed$/);
+
   await page.goto(portalUrl + "/system/functions/", {
     waitUntil: "networkidle",
   });

@@ -4,6 +4,7 @@ import { formatPercent, formatBudgetTick } from "@un-eosg/ui/format-budget";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { SourceAwareTrendTooltip } from "./SourceAwareTrendTooltip";
 import { FinancialChartTooltip } from "./FinancialChartTooltip";
@@ -27,8 +28,8 @@ import {
   YAxis,
   CartesianGrid,
   ReferenceLine,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { useTrendYearSelect } from "./useTrendYearSelect";
 import {
   Tooltip,
@@ -123,6 +124,11 @@ interface FinancingInstrumentChartProps {
   valueFormatter?: (value: number) => string;
   tooltipSources?: (year: string, visibleKeys: string[]) => BudgetNodeSource[];
   accessibleTableLabel?: string;
+  /**
+   * A series that does not exist in a year (a discontinued category). Its
+   * value stays 0 for the stack and the shares; the table says so.
+   */
+  notApplicable?: (year: string, key: string) => boolean;
   currencyLabel?: string;
   /**
    * A click on a year selects that year for the page (as the year selector
@@ -197,6 +203,7 @@ export function FinancingInstrumentChart({
   variant = "area",
   tooltipSources,
   accessibleTableLabel,
+  notApplicable,
   currencyLabel = "nominal US dollars",
   yearSelect = true,
 }: FinancingInstrumentChartProps) {
@@ -539,16 +546,7 @@ export function FinancingInstrumentChart({
                     axisLine={{ stroke: "#e5e7eb" }}
                   />
                   <YAxis
-                    orientation="right"
-                    width={1}
-                    tick={{
-                      fontSize: compact ? 9 : 11,
-                      fill: "#6b7280",
-                      dx: -5,
-                      dy: allowNegative && !showShare ? -2 : -8,
-                    }}
-                    tickLine={false}
-                    axisLine={false}
+                    {...trendYAxisProps(compact ? 9 : 11)}
                     domain={
                       showShare
                         ? [0, 100]
@@ -571,7 +569,6 @@ export function FinancingInstrumentChart({
                         value,
                       ).replaceAll(" ", "\u00a0")
                     }
-                    mirror
                   />
                   {years.selected && (
                     <ReferenceLine
@@ -596,24 +593,31 @@ export function FinancingInstrumentChart({
                       return (
                         <FinancialChartTooltip
                           {...props}
-                          payload={props.payload?.map((entry) => {
-                            const series = visibleSeries.find(
-                              (series) => series.key === entry.dataKey,
-                            );
-                            const value =
-                              series && reported
-                                ? reported[series.key]
-                                : entry.value;
-                            return {
-                              ...entry,
-                              value,
-                              color: series?.color ?? entry.color,
-                              formattedValue:
-                                showShare && series && typeof value === "number"
-                                  ? `${formatTooltipValue(value)} · ${shareDetail(value, plotted?.[series.key])}`
-                                  : undefined,
-                            };
-                          })}
+                          payload={props.payload
+                            ?.filter(
+                              (entry) =>
+                                !notApplicable?.(year, String(entry.dataKey)),
+                            )
+                            .map((entry) => {
+                              const series = visibleSeries.find(
+                                (series) => series.key === entry.dataKey,
+                              );
+                              const value =
+                                series && reported
+                                  ? reported[series.key]
+                                  : entry.value;
+                              return {
+                                ...entry,
+                                value,
+                                color: series?.color ?? entry.color,
+                                formattedValue:
+                                  showShare &&
+                                  series &&
+                                  typeof value === "number"
+                                    ? `${formatTooltipValue(value)} · ${shareDetail(value, plotted?.[series.key])}`
+                                    : undefined,
+                              };
+                            })}
                           formatValue={formatTooltipValue}
                           totalLabel={
                             showTotal ? totalLabelFor(reported) : undefined
@@ -695,20 +699,22 @@ export function FinancingInstrumentChart({
                   <th scope="row">{row.year}</th>
                   {visibleSeries.map((item) => (
                     <td key={item.key}>
-                      {typeof row[item.key] === "number"
-                        ? tableAmount(
-                            row.year,
-                            [item.key],
-                            Number(row[item.key]),
-                            item.label,
-                            showShare
-                              ? shareDetail(
-                                  Number(row[item.key]),
-                                  plotData[index][item.key],
-                                )
-                              : undefined,
-                          )
-                        : "Unavailable"}
+                      {notApplicable?.(row.year, item.key)
+                        ? "Not applicable"
+                        : typeof row[item.key] === "number"
+                          ? tableAmount(
+                              row.year,
+                              [item.key],
+                              Number(row[item.key]),
+                              item.label,
+                              showShare
+                                ? shareDetail(
+                                    Number(row[item.key]),
+                                    plotData[index][item.key],
+                                  )
+                                : undefined,
+                            )
+                          : "Unavailable"}
                     </td>
                   ))}
                   {visibleSeries.length > 1 && (

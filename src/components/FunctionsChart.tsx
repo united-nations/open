@@ -172,6 +172,10 @@ export function FunctionsTrendsChart() {
         }))}
         series={FUNCTION_SERIES}
         accessibleTableLabel="Expenditure by function"
+        notApplicable={(year, key) =>
+          key === "legacy-other" &&
+          Number(year) >= data.meta.classificationStartYear
+        }
         filterable
         showShareToggle
       />

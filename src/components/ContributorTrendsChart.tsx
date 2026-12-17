@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { ChartHeading } from "@/components/ContentHeading";
 import {
+  contributorTypeDetailFrom,
   contributorYearAvailable,
   revenueCoverage,
 } from "@/lib/revenueCoverage";
@@ -12,6 +13,7 @@ import { contributorFinancingPoint } from "@/lib/contributors";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
 
@@ -23,8 +25,8 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import {
   HierarchicalMultiSelect,
   HierarchicalGroup,
@@ -119,6 +121,40 @@ export function ContributorTrendsChart() {
       return [point];
     });
   }, [data]);
+
+  // Like the organizations comparison, start with the largest: the four
+  // largest governments of the latest year.
+  const [hasDefaultSelection, setHasDefaultSelection] = React.useState(false);
+  React.useEffect(() => {
+    if (!data || hasDefaultSelection) return;
+    const latest = data.meta.years.length - 1;
+    const largest = data.meta.governmentContributors
+      .filter(
+        (name) =>
+          !name.endsWith("(not itemized)") &&
+          data.contributors[name]?.[latest]?.available !== false,
+      )
+      .map((name) => ({
+        name,
+        total: data.contributors[name]?.[latest]?.total ?? 0,
+      }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 4)
+      .map(({ name }) => name);
+    setSelected(new Set(largest));
+    setHasDefaultSelection(true);
+  }, [data, hasDefaultSelection]);
+
+  // From the first year of CEB's revenue by contributor type, revenue
+  // without a named contributor shows under its contributor type instead of
+  // under Unattributed.
+  const typeChartNote = React.useMemo(() => {
+    const first = contributorTypeDetailFrom();
+    return first &&
+      contributorTypeData.some((point) => Number(point.year) < first)
+      ? `From ${first}, CEB reports revenue by contributor type. From then on, revenue without a named contributor is shown under its contributor type instead of under Unattributed.`
+      : null;
+  }, [contributorTypeData]);
 
   // Build hierarchical groups for compare chart (multi-select)
   const groups: HierarchicalGroup[] = React.useMemo(() => {
@@ -357,6 +393,11 @@ export function ContributorTrendsChart() {
         <ChartHeading className="mb-3">
           Revenue by contributor type
         </ChartHeading>
+        {typeChartNote && (
+          <p className="-mt-1 mb-3 text-xs leading-relaxed text-gray-500">
+            {typeChartNote}
+          </p>
+        )}
         <div className="mt-auto">
           <FinancingInstrumentChart
             data={contributorTypeData}
@@ -369,7 +410,31 @@ export function ContributorTrendsChart() {
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col" data-money-chart>
+      <div className="flex min-w-0 flex-col">
+        <div className="space-y-2 pb-3">
+          <ChartHeading>Revenue by financing instrument</ChartHeading>
+          <div className="flex flex-wrap items-center gap-2">
+            <HierarchicalSingleSelect
+              groups={financingSingleSelectGroups}
+              selected={financingContributor}
+              onChange={setFinancingContributor}
+              getLabel={getFinancingLabel}
+            />
+          </div>
+        </div>
+        <div className="mt-auto">
+          <FinancingInstrumentChart
+            data={financingInstrumentData}
+            accessibleTableLabel="Revenue by financing instrument"
+            allowNegative
+            omitNegativeFromPlot
+            showShareToggle
+            height={TREND_CHART_HEIGHT}
+            filterable
+          />
+        </div>
+      </div>
+      <div className="flex min-w-0 flex-col lg:col-span-2" data-money-chart>
         {/* Title and chips */}
         <div className="space-y-2 pb-3">
           <ChartHeading>Compare contributors</ChartHeading>
@@ -408,17 +473,12 @@ export function ContributorTrendsChart() {
                   axisLine={{ stroke: "#e5e7eb" }}
                 />
                 <YAxis
-                  orientation="right"
-                  width={1}
-                  tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-                  tickLine={false}
-                  axisLine={false}
+                  {...trendYAxisProps()}
                   {...niceLineAxis(
                     chartData,
                     lines.map((line) => line.dataKey),
                   )}
                   tickFormatter={formatBudgetTick}
-                  mirror
                 />
                 <Tooltip
                   content={(props) => <FinancialChartTooltip {...props} />}
@@ -437,31 +497,6 @@ export function ContributorTrendsChart() {
               </LineChart>
             </ResponsiveContainer>
           )}
-        </div>
-      </div>
-
-      <div className="flex min-w-0 flex-col">
-        <div className="space-y-2 pb-3">
-          <ChartHeading>Revenue by financing instrument</ChartHeading>
-          <div className="flex flex-wrap items-center gap-2">
-            <HierarchicalSingleSelect
-              groups={financingSingleSelectGroups}
-              selected={financingContributor}
-              onChange={setFinancingContributor}
-              getLabel={getFinancingLabel}
-            />
-          </div>
-        </div>
-        <div className="mt-auto">
-          <FinancingInstrumentChart
-            data={financingInstrumentData}
-            accessibleTableLabel="Revenue by financing instrument"
-            allowNegative
-            omitNegativeFromPlot
-            showShareToggle
-            height={TREND_CHART_HEIGHT}
-            filterable
-          />
         </div>
       </div>
     </div>

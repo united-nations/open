@@ -28,8 +28,8 @@ export default function SystemOrganizationsPage() {
         id="entities"
         title={
           SHOW_STAFF
-            ? "How are UN organizations funded and staffed?"
-            : "How are UN organizations funded?"
+            ? "How large are UN organizations, and how are they funded and staffed?"
+            : "How large are UN organizations, and how are they funded?"
         }
         description={`The UN System brings together agencies, funds, programmes and the Secretariat. Compare their revenue, expenditure${SHOW_STAFF ? " and staff" : ""}, and see how these change over time.`}
       />

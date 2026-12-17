@@ -519,7 +519,7 @@ export function EntitiesTreemap({
         summaries={[
           {
             key: "net",
-            label: "Total",
+            label: showRevenue ? "Total revenue" : "Total expenditure",
             value: !dataAvailable ? (
               "Unavailable"
             ) : loadError ? (
@@ -561,7 +561,7 @@ export function EntitiesTreemap({
             ),
           },
         ]}
-        totalLabel="Total"
+        totalLabel={showRevenue ? "Total revenue" : "Total expenditure"}
         showLeafValues
         plotClassName={BIG_CHART_HEIGHT_CLASS}
         rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}

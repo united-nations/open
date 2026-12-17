@@ -3,6 +3,7 @@
     "controls": true,
     "government": false,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": "Government donor detail is unavailable. Remaining revenue is Unattributed, not non-government funding.",
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -11,6 +12,7 @@
     "controls": true,
     "government": false,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": "Government donor detail is unavailable. Remaining revenue is Unattributed, not non-government funding.",
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -19,6 +21,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -27,6 +30,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -35,6 +39,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 268,
     "unresolvedFinancingAmount": 5633922511.879999
@@ -43,6 +48,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 339,
     "unresolvedFinancingAmount": 6295536189.610001
@@ -51,6 +57,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 194,
     "unresolvedFinancingAmount": 6934133462.290001
@@ -59,6 +66,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -67,6 +75,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -75,6 +84,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": false,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -83,6 +93,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": true,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -91,6 +102,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": true,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -99,6 +111,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": true,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -107,6 +120,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": true,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0
@@ -115,6 +129,7 @@
     "controls": true,
     "government": true,
     "nonGovernment": true,
+    "contributorTypes": true,
     "note": null,
     "unresolvedFinancingRows": 0,
     "unresolvedFinancingAmount": 0.0

@@ -156,7 +156,8 @@ def export_entity_revenue_json(df):
 def export_coverage_json():
     sources = {key: set(pd.read_csv(f"data/ceb/clean/{name}.csv").calendar_year)
                for key, name in {"controls": "revenue", "government": "revenue_government_donors",
-                                 "nonGovernment": "revenue_non_gov_donors"}.items()}
+                                 "nonGovernment": "revenue_non_gov_donors",
+                                 "contributorTypes": "revenue_contrib_type"}.items()}
     fused = pd.read_csv("data/ceb/fused/revenue_by_contributor.csv")
     coverage = {}
     for year in YEARS:

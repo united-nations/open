@@ -15,6 +15,11 @@ async function readData<T>(filename: string): Promise<T> {
   ) as T;
 }
 
+/** Both totals with one decimal ("$63.0B"), so they read at the same precision. */
+function formatTotal(value: number): string {
+  return value >= 1e9 ? `$${(value / 1e9).toFixed(1)}B` : formatBudget(value);
+}
+
 interface Figure {
   value: string;
   label: string;
@@ -49,12 +54,12 @@ export async function HomeKeyFigures() {
     isRouteEnabled("/about/faq") && isNoteEnabled("total-un-cost");
   const figures: Figure[] = [
     {
-      value: formatBudget(expenditure),
+      value: formatTotal(expenditure),
       label: `Total expenditure of UN System organizations in ${expenditureYear}`,
       href: "/system/organizations",
     },
     {
-      value: formatBudget(revenue),
+      value: formatTotal(revenue),
       label: `Total revenue of UN System organizations in ${revenueYear}`,
       href: SYSTEM_CONTRIBUTORS_PATH,
     },

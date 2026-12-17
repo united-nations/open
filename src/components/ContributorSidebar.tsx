@@ -11,7 +11,8 @@ import {
   CebAssessmentSidebarContent,
   useCebAssessmentHistory,
 } from "@/components/CebAssessmentSidebarContent";
-import { CEB_ASSESSMENTS_HASH } from "@/lib/cebAssessments";
+import { CEB_ASSESSMENTS_HASH, sumAssessments } from "@/lib/cebAssessments";
+import memberStates from "@/lib/search/member-states.json";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGlobalYear } from "@/lib/globalYear";
@@ -308,13 +309,68 @@ export function ContributorSidebar({
     })
     .sort((a, b) => b.total - a.total);
 
-  const hasAssessmentRows =
-    assessmentHistory.value?.some(
-      (point) => point.year === selectedYear && point.rows.length > 0,
-    ) ?? false;
+  // The note on the two assessed figures shows only when both are shown and
+  // they differ as displayed.
+  const assessmentRows =
+    assessmentHistory.value?.find((point) => point.year === selectedYear)
+      ?.rows ?? [];
+  const payable =
+    assessmentRows.length > 0 ? sumAssessments(assessmentRows).assessed : null;
+  const assessedDiffers =
+    payable !== null &&
+    payable.value !== null &&
+    (breakdown.Assessed ?? 0) !== 0 &&
+    formatBudget(payable.value) !== formatBudget(breakdown.Assessed ?? 0);
   const trendGapNote = coverageGapNote(
     trendYears,
     trendCategory === "Government",
+  );
+
+  // Years for which CEB has no detail for this kind of contributor: their
+  // revenue is in the Unattributed balance.
+  const yearCoverage = revenueCoverage(selectedYear);
+  const detailGap =
+    trendCategory === "Government"
+      ? yearCoverage?.government === false
+        ? "government"
+        : null
+      : trendCategory && yearCoverage?.nonGovernment === false
+        ? "non-government"
+        : null;
+  const trendChart =
+    trendsData.length > 0 ? (
+      <div className="mt-3">
+        <FinancingInstrumentChart
+          data={trendsData}
+          allowNegative
+          compact
+          showLegend={false}
+        />
+        {trendGapNote && (
+          <p className="mt-1 text-xs leading-relaxed text-gray-500">
+            {trendGapNote}
+          </p>
+        )}
+      </div>
+    ) : null;
+
+  // A Member State is also a location: link to the expenditure there (the
+  // location panel links back here).
+  const memberState = revenueName
+    ? memberStates.memberStates.find(
+        (state) =>
+          state.name === revenueName ||
+          state.aliases.some((alias) => alias === revenueName),
+      )
+    : undefined;
+  const locationLink = memberState && (
+    <button
+      type="button"
+      className="text-un-blue underline underline-offset-2 hover:text-un-blue-dark"
+      onClick={() => navigateToSidebar("country", memberState.iso3)}
+    >
+      UN System expenditure in {memberState.name}
+    </button>
   );
 
   const sidebarTitleId = `contributor-sidebar-title`;
@@ -401,13 +457,41 @@ export function ContributorSidebar({
             requestKey={selectedYear}
           />
           {revenueName && hasDonorYear && !displayContributor && (
-            <p className="text-sm text-gray-500 italic">
-              {loadingYear
-                ? "Loading…"
-                : yearError
-                  ? `Data could not be loaded for ${selectedYear}.`
-                  : `No contribution data available for ${title} in ${selectedYear}.`}
-            </p>
+            <div className="space-y-3">
+              {loadingYear ? (
+                <p className="text-sm text-gray-500 italic">Loading…</p>
+              ) : yearError ? (
+                <p className="text-sm text-gray-500 italic">
+                  Data could not be loaded for {selectedYear}.
+                </p>
+              ) : detailGap ? (
+                <div
+                  role="status"
+                  className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm text-gray-700"
+                >
+                  <p>
+                    The CEB data have no {detailGap} contributor detail for{" "}
+                    {selectedYear}. Revenue from {detailGap} contributors in{" "}
+                    {selectedYear} is under Unattributed.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSidebar("donor", "Unattributed")}
+                    className="mt-2 rounded-full bg-white px-3 py-1 font-medium text-un-blue-text ring-1 ring-gray-300 hover:ring-un-blue focus-visible:outline-2 focus-visible:outline-un-blue"
+                  >
+                    Show Unattributed
+                  </button>
+                </div>
+              ) : (
+                <p className="text-sm text-gray-500 italic">
+                  No contributions from {title} are recorded for {selectedYear}.
+                </p>
+              )}
+              {!loadingYear && locationLink && (
+                <p className="text-xs text-gray-500">{locationLink}</p>
+              )}
+              {!loadingYear && trendChart}
+            </div>
           )}
           {displayContributor && (
             <>
@@ -458,10 +542,11 @@ export function ContributorSidebar({
                 <p className="mt-1 text-xs leading-relaxed text-gray-500">
                   Revenue that UN System organizations recorded from this
                   contributor for the year. It can include amounts not yet paid.
+                  {locationLink && <> {locationLink}</>}
                 </p>
                 {standing && (
                   <p className="mt-2 text-sm text-gray-700">
-                    Rank {standing.rank} of {standing.named} {standing.group}·{" "}
+                    Rank {standing.rank} of {standing.named} {standing.group} ·{" "}
                     {formatShare(totalContributions / standing.totalRevenue)} of
                     total revenue ({formatBudget(standing.totalRevenue)})
                   </p>
@@ -496,30 +581,13 @@ export function ContributorSidebar({
                       />
                     ))}
                   </div>
-                  {hasAssessmentRows && (breakdown.Assessed ?? 0) !== 0 && (
+                  {assessedDiffers && (
                     <p className="mt-2 text-xs leading-relaxed text-gray-500">
-                      Assessed is the assessed revenue that organizations
-                      recorded. Assessments payable, under Assessments and
-                      payments below, come from a separate CEB dataset with
-                      different organization coverage, so the two amounts
-                      differ.
+                      Assessed contributions payable, below, come from a
+                      separate CEB dataset with different organization coverage.
                     </p>
                   )}
-                  {trendsData.length > 0 && (
-                    <div className="mt-3">
-                      <FinancingInstrumentChart
-                        data={trendsData}
-                        allowNegative
-                        compact
-                        showLegend={false}
-                      />
-                      {trendGapNote && (
-                        <p className="mt-1 text-xs leading-relaxed text-gray-500">
-                          {trendGapNote}
-                        </p>
-                      )}
-                    </div>
-                  )}
+                  {trendChart}
                 </div>
 
                 <div className="mt-4">

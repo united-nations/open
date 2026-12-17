@@ -29,6 +29,7 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ContributorSidebar } from "@/components/ContributorSidebar";
 import { YearNotice } from "@/components/YearNotice";
+import { UnknownValueNotice } from "@/components/UnknownValueNotice";
 import {
   clearSidebarHash,
   replaceToSidebar,
@@ -169,50 +170,83 @@ export function ContributorsTreemap() {
   });
   const assessmentId = assessmentLink ?? undefined;
 
-  // Without data for the page year, the panel still opens (it shows a year
-  // notice); the contributor's identity comes from the latest year.
-  useEffect(() => {
-    if (hasYearData || !pendingDeepLink) return;
-    let current = true;
-    loadYearData<Record<string, ContributorData>>(
-      "donors",
-      Math.max(...years),
-    ).then((data) => {
-      if (!current) return;
-      const info = Object.hasOwn(data, pendingDeepLink)
-        ? data[pendingDeepLink]
-        : undefined;
-      if (info)
-        setSelectedContributor({
+  // A name that is not in the page year (or a page year without data)
+  // still opens the panel: the panel says why there is no amount for the
+  // year. The contributor's identity comes from the latest year or, for
+  // contributors of earlier years only, from the trend data. A name that is
+  // in no year gives a short message.
+  const [unknownDonor, setUnknownDonor] = useState<string | null>(null);
+  const resolveOtherYear = useCallback(
+    async (name: string): Promise<Contributor | null> => {
+      const latest = await loadYearData<Record<string, ContributorData>>(
+        "donors",
+        Math.max(...years),
+      );
+      if (Object.hasOwn(latest, name)) {
+        const info = latest[name];
+        return {
           ...info,
-          name: pendingDeepLink,
+          name,
           category:
             info.category ||
             (isGovernmentDonor(info.status) ? "Government" : "Non-Government"),
-        });
+        };
+      }
+      const trends = await loadStaticData<{
+        meta: { governmentContributors: string[] };
+        contributors: Record<string, unknown>;
+      }>("contributor-trends.json");
+      if (!Object.hasOwn(trends.contributors, name)) return null;
+      const government = trends.meta.governmentContributors.includes(name);
+      // The status only places the contributor in the government or the
+      // non-government group; the panel reads the year data itself.
+      return {
+        name,
+        status: government ? "member" : "organization",
+        category: government ? "Government" : "Non-Government",
+        contributions: {},
+      };
+    },
+    [years],
+  );
+
+  useEffect(() => {
+    if (!pendingDeepLink) return;
+    if (hasYearData && (loading || loadedYear !== selectedYear)) return;
+    const contributor = hasYearData
+      ? contributors.find((candidate) => candidate.name === pendingDeepLink)
+      : undefined;
+    if (contributor) {
+      setUnknownDonor(null);
+      setSelectedContributor(contributor);
+      setPendingDeepLink(null);
+      return;
+    }
+    let current = true;
+    resolveOtherYear(pendingDeepLink).then((resolved) => {
+      if (!current) return;
+      if (resolved) {
+        setUnknownDonor(null);
+        setSelectedContributor(resolved);
+      } else {
+        setUnknownDonor(pendingDeepLink);
+        setSelectedContributor(null);
+        clearSidebarHash();
+      }
       setPendingDeepLink(null);
     });
     return () => {
       current = false;
     };
-  }, [hasYearData, pendingDeepLink, setPendingDeepLink, years]);
-
-  useEffect(() => {
-    if (!loading && pendingDeepLink && contributors.length > 0) {
-      if (loadedYear !== selectedYear) return;
-      const contributor = contributors.find(
-        (candidate) => candidate.name === pendingDeepLink,
-      );
-      if (contributor) setSelectedContributor(contributor);
-      setPendingDeepLink(null);
-    }
   }, [
     contributors,
+    hasYearData,
     loading,
-    pendingDeepLink,
-    setPendingDeepLink,
-    selectedYear,
     loadedYear,
+    pendingDeepLink,
+    resolveOtherYear,
+    selectedYear,
+    setPendingDeepLink,
   ]);
 
   useEffect(() => {
@@ -285,6 +319,7 @@ export function ContributorsTreemap() {
   const organizationGroup = organizationGroups.find(
     (group) => group.id === organization,
   );
+  const organizationLabel = organizationGroup?.label ?? organization;
   const organizationUnavailable =
     organization !== "all" &&
     !organizationGroup &&
@@ -475,6 +510,17 @@ export function ContributorsTreemap() {
     >[];
   }, [positiveContributors, toLeaf, byFunding]);
 
+  const allFunding = availableFunding.every(({ type }) =>
+    selectedFunding.includes(type),
+  );
+  const revenueLabel = `${
+    revenueCoverage(selectedYear)?.controls === false
+      ? "Partial reported revenue"
+      : allFunding
+        ? "Total revenue"
+        : "Selected revenue"
+  }${organization === "all" || organizationUnavailable ? "" : ` of ${organizationLabel}`}`;
+
   const [keyPanel, setKeyPanel] = useState<HTMLDivElement | null>(null);
 
   return (
@@ -482,6 +528,19 @@ export function ContributorsTreemap() {
       <DelayedChartLoading pending={loading} requestKey={selectedYear} />
       {!hasYearData && (
         <YearNotice year={selectedYear} years={years} what="Contributor data" />
+      )}
+      {unknownDonor && (
+        <UnknownValueNotice
+          message={`No contributor named “${unknownDonor}” is in the data. Pick a contributor in the chart or use the search.`}
+          onDismiss={() => setUnknownDonor(null)}
+        />
+      )}
+      {organizationUnavailable && contributors.length > 0 && (
+        <UnknownValueNotice
+          message={`No organization “${organization}” has contribution data for ${selectedYear}.`}
+          actionLabel="Show all organizations"
+          onDismiss={() => setOrganization("all")}
+        />
       )}
       {contributors.length > 0 && (
         <>
@@ -554,10 +613,7 @@ export function ContributorsTreemap() {
             summaries={[
               {
                 key: "net",
-                label:
-                  revenueCoverage(selectedYear)?.controls === false
-                    ? "Partial reported revenue"
-                    : "Total revenue",
+                label: revenueLabel,
                 value: organizationUnavailable ? (
                   "Unavailable"
                 ) : (
@@ -602,14 +658,7 @@ export function ContributorsTreemap() {
                 ),
               },
             ]}
-            totalLabel={
-              organization === "all" &&
-              availableFunding.every(({ type }) =>
-                selectedFunding.includes(type),
-              )
-                ? "Total revenue"
-                : "Selected revenue"
-            }
+            totalLabel={revenueLabel}
             plotClassName={BIG_CHART_HEIGHT_CLASS}
             showLeafValues
             rowLabelSpace={TREEMAP_ROW_BAND_HEIGHT}
