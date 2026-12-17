@@ -50,10 +50,7 @@ export function CebAssessmentSidebars() {
     // Links from other panels (a contributor's organizations, a country's
     // organizations) also name organizations without assessments: they open
     // the usual organization panel, as on the other System pages.
-    if (
-      kind === "entity" &&
-      !includeAssessmentOrganization(id)
-    )
+    if (kind === "entity" && !includeAssessmentOrganization(id))
       return { kind, entity: await directoryEntity(id), assessed: false };
     const [annualResult, balanceResult] = await Promise.all([
       Promise.allSettled(ranges.cebAssessments.years.map(loadCebAssessments)),

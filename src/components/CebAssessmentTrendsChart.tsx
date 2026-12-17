@@ -214,9 +214,9 @@ export function CebSystemAssessmentTrends() {
       <CebAssessmentTrendsChart data={value} height={TREND_CHART_HEIGHT} />
       <p className="text-sm text-gray-600">
         Excludes {ASSESSMENT_EXCLUDED_ORGANIZATIONS.join(", ")}. The
-        organizations covered vary slightly between years. Some payment
-        amounts are not reported; they concern less than{" "}
-        {formatShareCeiling(share)} of the assessments in each year.{" "}
+        organizations covered vary slightly between years. Some payment amounts
+        are not reported; they concern less than {formatShareCeiling(share)} of
+        the assessments in each year.{" "}
         <Link
           href="/about/#ceb-assessments"
           className="underline underline-offset-2"
