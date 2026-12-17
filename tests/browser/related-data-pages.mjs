@@ -102,7 +102,7 @@ try {
     if (route === assessments)
       assert.match(
         await page.locator("[data-extraction-disclaimer]").innerText(),
-        /extracts some figures from source documents automatically/,
+        /figures are extracted from source documents automatically/,
       );
     assert.equal(
       await page
