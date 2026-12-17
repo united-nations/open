@@ -21,7 +21,7 @@ Quote one measure, with its year and its source, in the words that the page uses
 - **Treating the UN System total as net.** It is gross: money that one UN organization passes to another can count twice.
 - **Treating recorded revenue as cash.** Contributions are recorded when they are due or agreed, not when they are paid.
 - **Reading every change as a trend.** Not every organization reports every year, and large multi-year agreements can make one year look high. Compare years with the same organizations where possible.
-- **Calling a missing country on the honour roll a non-payer.** It may have paid part of its assessment, or may pay later in the year.
+- **Calling a Member State that is not on the honour roll a non-payer.** It may have paid part of its assessment, or may pay later in the year.
 - **Reading a country figure as complete.** Country figures leave out regional and global work.
 
 All amounts are in US dollars of the year, not adjusted for inflation.

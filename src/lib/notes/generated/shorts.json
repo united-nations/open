@@ -27,7 +27,7 @@
   },
   "budget-stages": {
     "kind": "faq",
-    "short": "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used, and each comes from a different document.",
+    "short": "Proposed is the amount that the Secretary-General requests, approved is the amount that the General Assembly approves, and expenditure is the amount used; each comes from a different document.",
     "question": "What do “proposed”, “approved” and “expenditure” mean in the Secretariat budget figures?",
     "group": "which-number",
     "rank": 4,
@@ -302,7 +302,7 @@
   "other-sources-differ": {
     "kind": "faq",
     "short": "Each source measures something different: UN System pages show what organizations recorded in their accounts, while humanitarian tracking and country-team planning data use other scopes and timing.",
-    "question": "Why do the figures differ from OCHA FTS, UN Info or an organization’s annual report?",
+    "question": "Why do the figures differ from OCHA FTS, UNINFO or an organization’s annual report?",
     "group": "which-number",
     "rank": 9,
     "charts": ["locations-map", "entities-treemap"]
@@ -400,7 +400,7 @@
   },
   "secretariat-three-totals": {
     "kind": "faq",
-    "short": "Each total measures something different: the audited accounts (UN System pages), all expenditure in the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
+    "short": "Each total measures something different: the audited accounts (UN System pages), the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
     "question": "Why do the UN Secretariat totals differ between pages?",
     "group": "which-number",
     "rank": 1,
@@ -429,7 +429,7 @@
   },
   "total-un-cost": {
     "kind": "faq",
-    "short": "For 2025, UN System organizations reported $64.4bn in expenditure, a gross total in which money that one organization passes to another can count twice.",
+    "short": "For 2025, UN System organizations reported $64.4B in expenditure, a gross total in which money that one organization passes to another can count twice.",
     "question": "What is the total expenditure of the UN System?",
     "group": "which-number",
     "rank": 2,

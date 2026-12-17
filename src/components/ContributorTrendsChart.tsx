@@ -152,7 +152,7 @@ export function ContributorTrendsChart() {
     const first = contributorTypeDetailFrom();
     return first &&
       contributorTypeData.some((point) => Number(point.year) < first)
-      ? `From ${first}, CEB reports revenue by contributor type. From then on, revenue without a named contributor is shown under its contributor type instead of under Unattributed.`
+      ? `From ${first}, CEB reports revenue by contributor category. From then on, revenue without a named contributor is shown under its category, as “(not itemized)”, instead of under Unattributed.`
       : null;
   }, [contributorTypeData]);
 
@@ -391,7 +391,7 @@ export function ContributorTrendsChart() {
     <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-6">
       <div className="flex min-w-0 flex-col">
         <ChartHeading className="mb-3">
-          Revenue by contributor type
+          Revenue by contributor category
         </ChartHeading>
         {typeChartNote && (
           <p className="-mt-1 mb-3 text-xs leading-relaxed text-gray-500">
@@ -402,7 +402,7 @@ export function ContributorTrendsChart() {
           <FinancingInstrumentChart
             data={contributorTypeData}
             series={CONTRIBUTOR_TYPE_SERIES}
-            accessibleTableLabel="Revenue by contributor type"
+            accessibleTableLabel="Revenue by contributor category"
             allowNegative
             omitNegativeFromPlot
             showShareToggle

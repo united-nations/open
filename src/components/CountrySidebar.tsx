@@ -353,6 +353,10 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                     accessibleTableLabel={`Expenditure in ${country.name} by year`}
                   />
                 )}
+                <p className="mt-1 text-xs text-gray-500">
+                  Not every organization reports expenditure by location every
+                  year, so a change can come from reporting coverage.
+                </p>
               </div>
               <FinancialPanelHeading subheading className="mt-4">
                 Expenditure by organization

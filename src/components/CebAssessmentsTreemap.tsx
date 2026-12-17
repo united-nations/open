@@ -320,9 +320,9 @@ export function CebAssessmentsTreemap() {
                 receiving them, so a {year} assessment paid later does not
                 appear as paid towards {year}. Coverage varies by year. Totals
                 include all reported amounts for included organizations and are
-                marked partial if some amounts are missing. Same-year payments
-                need an assessed amount to appear in a tile. The List view also
-                includes records without drawable area.
+                marked partial if some amounts are missing. A payment appears in
+                a tile only when the organization reported an assessment for the
+                same year. The List view also shows records that have no tile.
               </p>
             )}
             {data && absent && (

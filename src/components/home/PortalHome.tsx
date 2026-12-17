@@ -44,11 +44,11 @@ export function PortalHome() {
       </p>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
         This site brings together financial data that the UN publishes: the
-        Financial Statistics of the UN System Chief Executives Board (CEB) for
+        Financial Statistics of the UN System Chief Executives Board for Coordination (CEB) for
         the UN System, and the budget documents and financial reports of the UN
         Secretariat
         {FEATURES.pooledFunds
-          ? ", with pooled-fund data from the MPTF Office Gateway and the OCHA Pooled Funds Data Hub"
+          ? ", with pooled-fund data from the Multi-Partner Trust Fund Office Gateway and the OCHA Pooled Funds Data Hub"
           : ""}
         . The original sources are the{" "}
         <Link

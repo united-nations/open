@@ -75,7 +75,7 @@ const ASSESSMENT_COLUMNS: readonly Column[] = [
     key: "payment_status",
     type: "text",
     description:
-      "Paid in full within 30 days, Paid in full after 30 days, or Not listed as paid in full: how the honour roll of honour_roll_as_of lists the Member State.",
+      "Paid in full within 30 days, Paid in full after 30 days, or Not listed as paid in full: grouping by the date of full payment on the honour roll of honour_roll_as_of.",
   },
   {
     key: "payment_date",

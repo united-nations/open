@@ -20,9 +20,10 @@ function need(value, what) {
 
 const sum = (values) => values.reduce((total, value) => total + value, 0);
 
-/** USD → "$66.0bn" (digits after the point: 1 by default). */
+/** USD → "$66.0B", or "$640M" below one billion, as the site writes amounts. */
 export function bn(amount, digits = 1) {
-  return `$${(amount / 1e9).toFixed(digits)}bn`;
+  if (Math.abs(amount) < 1e9) return `$${Math.round(amount / 1e6)}M`;
+  return `$${(amount / 1e9).toFixed(digits)}B`;
 }
 
 /** "2026-12-09" → "9 December 2026". */
@@ -144,6 +145,19 @@ export function loadFaqFigures(root) {
   add(
     `overview.${year}.extrabudgetary`,
     bn(sum(records.map((row) => need(row.amount, "overview expenditure")))),
+  );
+
+  const peacekeeping = overview.records.filter(
+    (row) => row.group === "pko" && row.funding_source === "other_assessed",
+  );
+  if (!peacekeeping.length)
+    throw new Error("FAQ figures: no assessed peacekeeping records");
+  add(
+    `overview.${year}.peacekeeping`,
+    bn(
+      sum(peacekeeping.map((row) => need(row.amount, "overview peacekeeping"))),
+      2,
+    ),
   );
 
   const ppb = data(`budget-ppb-${year}.json`);

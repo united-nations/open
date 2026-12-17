@@ -20,6 +20,6 @@ status: current
 Yes, in two places:
 
 - **Peacekeeping contributors** (UN Secretariat pages): each Member State’s peacekeeping assessments for the July–June year, by mission, from the assessment circulars.
-- **Assessed Contributions** (UN System pages): for each contributor, the assessments that each organization reported as payable and how much it received, including Peacekeeping Operations, and the balance that each organization reported as outstanding at the end of its fiscal year. For peacekeeping, that year ends on 30 June.
+- **Assessed Contributions** (UN System pages): for each contributor, the assessments that each organization reported as payable and how much it received, including Peacekeeping Operations, and the balance that each organization reported as outstanding at the end of its fiscal year. For peacekeeping, that year ends on 30 June (the balance date is confirmed for 2023 to 2025).
 
 Outstanding balances by mission and Member State are not shown.

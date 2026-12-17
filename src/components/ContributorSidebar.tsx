@@ -168,7 +168,7 @@ function contributorStanding(
 const CONTRIBUTOR_NAME_NOTES: Record<string, string> = {
   Kosovo: KOSOVO_NOTE,
   "Taiwan Province of China":
-    "CEB notes that Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China.",
+    "CEB notes that Chinese Taipei is World Trade Organization terminology for the territory referred to by the United Nations as Taiwan Province of China.",
 };
 
 /**
@@ -193,9 +193,9 @@ function coverageGapNote(years: number[], government: boolean): string | null {
 function calculatedBalanceText(contributor: Contributor): string | null {
   if (contributor.record_kind !== "calculated_balance") return null;
   if (contributor.name === "Unattributed")
-    return "Calculated remainder: revenue that organizations reported without a named contributor.";
+    return "Calculated remainder: revenue that organizations reported in their totals but not under any contributor or contributor category.";
   if (contributor.name.endsWith("(not itemized)"))
-    return "Reported in a category total without naming the contributors.";
+    return "Calculated remainder: the part of a category total that organizations reported without naming the contributors.";
   throw new Error(`Unknown calculated balance: ${contributor.name}`);
 }
 
@@ -534,7 +534,11 @@ export function ContributorSidebar({
 
               <div>
                 <FinancialPanelTotalRow
-                  label={`Contributions recorded in ${selectedYear}`}
+                  label={
+                    calculatedBalanceText(displayContributor)
+                      ? `Amount in ${selectedYear}`
+                      : `Contributions recorded in ${selectedYear}`
+                  }
                   value={
                     <SrcAggregate
                       partsId={partsId(
@@ -575,7 +579,7 @@ export function ContributorSidebar({
                     {standing.rank !== null && (
                       <>
                         Rank {standing.rank} of {standing.memberStates} Member
-                        States ·{" "}
+                        States with recorded revenue ·{" "}
                       </>
                     )}
                     {formatShare(totalContributions / standing.totalRevenue)} of

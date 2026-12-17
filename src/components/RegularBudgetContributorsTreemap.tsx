@@ -230,12 +230,11 @@ export function RegularBudgetContributorsTreemap() {
                   data-payment-status-note
                 >
                   Tiles show each Member State’s {data.meta.year} assessment,
-                  grouped by the honour roll of{" "}
-                  {formatAssessmentDate(data.meta.as_of)}. It lists Member
-                  States that paid in full within the 30-day due period of
-                  Financial Regulation 3.5 (to{" "}
-                  {formatAssessmentDate(data.meta.due_date)}) and those that
-                  paid in full later.
+                  grouped by the date of full payment on the honour roll of{" "}
+                  {formatAssessmentDate(data.meta.as_of)}: within the 30-day
+                  due period of Financial Regulation 3.5 (to{" "}
+                  {formatAssessmentDate(data.meta.due_date)}), later, or not
+                  listed as paid in full.
                   {SHOW_REGULAR_BUDGET_OUTSTANDING && (
                     <>
                       {" "}

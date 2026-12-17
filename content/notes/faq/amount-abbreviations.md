@@ -20,6 +20,6 @@ Amounts are in US dollars, in the value of the year shown (not adjusted for infl
 
 - **K** for thousand: $1K is $1,000.
 - **M** for million: $1M is $1,000,000.
-- **B** (and “bn” in some answers) for billion: $1B is $1,000,000,000, which is one thousand million (“un milliard” in French, “mil millones” in Spanish).
+- **B** for billion: $1B is $1,000,000,000, which is one thousand million (“un milliard” in French, “mil millones” in Spanish).
 
 Amounts are rounded for display. The data downloads give the full amounts.

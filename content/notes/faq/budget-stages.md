@@ -8,7 +8,7 @@ question: "What do “proposed”, “approved” and “expenditure” mean in 
 datasets: [ppb, pk-budget]
 charts: [programme-budget, peacekeeping-budget]
 aliases: [proposed, approved, expenditure, budget document, A/80/6, budget cycle]
-short: "Proposed is the amount the Secretary-General requests, approved is the amount the General Assembly approves, and expenditure is the amount used, and each comes from a different document."
+short: "Proposed is the amount that the Secretary-General requests, approved is the amount that the General Assembly approves, and expenditure is the amount used; each comes from a different document."
 see:
   - { label: "Programme budget", href: "/secretariat/programme-budget/" }
   - { label: "Peacekeeping budget", href: "/secretariat/peacekeeping-budget/" }
@@ -27,4 +27,4 @@ Each budget goes through three stages, and each stage is published in a differen
 
 The figures for one year therefore come from several documents. For example, for 2024 the proposal is in A/78/6, the approved amount is reported in A/79/6 and the expenditure in A/80/6. The amounts are gross: they include staff assessment, whose income is credited to Member States through the Tax Equalization Fund.
 
-For peacekeeping, the year runs from 1 July to 30 June. Approved amounts come from the General Assembly’s decisions for each operation and expenditure from the performance reports. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.
+For peacekeeping, the year runs from 1 July to 30 June. Approved amounts come from the General Assembly’s decisions for each operation and expenditure from the performance reports and budget reports. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.

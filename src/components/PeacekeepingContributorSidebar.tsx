@@ -87,7 +87,7 @@ function PeacekeepingPaymentsLink({ name }: { name: string }) {
   return (
     <FinancialPanelSection heading="Payments">
       <p className="text-sm text-gray-700" data-peacekeeping-payments>
-        Payments and arrears by mission are not shown here.
+        Payments and outstanding balances by mission are not shown here.
         {enabled && id && (
           <>
             {" "}

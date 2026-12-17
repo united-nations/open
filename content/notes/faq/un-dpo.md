@@ -22,7 +22,7 @@ status: current
 Both cover the same July–June year, but they measure it on different accounting bases:
 
 - **UN System pages:** the expenses in the audited financial statements of peacekeeping operations, as recorded under international public sector accounting standards. CEB shows the year from 1 July 2024 to 30 June 2025 as 2025.
-- **Peacekeeping budget page:** expenditure against the approved budgets, from the performance reports, on the budget basis. The same year is shown as 2024/25.
+- **Peacekeeping budget page:** expenditure against the approved budgets, from the performance reports and budget reports, on the budget basis. The same year is shown as 2024/25.
 
 The accounts include items that the budget does not count, such as credits returned to Member States, donated premises and the write-off of assets. So the two figures differ even though they describe the same operations.
 
