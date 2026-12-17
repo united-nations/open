@@ -41,7 +41,7 @@ export const PAGES = {
     path: "/system/contributors/assessments",
     faq: [
       "ceb-outstanding-assessments",
-      "outstanding-over-100",
+      "peacekeeping-payments",
       "funding-terms",
       "country-total",
     ],

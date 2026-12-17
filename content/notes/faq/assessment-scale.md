@@ -24,6 +24,6 @@ The General Assembly sets each Member State’s rate of assessment for the regul
 - **Minimum rate:** 0.001 per cent.
 - **Least developed countries:** at most 0.01 per cent each.
 
-A Member State’s regular-budget assessment is its rate multiplied by the amount to be assessed, which is the approved budget less estimated other income.
+A Member State’s regular-budget assessment is its rate multiplied by the amount to be assessed: mainly the approved budget less estimated income, with some adjustments. The amount payable is lower after the credit for staff assessment.
 
 Peacekeeping uses a separate scale derived from the regular-budget scale: the permanent members of the Security Council pay a premium, and Member States with lower income per person receive discounts. Other UN organizations, such as the specialized agencies, assess their own members under their own scales.

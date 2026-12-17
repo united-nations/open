@@ -25,4 +25,4 @@ Organizations report each part of their expenditure to CEB under one of four fun
 - **Peace operations ({{functions.2025.peace}}):** peacekeeping operations and special political missions.
 - **Global agenda and specialized assistance ({{functions.2025.global}}):** work on global and regional challenges outside the other three areas, such as setting norms and standards, and specialized technical support.
 
-Each organization decides which function fits its work. CEB introduced these four functions in 2018, so years before 2018 use an older classification.
+Each organization decides which function fits its work. CEB introduced these four functions in 2018. Years before 2018 also have an “Other” category from the older classification, so compare them with care.

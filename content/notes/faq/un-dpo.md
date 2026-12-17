@@ -24,6 +24,6 @@ Both cover the same July–June year, but they measure it on different accountin
 - **UN System pages:** the expenses in the audited financial statements of peacekeeping operations, as recorded under international public sector accounting standards. CEB shows the year from 1 July 2024 to 30 June 2025 as 2025.
 - **Peacekeeping budget page:** expenditure against the approved budgets, from the performance reports and budget reports, on the budget basis. The same year is shown as 2024/25.
 
-The accounts include items that the budget does not count, such as credits returned to Member States, donated premises and the write-off of assets. So the two figures differ even though they describe the same operations.
+The accounts include items that the budget does not count, such as donated premises and the write-off of assets. So the two figures differ even though they describe the same operations.
 
 CEB names this line “UN-DPO” after the Department of Peace Operations, but it covers the accounts of all peacekeeping operations and their shared support, not only the department. Two older operations, the UN Truce Supervision Organization and the UN Military Observer Group in India and Pakistan, are paid from the regular budget, so they are in the “UN Secretariat” line and not in the peacekeeping figures.
