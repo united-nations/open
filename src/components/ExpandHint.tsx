@@ -19,10 +19,10 @@ export function ExpandHint({
   /** What a row link opens, after "to see". */
   openDetail?: string;
 } = {}) {
-  const arrow = (
+  const partsButton = (
     <span className={ICON_CLASS}>
       <ChevronRight aria-hidden="true" className="size-3" />
-      <span className="sr-only">the arrow</span>
+      <span className="sr-only">parts</span>
     </span>
   );
   if (openDetail)
@@ -33,7 +33,7 @@ export function ExpandHint({
           "."
         ) : (
           <>
-            , or select {arrow} to see {detail} here.
+            , or its round {partsButton} button to see {detail} here.
           </>
         )}
       </p>

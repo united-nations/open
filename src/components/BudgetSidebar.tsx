@@ -143,6 +143,22 @@ function maximumHierarchyAmount(
   );
 }
 
+/**
+ * The parts of a breakdown row that it can open. A single part that only
+ * repeats its row (same amount, no parts of its own) adds nothing to open.
+ */
+function budgetPartsOf(
+  node: BudgetNode,
+  childrenByParent: Record<string, BudgetNode[]>,
+): BudgetNode[] {
+  const parts = childrenByParent[node.id] ?? [];
+  const repeatsRow =
+    parts.length === 1 &&
+    Math.abs(parts[0].amount - node.amount) < 0.5 &&
+    (childrenByParent[parts[0].id] ?? []).length === 0;
+  return repeatsRow ? [] : parts;
+}
+
 /** Plural names of row kinds, for the line above an opened list of parts. */
 const KIND_PLURALS: Record<string, string> = {
   programme: "programmes",
@@ -171,6 +187,14 @@ function partsCountLabel(parts: BudgetNode[]): string {
  * return to the row that the reader followed.
  */
 const openedRows = new Map<string, Set<string>>();
+
+/** Before a step up to `panelId`: open the rows that lead to the row left. */
+function revealRows(panelId: string, ids: string[]) {
+  openedRows.set(
+    panelId,
+    new Set([...(openedRows.get(panelId) ?? []), ...ids]),
+  );
+}
 
 /**
  * The parts of a budget item. Each row has one meaning for each control:
@@ -212,9 +236,12 @@ function BudgetHierarchy({
       ? Math.min(100, Math.max(0, (amount / commonMaximum) * 100))
       : 0;
 
+  const anyTopParts = nodes.some(
+    (node) => budgetPartsOf(node, childrenByParent).length > 0,
+  );
   const rows = (list: BudgetNode[], depth: number, parentAmount?: number) =>
     list.map((child) => {
-      const descendants = childrenByParent[child.id] ?? [];
+      const descendants = budgetPartsOf(child, childrenByParent);
       const hasDescendants = descendants.length > 0;
       const isExpanded = hasDescendants && expandedIds.has(child.id);
       // aria-controls splits at spaces, and some node ids contain them.
@@ -290,6 +317,8 @@ function BudgetHierarchy({
             navigateToSidebar(hashPrefix, child.id, "down");
           }}
           openLabel="open its funding and sources"
+          // A list without any parts needs no chevron column.
+          reserveToggle={depth > 0 || anyTopParts}
           linkProps={{ [PANEL_LINK_ATTRIBUTE]: hash }}
           {...(hasDescendants && {
             expanded: isExpanded,
@@ -298,19 +327,19 @@ function BudgetHierarchy({
           })}
         >
           {isExpanded && (
-            <div id={childListId} className="relative">
-              {/* A guide line from the open row down along its parts. */}
+            <div
+              id={childListId}
+              className="relative"
+              style={{ "--depth": depth } as React.CSSProperties}
+            >
+              {/* A guide line from the centre of the open chevron down along
+                its parts. The chevron column is 2.5rem wide, 2rem from sm. */}
               <span
                 aria-hidden="true"
-                className="absolute top-0 bottom-1 w-px bg-gray-200"
-                style={{ insetInlineStart: `${depth * 0.75 + 1.25}rem` }}
+                className="absolute start-[calc(var(--depth)*0.75rem_+_1.25rem)] top-0 bottom-1 w-px bg-gray-200 sm:start-[calc(var(--depth)*0.75rem_+_1rem)]"
               />
-              <p
-                className="pt-0.5 text-xs text-gray-500"
-                style={{
-                  paddingInlineStart: `${(depth + 1) * 0.75 + 2.75}rem`,
-                }}
-              >
+              {/* In line with the labels of the parts. */}
+              <p className="ps-[calc(var(--depth)*0.75rem_+_3.625rem)] pt-0.5 text-xs text-gray-500 sm:ps-[calc(var(--depth)*0.75rem_+_3.125rem)]">
                 {partsCountLabel(descendants)}
               </p>
               <ul className="mt-0.5 space-y-0.5">
@@ -704,6 +733,10 @@ function BudgetDetailSidebar({
                       )
                         return;
                       event.preventDefault();
+                      revealRows(
+                        item.id,
+                        path.slice(index + 1).map((step) => step.id),
+                      );
                       navigateToSidebar(hashPrefix, item.id, "up");
                     }}
                     className="text-un-blue underline decoration-un-blue/40 underline-offset-2 hover:decoration-un-blue"
@@ -920,7 +953,7 @@ function BudgetDetailSidebar({
               <ExpandHint
                 detail={
                   breakdownNodes.some(
-                    (row) => (childrenByParent[row.id] ?? []).length > 0,
+                    (row) => budgetPartsOf(row, childrenByParent).length > 0,
                   )
                     ? "its parts"
                     : null

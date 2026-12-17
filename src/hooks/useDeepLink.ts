@@ -139,6 +139,7 @@ export const PANEL_LINK_ATTRIBUTE = "data-panel-link";
 function focusPanelAfterStep(returnTo: string | null) {
   const before = document.querySelector("[data-detail-drawer]");
   const started = performance.now();
+  let replacedAt: number | null = null;
   const tick = () => {
     const drawer = document.querySelector<HTMLElement>("[data-detail-drawer]");
     const replaced = drawer !== null && drawer !== before;
@@ -148,19 +149,27 @@ function focusPanelAfterStep(returnTo: string | null) {
             `[${PANEL_LINK_ATTRIBUTE}="${CSS.escape(returnTo)}"]`,
           )
         : null;
-    const waited = performance.now() - started;
+    const now = performance.now();
+    if (replaced && replacedAt === null) replacedAt = now;
     if (row) {
       row.focus({ preventScroll: true });
       row.scrollIntoView({ block: "nearest" });
       return;
     }
-    // Without a row to return to, focus the panel itself once it is there.
-    if (replaced && (!returnTo || waited > 1500)) {
+    // Without a row to return to (a panel without row links, or a row
+    // that is not shown), focus the panel itself once it is there. Rows
+    // render with the panel, so a few frames are enough to look for one.
+    if (
+      replaced &&
+      (!returnTo ||
+        !drawer.querySelector(`[${PANEL_LINK_ATTRIBUTE}]`) ||
+        now - replacedAt! > 150)
+    ) {
       if (!drawer.contains(document.activeElement))
         drawer.focus({ preventScroll: true });
       return;
     }
-    if (waited > 3000) {
+    if (now - started > 3000) {
       // The panel did not remount: focus it if focus fell to the page.
       if (drawer && !drawer.contains(document.activeElement))
         drawer.focus({ preventScroll: true });
