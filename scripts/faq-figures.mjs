@@ -179,6 +179,19 @@ export function loadFaqFigures(root) {
     longDate(data("ceb-source.json").retrievedAt, "CEB retrieval"),
   );
   const manifest = data("manifest.json");
+  // The site shows CEB assessment data only for the years that
+  // src/lib/cebAssessments.ts lists; the FAQ must name the same years.
+  const cebSource = fs.readFileSync(
+    path.join(root, "src", "lib", "cebAssessments.ts"),
+    "utf8",
+  );
+  const cebYears = cebSource.match(
+    /CEB_ASSESSMENT_DISPLAY_YEARS:\s*readonly number\[\]\s*=\s*\[([\d,\s]+)\]/,
+  );
+  if (!cebYears)
+    throw new Error("FAQ figures: CEB_ASSESSMENT_DISPLAY_YEARS not found");
+  const cebDisplay = cebYears[1].split(",").map((year) => Number(year.trim()));
+  const cebDisplayYear = (year) => cebDisplay.includes(year);
   const latest = (key, file) => {
     const year = manifest[key]?.max;
     if (!Number.isInteger(year))
@@ -201,10 +214,17 @@ export function loadFaqFigures(root) {
     "regularBudgetContributors",
     "regularBudgetOutstanding",
   ]) {
-    const { min, max } = manifest[key] ?? {};
-    if (!Number.isInteger(min) || !Number.isInteger(max))
+    let years = manifest[key]?.years;
+    if (key === "cebAssessments") years = years?.filter(cebDisplayYear);
+    if (
+      !Array.isArray(years) ||
+      !years.every(Number.isInteger) ||
+      !years.length
+    )
       throw new Error(`FAQ figures: no manifest years for ${key}`);
-    add(`years.${key}`, `${min}–${max}`);
+    const min = Math.min(...years);
+    const max = Math.max(...years);
+    add(`years.${key}`, min === max ? `${min}` : `${min}–${max}`);
   }
   add(
     "honour-roll.as-of",
