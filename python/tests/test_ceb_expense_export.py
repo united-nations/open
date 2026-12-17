@@ -34,12 +34,12 @@ class CebExpenseExportTests(unittest.TestCase):
             read_csv.assert_called_once_with(export.clean / "expenses_sub_agency.csv")
             written = pd.read_csv(Path(directory) / "expenses.csv")
         expected = pd.DataFrame([
-            (2024, "Peacekeeping Operations", 40, "ceb"),
-            (2024, "UN Secretariat", 95, "ceb"),
-            (2024, "UNEP", 20, "ceb"),
-            (2024, "UNODC", -3, "ceb"),
-            (2025, "UN Secretariat", 200, "ceb"),
-        ], columns=["year", "entity", "amount", "source"])
+            (2024, "Peacekeeping Operations", 40, "ceb", "UN-DPO"),
+            (2024, "UN Secretariat", 95, "ceb", "UN"),
+            (2024, "UNEP", 20, "ceb", "UNEP"),
+            (2024, "UNODC", -3, "ceb", "UNODC"),
+            (2025, "UN Secretariat", 200, "ceb", "UN"),
+        ], columns=["year", "entity", "amount", "source", "source_codes"])
         pd.testing.assert_frame_equal(result.reset_index(drop=True), expected)
         pd.testing.assert_frame_equal(written, expected)
 
