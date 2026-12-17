@@ -13,7 +13,7 @@ import { useYearResource } from "@/hooks/useYearResource";
 import {
   ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS,
   assessmentCoverageNotes,
-  assessmentExcludedOrganizations,
+  ASSESSMENT_EXCLUDED_ORGANIZATIONS,
   assessmentOrganizationGroups,
   assessmentTotals,
   assessmentMeasures,
@@ -313,7 +313,7 @@ export function CebAssessmentsTreemap() {
             {data && (
               <p className="text-sm text-gray-600">
                 Excluded from this view because payment data is unavailable:{" "}
-                {assessmentExcludedOrganizations(year).join(", ")}.
+                {ASSESSMENT_EXCLUDED_ORGANIZATIONS.join(", ")}.
               </p>
             )}
             {coverageNotes.map((note) => (

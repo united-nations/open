@@ -19,8 +19,21 @@ export const CEB_ASSESSMENT_COLORS = {
 export const CEB_ASSESSMENTS_SOURCE =
   "https://unsceb.org/assessments-voted-assessments-received-current-year-and-prior-years-assessments-received/";
 
+/**
+ * Years with detail by contributor and organization (treemap, sidebars,
+ * downloads, search). The system trend shows every manifest year. Earlier
+ * years have small gaps in payment data inside some organizations.
+ */
+export const CEB_ASSESSMENT_DETAIL_YEARS: readonly number[] = [2024, 2025];
+
+/**
+ * The system trend leaves out blank payments. The note under it gives the
+ * largest blank share of any year, which must stay small.
+ */
+export const MAX_UNKNOWN_PAYMENT_SHARE = 0.01;
+
 // Compared with all organizations in the 2020–2025 annual CEB exports.
-// IRMCT is left out of every view (assessmentExcludedOrganizations), so it
+// IRMCT is left out of every view (ASSESSMENT_EXCLUDED_ORGANIZATIONS), so it
 // is not listed here for 2020, 2021 and 2023.
 export const ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS: Partial<
   Record<number, readonly string[]>
@@ -59,13 +72,12 @@ export function assessmentMeasures(year?: number) {
 
 const assessmentRequests = new Map<number, Promise<CebAssessmentsData>>();
 
-export function assessmentExcludedOrganizations(year: number): string[] {
-  return year === 2024 ? ["ICAO", "IRMCT"] : ["IRMCT"];
-}
+/** IRMCT reports no usable payment data in any year (zeros or blanks). */
+export const ASSESSMENT_EXCLUDED_ORGANIZATIONS: readonly string[] = ["IRMCT"];
 
-/** Exclude organization-years without reliable payment reporting. */
-export function includeAssessmentOrganization(entity: string, year: number) {
-  return !assessmentExcludedOrganizations(year).includes(entity);
+/** Exclude organizations without reliable payment reporting. */
+export function includeAssessmentOrganization(entity: string) {
+  return !ASSESSMENT_EXCLUDED_ORGANIZATIONS.includes(entity);
 }
 
 /** Keep source downloads intact while applying the assessment display scope. */
@@ -78,7 +90,7 @@ export function assessmentsForDisplay(
       .map((contributor) => ({
         ...contributor,
         rows: contributor.rows.filter(([entity]) =>
-          includeAssessmentOrganization(entity, data.year),
+          includeAssessmentOrganization(entity),
         ),
       }))
       .filter(({ rows }) => rows.length > 0),
@@ -273,4 +285,21 @@ export function systemAssessmentTrendPoint({
       contributors.flatMap(({ rows }) => rows),
     ),
   };
+}
+
+/** Largest share of assessments with blank same-year payments, by year. */
+export function maxUnknownPaymentShare(
+  points: readonly Pick<AssessmentTrendTotals, "assessed" | "unknownCurrent">[],
+) {
+  return Math.max(
+    0,
+    ...points.map(({ assessed, unknownCurrent }) =>
+      assessed.value ? unknownCurrent / assessed.value : 0,
+    ),
+  );
+}
+
+interface AssessmentTrendTotals {
+  assessed: AssessmentAmount;
+  unknownCurrent: number;
 }

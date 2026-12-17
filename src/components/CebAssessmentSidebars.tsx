@@ -47,16 +47,12 @@ export function CebAssessmentSidebars() {
   const [id, section] = (contributorLink ?? entityLink ?? "").split("@");
   const load = useCallback(async (): Promise<Selection | null> => {
     if (!kind || !id) return null;
-    // The panel follows the page year, so it opens for an organization that
-    // is in scope in any assessment year.
     // Links from other panels (a contributor's organizations, a country's
     // organizations) also name organizations without assessments: they open
     // the usual organization panel, as on the other System pages.
     if (
       kind === "entity" &&
-      !ranges.cebAssessments.years.some((year) =>
-        includeAssessmentOrganization(id, year),
-      )
+      !includeAssessmentOrganization(id)
     )
       return { kind, entity: await directoryEntity(id), assessed: false };
     const [annualResult, balanceResult] = await Promise.all([

@@ -20,19 +20,19 @@ import {
   TREND_CHART_MARGIN,
 } from "@/components/charts/trendLayout";
 import { useYearResource } from "@/hooks/useYearResource";
-import { formatBudget } from "@/lib/contributors";
 import {
-  ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS,
+  ASSESSMENT_EXCLUDED_ORGANIZATIONS,
   assessmentMeasures,
-  assessmentExcludedOrganizations,
-  assessmentOrganizationNames,
   CEB_ASSESSMENT_COLORS,
   formatAssessmentAmount,
   loadCebAssessments,
+  MAX_UNKNOWN_PAYMENT_SHARE,
+  maxUnknownPaymentShare,
   systemAssessmentTrendPoint,
   type AssessmentAmount,
 } from "@/lib/cebAssessments";
-import { useYearRanges } from "@/lib/useYearRanges";
+import { CEB_ASSESSMENT_TREND_YEARS } from "@/lib/useYearRanges";
+import Link from "next/link";
 
 export interface AssessmentTrendPoint {
   year: number;
@@ -46,8 +46,6 @@ export interface AssessmentTrendPoint {
 const colors = CEB_ASSESSMENT_COLORS;
 const measures = assessmentMeasures();
 
-const unknownLabel = "Payment status unknown";
-
 export function CebAssessmentTrendsChart({
   data,
   height = 225,
@@ -55,23 +53,19 @@ export function CebAssessmentTrendsChart({
   data: AssessmentTrendPoint[];
   height?: number;
 }) {
-  const hasUnknown = data.some(({ unknownCurrent }) => unknownCurrent > 0);
-  const plot = data.map(
-    ({ year, assessed, current, prior, unknownCurrent }) => ({
-      year,
-      assessed: assessed.value,
-      current: current.value,
-      prior: prior.value,
-      unknownCurrent: assessed.value === null ? null : unknownCurrent,
-    }),
-  );
+  // Blank payments are left out (no "unknown" area): they are a small share
+  // of each year, which the note under the chart gives.
+  const plot = data.map(({ year, assessed, current, prior }) => ({
+    year,
+    assessed: assessed.value,
+    current: current.value,
+    prior: prior.value,
+  }));
   // Receipts stack with stackOffset="sign": positive and negative parts
   // stack apart, so the axis covers both stacked extents and the assessed line.
   const axis = niceLineAxis(
     plot.map((row) => {
-      const parts = [row.current, row.unknownCurrent, row.prior].map(
-        (value) => value ?? 0,
-      );
+      const parts = [row.current, row.prior].map((value) => value ?? 0);
       return {
         assessed: row.assessed,
         top: parts.reduce((sum, value) => sum + Math.max(0, value), 0),
@@ -80,25 +74,11 @@ export function CebAssessmentTrendsChart({
     }),
     ["assessed", "top", "bottom"],
   );
-  const unknownGaps = data.flatMap((point, index) =>
-    point.current.value === null && point.unknownCurrent > 0
-      ? [
-          {
-            year: point.year,
-            start: data[index - 1]?.year ?? point.year,
-            end: data[index + 1]?.year ?? point.year,
-          },
-        ]
-      : [],
-  );
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap gap-x-3 gap-y-1">
         <LegendLabel {...measures.assessed} color={colors.assessed} />
         <LegendLabel {...measures.current} color={colors.current} />
-        {hasUnknown && (
-          <LegendLabel label={unknownLabel} color={colors.unknown} />
-        )}
         <LegendLabel {...measures.prior} color={colors.prior} />
       </div>
       <ResponsiveContainer width="100%" height={height}>
@@ -129,35 +109,30 @@ export function CebAssessmentTrendsChart({
                 <div className="max-w-sm rounded-md border border-gray-200 bg-white px-3 py-2 shadow-lg">
                   <FinancialTooltip
                     title={String(point.year)}
-                    notes={
-                      point.notes?.length
-                        ? point.notes.map((note) => <p key={note}>{note}</p>)
-                        : undefined
-                    }
                     rows={[
                       {
                         label: pointMeasures.assessed.label,
                         color: colors.assessed,
-                        value: formatAssessmentAmount(point.assessed),
+                        value: formatAssessmentAmount({
+                          ...point.assessed,
+                          partial: false,
+                        }),
                       },
                       {
                         label: pointMeasures.current.label,
                         color: colors.current,
-                        value: formatAssessmentAmount(point.current),
+                        value: formatAssessmentAmount({
+                          ...point.current,
+                          partial: false,
+                        }),
                       },
-                      ...(point.unknownCurrent > 0
-                        ? [
-                            {
-                              label: unknownLabel,
-                              color: colors.unknown,
-                              value: formatBudget(point.unknownCurrent),
-                            },
-                          ]
-                        : []),
                       {
                         label: pointMeasures.prior.label,
                         color: colors.prior,
-                        value: formatAssessmentAmount(point.prior),
+                        value: formatAssessmentAmount({
+                          ...point.prior,
+                          partial: false,
+                        }),
                       },
                     ]}
                   />
@@ -165,27 +140,6 @@ export function CebAssessmentTrendsChart({
               );
             }}
           />
-          {/* Green stops at missing observations. Extend grey to the baseline
-              across those gaps instead of tapering the paid fill toward zero. */}
-          {unknownGaps.map(({ year, start, end }) => (
-            <Area
-              key={year}
-              dataKey={(point: (typeof plot)[number]) =>
-                point.year >= start && point.year <= end
-                  ? Math.max(0, point.current ?? 0)
-                  : null
-              }
-              name={unknownLabel}
-              stroke="none"
-              fill={colors.unknown}
-              fillOpacity={0.5}
-              dot={false}
-              activeDot={false}
-              tooltipType="none"
-              connectNulls={false}
-              isAnimationActive={false}
-            />
-          ))}
           <Area
             dataKey="current"
             name={measures.current.label}
@@ -197,18 +151,6 @@ export function CebAssessmentTrendsChart({
             connectNulls={false}
             isAnimationActive={false}
           />
-          {hasUnknown && (
-            <Area
-              dataKey="unknownCurrent"
-              name={unknownLabel}
-              stackId="receipts"
-              stroke={colors.unknown}
-              fill={colors.unknown}
-              fillOpacity={0.5}
-              dot={{ r: 2 }}
-              isAnimationActive={false}
-            />
-          )}
           <Area
             dataKey="prior"
             name={measures.prior.label}
@@ -236,17 +178,10 @@ export function CebAssessmentTrendsChart({
 }
 
 export function CebSystemAssessmentTrends() {
-  const { years } = useYearRanges().cebAssessments;
+  const years = CEB_ASSESSMENT_TREND_YEARS;
   const load = useCallback(async () => {
     const datasets = await Promise.all(years.map(loadCebAssessments));
-    return {
-      points: datasets.map(systemAssessmentTrendPoint),
-      coverage: datasets.map((data) => ({
-        year: data.year,
-        count: assessmentOrganizationNames(data).size,
-        absent: ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS[data.year] ?? [],
-      })),
-    };
+    return datasets.map(systemAssessmentTrendPoint);
   }, [years]);
   const { value, loading, error } = useYearResource(
     years.join(","),
@@ -265,32 +200,35 @@ export function CebSystemAssessmentTrends() {
       </p>
     );
   }
-  return value?.points.some(({ assessed, current, prior }) =>
-    [assessed, current, prior].some(({ value }) => value !== null),
-  ) ? (
+  if (!value?.length)
+    return (
+      <p className="text-sm text-gray-600">No assessment trends available.</p>
+    );
+  const share = maxUnknownPaymentShare(value);
+  if (share > MAX_UNKNOWN_PAYMENT_SHARE)
+    throw new Error(
+      `CEB assessments: blank payments reach ${(share * 100).toFixed(2)}% of a year's assessments`,
+    );
+  return (
     <div className="space-y-2">
-      <CebAssessmentTrendsChart
-        data={value.points}
-        height={TREND_CHART_HEIGHT}
-      />
+      <CebAssessmentTrendsChart data={value} height={TREND_CHART_HEIGHT} />
       <p className="text-sm text-gray-600">
-        Totals include the amounts available for each year. Changes reflect
-        differences in reporting coverage as well as changes in assessments and
-        payments. The coverage notes compare the organizations reported in each
-        year against the 2020–2025 annual source.
+        Excludes {ASSESSMENT_EXCLUDED_ORGANIZATIONS.join(", ")}. The
+        organizations covered vary slightly between years. Some payment
+        amounts are not reported; they concern less than{" "}
+        {formatShareCeiling(share)} of the assessments in each year.{" "}
+        <Link
+          href="/about/#ceb-assessments"
+          className="underline underline-offset-2"
+        >
+          About the data
+        </Link>
       </p>
-      {value.coverage.map(({ year, count, absent }) => (
-        <div key={year} className="text-sm text-gray-600">
-          {year} covers {count} organizations.
-          {absent.length > 0 && (
-            <> Absent from that year’s data: {absent.join(", ")}.</>
-          )}{" "}
-          Excluded from this view because payment data is unavailable:{" "}
-          {assessmentExcludedOrganizations(year).join(", ")}.
-        </div>
-      ))}
     </div>
-  ) : (
-    <p className="text-sm text-gray-600">No assessment trends available.</p>
   );
+}
+
+/** Rounds up to one decimal: 0.0056 gives "0.6%". */
+function formatShareCeiling(share: number) {
+  return `${(Math.ceil(share * 1000) / 10).toFixed(1)}%`;
 }

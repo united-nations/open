@@ -82,13 +82,11 @@ test("outstanding balances use the same organization exclusions as annual assess
     ],
   };
   const original = structuredClone(source);
-  assert.deepEqual(assessmentOutstandingForDisplay(source).organizations, [
-    source.organizations[2],
-  ]);
-  assert.deepEqual(
-    assessmentOutstandingForDisplay({ ...source, year: 2025 }).organizations,
-    [source.organizations[0], source.organizations[2]],
-  );
+  for (const year of [2024, 2025])
+    assert.deepEqual(
+      assessmentOutstandingForDisplay({ ...source, year }).organizations,
+      [source.organizations[0], source.organizations[2]],
+    );
   assert.deepEqual(source, original);
 });
 
