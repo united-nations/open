@@ -10,6 +10,7 @@ const {
   formatPrintedUsd,
   isPrintedNilNode,
   isPrintedNilFunding,
+  activeBudgetOmissions,
   PRINTED_NIL_LABEL,
 } = await moduleAt("src/lib/budgetDisclosures.ts");
 
@@ -157,4 +158,42 @@ test("every printedNil funding source holds 0 in the export", () => {
       }
   }
   assert.ok(flagged > 0);
+});
+
+test("omitted entities inside a published node follow that node's funding sources", () => {
+  const container = {
+    id: "combined",
+    values: { regular_budget: 4058800 },
+  };
+  const omitted = [
+    { label: "ECCC", values: {}, includedIn: "combined" },
+    { label: "Own XB", values: { extrabudgetary: 5 } },
+    { label: "No figures", values: {} },
+  ];
+  const labels = (sources, nodes = [container]) =>
+    activeBudgetOmissions(omitted, new Set(sources), nodes).map(
+      (item) => item.label,
+    );
+  assert.deepEqual(labels(["regular_budget"]), ["ECCC"]);
+  assert.deepEqual(
+    labels(["regular_budget", "other_assessed", "extrabudgetary"]),
+    ["ECCC", "Own XB"],
+  );
+  // The combined node has no XB value, so it is not drawn for XB only.
+  assert.deepEqual(labels(["extrabudgetary"]), ["Own XB"]);
+  // A missing node keeps the entry, so the panel fails loudly.
+  assert.deepEqual(labels(["extrabudgetary"], []), ["ECCC", "Own XB"]);
+  assert.equal(activeBudgetOmissions(undefined, new Set(), []), undefined);
+});
+
+test("the 2025 expenditure ECCC and RSCSL entries reach the panel", () => {
+  const data = JSON.parse(
+    fs.readFileSync("public/data/budget-ppb-expenditure-2025.json"),
+  );
+  const included = activeBudgetOmissions(
+    data.meta.omitted,
+    new Set(["regular_budget"]),
+    data.nodes,
+  ).filter((item) => item.includedIn);
+  assert.equal(included.length, 2);
 });

@@ -2,6 +2,7 @@ import type {
   BudgetFundingSource,
   BudgetNode,
   BudgetNodeSource,
+  BudgetOmission,
 } from "@/types";
 
 /**
@@ -206,4 +207,38 @@ export function isPrintedNilFunding(
   source: BudgetFundingSource,
 ): boolean {
   return node.values?.[source] === 0 && !!node.printedNil?.includes(source);
+}
+
+/**
+ * The omitted entities that apply to the selected funding sources. An entry
+ * with figures of its own stays when it has a value in a selected source.
+ * An entry that a published node includes (`includedIn`, e.g. ECCC and RSCSL
+ * in their combined row) has no figures of its own: it belongs to the
+ * funding sources of that node, so it stays when the node has a value in a
+ * selected source. A missing node keeps the entry, so the caller fails loudly.
+ */
+export function activeBudgetOmissions(
+  omitted: BudgetOmission[] | undefined,
+  activeSources: ReadonlySet<BudgetFundingSource>,
+  nodes: readonly BudgetNode[],
+): BudgetOmission[] | undefined {
+  return omitted
+    ?.map((item) => ({
+      ...item,
+      values: Object.fromEntries(
+        Object.entries(item.values).filter(([source]) =>
+          activeSources.has(source as BudgetFundingSource),
+        ),
+      ),
+    }))
+    .filter((item) => {
+      if (!item.includedIn) return Object.keys(item.values).length > 0;
+      const container = nodes.find((node) => node.id === item.includedIn);
+      return (
+        !container ||
+        Object.keys(container.values ?? {}).some((source) =>
+          activeSources.has(source as BudgetFundingSource),
+        )
+      );
+    });
 }

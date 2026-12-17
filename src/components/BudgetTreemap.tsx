@@ -140,6 +140,7 @@ import {
 import { useListOptions } from "@/hooks/useListOptions";
 import {
   BUDGET_ROUNDING_TOLERANCE,
+  activeBudgetOmissions,
   budgetBreakdownOutcome,
 } from "@/lib/budgetDisclosures";
 
@@ -1116,16 +1117,11 @@ export function BudgetTreemap({
     if (!data) return null;
     const nodes = data.nodes.map(filterNode);
     const root = nodes.find((node) => node.parentId === null);
-    const omitted = data.meta.omitted
-      ?.map((item) => ({
-        ...item,
-        values: Object.fromEntries(
-          Object.entries(item.values).filter(([source]) =>
-            activeFundingSet.has(source as BudgetFundingSource),
-          ),
-        ),
-      }))
-      .filter((item) => Object.keys(item.values).length > 0);
+    const omitted = activeBudgetOmissions(
+      data.meta.omitted,
+      activeFundingSet,
+      nodes,
+    );
     return {
       ...data,
       meta: {
