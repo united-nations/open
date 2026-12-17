@@ -7,7 +7,7 @@ rank: 9
 question: "Why are some countries and areas named as they are?"
 datasets: [site]
 aliases: [country names, names, territory, area, designation, boundaries, map]
-short: "Names follow the source data and do not imply any opinion on the legal status of any country, territory or area or of its authorities."
+short: "Names mostly follow the source data and do not imply any opinion on the legal status of any country, territory or area or of its authorities."
 uses: [map-boundaries]
 owner: open-data
 last_checked: 2026-12-16
