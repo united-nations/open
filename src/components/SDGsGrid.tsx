@@ -60,6 +60,7 @@ import {
   getSDGColor,
   getSDGDetail,
   getSDGNumber,
+  sdgGroupTotal,
 } from "@/lib/sdgs";
 import { useListOptions } from "@/hooks/useListOptions";
 
@@ -346,7 +347,8 @@ export default function SDGsGrid({
   if (expensesData) {
     for (const i of [...Array.from({ length: 17 }, (_, n) => n + 1), 0, -1]) {
       const data = expensesData[getSDGKey(i)];
-      if (!data) continue;
+      // A group without source observations is unavailable, not 0.
+      if (!data || sdgGroupTotal(data) === null) continue;
       if (!filtering) {
         filteredSDGData.push({
           sdgNumber: i,

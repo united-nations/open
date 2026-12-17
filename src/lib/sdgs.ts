@@ -51,6 +51,17 @@ export const SDG_EXTRA_GROUPS: Record<
       "Calculated per organization as total CEB expenditure minus reported allocations to SDGs 1–17 and Non-SDG. Includes missing SDG reporting and signed reconciliation differences; SDG relevance is unknown.",
   },
 };
+/**
+ * The total of a classification group, or null when the source has no
+ * observation for it in the year (no organization reports it). The source
+ * has Non-SDG (x00) rows only from 2024: earlier years are unavailable, not 0.
+ */
+export function sdgGroupTotal(
+  group: SDGExpensesData[string] | undefined,
+): number | null {
+  return group && Object.keys(group.entities).length > 0 ? group.total : null;
+}
+
 export const getSDGKey = (number: number) =>
   SDG_EXTRA_GROUPS[number]?.key ?? String(number);
 export const getSDGLabel = (number: number) =>

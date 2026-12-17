@@ -46,3 +46,41 @@ test("total labels state what the sum covers", () => {
     "Sum (not consolidated)",
   );
 });
+
+const { shareRow } = await moduleAt("src/components/charts/trendCoverage.ts");
+
+test("shares: a category outside the year's classification is a gap", () => {
+  // Functions after 2018: no legacy Other. The shares of the four functions
+  // stay available and legacy Other has no share (not 0 %).
+  const row = { year: "2020", a: 30, b: 10 };
+  assert.deepEqual(
+    shareRow(row, ["a", "b", "legacy"], { outside: ["legacy"] }),
+    {
+      a: 75,
+      b: 25,
+      legacy: null,
+    },
+  );
+  // Any other missing value makes the year's shares unavailable.
+  assert.deepEqual(shareRow(row, ["a", "b", "legacy"]), {
+    a: null,
+    b: null,
+    legacy: null,
+  });
+  // A reported value of an "outside" key still counts.
+  assert.deepEqual(
+    shareRow({ year: "2017", a: 30, b: 10, legacy: 40 }, ["a", "b", "legacy"], {
+      outside: ["legacy"],
+    }),
+    { a: 37.5, b: 12.5, legacy: 50 },
+  );
+});
+
+test("shares: negative values", () => {
+  const row = { year: "2024", a: 30, b: -10 };
+  assert.deepEqual(shareRow(row, ["a", "b"]), { a: null, b: null });
+  assert.deepEqual(shareRow(row, ["a", "b"], { omitNegative: true }), {
+    a: 100,
+    b: 0,
+  });
+});

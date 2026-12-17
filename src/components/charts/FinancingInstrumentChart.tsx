@@ -16,7 +16,12 @@ import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FinancingInstrumentLabel } from "../FinancingInstrumentLabel";
 import { isolatedDot } from "./isolatedDot";
 import { SingleYearFigure } from "./SingleYearFigure";
-import { isReported, trendTotalLabel, yearsWithData } from "./trendCoverage";
+import {
+  isReported,
+  shareRow,
+  trendTotalLabel,
+  yearsWithData,
+} from "./trendCoverage";
 
 import {
   AreaChart,
@@ -105,6 +110,13 @@ interface FinancingInstrumentChartProps {
   showShareToggle?: boolean;
   absoluteUnit?: "$" | "#";
   yAxisMax?: number;
+  /**
+   * Series keys, by year, that the year's classification does not have (for
+   * example a category that starts in a later year). Their missing values
+   * are gaps: they do not make the year's total or shares partial, and the
+   * table shows "Not reported".
+   */
+  outsideClassification?: Readonly<Record<string, readonly string[]>>;
   /** Allow signed net series, such as contribution adjustments. */
   allowNegative?: boolean;
   /** Omit negative values from the stack while retaining them in the tooltip and table. */
@@ -199,7 +211,12 @@ export function FinancingInstrumentChart({
   accessibleTableLabel,
   currencyLabel = "nominal US dollars",
   yearSelect = true,
+  outsideClassification,
 }: FinancingInstrumentChartProps) {
+  /** A missing value of a series that the year's classification has. */
+  const isGap = (row: FinancingInstrumentDataPoint | undefined, key: string) =>
+    !isReported(row?.[key]) &&
+    !(row && outsideClassification?.[row.year]?.includes(key));
   const years = useTrendYearSelect(
     yearSelect,
     data.map((row) => row.year),
@@ -250,31 +267,22 @@ export function FinancingInstrumentChart({
     showShare || omitNegativeFromPlot
       ? data.map((row) => {
           const point = { ...row };
-          // Use the full annual breakdown even when some categories are hidden.
-          const values = series.map(({ key }) => row[key]);
-          const total =
-            showShare &&
-            values.every(
-              (value) =>
-                typeof value === "number" &&
-                Number.isFinite(value) &&
-                (omitNegativeFromPlot || value >= 0),
-            )
-              ? values.reduce<number>(
-                  (sum, value) => sum + Math.max(0, Number(value)),
-                  0,
-                )
-              : 0;
+          if (showShare)
+            // Use the full annual breakdown even when some categories are hidden.
+            return Object.assign(
+              point,
+              shareRow(
+                row,
+                series.map(({ key }) => key),
+                {
+                  omitNegative: omitNegativeFromPlot,
+                  outside: outsideClassification?.[row.year],
+                },
+              ),
+            );
           for (const { key } of series) {
             const value = row[key];
-            if (showShare) {
-              point[key] =
-                total > 0 && typeof value === "number"
-                  ? (Math.max(0, value) / total) * 100
-                  : null;
-            } else if (typeof value === "number" && value < 0) {
-              point[key] = 0;
-            }
+            if (typeof value === "number" && value < 0) point[key] = 0;
           }
           return point;
         })
@@ -330,10 +338,9 @@ export function FinancingInstrumentChart({
 
   /** The label of the summed reported values of the drawn series in a year. */
   function totalLabelFor(row: FinancingInstrumentDataPoint | undefined) {
-    const values = visibleKeys.map((key) => row?.[key]);
     return trendTotalLabel({
       selected: selectedOnly,
-      partial: values.some((value) => !isReported(value)),
+      partial: visibleKeys.some((key) => isGap(row, key)),
       unconsolidated: unconsolidatedTotal,
       share: showShare,
     });
@@ -368,7 +375,7 @@ export function FinancingInstrumentChart({
             ? {
                 label: trendTotalLabel({
                   selected: selectedOnly,
-                  partial: items.length < visibleSeries.length,
+                  partial: visibleSeries.some((s) => isGap(row, s.key)),
                   unconsolidated: unconsolidatedTotal,
                 }),
                 value: items.reduce((sum, item) => sum + item.value, 0),
@@ -708,14 +715,14 @@ export function FinancingInstrumentChart({
                                 )
                               : undefined,
                           )
-                        : "Unavailable"}
+                        : isGap(row, item.key)
+                          ? "Unavailable"
+                          : "Not reported"}
                     </td>
                   ))}
                   {visibleSeries.length > 1 && (
                     <td>
-                      {visibleSeries.every(
-                        (item) => typeof row[item.key] === "number",
-                      )
+                      {!visibleSeries.some((item) => isGap(row, item.key))
                         ? tableAmount(
                             row.year,
                             visibleSeries.map((item) => item.key),

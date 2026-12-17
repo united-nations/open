@@ -88,3 +88,41 @@ export function hasReportingGaps(
     reported.some((key) => !isReported(valueAt(row, key))),
   );
 }
+
+/**
+ * Shares (percent) of a year's annual total. The total is the sum of the
+ * positive values of all keys. Without `omitNegative`, a negative value makes
+ * the shares of the year unavailable; with it, a negative value has no share.
+ * A missing value of a key in `outside` (a category that the year's
+ * classification does not have) is a gap and does not make the year's shares
+ * unavailable. Any other missing value does.
+ */
+export function shareRow(
+  row: Row | undefined,
+  keys: readonly string[],
+  {
+    omitNegative = false,
+    outside = [],
+  }: { omitNegative?: boolean; outside?: readonly string[] } = {},
+): Record<string, number | null> {
+  const counted = keys.filter(
+    (key) => !(outside.includes(key) && !isReported(valueAt(row, key))),
+  );
+  const values = counted.map((key) => valueAt(row, key));
+  const total =
+    counted.length > 0 &&
+    values.every((value) => isReported(value) && (omitNegative || value >= 0))
+      ? (values as number[]).reduce((sum, value) => sum + Math.max(0, value), 0)
+      : 0;
+  return Object.fromEntries(
+    keys.map((key) => {
+      const value = valueAt(row, key);
+      return [
+        key,
+        total > 0 && counted.includes(key) && isReported(value)
+          ? (Math.max(0, value) / total) * 100
+          : null,
+      ];
+    }),
+  );
+}

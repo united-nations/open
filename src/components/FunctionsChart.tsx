@@ -164,13 +164,15 @@ export function FunctionsTrendsChart() {
         legendClassName="content-end items-start"
         data={data.data.map((item) => ({
           year: String(item.year),
-          // The legacy category is inapplicable under the current classification.
-          ...(item.year >= data.meta.classificationStartYear
-            ? { "legacy-other": 0 }
-            : {}),
           ...item.functions,
         }))}
         series={FUNCTION_SERIES}
+        // The legacy category is not in the current classification: a gap, not 0.
+        outsideClassification={Object.fromEntries(
+          data.data
+            .filter((item) => item.year >= data.meta.classificationStartYear)
+            .map((item) => [String(item.year), ["legacy-other"]]),
+        )}
         accessibleTableLabel="Expenditure by function"
         filterable
         showShareToggle
