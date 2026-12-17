@@ -107,22 +107,50 @@ export function buildSystemFlows(
   ]);
   // Where the CEB geography of one organization includes another (UN
   // Secretariat incl. UN-Habitat or peacekeeping), the location views show
-  // both as one node with the Locations label, so the totals compare.
+  // both as one organization node with the Locations label, so the totals
+  // compare. Category views keep every organization in its own category, so
+  // category totals do not depend on the expenditure dimension; the owner's
+  // category notes the included organizations of other categories.
   const geographic =
     choices.spending === "region" || choices.spending === "country";
-  for (const entity of entityKeys) {
-    const nodeEntity =
-      (geographic && input.spending.entities[entity]?.geographyIncludedIn) ||
-      entity;
-    const scope = geographic
-      ? input.spending.entities[nodeEntity]?.geographyScope
-      : undefined;
-    const metadata = input.entities[nodeEntity] ?? {
-      label: nodeEntity,
+  const category = choices.organization === "category";
+  const metadataOf = (key: string) =>
+    input.entities[key] ?? {
+      label: key,
       category: "Uncategorized",
       color: "#6b7280",
     };
-    const category = choices.organization === "category";
+  const categoryNote = (name: string) => {
+    if (!geographic) return undefined;
+    const notes = Object.entries(input.spending.entities)
+      .filter(
+        ([owner, item]) =>
+          item.geographyScope && metadataOf(owner).category === name,
+      )
+      .sort(([a], [b]) => a.localeCompare(b))
+      .flatMap(([owner, item]) => {
+        const other = item.geographyScope!.includes.filter(
+          (included) => metadataOf(included).category !== name,
+        );
+        return other.length
+          ? [
+              `The CEB location data for this year report ${other.join(" and ")} within ${owner}. Those locations are shown in this category against the total of ${owner} only; the total of ${other.join(" and ")} stays in its own category as a breakdown / total difference.`,
+            ]
+          : [];
+      });
+    return notes.length ? notes.join(" ") : undefined;
+  };
+  for (const entity of entityKeys) {
+    const nodeEntity =
+      (geographic &&
+        !category &&
+        input.spending.entities[entity]?.geographyIncludedIn) ||
+      entity;
+    const scope =
+      geographic && !category
+        ? input.spending.entities[nodeEntity]?.geographyScope
+        : undefined;
+    const metadata = metadataOf(nodeEntity);
     const middle = addNode({
       id: `1:${category ? metadata.category : nodeEntity}`,
       column: 1,
@@ -136,7 +164,7 @@ export function buildSystemFlows(
       category: category ? "Organization category" : metadata.category,
       detail: category ? undefined : { kind: "entity", value: nodeEntity },
       note: category
-        ? undefined
+        ? categoryNote(metadata.category)
         : scope
           ? `The CEB location data for this year report ${scope.includes.join(" and ")} within ${nodeEntity}, so they are shown together.`
           : input.spending.entities[nodeEntity]?.total == null &&

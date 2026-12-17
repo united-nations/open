@@ -113,6 +113,91 @@ test("a geography scope joins the included organization in location views", () =
   assert.ok(goals.nodes.some((n) => n.id === "1:B"));
   assert.equal(goals.nodes.find((n) => n.id === "1:A").label, "A");
 });
+test("category views keep an included organization in its own category", () => {
+  const input = structuredClone(base);
+  input.spending.entities.A.geography = [
+    {
+      key: "FRA",
+      label: "France",
+      region: "Europe",
+      kind: "country",
+      amount: 110,
+    },
+  ];
+  input.spending.entities.A.geographyScope = {
+    label: "A incl. B",
+    includes: ["B"],
+  };
+  input.spending.entities.B.geographyIncludedIn = "A";
+  const sums = (graph) => {
+    const result = {};
+    for (const node of graph.nodes.filter((n) => n.column === 1))
+      result[node.id] = [
+        graph.links
+          .filter((l) => l.target === node.id)
+          .reduce((s, l) => s + l.value, 0),
+        graph.links
+          .filter((l) => l.source === node.id)
+          .reduce((s, l) => s + l.value, 0),
+      ];
+    return result;
+  };
+  for (const funding of ["contributor", "category", "instrument"]) {
+    const graphs = Object.fromEntries(
+      ["region", "country", "function", "goal"].map((spending) => [
+        spending,
+        buildSystemFlows(
+          input,
+          { funding, organization: "category", spending, limit: 12 },
+          describe,
+        ),
+      ]),
+    );
+    const expected = { "1:Agencies": [80, 70], "1:Funds": [30, 40] };
+    for (const [spending, graph] of Object.entries(graphs))
+      assert.deepEqual(sums(graph), expected, `${funding}/${spending}`);
+    const country = graphs.country;
+    // B's total stays in its category as a difference; A's category carries
+    // the locations of both against A's total.
+    assert.equal(
+      country.links.find(
+        (l) => l.source === "1:Funds" && l.target === "2:coverage-difference",
+      ).value,
+      40,
+    );
+    assert.equal(
+      country.links.find(
+        (l) =>
+          l.source === "1:Agencies" && l.target === "2:coverage-difference",
+      ).value,
+      -40,
+    );
+    assert.match(
+      country.nodes.find((n) => n.id === "1:Agencies").note,
+      /report B within A/,
+    );
+    assert.equal(country.nodes.find((n) => n.id === "1:Funds").note, undefined);
+    assert.equal(
+      graphs.goal.nodes.find((n) => n.id === "1:Agencies").note,
+      undefined,
+    );
+  }
+  // In the same category, the merge does not change the category node.
+  input.entities.B.category = "Agencies";
+  const same = buildSystemFlows(
+    input,
+    {
+      funding: "instrument",
+      organization: "category",
+      spending: "country",
+      limit: 12,
+    },
+    describe,
+  );
+  assert.deepEqual(sums(same), { "1:Agencies": [110, 110] });
+  assert.ok(!same.links.some((l) => l.target === "2:coverage-difference"));
+  assert.equal(same.nodes.find((n) => n.id === "1:Agencies").note, undefined);
+});
 test("signed inflows and both signs of missing coverage reconcile without clipping", () => {
   const graph = buildSystemFlows(
     base,
