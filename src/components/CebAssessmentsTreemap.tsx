@@ -12,7 +12,6 @@ import { navigateToSidebar, usePanelHashValue } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS,
-  assessmentCoverageNotes,
   ASSESSMENT_EXCLUDED_ORGANIZATIONS,
   assessmentOrganizationGroups,
   assessmentTotals,
@@ -61,10 +60,12 @@ export function CebAssessmentsTreemap() {
     ...assessmentTotals(group.contributors),
   }));
   const contributors = matches.flatMap((group) => group.contributors);
-  const sourceRows = sourceContributors.flatMap(({ rows }) => rows);
-  const coverageNotes = assessmentCoverageNotes(year, sourceRows);
-  const absent = ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS[year];
-  const organizationCount = new Set(sourceRows.map(([entity]) => entity)).size;
+  // Organizations without rows in the source this year, and the excluded
+  // ones, which are shown as unavailable too.
+  const unavailable = [
+    ...(ASSESSMENT_ORGANIZATIONS_WITHOUT_ROWS[year] ?? []),
+    ...ASSESSMENT_EXCLUDED_ORGANIZATIONS,
+  ].sort();
   const totals = assessmentTotals(contributors);
   const unknown = totals.unknownCurrent;
   const open = (id: string) =>
@@ -293,35 +294,11 @@ export function CebAssessmentsTreemap() {
         showLeafValues
         formatValue={formatBudget}
         footer={
-          <div className="space-y-2">
-            {data && (
-              <p className="text-sm text-gray-600">
-                This view covers {organizationCount} organizations in {year}.
-                Coverage varies by year. Totals include all reported amounts for
-                included organizations and are marked partial if some amounts
-                are missing. Same-year payments need an assessed amount to
-                appear in a tile. The List view also includes records without
-                drawable area.
-              </p>
-            )}
-            {data && absent && (
-              <p className="text-sm text-gray-600">
-                Absent from the {year} annual assessments and payments data
-                among organizations covered in 2020–2025: {absent.join(", ")}.
-              </p>
-            )}
-            {data && (
-              <p className="text-sm text-gray-600">
-                Excluded from this view because payment data is unavailable:{" "}
-                {ASSESSMENT_EXCLUDED_ORGANIZATIONS.join(", ")}.
-              </p>
-            )}
-            {coverageNotes.map((note) => (
-              <p key={note} className="text-sm text-gray-600">
-                {note}
-              </p>
-            ))}
-          </div>
+          data && unavailable.length > 0 ? (
+            <p className="text-sm text-gray-600">
+              No data is available for {year} on: {unavailable.join(", ")}.
+            </p>
+          ) : undefined
         }
         emptyContent={
           <div className="flex h-full items-center justify-center text-sm text-gray-600">
