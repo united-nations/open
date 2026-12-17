@@ -25,6 +25,12 @@ const BINARY = new Set([
   ".woff", ".woff2", ".ttf", ".otf", ".eot", ".pdf", ".gz", ".br",
 ]);
 
+// Compiled script bundles hold third-party library strings that readers do
+// not see (core-js licence metadata, date-fns error messages link to their
+// repositories). The pages, their RSC payloads, data and downloads are checked.
+const isBundle = (file) =>
+  file.split(path.sep).includes("_next") && /\.(js|map)$/.test(file);
+
 /** Checks every text file under each directory; returns the number checked. */
 export function checkDirectories(directories) {
   const failures = [];
@@ -33,7 +39,10 @@ export function checkDirectories(directories) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (!BINARY.has(path.extname(entry.name).toLowerCase())) {
+      else if (
+        !BINARY.has(path.extname(entry.name).toLowerCase()) &&
+        !isBundle(full)
+      ) {
         checked += 1;
         try {
           assertNoRepositoryLink(fs.readFileSync(full, "utf8"), full);

@@ -16,6 +16,8 @@ test("served directories are checked recursively, binary files skipped", () => {
   fs.mkdirSync(path.join(dir, "data"));
   fs.writeFileSync(path.join(dir, "data", "ok.json"), '{"release":"v1"}');
   fs.writeFileSync(path.join(dir, "data", "x.zip"), "github.com");
+  fs.mkdirSync(path.join(dir, "_next", "static"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "_next", "static", "lib.js"), "https://github.com/lib");
   assert.equal(checkDirectories([dir]), 1);
   fs.writeFileSync(path.join(dir, "data", "bad.json"), '{"url":"https://github.com/a/b"}');
   assert.throws(() => checkDirectories([dir]), /bad\.json/);
