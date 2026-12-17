@@ -7,6 +7,7 @@ import { ChartHeading } from "@/components/ContentHeading";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { FinancialChartTooltip } from "./charts/FinancialChartTooltip";
 import { isolatedDot } from "./charts/isolatedDot";
@@ -27,8 +28,8 @@ import {
   CartesianGrid,
   Tooltip,
   ReferenceLine,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import {
   HierarchicalMultiSelect,
   HierarchicalGroup,
@@ -428,17 +429,12 @@ export function EntityTrendsChart() {
                     axisLine={{ stroke: "#e5e7eb" }}
                   />
                   <YAxis
-                    orientation="right"
-                    width={1}
-                    tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-                    tickLine={false}
-                    axisLine={false}
+                    {...trendYAxisProps()}
                     {...niceLineAxis(revenueExpensesData, [
                       "Revenue",
                       "Expenditure",
                     ])}
                     tickFormatter={formatBudgetTick}
-                    mirror
                   />
                   {singleYears.selected && (
                     <ReferenceLine
@@ -558,17 +554,12 @@ export function EntityTrendsChart() {
                     axisLine={{ stroke: "#e5e7eb" }}
                   />
                   <YAxis
-                    orientation="right"
-                    width={1}
-                    tick={{ fontSize: 11, fill: "#6b7280", dx: -5, dy: -8 }}
-                    tickLine={false}
-                    axisLine={false}
+                    {...trendYAxisProps()}
                     {...niceLineAxis(
                       compareData,
                       compareLines.map((line) => line.dataKey),
                     )}
                     tickFormatter={formatBudgetTick}
-                    mirror
                   />
                   {compareYears.selected && (
                     <ReferenceLine

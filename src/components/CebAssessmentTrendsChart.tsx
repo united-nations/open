@@ -8,11 +8,11 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import {

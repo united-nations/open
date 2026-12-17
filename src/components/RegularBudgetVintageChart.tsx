@@ -1,15 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { formatBudgetTick } from "@un-eosg/ui/format-budget";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { Chip } from "@un-eosg/ui/components/chip";

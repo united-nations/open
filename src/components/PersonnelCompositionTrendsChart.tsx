@@ -8,11 +8,11 @@ import {
   Bar,
   ComposedChart,
   CartesianGrid,
-  ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import {
   TREND_CHART_HEIGHT,
