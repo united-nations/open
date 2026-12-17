@@ -82,7 +82,7 @@ export default function SystemAssessmentsPage() {
         </section>
         <section
           id={CEB_OUTSTANDING_SECTION}
-          className="scroll-mt-40 space-y-3"
+          className="mt-8 scroll-mt-40 space-y-3 border-t border-gray-200 pt-4"
           aria-labelledby="outstanding-section-title"
         >
           <SectionHeading
