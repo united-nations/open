@@ -124,6 +124,8 @@ import {
   FUNDING_SHADE_OPACITY,
   FUNDING_SOURCES,
   fundingShade,
+  entityRowsBelow,
+  unitCaption,
   unitExplanation,
   type BudgetFundingSource,
   type PpbGrouping,
@@ -216,6 +218,8 @@ interface SharedBudgetLeafData {
   node: BudgetNode;
   sidebarNodeId: string;
   note?: string;
+  /** One sentence on what a tile that is not an entity stands for. */
+  explanation?: string;
 }
 
 type SharedBudgetRow = GroupedTreemapRow<
@@ -587,8 +591,34 @@ export function buildEntityProjection(
       const unitFundingTotals: Partial<Record<BudgetFundingSource, number>> =
         {};
       for (const unit of units) {
-        add(part, section, unit.entity, unit.amount, unit.values, unit);
         addFundingValues(unitFundingTotals, unit.values);
+        // Printed rows below a unit without an entity, each naming one
+        // (the special political missions), count for their entities.
+        const rows = entityRowsBelow(unit, children);
+        if (!rows) {
+          add(part, section, unit.entity, unit.amount, unit.values, unit);
+          continue;
+        }
+        for (const step of rows) {
+          if ("row" in step) {
+            add(
+              part,
+              section,
+              step.row.entity,
+              step.row.amount,
+              step.row.values,
+              step.row,
+            );
+            continue;
+          }
+          const remainder = remainderNode(
+            step.remainderOf,
+            step.rows,
+            `${step.remainderOf.id}::unassigned-entity`,
+            "Not itemized in the source",
+          );
+          add(part, section, undefined, remainder.amount, remainder.values);
+        }
       }
       const residual = section.amount - unitsTotal;
       if (residual > 0) {
@@ -1924,48 +1954,105 @@ export function BudgetTreemap({
         0,
       );
 
-      const subgroups = sections.map((section) => {
+      const subgroups = sections.flatMap((section) => {
+        const sectionLabel = `Section ${section.code ?? ""}: ${section.label}`;
         if (ppbGrouping === "section") {
-          return {
-            key: section.id,
-            label: `Section ${section.code ?? ""}: ${section.label}`,
-            data: section,
-            labelVisibility: "tooltip-only" as const,
-            leaves: [leaf(section, section.label, color)],
-          };
+          return [
+            {
+              key: section.id,
+              label: sectionLabel,
+              data: section,
+              labelVisibility: "tooltip-only" as const,
+              leaves: [leaf(section, section.label, color)],
+            },
+          ];
         }
 
         // A section with an evidenced owner belongs wholly to that entity.
         // Retain the section as the invisible intermediate grouping.
         if (section.entity?.relationship === "section_owner") {
-          return {
-            key: section.id,
-            label: `Section ${section.code ?? ""}: ${section.label}`,
-            data: section,
-            labelVisibility: "tooltip-only" as const,
-            leaves: [
-              leaf(
-                section,
-                section.entity.acronym ?? section.entity.name,
-                color,
-              ),
-            ],
-          };
+          return [
+            {
+              key: section.id,
+              label: sectionLabel,
+              data: section,
+              labelVisibility: "tooltip-only" as const,
+              leaves: [
+                leaf(
+                  section,
+                  section.entity.acronym ?? section.entity.name,
+                  color,
+                ),
+              ],
+            },
+          ];
         }
 
         const units = (childrenOf[section.id] ?? []).filter(
           (node) => node.tier === "budget_unit" && node.amount > 0,
         );
         const unitTotal = units.reduce((sum, unit) => sum + unit.amount, 0);
-        const leaves = units.map((unit) =>
-          leaf(
+        type SharedLeaf = ReturnType<typeof leaf>;
+        const leaves: SharedLeaf[] = [];
+        // A unit without an entity whose printed rows each name one (the
+        // special political missions) is drawn as those rows. They form their
+        // own block in the section, so they stay together; the block has no
+        // visible label, and the tooltip names it.
+        const blocks: { unit: BudgetNode; leaves: SharedLeaf[] }[] = [];
+        for (const unit of units) {
+          const rows = entityRowsBelow(unit, childrenOf);
+          if (rows) {
+            blocks.push({
+              unit,
+              leaves: rows.map((step) => {
+                if ("row" in step) {
+                  return leaf(
+                    step.row,
+                    unitCaption(step.row, undefined),
+                    color,
+                    step.row.id,
+                    `${section.id}::${step.row.id}`,
+                  );
+                }
+                const remainder = remainderNode(
+                  step.remainderOf,
+                  step.rows,
+                  `${step.remainderOf.id}::unassigned-entity`,
+                  "Not itemized in the source",
+                );
+                return leaf(
+                  remainder,
+                  remainder.label,
+                  color,
+                  step.remainderOf.id,
+                  `${section.id}::${remainder.id}`,
+                  remainder.note,
+                );
+              }),
+            });
+            continue;
+          }
+          const explanation = unit.entity
+            ? undefined
+            : (unitExplanation(unit, section) ?? undefined);
+          const unitLeaf = leaf(
             unit,
-            unit.entity?.acronym ?? unit.entity?.name ?? unit.label,
+            unitCaption(unit, section),
             color,
             unit.id,
             `${section.id}::${unit.id}`,
-          ),
-        );
+            explanation,
+          );
+          leaves.push({
+            ...unitLeaf,
+            // A short caption still offers the section's printed name.
+            fullLabel:
+              explanation && unitLeaf.label !== section.label
+                ? section.label
+                : undefined,
+            data: { node: unit, sidebarNodeId: unit.id, explanation },
+          });
+        }
         const unitLayout = childLayout(
           section.amount,
           units.map((unit) => unit.amount),
@@ -1990,19 +2077,30 @@ export function BudgetTreemap({
             ),
           );
         }
-        return {
-          key: section.id,
-          label: `Section ${section.code ?? ""}: ${section.label}`,
-          data: section,
-          labelVisibility: "tooltip-only" as const,
-          // Units keep their true share; a residual has its own tile.
-          leaves: leaves.map((item) => ({
+        // Units keep their true share; a residual has its own tile.
+        const scaled = (items: SharedLeaf[]) =>
+          items.map((item) => ({
             ...item,
             layoutValue: item.data?.node.isRemainder
               ? item.value
               : item.value * unitLayout.scale,
+          }));
+        return [
+          {
+            key: section.id,
+            label: sectionLabel,
+            data: section,
+            labelVisibility: "tooltip-only" as const,
+            leaves: scaled(leaves),
+          },
+          ...blocks.map((block) => ({
+            key: `${section.id}::${block.unit.id}`,
+            label: `${sectionLabel} › ${block.unit.label}`,
+            data: section,
+            labelVisibility: "tooltip-only" as const,
+            leaves: scaled(block.leaves),
           })),
-        };
+        ].filter((subgroup) => subgroup.leaves.length > 0);
       });
 
       const sectionLayout = childLayout(
@@ -2641,6 +2739,42 @@ export function BudgetTreemap({
               </>
             }
             summaries={sharedProgrammeSummaries}
+            renderTooltip={
+              usesSharedProgrammeBudget
+                ? ({ leaf, row, breadcrumb }) => (
+                    <FinancialTooltip
+                      title={leaf.label}
+                      parents={breadcrumb
+                        .filter((label) => label !== leaf.label)
+                        .map((label, index) => ({
+                          label,
+                          color: index === 0 ? row.color : undefined,
+                        }))}
+                      total={{
+                        label: "Total",
+                        value: leaf.valueLabel ?? formatBudget(leaf.value),
+                      }}
+                      rows={leaf.segments
+                        ?.filter((segment) => Number.isFinite(segment.value))
+                        .map((segment) => ({
+                          label: segment.label,
+                          value:
+                            segment.valueLabel ?? formatBudget(segment.value),
+                          color: segment.color,
+                          share:
+                            segment.value >= 0 && leaf.value > 0
+                              ? segment.value / leaf.value
+                              : undefined,
+                        }))}
+                      notes={
+                        leaf.data?.explanation ? (
+                          <p>{leaf.data.explanation}</p>
+                        ) : undefined
+                      }
+                    />
+                  )
+                : undefined
+            }
             totalLabel="Total"
             plotClassName={BIG_CHART_HEIGHT_CLASS}
             showLeafValues

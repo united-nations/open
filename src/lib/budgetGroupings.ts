@@ -17,6 +17,7 @@ import type {
 import type { SystemGroupingStyle } from "@/lib/systemGroupings";
 import { PALETTE, budgetPartStyles } from "@/lib/secretariatGroupings";
 import secretariatTaxonomies from "../../data/secretariat-taxonomies.json";
+import { childLayout } from "@/lib/budgetResidual";
 
 export type PpbLens = "budgetPart";
 export type PpbGrouping = "section" | "entity";
@@ -44,6 +45,18 @@ export function buildOrderedStyles(
 export const partStyles: Record<string, SystemGroupingStyle> = budgetPartStyles;
 
 /**
+ * A budget section that the budget does not divide among entities, as the
+ * taxonomy names it: a short tile caption and one sentence for the tooltip.
+ */
+export function sectionWithoutEntity(
+  section: BudgetNode | undefined,
+): { caption: string; explanation: string } | undefined {
+  const sections: Record<string, { caption: string; explanation: string }> =
+    secretariatTaxonomies.budget_sections_without_entity;
+  return section?.code ? sections[section.code] : undefined;
+}
+
+/**
  * What to write on a budget-unit tile.
  *
  * The unit is the same kind of thing in every section, but it is not always
@@ -51,15 +64,20 @@ export const partStyles: Record<string, SystemGroupingStyle> = budgetPartStyles;
  * organization is what the tile is: the acronym if it has one, because a tile is
  * a few centimetres wide and "UNHCR" is read where the full name is truncated.
  * A generated wrapper standing for the section as a whole is the section, so it
- * takes the section's name. Only a remainder keeps its own wording, because
- * "not itemized" is the honest thing to write on it.
+ * takes the section's name (short, where the taxonomy gives one). Only a
+ * remainder or a printed heading keeps its own wording.
  */
 export function unitCaption(
   unit: BudgetNode,
   section: BudgetNode | undefined,
 ): string {
   if (unit.entity) return unit.entity.acronym ?? unit.entity.name;
-  if (unit.role === "section_scope" && section) return section.label;
+  if (
+    section &&
+    (unit.role === "section_scope" || unit.role === "special_purpose")
+  ) {
+    return sectionWithoutEntity(section)?.caption ?? section.label;
+  }
   return unit.label;
 }
 
@@ -71,12 +89,22 @@ export function unitCaption(
  * the document says" and "this is what is left once the named parts are taken
  * out".
  */
-export function unitExplanation(unit: BudgetNode): string | null {
+export function unitExplanation(
+  unit: BudgetNode,
+  section?: BudgetNode,
+): string | null {
   if (unit.entity?.relationship === "section_owner") {
     return secretariatTaxonomies.budget_unit_explanations.section_owner;
   }
   if (unit.isRemainder) {
     return secretariatTaxonomies.budget_unit_explanations.remainder;
+  }
+  if (
+    !unit.entity &&
+    (unit.role === "section_scope" || unit.role === "special_purpose")
+  ) {
+    const known = sectionWithoutEntity(section);
+    if (known) return known.explanation;
   }
   if (unit.role === "section_scope") {
     return secretariatTaxonomies.budget_unit_explanations.section_scope;
@@ -85,6 +113,51 @@ export function unitExplanation(unit: BudgetNode): string | null {
     return secretariatTaxonomies.budget_unit_explanations.special_purpose;
   }
   return null;
+}
+
+/** One step of {@link entityRowsBelow}: a printed row, or what its parent prints beyond its rows. */
+export type EntityRowBelow =
+  | { row: BudgetNode }
+  | { remainderOf: BudgetNode; rows: BudgetNode[] };
+
+/**
+ * The printed rows below a unit without an entity that each name one entity,
+ * such as the missions under "Special political missions". Rows between the
+ * unit and the entity rows are passed through; at every step, an amount the
+ * parent prints beyond its rows is kept as a remainder, so the result adds up
+ * to the unit. A row without an entity and without entity rows below it stays
+ * whole. Returns null when nothing below the unit names an entity, or when the
+ * rows at some step add up to more than their parent (then the unit stays one
+ * tile rather than be scaled).
+ */
+export function entityRowsBelow(
+  unit: BudgetNode,
+  childrenOf: Readonly<Record<string, readonly BudgetNode[]>>,
+): EntityRowBelow[] | null {
+  const positiveChildren = (node: BudgetNode) =>
+    (childrenOf[node.id] ?? []).filter((child) => child.amount > 0);
+  const namesEntity = (node: BudgetNode): boolean =>
+    Boolean(node.entity) || positiveChildren(node).some(namesEntity);
+
+  const expand = (node: BudgetNode): EntityRowBelow[] | null => {
+    const rows = positiveChildren(node);
+    if (!rows.some(namesEntity)) return null;
+    const layout = childLayout(
+      node.amount,
+      rows.map((row) => row.amount),
+    );
+    if (layout.exceeds) return null;
+    const steps: EntityRowBelow[] = [];
+    for (const row of rows) {
+      const below = row.entity ? null : expand(row);
+      if (below === null && !row.entity && namesEntity(row)) return null;
+      steps.push(...(below ?? [{ row }]));
+    }
+    if (layout.drawResidual) steps.push({ remainderOf: node, rows });
+    return steps;
+  };
+
+  return unit.entity ? null : expand(unit);
 }
 
 /**
