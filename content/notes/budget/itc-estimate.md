@@ -22,5 +22,3 @@ status: current
 The budget documents print the extrabudgetary expenditure of the International Trade Centre in Swiss francs. The amount is divided by the rate that the same document applies to that year's expenditure. A footnote to the resource table gives the United Nations share of the expenditure in Swiss francs and in US dollars; the rate is their ratio. For example, A/81/6 gives SwF 18.7 million equal to $22.5 million for 2025, a rate of 0.8322, so the 2025 expenditure of CHF 109.4 million gives $131.5 million. The programme budget pages use the same figures and rates. These are US-dollar equivalents, not US-dollar amounts that the source reports.
 
 The rates are 0.9952 for 2019, 0.9379 for 2020, 0.9135 for 2021, 0.9532 for 2022, 0.8984 for 2023 and 0.8758 for 2024.
-
-The Extrabudgetary page shows the “gross extrabudgetary expenditures” of the International Trade Centre that the financial overview of its financial report gives. For 2023 and 2024, these are a little lower than the overview's converted figures: $112.0 million against $112.1 million, and $117.3 million against $117.6 million.
