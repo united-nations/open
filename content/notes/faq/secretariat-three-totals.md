@@ -22,10 +22,10 @@ owner: open-data
 last_checked: 2026-12-17
 status: current
 ---
-Each total measures something different. For 2025:
+Each total measures something different:
 
-- **UN System pages: {{ceb.2025.secretariat}} for the UN Secretariat and {{ceb.2025.peacekeeping}} for Peacekeeping Operations.** Expenses from the audited financial statements, as reported to CEB. Units with their own financial statements, such as UNEP and UNODC, are separate organizations there.
-- **Secretariat overview: {{overview.2025.total}}.** The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for July 2024 to June 2025 ({{overview.2025.peacekeeping}}).
-- **Programme budget page: {{ppb.2025.regular-budget}}.** Regular-budget expenditure only, from the budget documents, gross of staff assessment.
+- **UN System pages: UN Secretariat and Peacekeeping Operations.** Expenses from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.
+- **Secretariat overview.** The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for the July–June year that ends in the year shown.
+- **Programme budget page.** Regular-budget expenditure only, from the budget documents, gross of staff assessment.
 
 Do not add these totals together or compare them as if they measured the same thing.

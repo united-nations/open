@@ -35,7 +35,7 @@ export const PAGES = {
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["functions"],
+    faq: [],
   },
   "system-goals": {
     path: "/system/goals",
@@ -89,13 +89,12 @@ export const PAGE_IDS = Object.keys(PAGES) as PageId[];
 /** Groups of the central FAQ, in order. */
 /**
  * FAQ sections in reading order: how to use the site, then who is counted,
- * then which total to use, then the terms.
+ * then which total to use.
  */
 export const FAQ_GROUP_TITLES = {
   "using-data": "Using the data",
   "who-is-counted": "Organizations and scope",
   "which-number": "Totals and figures",
-  "money-terms": "Budget and funding terms",
 } as const;
 
 /**

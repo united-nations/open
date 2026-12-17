@@ -92,7 +92,7 @@ test("the preview search index has no staff drawer and no staff FAQ", () => {
     assert.ok(!preview.faqPage.includes(id), id);
   }
   assert.deepEqual(preview.personnelQuestions, []);
-  assert.ok(preview.faqPage.length > 10);
+  assert.ok(preview.faqPage.length > 5);
 });
 
 test("the full search index keeps the staff drawer and FAQ", () => {

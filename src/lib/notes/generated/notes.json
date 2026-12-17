@@ -136,7 +136,7 @@
     "kind": "faq",
     "question": "Can I compare organizations or contributors over the years?",
     "group": "using-data",
-    "rank": 7,
+    "rank": 3,
     "aliases": [
       "compare",
       "trend",
@@ -178,8 +178,8 @@
       "how to use",
       "tour"
     ],
-    "short": "You can see who gives money to the UN, which organizations use it, and where and for which goals they use it.",
-    "html": "<p>You can find out:</p>\n<ul>\n<li><strong>Who gives money</strong> to the UN System, and how much each contributor gives (Contributors).</li>\n<li><strong>Which organizations use it</strong>, and how their expenditure changes over the years (Organizations).</li>\n<li><strong>Where the money goes</strong>, by country and region (Locations), and <strong>for which goals</strong> (Goals).</li>\n<li><strong>How the UN Secretariat is financed</strong>, from its programme budget, its peacekeeping budget and its trust funds.</li>\n</ul>\n<p>Select any tile, bar or row to see the details. Use the year selector at the top of a page to see other years.</p>",
+    "short": "You can see who gives money to the UN, which organizations use it, where and for which goals, and how pooled funds and the UN Secretariat are financed.",
+    "html": "<p>You can find out:</p>\n<ul>\n<li><strong>Who gives money</strong> to the UN System, and how much each contributor gives, including Member States’ assessed contributions (Contributors).</li>\n<li><strong>Which organizations use it</strong>, and how their expenditure changes over the years (Organizations).</li>\n<li><strong>Where the money goes</strong>, by country and region (Locations), and <strong>for which goals</strong> (Goals).</li>\n<li><strong>How pooled funds are financed and used</strong>, such as the funds of the Multi-Partner Trust Fund Office and the OCHA pooled funds (Pooled Funds).</li>\n<li><strong>How the UN Secretariat is financed</strong>, from its programme budget, its peacekeeping budget and its trust funds, and who contributes to each.</li>\n</ul>\n<p>Select any tile, bar or row to see the details. Use the year selector at the top of a page to see other years.</p>",
     "sources": [],
     "see": [],
     "datasets": ["site"],
@@ -256,38 +256,6 @@
     "see": [],
     "datasets": ["pk-budget", "pk-assessments", "arwo", "ceb-finance"],
     "charts": []
-  },
-  "functions": {
-    "id": "functions",
-    "kind": "faq",
-    "question": "What do the UN System functions mean?",
-    "group": "money-terms",
-    "rank": 4,
-    "aliases": [
-      "functions",
-      "humanitarian assistance",
-      "development",
-      "peace operations",
-      "global agenda",
-      "specialized assistance",
-      "type of work"
-    ],
-    "short": "Organizations classify their expenditure by type of work: development assistance, humanitarian assistance, peace operations, and global agenda and specialized assistance.",
-    "html": "<p>Organizations report each part of their expenditure to CEB under one of four functions, by type of work. For 2025:</p>\n<ul>\n<li><strong>Development assistance ($22.7B):</strong> support for the long-term sustainable development of countries.</li>\n<li><strong>Humanitarian assistance ($25.1B):</strong> work to save lives, relieve suffering and protect people during and after crises and disasters.</li>\n<li><strong>Peace operations ($7.7B):</strong> peacekeeping operations and special political missions.</li>\n<li><strong>Global agenda and specialized assistance ($9.1B):</strong> global and regional work outside the other three, such as norms, standards and specialized technical support.</li>\n</ul>\n<p>Each organization decides which function fits its work. The four functions start in 2018; earlier years also have an “Other” category.</p>",
-    "sources": [
-      {
-        "label": "CEB Data Standards, Standard II (UN System function)",
-        "url": "https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf"
-      }
-    ],
-    "see": [
-      {
-        "label": "Functions",
-        "href": "/system/functions/"
-      }
-    ],
-    "datasets": ["ceb-finance"],
-    "charts": ["functions-chart"]
   },
   "functions-2018-classification": {
     "id": "functions-2018-classification",
@@ -422,7 +390,7 @@
     "kind": "faq",
     "question": "Where can I find data for 2026?",
     "group": "using-data",
-    "rank": 3,
+    "rank": 4,
     "aliases": [
       "2026",
       "current year",
@@ -690,7 +658,7 @@
       "regular budget"
     ],
     "short": "Each total measures something different: the audited accounts (UN System pages), the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
-    "html": "<p>Each total measures something different. For 2025:</p>\n<ul>\n<li><strong>UN System pages: $7.44B for the UN Secretariat and $6.15B for Peacekeeping Operations.</strong> Expenses from the audited financial statements, as reported to CEB. Units with their own financial statements, such as UNEP and UNODC, are separate organizations there.</li>\n<li><strong>Secretariat overview: $13.61B.</strong> The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for July 2024 to June 2025 ($5.43B).</li>\n<li><strong>Programme budget page: $3.48B.</strong> Regular-budget expenditure only, from the budget documents, gross of staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
+    "html": "<p>Each total measures something different:</p>\n<ul>\n<li><strong>UN System pages: UN Secretariat and Peacekeeping Operations.</strong> Expenses from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.</li>\n<li><strong>Secretariat overview.</strong> The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for the July–June year that ends in the year shown.</li>\n<li><strong>Programme budget page.</strong> Regular-budget expenditure only, from the budget documents, gross of staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -755,7 +723,7 @@
       "specialized agencies"
     ],
     "short": "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it and the two totals should not be added.",
-    "html": "<p>The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.</p>\n<ul>\n<li><strong>UN System:</strong> the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).</li>\n<li><strong>UN Secretariat:</strong> one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.</li>\n</ul>\n<p>On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some of its units with their own financial statements, such as UNEP and UNODC, appear as organizations of their own.</p>",
+    "html": "<p>The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.</p>\n<ul>\n<li><strong>UN System:</strong> the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).</li>\n<li><strong>UN Secretariat:</strong> one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.</li>\n</ul>\n<p>On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some entities with their own financial statements, such as UNEP and UNODC, appear as organizations of their own.</p>",
     "sources": [
       {
         "label": "UN System Chart",
@@ -815,7 +783,7 @@
       "grants"
     ],
     "short": "The regular budget gives each of them a grant, so the programme budget has a section for each, while the UN System pages show each organization as a whole.",
-    "html": "<p>The UN regular budget gives each of these three organizations a grant, so the programme budget has a section for each: section 17 (UN Women), section 25 (UNHCR) and section 26 (UNRWA). Most of their money is voluntary and comes from outside the regular budget.</p>\n<ul>\n<li><strong>UN System pages:</strong> each organization as a whole, from its own accounts. 2025 expenditure: UNHCR $3.98B, UNRWA $1.25B, UN Women $638M.</li>\n<li><strong>Secretariat overview:</strong> only the regular-budget grant.</li>\n<li><strong>Programme budget page:</strong> the grant in all views. The expenditure view also shows the extrabudgetary expenditure that the budget documents report for these organizations: $5.2B for the three together in 2025.</li>\n</ul>\n<p>The views show some of the same money, so they should not be added together.</p>",
+    "html": "<p>The UN regular budget gives each of these three organizations a grant, so the programme budget has a section for each: section 17 (UN Women), section 25 (UNHCR) and section 26 (UNRWA). Most of their money is voluntary and comes from outside the regular budget.</p>\n<ul>\n<li><strong>UN System pages:</strong> each organization as a whole, from its own accounts.</li>\n<li><strong>Secretariat overview:</strong> only the regular-budget grant.</li>\n<li><strong>Programme budget page:</strong> the grant in all views. The expenditure view also shows the extrabudgetary expenditure that the budget documents report for these organizations.</li>\n</ul>\n<p>The views show some of the same money, so they should not be added together.</p>",
     "sources": [
       {
         "label": "Fifth Committee, proposed programme budget documents",
