@@ -23,5 +23,5 @@ For 2025, the organizations that report to the UN System Chief Executives Board 
 When you quote it, keep three limits in mind:
 
 - **It is gross.** CEB adds up each organization’s own accounts and does not remove transfers between UN organizations. For example, a pooled fund that gives money to WFP or UNICEF reports that money as its expenditure, and the agency reports it again when it uses it. CEB does not publish a total without these transfers.
-- **The set of organizations changes between years.** Not every organization reports every year. For 2025, the International Trade Centre did not report, so 2025 is not fully comparable with 2024.
+- **The set of organizations changes between years.** Not every organization reports every year. Before you compare years, check the notes published by CEB, which name the gaps.
 - **Some bodies are outside it.** The World Bank Group and the International Monetary Fund are not in the CEB data.

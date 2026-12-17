@@ -19,9 +19,9 @@ owner: open-data
 last_checked: 2026-12-16
 status: current
 ---
-The UN regular budget gives each of these three organizations a grant, so the programme budget has a section for each: section 17 (UN-Women), section 25 (UNHCR) and section 26 (UNRWA). Most of their money is voluntary and comes from outside the regular budget.
+The UN regular budget gives each of these three organizations a grant, so the programme budget has a section for each: section 17 (UN Women), section 25 (UNHCR) and section 26 (UNRWA). Most of their money is voluntary and comes from outside the regular budget.
 
-- **UN System pages:** each organization as a whole, from its own accounts. 2025 expenditure: UNHCR {{ceb.2025.unhcr}}, UNRWA {{ceb.2025.unrwa}}, UN-Women {{ceb.2025.unwomen}}.
+- **UN System pages:** each organization as a whole, from its own accounts. 2025 expenditure: UNHCR {{ceb.2025.unhcr}}, UNRWA {{ceb.2025.unrwa}}, UN Women {{ceb.2025.unwomen}}.
 - **Secretariat overview:** only the regular-budget grant.
 - **Programme budget page:** the grant in all views. The expenditure view also shows the extrabudgetary expenditure that the budget documents report for these organizations: {{ppb.2025.extrabudgetary-unhcr-unrwa-unwomen}} for the three together in 2025.
 
