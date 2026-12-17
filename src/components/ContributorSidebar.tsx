@@ -13,6 +13,7 @@ import {
 } from "@/components/CebAssessmentSidebarContent";
 import { CEB_ASSESSMENTS_HASH, sumAssessments } from "@/lib/cebAssessments";
 import memberStates from "@/lib/search/member-states.json";
+import { KOSOVO_NOTE } from "@/components/CebNotes";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useGlobalYear } from "@/lib/globalYear";
@@ -111,13 +112,10 @@ const getContributionBreakdown = (
 const formatBudgetFixed = sharedFormatBudget;
 
 interface ContributorStanding {
-  /** 1 for the largest named contributor of the year. */
-  rank: number;
-  /** Named contributors of the year (no aggregates or calculated balances),
-   * of the same kind: governments are ranked among governments. */
-  named: number;
-  /** Plural label of the compared group. */
-  group: string;
+  /** 1 for the largest Member State of the year; null for other contributors. */
+  rank: number | null;
+  /** Member States in the data of the year. */
+  memberStates: number;
   /** All revenue rows of the year, as the Total revenue of the page. */
   totalRevenue: number;
 }
@@ -128,32 +126,50 @@ interface YearContributor {
   standing: ContributorStanding | null;
 }
 
-/** Rank among named contributors and the revenue total of the year. */
+/** The UN Member State with this name or alias, if any. */
+function findMemberState(name: string) {
+  return memberStates.memberStates.find(
+    (state) =>
+      state.name === name || state.aliases.some((alias) => alias === name),
+  );
+}
+
+/**
+ * The share of the revenue total of the year, and for UN Member States the
+ * rank among the Member States in the data. Other contributors, including
+ * other governments, get no rank.
+ */
 function contributorStanding(
   data: Record<string, Contributor>,
   name: string,
 ): ContributorStanding | null {
   if (data[name].record_kind !== "reported_named") return null;
   const own = getTotalContributions(data[name].contributions);
-  const government = data[name].category === "Government";
-  let named = 0;
+  const isMemberState = Boolean(findMemberState(name));
+  let count = 0;
   let larger = 0;
   let totalRevenue = 0;
-  for (const row of Object.values(data)) {
+  for (const [rowName, row] of Object.entries(data)) {
     const total = getTotalContributions(row.contributions);
     totalRevenue += total;
     if (row.record_kind !== "reported_named") continue;
-    if (government && row.category !== "Government") continue;
-    named += 1;
+    if (!findMemberState(rowName)) continue;
+    count += 1;
     if (total > own) larger += 1;
   }
   return {
-    rank: larger + 1,
-    named,
-    group: government ? "governments" : "named contributors",
+    rank: isMemberState ? larger + 1 : null,
+    memberStates: count,
     totalRevenue,
   };
 }
+
+/** CEB's notes on names, shown in the panel of the contributor concerned. */
+const CONTRIBUTOR_NAME_NOTES: Record<string, string> = {
+  Kosovo: KOSOVO_NOTE,
+  "Taiwan Province of China":
+    "CEB notes that Chinese Taipei is WTO terminology for the territory referred to by the United Nations as Taiwan Province of China.",
+};
 
 /**
  * A note for trend years without contributor detail for this kind of
@@ -171,6 +187,16 @@ function coverageGapNote(years: number[], government: boolean): string | null {
       ? `${gaps[0]}–${gaps.at(-1)}`
       : gaps.join(", ");
   return `${government ? "Government" : "Non-government"} contributor detail is unavailable for ${span}; the chart leaves ${gaps.length > 1 ? "these years" : "this year"} blank.`;
+}
+
+/** One line that explains a calculated balance, in place of the contributor text. */
+function calculatedBalanceText(contributor: Contributor): string | null {
+  if (contributor.record_kind !== "calculated_balance") return null;
+  if (contributor.name === "Unattributed")
+    return "Calculated remainder: revenue that organizations reported without a named contributor.";
+  if (contributor.name.endsWith("(not itemized)"))
+    return "Reported in a category total without naming the contributors.";
+  throw new Error(`Unknown calculated balance: ${contributor.name}`);
 }
 
 function formatShare(share: number): string {
@@ -356,13 +382,7 @@ export function ContributorSidebar({
 
   // A Member State is also a location: link to the expenditure there (the
   // location panel links back here).
-  const memberState = revenueName
-    ? memberStates.memberStates.find(
-        (state) =>
-          state.name === revenueName ||
-          state.aliases.some((alias) => alias === revenueName),
-      )
-    : undefined;
+  const memberState = revenueName ? findMemberState(revenueName) : undefined;
   const locationLink = memberState && (
     <button
       type="button"
@@ -422,15 +442,16 @@ export function ContributorSidebar({
               }
             />
           )}
-          {displayContributor &&
-            (displayContributor.record_kind === "reported_aggregate" ||
-              displayContributor.record_kind === "calculated_balance") && (
-              <p className="text-sm text-gray-600">
-                {contributorOriginLabel(displayContributor.record_kind)}
-                {displayContributor.record_kind === "calculated_balance" &&
-                  ". Calculated from reported control totals minus the available contributor detail; signed differences are retained."}
-              </p>
-            )}
+          {displayContributor?.record_kind === "reported_aggregate" && (
+            <p className="text-sm text-gray-600">
+              {contributorOriginLabel(displayContributor.record_kind)}
+            </p>
+          )}
+          {revenueName && CONTRIBUTOR_NAME_NOTES[revenueName] && (
+            <p className="text-xs text-gray-500">
+              {CONTRIBUTOR_NAME_NOTES[revenueName]}
+            </p>
+          )}
           {displayContributor &&
             displayContributor.categories &&
             displayContributor.categories.length > 1 && (
@@ -540,13 +561,23 @@ export function ContributorSidebar({
                   }
                 />
                 <p className="mt-1 text-xs leading-relaxed text-gray-500">
-                  Revenue that UN System organizations recorded from this
-                  contributor for the year. It can include amounts not yet paid.
+                  {calculatedBalanceText(displayContributor) ?? (
+                    <>
+                      Revenue that UN System organizations recorded from this
+                      contributor for the year. It can include amounts not yet
+                      paid.
+                    </>
+                  )}
                   {locationLink && <> {locationLink}</>}
                 </p>
                 {standing && (
                   <p className="mt-2 text-sm text-gray-700">
-                    Rank {standing.rank} of {standing.named} {standing.group} ·{" "}
+                    {standing.rank !== null && (
+                      <>
+                        Rank {standing.rank} of {standing.memberStates} Member
+                        States ·{" "}
+                      </>
+                    )}
                     {formatShare(totalContributions / standing.totalRevenue)} of
                     total revenue ({formatBudget(standing.totalRevenue)})
                   </p>

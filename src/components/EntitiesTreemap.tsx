@@ -6,6 +6,7 @@ import { partsId } from "@/lib/sources/parts";
 import { cebAggregate, cebFrom } from "@/lib/sources/cebSrc";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
+import { UnknownValueNotice } from "@/components/UnknownValueNotice";
 import {
   BIG_CHART_HEIGHT_CLASS,
   TREEMAP_ROW_BAND_HEIGHT,
@@ -99,6 +100,11 @@ export function EntitiesTreemap({
     null,
   );
   const currentYear = useGlobalYear();
+  /** An #entity= link with no record for the year. */
+  const [unknownEntity, setUnknownEntity] = useState<{
+    name: string;
+    year: number;
+  } | null>(null);
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "entity",
     onNavigateAway: () => setSelectedEntity(null),
@@ -305,6 +311,9 @@ export function EntitiesTreemap({
             )
           : null;
       setSelectedEntity(entity);
+      setUnknownEntity(
+        entity ? null : { name: requestedEntity, year: currentYear },
+      );
       if (!entity) clearSidebarHash();
       setPendingDeepLink(null);
     }, 0);
@@ -327,6 +336,7 @@ export function EntitiesTreemap({
   ]);
 
   const openEntity = useCallback((entity: Entity) => {
+    setUnknownEntity(null);
     setSelectedEntity(entity);
     replaceToSidebar("entity", entity.entity);
   }, []);
@@ -446,6 +456,12 @@ export function EntitiesTreemap({
         pending={!loadError && dataAvailable && !dataReady}
         requestKey={`${showRevenue}-${currentYear}`}
       />
+      {unknownEntity && (
+        <UnknownValueNotice
+          message={`No organization “${unknownEntity.name}” is in the data for ${unknownEntity.year}. Select an organization in the chart, or search for one.`}
+          onDismiss={() => setUnknownEntity(null)}
+        />
+      )}
       <GroupedTreemap<string, never, Entity, string>
         search={chartSearch}
         narrowView="chart"

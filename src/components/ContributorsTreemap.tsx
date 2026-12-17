@@ -531,7 +531,7 @@ export function ContributorsTreemap() {
       )}
       {unknownDonor && (
         <UnknownValueNotice
-          message={`No contributor named “${unknownDonor}” is in the data. Pick a contributor in the chart or use the search.`}
+          message={`No contributor named “${unknownDonor}” is in the data. Select a contributor in the chart, or search for one.`}
           onDismiss={() => setUnknownDonor(null)}
         />
       )}
@@ -672,7 +672,8 @@ export function ContributorsTreemap() {
             emptyContent={
               <div className="flex h-full items-center justify-center text-sm text-gray-500">
                 {organizationUnavailable
-                  ? `No contribution data is available for this organization selection in ${selectedYear}.`
+                  ? // The notice above the chart names the organization.
+                    null
                   : !availableFunding.some(({ type }) =>
                         selectedFunding.includes(type),
                       )

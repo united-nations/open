@@ -43,9 +43,10 @@ export function PortalHome() {
         for the budgets of the UN Secretariat.
       </p>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-gray-600">
-        This site brings together financial data that the UN publishes: CEB
-        Financial Statistics for the UN System, and the budget documents and
-        financial reports of the UN Secretariat
+        This site brings together financial data that the UN publishes: the
+        Financial Statistics of the UN System Chief Executives Board (CEB) for
+        the UN System, and the budget documents and financial reports of the UN
+        Secretariat
         {FEATURES.pooledFunds
           ? ", with pooled-fund data from the MPTF Office Gateway and the OCHA Pooled Funds Data Hub"
           : ""}

@@ -12,7 +12,7 @@ export const LINK_DESCRIPTIONS: Record<string, string> = {
   "/system/functions": "Expenditure across the four UN System functions.",
   "/system/goals": "Expenditure across the 17 Sustainable Development Goals.",
   "/system/pooled-funds":
-    "Contributors and recipients of the MPTFO and OCHA pooled funds.",
+    "Contributors and recipients of the Multi-Partner Trust Fund Office and OCHA pooled funds.",
   "/secretariat": "Overview of Secretariat expenditure across funding sources.",
   "/secretariat/programme-budget":
     "Allocations and expenditure by budget part, section and entity.",
