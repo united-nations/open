@@ -9,7 +9,7 @@ import { FieldMissionsMap } from "@/components/FieldMissionsMap";
 export const metadata: Metadata = {
   title: "UN Secretariat Peace Operations",
   description:
-    "Explore peacekeeping operations (PKO) and special political missions (SPM), with their separate peacekeeping and programme budget funding.",
+    "Explore peacekeeping operations and special political missions, with their separate peacekeeping and programme budget funding.",
 };
 
 export default function PeaceOperationsPage() {

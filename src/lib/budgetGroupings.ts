@@ -17,6 +17,7 @@ import type {
 import type { SystemGroupingStyle } from "@/lib/systemGroupings";
 import { PALETTE, budgetPartStyles } from "@/lib/secretariatGroupings";
 import secretariatTaxonomies from "../../data/secretariat-taxonomies.json";
+import { childLayout } from "@/lib/budgetResidual";
 
 export type PpbLens = "budgetPart";
 export type PpbGrouping = "section" | "entity";
@@ -51,51 +52,68 @@ export const partStyles: Record<string, SystemGroupingStyle> = budgetPartStyles;
  * organization is what the tile is: the acronym if it has one, because a tile is
  * a few centimetres wide and "UNHCR" is read where the full name is truncated.
  * A generated wrapper standing for the section as a whole is the section, so it
- * takes the section's name. Only a remainder keeps its own wording, because
- * "not itemized" is the honest thing to write on it.
+ * takes the section's printed name. Only a remainder or a printed heading
+ * keeps its own wording.
  */
 export function unitCaption(
   unit: BudgetNode,
   section: BudgetNode | undefined,
 ): string {
   if (unit.entity) return unit.entity.acronym ?? unit.entity.name;
-  if (unit.role === "section_scope" && section) return section.label;
+  if (
+    section &&
+    (unit.role === "section_scope" || unit.role === "special_purpose")
+  ) {
+    return section.label;
+  }
   return unit.label;
 }
 
+/** One step of {@link entityRowsBelow}: a printed row, or what its parent prints beyond its rows. */
+export type EntityRowBelow =
+  | { row: BudgetNode }
+  | { remainderOf: BudgetNode; rows: BudgetNode[] };
+
 /**
- * What a budget unit is, in one sentence, for the tooltip and the sidebar.
- *
- * A tile drawn from a heading the fascicle prints needs no explanation. The
- * generated ones do: the reader is owed the difference between "this is what
- * the document says" and "this is what is left once the named parts are taken
- * out".
+ * The printed rows below a unit without an entity that each name one entity,
+ * such as the missions under "Special political missions". Rows between the
+ * unit and the entity rows are passed through; at every step, an amount the
+ * parent prints beyond its rows is kept as a remainder, so the result adds up
+ * to the unit. A row without an entity and without entity rows below it stays
+ * whole. Returns null when nothing below the unit names an entity, or when the
+ * rows at some step add up to more than their parent (then the unit stays one
+ * tile rather than be scaled).
  */
-export function unitExplanation(unit: BudgetNode): string | null {
-  if (unit.entity?.relationship === "section_owner") {
-    return secretariatTaxonomies.budget_unit_explanations.section_owner;
-  }
-  if (unit.isRemainder) {
-    return secretariatTaxonomies.budget_unit_explanations.remainder;
-  }
-  if (unit.role === "section_scope") {
-    return secretariatTaxonomies.budget_unit_explanations.section_scope;
-  }
-  if (unit.unitType === "special_purpose") {
-    return secretariatTaxonomies.budget_unit_explanations.special_purpose;
-  }
-  return null;
+export function entityRowsBelow(
+  unit: BudgetNode,
+  childrenOf: Readonly<Record<string, readonly BudgetNode[]>>,
+): EntityRowBelow[] | null {
+  const positiveChildren = (node: BudgetNode) =>
+    (childrenOf[node.id] ?? []).filter((child) => child.amount > 0);
+  const namesEntity = (node: BudgetNode): boolean =>
+    Boolean(node.entity) || positiveChildren(node).some(namesEntity);
+
+  const expand = (node: BudgetNode): EntityRowBelow[] | null => {
+    const rows = positiveChildren(node);
+    if (!rows.some(namesEntity)) return null;
+    const layout = childLayout(
+      node.amount,
+      rows.map((row) => row.amount),
+    );
+    if (layout.exceeds) return null;
+    const steps: EntityRowBelow[] = [];
+    for (const row of rows) {
+      const below = row.entity ? null : expand(row);
+      if (below === null && !row.entity && namesEntity(row)) return null;
+      steps.push(...(below ?? [{ row }]));
+    }
+    if (layout.drawResidual) steps.push({ remainderOf: node, rows });
+    return steps;
+  };
+
+  return unit.entity ? null : expand(unit);
 }
 
-/**
- * On what grounds the release ties an organization to a row. Every one of these
- * carries a link to the paragraph it was read from, which is why the page can
- * name the entity at all.
- */
-export const ENTITY_RELATIONSHIP_NOTES: Record<string, string> =
-  secretariatTaxonomies.entity_relationship_notes;
-
-/** Everything a tile can be searched by, including names it does not display. */
 /** The three peacekeeping cost classes, in the order the fascicles print them. */
 const costClassVisuals: Record<
   string,
@@ -143,13 +161,6 @@ export const COST_CLASS_KEYS = [
 export type CostClassKey = (typeof COST_CLASS_KEYS)[number];
 
 /** Short captions for the tiles of a mission band. */
-export const COST_CLASS_SHORT: Record<string, string> = Object.fromEntries(
-  secretariatTaxonomies.cost_classes.map(({ key, short_label }) => [
-    key,
-    short_label,
-  ]),
-);
-
 export const COST_CLASS_LABELS: Record<string, string> = Object.fromEntries(
   secretariatTaxonomies.cost_classes.map(({ key, label }) => [key, label]),
 );

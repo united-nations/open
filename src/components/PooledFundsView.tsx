@@ -27,12 +27,11 @@ import { OCHA_METRICS } from "@/lib/ochaFunds";
 import {
   fixedPooledFundsScale,
   fixedScalePlotHeight,
+  POOLED_FUNDS_MAX_PLOT_HEIGHT,
   SHARED_FUND_COLOR,
 } from "@/lib/pooledFundsOverlap";
 import type { OchaMetric } from "@/types/ocha";
 
-/** Plot height of the largest total on the page; all others scale to it. */
-const MAX_PLOT_HEIGHT = 520;
 /** Below the lg breakpoint the columns stack, so the plots are lower. */
 const MAX_STACKED_PLOT_HEIGHT = 360;
 const WIDE_QUERY = "(min-width: 1024px)";
@@ -154,7 +153,9 @@ export function PooledFundsView({
       .filter(([, f]) => (f[ochaMetric] ?? 0) > 0)
       .map(([id]) => ochaData.funds[id].type),
   ).size;
-  const maxHeight = wide ? MAX_PLOT_HEIGHT : MAX_STACKED_PLOT_HEIGHT;
+  const maxHeight = wide
+    ? POOLED_FUNDS_MAX_PLOT_HEIGHT
+    : MAX_STACKED_PLOT_HEIGHT;
   const plotHeight = (total: number, rows: number) =>
     fixedScalePlotHeight(total, rows, {
       maxTotal: scale.maxTotal,

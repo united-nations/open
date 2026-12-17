@@ -11,6 +11,9 @@ export const SHARED_FUND_BORDER = {
   borderWidth: 3,
 } as const;
 
+/** Plot height of the largest total in the pooled funds section; all others scale to it. */
+export const POOLED_FUNDS_MAX_PLOT_HEIGHT = 520;
+
 /** Smallest tile area: a very small filtered total is drawn a little too large, but stays visible. */
 const MIN_AREA_HEIGHT = 24;
 
