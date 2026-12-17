@@ -41,6 +41,11 @@ test("a filtered total names the scope of the selected organization", () => {
 test("location scope labels match the flow data's included organization", () => {
   // The organization sidebar takes the label from country-expenses and the
   // included organization from system-flow-spending: both must agree.
+  // The committed export; scripts/prepare-system-flow-data.mjs writes each
+  // of its rows unchanged as the gitignored system-flow-spending/<year>.json.
+  const flowYears = new Map(
+    read("system-flow-spending.json").data.map((row) => [row.year, row]),
+  );
   const manifest = read("manifest.json");
   let scoped = 0;
   for (const year of manifest.countryExpenses.years) {
@@ -52,7 +57,9 @@ test("location scope labels match the flow data's included organization", () => 
       labels,
       String(year),
     );
-    const flow = read(`system-flow-spending/${year}.json`).entities;
+    const row = flowYears.get(year);
+    if (!row) throw new Error(`system-flow-spending.json has no ${year}`);
+    const flow = row.entities;
     const owners = Object.entries(flow).filter(([, e]) => e.geographyScope);
     assert.deepEqual(
       Object.fromEntries(
