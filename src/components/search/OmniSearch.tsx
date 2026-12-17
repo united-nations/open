@@ -220,6 +220,8 @@ export function OmniSearch() {
   const [allGroups, setAllGroups] = useState<Set<SearchType>>(new Set());
   const [index, setIndex] = useState<IndexState>({ status: "idle" });
   const opener = useRef<HTMLElement | null>(null);
+  /** A result was chosen: the opened page or panel keeps the focus. */
+  const chose = useRef(false);
   const input = useRef<HTMLInputElement>(null);
   const year = useGlobalYear();
   const route = (usePathname() ?? "/").replace(/\/+$/, "");
@@ -255,6 +257,7 @@ export function OmniSearch() {
         document.activeElement instanceof HTMLElement
           ? document.activeElement
           : null;
+      chose.current = false;
       setQuery(initial);
       setExpanded(null);
       setAllGroups(new Set());
@@ -322,6 +325,7 @@ export function OmniSearch() {
         ? { ...target, year: otherYear }
         : target,
     );
+    chose.current = true;
     setOpen(false);
     const url = new URL(href, "http://x");
     // A budget year opens in a stage that has it (F5).
@@ -419,7 +423,10 @@ export function OmniSearch() {
       <DialogContent
         showCloseButton
         onCloseAutoFocus={(event) => {
-          if (opener.current?.isConnected) {
+          // After a choice, the panel (or the new page) takes the focus;
+          // the opener (e.g. the header Search button) must not take it back.
+          if (chose.current) event.preventDefault();
+          else if (opener.current?.isConnected) {
             event.preventDefault();
             opener.current.focus();
           }

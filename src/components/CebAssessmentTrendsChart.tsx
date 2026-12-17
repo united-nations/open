@@ -49,9 +49,12 @@ const measures = assessmentMeasures();
 export function CebAssessmentTrendsChart({
   data,
   height = 225,
+  accessibleTableLabel = "Assessments and payments by year",
 }: {
   data: AssessmentTrendPoint[];
   height?: number;
+  /** Names the chart and caption of its table for screen readers. */
+  accessibleTableLabel?: string;
 }) {
   // Blank payments are left out (no "unknown" area): they are a small share
   // of each year, which the note under the chart gives.
@@ -81,7 +84,11 @@ export function CebAssessmentTrendsChart({
         <LegendLabel {...measures.current} color={colors.current} />
         <LegendLabel {...measures.prior} color={colors.prior} />
       </div>
-      <ResponsiveContainer width="100%" height={height}>
+      <ResponsiveContainer
+        width="100%"
+        height={height}
+        label={accessibleTableLabel}
+      >
         <ComposedChart
           data={plot}
           margin={TREND_CHART_MARGIN}
@@ -173,6 +180,29 @@ export function CebAssessmentTrendsChart({
           />
         </ComposedChart>
       </ResponsiveContainer>
+      <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <caption>{accessibleTableLabel}, nominal US dollars</caption>
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>{measures.assessed.label}</th>
+              <th>{measures.current.label}</th>
+              <th>{measures.prior.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.map((point) => (
+              <tr key={point.year}>
+                <th scope="row">{point.year}</th>
+                <td>{formatAssessmentAmount(point.assessed)}</td>
+                <td>{formatAssessmentAmount(point.current)}</td>
+                <td>{formatAssessmentAmount(point.prior)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }
@@ -211,7 +241,11 @@ export function CebSystemAssessmentTrends() {
     );
   return (
     <div className="space-y-2">
-      <CebAssessmentTrendsChart data={value} height={TREND_CHART_HEIGHT} />
+      <CebAssessmentTrendsChart
+        data={value}
+        height={TREND_CHART_HEIGHT}
+        accessibleTableLabel="Reported assessments and payments by year"
+      />
       <p className="text-sm text-gray-600">
         Excludes {ASSESSMENT_EXCLUDED_ORGANIZATIONS.join(", ")}. The
         organizations covered vary slightly between years. Some payment amounts

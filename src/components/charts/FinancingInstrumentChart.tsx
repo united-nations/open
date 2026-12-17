@@ -4,6 +4,7 @@ import { formatPercent, formatBudgetTick } from "@un-eosg/ui/format-budget";
 import {
   TREND_CHART_HEIGHT,
   TREND_CHART_MARGIN,
+  trendYAxisProps,
 } from "@/components/charts/trendLayout";
 import { SourceAwareTrendTooltip } from "./SourceAwareTrendTooltip";
 import { FinancialChartTooltip } from "./FinancialChartTooltip";
@@ -11,7 +12,7 @@ import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
 import type { BudgetNodeSource } from "@/types";
 import { sourcePages, sourcePageUrl } from "@/lib/sourceReferences";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FinancingInstrumentLabel } from "../FinancingInstrumentLabel";
 import { isolatedDot } from "./isolatedDot";
@@ -32,8 +33,9 @@ import {
   YAxis,
   CartesianGrid,
   ReferenceLine,
-  ResponsiveContainer,
 } from "recharts";
+import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
+import { useNearestHeadingText } from "@/components/charts/chartName";
 import { useTrendYearSelect } from "./useTrendYearSelect";
 import {
   Tooltip,
@@ -222,6 +224,13 @@ export function FinancingInstrumentChart({
     data.map((row) => row.year),
   );
   const displayMax = yAxisMax;
+  // Every chart has its table. Without a label, the table and the chart take
+  // the name of the nearest heading (for example the panel title).
+  const root = useRef<HTMLDivElement>(null);
+  const headingText = useNearestHeadingText(root);
+  const tableLabel =
+    accessibleTableLabel ??
+    (headingText === null ? null : `${headingText}: amounts by year`);
   const [hiddenKeys, setHiddenKeys] = useState<string[]>([]);
   const [displayMode, setDisplayMode] = useState("absolute");
   const unitGroup = useId();
@@ -435,7 +444,7 @@ export function FinancingInstrumentChart({
   }
 
   return (
-    <div className="flex flex-col" data-money-chart>
+    <div ref={root} className="flex flex-col" data-money-chart>
       {showLegend && (
         <div
           className={`mb-3 flex flex-wrap gap-2 ${legendClassName}`}
@@ -525,7 +534,11 @@ export function FinancingInstrumentChart({
                 {emptySelectionMessage}
               </div>
             ) : (
-              <ResponsiveContainer width="100%" height="100%">
+              <ResponsiveContainer
+                width="100%"
+                height="100%"
+                label={tableLabel ?? undefined}
+              >
                 <Chart
                   // Re-register areas in series order when filters change; restored
                   // series otherwise append to Recharts' internal stack registry.
@@ -546,16 +559,7 @@ export function FinancingInstrumentChart({
                     axisLine={{ stroke: "#e5e7eb" }}
                   />
                   <YAxis
-                    orientation="right"
-                    width={1}
-                    tick={{
-                      fontSize: compact ? 9 : 11,
-                      fill: "#6b7280",
-                      dx: -5,
-                      dy: allowNegative && !showShare ? -2 : -8,
-                    }}
-                    tickLine={false}
-                    axisLine={false}
+                    {...trendYAxisProps(compact ? 9 : 11)}
                     domain={
                       showShare
                         ? [0, 100]
@@ -578,7 +582,6 @@ export function FinancingInstrumentChart({
                         value,
                       ).replaceAll(" ", "\u00a0")
                     }
-                    mirror
                   />
                   {years.selected && (
                     <ReferenceLine
@@ -673,11 +676,11 @@ export function FinancingInstrumentChart({
           Negative amounts are not shown in the chart but included in tooltips.
         </p>
       )}
-      {accessibleTableLabel && (
+      {tableLabel && (
         <div className="sr-only focus-within:not-sr-only focus-within:mt-3 focus-within:max-w-full focus-within:overflow-x-auto">
           <table className="w-full text-left text-xs">
             <caption>
-              {accessibleTableLabel}, {currencyLabel}
+              {tableLabel}, {currencyLabel}
               {showShare && " and shares of the annual total"}
             </caption>
             <thead>

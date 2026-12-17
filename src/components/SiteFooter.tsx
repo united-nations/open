@@ -7,6 +7,8 @@ import { isRouteEnabled } from "@/lib/navigation";
 const LABELS: FooterLabels = {
   home: "United Nations",
   donate: "Donate",
+  socialNavigation: "United Nations social media",
+  linksNavigation: "United Nations website",
   newTab: "opens in new tab",
   links: {
     siteIndex: "A-Z Site Index",

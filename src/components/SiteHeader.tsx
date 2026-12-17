@@ -86,6 +86,12 @@ export function SiteHeader() {
     emblem.tabIndex = -1;
     emblem.setAttribute("aria-hidden", "true");
   }, []);
+  // The shared header has no prop to name its navigation landmark.
+  useEffect(() => {
+    wrapper.current
+      ?.querySelector("header nav")
+      ?.setAttribute("aria-label", "Main");
+  }, []);
   // The main navigation shows in full only when all of it fits beside the
   // side panel. Otherwise the header uses its mobile menu (globals.css).
   const [collapsed, setCollapsed] = useState(false);
