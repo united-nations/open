@@ -58,7 +58,8 @@ test("the full annual composition conserves expenditure and anchors each mission
     ),
     // Owner decision B3: ITC 2025 at 0.8322 lowers the 2025 total by 9,940,609.
     // Round 5: trust funds at schedule Total expenses raise the 2025 total.
-    42.56853302141717,
+    // Review r6c B1: UNEP 2025 extrabudgetary 2,810,000 lower (A/81/5/Add.7, p. 82).
+    42.577319502165444,
   );
 });
 
