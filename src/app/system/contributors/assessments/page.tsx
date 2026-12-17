@@ -14,6 +14,8 @@ import { CebAssessmentSidebars } from "@/components/CebAssessmentSidebars";
 import { CEB_ASSESSMENTS_SECTION } from "@/lib/cebAssessments";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 
+const CEB_OUTSTANDING_SECTION = "ceb-assessments-outstanding";
+
 export const metadata: Metadata = {
   title: "UN System Assessed Contributions",
   description:
@@ -76,6 +78,20 @@ export default function SystemAssessmentsPage() {
               </ChartHeading>
               <CebSystemAssessmentTrends />
             </section>
+          </div>
+        </section>
+        <section
+          id={CEB_OUTSTANDING_SECTION}
+          className="mt-8 scroll-mt-40 space-y-3 border-t border-gray-200 pt-4"
+          aria-labelledby="outstanding-section-title"
+        >
+          <SectionHeading
+            id="outstanding-section-title"
+            anchor={CEB_OUTSTANDING_SECTION}
+          >
+            Outstanding assessments
+          </SectionHeading>
+          <div className="grid items-start gap-8 lg:grid-cols-2">
             <CebAssessmentOutstandingChart />
             <CebAssessmentOutstandingTrendsChart />
           </div>
