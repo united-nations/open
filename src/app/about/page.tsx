@@ -170,7 +170,7 @@ export default function AboutPage() {
               as “Other”, “Unattributed” or “Not specified”.
             </li>
             <li>
-              Open UN extracts some figures from source documents automatically.
+              Some figures are extracted automatically from source documents.
               The detail panels link to the document for each figure.
             </li>
             <li>

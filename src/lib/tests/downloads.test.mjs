@@ -110,7 +110,7 @@ for (const variant of ["preview", "full"]) {
     // Extracted data carries the extraction notice; CEB financial data does not.
     assert.match(
       result["/secretariat/programme-budget"].text,
-      /extracts some figures/,
+      /Some figures are extracted automatically/,
     );
     assert.doesNotMatch(
       result["/system/contributors"].text,
