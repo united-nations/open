@@ -17,6 +17,7 @@ import {
 import { CebAssessmentTrendsChart } from "@/components/CebAssessmentTrendsChart";
 import { PageSourceLink } from "@/components/PageSources";
 import { useYearResource } from "@/hooks/useYearResource";
+import { navigateToSidebar } from "@/hooks/useDeepLink";
 import {
   assessmentEntities,
   assessmentContributorsForEntity,
@@ -24,6 +25,7 @@ import {
   assessmentCoverageNotes,
   assessmentMeasures,
   CEB_ASSESSMENT_COLORS,
+  CEB_ASSESSMENTS_HASH,
   formatAssessmentAmount,
   loadCebAssessments,
   sumAssessments,
@@ -276,6 +278,13 @@ export function CebAssessmentSidebarContent({
                         <FinancialPanelRankedRow
                           label={entity}
                           value={assessmentLabel}
+                          // The name opens its own panel: the contributor
+                          // (by assessment id) or the organization.
+                          onClick={() =>
+                            byContributor
+                              ? navigateToSidebar(CEB_ASSESSMENTS_HASH, key)
+                              : navigateToSidebar("entity", key)
+                          }
                         >
                           <Tooltip delayDuration={200}>
                             <TooltipTrigger asChild>

@@ -2,8 +2,11 @@
 import { SourceCalculation } from "@/components/SourceCalculation";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
-import { ChevronRight, ExternalLink } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { deepLinkHref } from "@/lib/deepLinks";
+import { peacekeepingPageCodes } from "@/lib/peacekeepingPage";
+import { useEffect, useMemo, useState } from "react";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
 import { ExpandHint } from "@/components/ExpandHint";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -73,6 +76,7 @@ export function PeacekeepingContributorSidebar({
       <PeacekeepingContributorDetails
         contributor={contributor}
         meta={data.meta}
+        calendarYear={calendarYear}
         controls={controls}
         onClose={onClose}
       />
@@ -131,11 +135,14 @@ export function PeacekeepingContributorSidebar({
 function PeacekeepingContributorDetails({
   contributor,
   meta,
+  calendarYear,
   controls,
   onClose,
 }: {
   contributor: PeacekeepingContributor;
   meta: PeacekeepingContributorsData["meta"];
+  /** The page year: the calendar year in which the cycle ends. */
+  calendarYear: number;
   controls: React.ReactNode;
   onClose: () => void;
 }) {
@@ -257,6 +264,7 @@ function PeacekeepingContributorDetails({
               meta={meta}
               contributorName={contributor.name}
               largestMission={largestMission}
+              calendarYear={calendarYear}
             />
             {incompleteMissions.map((mission) => (
               <p key={mission.code} className="mt-2 text-xs text-gray-600">
@@ -355,13 +363,28 @@ function MissionAssessmentRows({
   meta,
   contributorName,
   largestMission,
+  calendarYear,
 }: {
+  /** The page year: the calendar year in which the cycle ends. */
+  calendarYear: number;
   missions: readonly PeacekeepingContributor["missions"][number][];
   meta: PeacekeepingContributorsData["meta"];
   contributorName: string;
   largestMission: number;
 }) {
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // Missions that the Peacekeeping budget page shows in this cycle: only
+  // they link there (a closed mission can still have assessments).
+  const [linkable, setLinkable] = useState<ReadonlySet<string> | null>(null);
+  useEffect(() => {
+    let active = true;
+    peacekeepingPageCodes(calendarYear).then((codes) => {
+      if (active) setLinkable(codes);
+    });
+    return () => {
+      active = false;
+    };
+  }, [calendarYear]);
   const toggle = (code: string) =>
     setExpanded((current) => {
       const next = new Set(current);
@@ -394,6 +417,19 @@ function MissionAssessmentRows({
           >
             <RowDetails>
               <p className="font-medium text-gray-900">{mission.name}</p>
+              {linkable?.has(mission.code) && (
+                <Link
+                  href={deepLinkHref({
+                    drawer: "peacekeepingMission",
+                    value: mission.code,
+                    year: calendarYear,
+                  })}
+                  className="inline-flex items-center gap-1 text-un-blue hover:underline"
+                >
+                  {mission.code} in the peacekeeping budget
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+              )}
               <p>
                 Calculated for the cycle by adding assessment sections and
                 subtracting credits.
