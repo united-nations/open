@@ -20,7 +20,7 @@ import pandas as pd
 from trust_fund_descriptions import extract_descriptions
 from trust_fund_groups import annotate_groups
 from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS, UNNAMED_CONTRIBUTOR
-from utils import clean_donor_name, member_state_name
+from utils import UN_COUNTRY_NAMES_BY_ISO3, canonical_country_name, clean_donor_name, member_state_name
 
 DEFAULT_STAGE2 = Path("data/trust-fund-schedules/stage2")
 DEFAULT_CROSSWALK = Path(
@@ -236,6 +236,9 @@ def compact(value: Any) -> str:
     return " ".join(str(value).split())
 
 
+UN_COUNTRY_AREA_NAMES = frozenset(UN_COUNTRY_NAMES_BY_ISO3.values())
+
+
 def canonical_counterparty(value: str) -> str:
     name = compact(value)
     name = HEADING_PREFIX.sub("", name)
@@ -243,8 +246,11 @@ def canonical_counterparty(value: str) -> str:
     name = FOOTNOTE_MARKER.sub("", name)
     name = COUNTERPARTY_ALIASES.get(name.casefold(), name)
     name = clean_donor_name(name)
-    # Member States take the roster name (utils.MEMBER_STATE_NAME_ALIASES).
-    return member_state_name(name) or name
+    # Member States and listed areas take the roster name
+    # (utils.MEMBER_STATE_NAME_ALIASES, utils.OTHER_AREA_NAME_ALIASES).
+    # The printed label stays in reported_names and the row citations.
+    area = canonical_country_name(name)
+    return area if area in UN_COUNTRY_AREA_NAMES else name
 
 
 def name_key(name: str) -> str:

@@ -221,7 +221,19 @@ def un_country_name(iso3: str) -> str:
     return UN_COUNTRY_NAMES_BY_ISO3[iso3]
 
 
+# Source short forms of listed non-member areas (trust-fund schedules print
+# "Palestine"). Values must be names in data/un-country-names.json.
+OTHER_AREA_NAME_ALIASES = {"Palestine": "State of Palestine"}
 _UN_COUNTRY_KEYS = {name_key(name): iso3 for iso3, name in UN_COUNTRY_NAMES_BY_ISO3.items()}
+for _alias, _canonical in OTHER_AREA_NAME_ALIASES.items():
+    if _canonical not in OTHER_AREA_NAMES_BY_ISO3.values():
+        raise ValueError(f"Area alias target is not a listed area name: {_canonical}")
+    _UN_COUNTRY_KEYS.setdefault(name_key(_alias), _UN_COUNTRY_KEYS[name_key(_canonical)])
+# Accents are not a different name ("Curacao", "Curaçao").
+_UN_COUNTRY_ASCII_KEYS: dict[str, str] = {}
+for _key, _iso3 in _UN_COUNTRY_KEYS.items():
+    if _UN_COUNTRY_ASCII_KEYS.setdefault(_ascii_key(_key), _iso3) != _iso3:
+        raise ValueError(f"Accent-folded country or area spelling is ambiguous: {_key}")
 
 
 def canonical_country_name(name: str) -> str:
@@ -229,7 +241,7 @@ def canonical_country_name(name: str) -> str:
     state = member_state_name(name)
     if state is not None:
         return state
-    iso3 = _UN_COUNTRY_KEYS.get(name_key(COUNTRY_NAME_OVERRIDES.get(name, name)))
+    iso3 = _UN_COUNTRY_ASCII_KEYS.get(_ascii_key(name_key(COUNTRY_NAME_OVERRIDES.get(name, name))))
     return UN_COUNTRY_NAMES_BY_ISO3[iso3] if iso3 else COUNTRY_NAME_OVERRIDES.get(name, name)
 
 AMOUNT_DASHES = frozenset({"-", "–", "—"})

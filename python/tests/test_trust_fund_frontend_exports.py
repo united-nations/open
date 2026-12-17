@@ -303,6 +303,18 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         )
         self.assertEqual(canonical_counterparty("Europena Union"), "European Union")
 
+    def test_listed_areas_take_the_roster_name(self) -> None:
+        self.assertEqual(canonical_counterparty("Palestine"), "State of Palestine")
+        self.assertEqual(canonical_counterparty("Curacao"), "Curaçao")
+        self.assertEqual(canonical_counterparty("Kosovo Foundation"), "Kosovo Foundation")
+        for year, printed, name in [(2020, "Curacao", "Curaçao"), (2022, "Palestine", "State of Palestine"),
+                                    (2023, "Palestine", "State of Palestine"), (2024, "Curacao", "Curaçao")]:
+            with self.subTest(year=year):
+                data = json.loads((Path(__file__).resolve().parents[2] / f"public/data/trust-fund-contributors-{year}.json").read_text())
+                row, = [c for c in data["contributors"] if printed in c["reported_names"]]
+                self.assertEqual(row["name"], name)
+                self.assertFalse(any(c["name"] == printed for c in data["contributors"]))
+
 
     def test_transfer_rows_are_adjustments_with_or_without_space(self) -> None:
         self.assertTrue(is_adjustment("From/(To)Trust Fund for Special Projects (LJA)"))
