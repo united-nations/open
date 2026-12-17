@@ -1,13 +1,12 @@
 """Annual-report occurrences: exact amounts, orthogonal classifications, no joins on money."""
 from __future__ import annotations
-import csv
-import hashlib
 import json
 from collections import defaultdict
 from decimal import Decimal
 from pathlib import Path
 from utils import ENTITY_MAPPING, normalize_entity
 from trust_fund_entity_crosswalk import normalize_fund_name
+from secretariat_input_corrections import corrected_dict_rows, corrected_sha256
 
 INPUTS = [Path("data/un-secretariat-expenses.csv"),
           *[Path(f"data/un-secretariat-expenses-{y}.csv") for y in (2024, 2025)]]
@@ -23,7 +22,7 @@ SOURCES = {"Regular assessed": "regular_budget", "Other Assessed": "other_assess
 MISSION = {"A/74/736", "A/75/786", "A/76/717", "A/77/779", "A/78/726", "A/79/788", "A/80/643"}
 SUPPORT = {"A/74/743", "A/75/656", "A/76/596", "A/77/631", "A/78/638", "A/79/680", "A/80/631"}
 # IRMCT documents that print the expenditure of a year (data/secretariat-
-# expenses-reviewed-corrections.csv): budget reports, and for 2025 the audited
+# expenses-reviewed-corrections.json): budget reports, and for 2025 the audited
 # statements (A/81/5/Add.15, statement V, actual expenditure on budget basis).
 IRMCT = {"A/75/383", "A/76/411", "A/77/528", "A/78/534", "A/79/555", "A/80/505", "A/81/5/Add.15"}
 # Reviewed rows whose amount is expenditure that a budget document prints in
@@ -163,10 +162,11 @@ def resolve_records() -> tuple[list[dict], dict, dict]:
     spm = read_json("data/references/spm-catalogue.json")["records"]
     records, snapshots = [], {}
     for path in INPUTS:
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        # The compiled input with the reviewed corrections applied
+        # (data/secretariat-expenses-reviewed-corrections.json).
+        digest = corrected_sha256(path)
         snapshots[path.name] = digest
-        with path.open() as stream:
-            source_rows = list(csv.DictReader(stream))
+        source_rows = corrected_dict_rows(path)
         for ordinal, raw in enumerate(source_rows, 1):
             check_entity_spelling(raw["ENTITY"])
             if "check" in raw["NOTE"].casefold().split():

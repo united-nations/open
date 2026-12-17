@@ -54,7 +54,9 @@ def joined(values: pd.Series) -> str:
 
 
 def load_old_open(path: Path) -> pd.DataFrame:
-    frame = pd.read_csv(path)
+    # The compiled input with the reviewed corrections applied.
+    from secretariat_input_corrections import read_corrected_csv
+    frame = read_corrected_csv(path)
     required = {
         "PRIORITY_AREA",
         "PART_ID",

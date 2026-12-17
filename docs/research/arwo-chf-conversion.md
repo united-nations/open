@@ -10,7 +10,7 @@ rate that the ITC budget document applies to that year's expenditure (the
 United Nations share in CHF and USD, footnote to the ITC resource table), on the
 programme budget pages and the Secretariat overview. Reviewed rates and
 citations: `data/itc-chf-expenditure-rates.json`. The overview rows were
-corrected through `data/secretariat-expenses-reviewed-corrections.csv`; from
+corrected through `data/secretariat-expenses-reviewed-corrections.json`; from
 revision d51e353 this includes the 2019 and 2020 rows, which had US-dollar
 amounts (owner decision: ITC as in the budget document). The evidence below is
 kept as a record of the earlier rule.

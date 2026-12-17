@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import json
 import re
-import csv
 from pathlib import Path
 from statistics import median
 
 import pandas as pd
 import pymupdf
 
+from secretariat_input_corrections import corrected_dict_rows
 from trust_fund_entity_crosswalk import normalize_fund_name
 from trust_fund_schedules import parse_amount
 from utils import normalize_entity
@@ -260,10 +260,10 @@ def entity_crosswalk() -> dict[str, dict]:
     paths = [Path("data/un-secretariat-expenses.csv"),
              *sorted(Path("data").glob("un-secretariat-expenses-*.csv"))]
     for path in paths:
-        with path.open() as stream:
-            for number, row in enumerate(csv.DictReader(stream), 2):
-                if row["SOURCE_TYPE"] == "Voluntary" and row["NOTE"]:
-                    evidence.append({**row, "input_path": str(path), "csv_row": number})
+        # The compiled inputs with the reviewed corrections applied.
+        for number, row in enumerate(corrected_dict_rows(path), 2):
+            if row["SOURCE_TYPE"] == "Voluntary" and row["NOTE"]:
+                evidence.append({**row, "input_path": str(path), "csv_row": number})
     output = {}
     for slug, aliases in ARWO_NOTES.items():
         keys = {normalize_fund_name(alias) for alias in aliases}

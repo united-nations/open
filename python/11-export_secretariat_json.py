@@ -2,7 +2,7 @@
 
 Source: ``data/un-secretariat-expenses.csv`` (2019-2023) and the annual ARWO
 extracts (2024-2025) made by ``10-extract_arwo_expenses.py``. Reviewed input
-corrections are listed in ``data/secretariat-expenses-reviewed-corrections.csv``.
+corrections are listed in ``data/secretariat-expenses-reviewed-corrections.json``.
 
 The export fails when an input row disagrees with a printed control and the
 difference is not in ``data/secretariat-overview-reviewed-differences.json``

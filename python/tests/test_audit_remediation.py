@@ -209,9 +209,10 @@ class AuditRemediationTests(unittest.TestCase):
             # 2025 rows are 2024/25 expenditure (reviewed corrections, DECISION S1).
             ('un-secretariat-expenses-2025.csv', {'A/80/643', 'A/80/631'}, 2025, 'expenditure-2024'),
         ]:
-            with (ROOT / 'data' / path).open() as stream:
-                arwo_total = sum(float(row['AMOUNT']) for row in csv.DictReader(stream)
-                                 if int(row['YEAR']) == reporting_year and row['REFERENCE'] in references)
+            sys.path.insert(0, str(ROOT / 'python'))
+            from secretariat_input_corrections import corrected_dict_rows
+            arwo_total = sum(float(row['AMOUNT']) for row in corrected_dict_rows(Path('data') / path)
+                             if int(row['YEAR']) == reporting_year and row['REFERENCE'] in references)
             # Review F11: the RSCE row excludes the programme-budget share,
             # which the overview has as a regular-budget row.
             sys.path.insert(0, str(ROOT / 'python'))

@@ -88,7 +88,7 @@ def regular_budget_section_differences(frame: pd.DataFrame) -> dict[tuple, int]:
 # share charged to the programme budget, section 3 (A/77/779, p. 71, note a;
 # A/78/726, p. 3, note b; A/79/788, p. 53, note a). The overview keeps that
 # share as the RSCE regular-budget row and removes it from the peacekeeping row
-# (data/secretariat-expenses-reviewed-corrections.csv), so it is counted once.
+# (data/secretariat-expenses-reviewed-corrections.json), so it is counted once.
 RSCE_PROGRAMME_BUDGET_SHARE = {2019: 595_500, 2020: 1_424_400, 2021: 1_412_400, 2022: 1_820_200,
                                2023: 2_141_100, 2024: 2_128_800, 2025: 2_298_800}
 

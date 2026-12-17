@@ -15,7 +15,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_source_coverage_and_financing(self):
         # 2,456 input rows less two removed by reviewed corrections
-        # (data/secretariat-expenses-reviewed-corrections.csv); SASG-Cyp is SASG-CYP.
+        # (data/secretariat-expenses-reviewed-corrections.json); SASG-Cyp is SASG-CYP.
         # Review r6b: one added row (the 2019 Regional Commissions New York
         # Office, taken out of the whole-section ECA row).
         self.assertEqual(len(self.records), 2451)
@@ -30,7 +30,7 @@ class LedgerTests(unittest.TestCase):
 
     def test_known_annual_controls_and_historical_exceptions(self):
         # Round 2: trust-fund rows set to the printed schedule totals
-        # (data/secretariat-expenses-reviewed-corrections.csv, base e8ae6dc).
+        # (data/secretariat-expenses-reviewed-corrections.json, base e8ae6dc).
         # Round 3 (base a05e073): MPTF rows (Common Humanitarian Fund 2019-2022,
         # Peacebuilding, COVID-19, Haiti) set to schedule 8.1; IRMCT 2025 to
         # A/81/5/Add.15 statement V (60,964 thousand).

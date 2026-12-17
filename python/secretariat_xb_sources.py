@@ -21,6 +21,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 import pandas as pd
 import pymupdf
 
+from secretariat_input_corrections import corrected_sha256, read_corrected_csv
+
 from trust_fund_frontend_exports import canonical_counterparty
 from utils import clean_donor_name
 
@@ -469,7 +471,7 @@ def arwo_controls() -> list[dict]:
     """Preserve the existing 2019–2025 XB observations as separate controls."""
     rows=[]
     for path in [Path('data/un-secretariat-expenses.csv')]+[Path(f'data/un-secretariat-expenses-{y}.csv') for y in [2024,2025]]:
-        frame=pd.read_csv(path,dtype=str).fillna('');digest=hashlib.sha256(path.read_bytes()).hexdigest()
+        frame=read_corrected_csv(path,dtype=str).fillna('');digest=corrected_sha256(path)
         for ordinal,r in enumerate(frame.to_dict('records')):
             if r['ENTITY'] not in ['UNEP','UNODC','UN-HABITAT','ITC'] or r['SOURCE_TYPE']!='Voluntary':continue
             rows.append(dict(source_id=path.stem,reporting_entity=r['ENTITY'],period_year=int(r['YEAR']),
