@@ -261,9 +261,10 @@ export function CebAssessmentsTreemap() {
         layout={{ leafGap: 1.5 }}
         showRowLabels={false}
         selectedId={selectedId}
-        // Reverse decorative fills only; keep tooltips in measure order. The
-        // fractional assessment outline follows the fill up from the bottom.
-        plotClassName={`${BIG_CHART_HEIGHT_CLASS} [&_[aria-hidden].flex-col]:flex-col-reverse [&_[aria-hidden][style*='box-shadow'][style*='height']]:top-auto`}
+        // Payments fill each tile from the bottom; the fractional assessment
+        // outline and the enlarged copy of a small tile follow.
+        segmentOrigin="bottom"
+        plotClassName={BIG_CHART_HEIGHT_CLASS}
         totalLabel={measures.assessed.label}
         summaries={[
           {
