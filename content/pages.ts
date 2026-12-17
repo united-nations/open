@@ -153,6 +153,7 @@ export const GENERAL_FAQ = [
   "find-organization",
   "download-data",
   "cite-and-trust",
+  "amount-abbreviations",
   "official-source",
   "country-names",
 ] as const satisfies readonly PublicFaqId[];

@@ -3,6 +3,7 @@
 
 /** Current public notes. */
 export type PublicNoteId =
+  | "amount-abbreviations"
   | "arwo-scope"
   | "assessment-scale"
   | "balance-ratio"
@@ -79,6 +80,7 @@ export type PublicNoteId =
 
 /** Current public FAQs. */
 export type PublicFaqId =
+  | "amount-abbreviations"
   | "assessment-scale"
   | "budget-stages"
   | "ceb-outstanding-assessments"
