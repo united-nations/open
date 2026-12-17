@@ -12,7 +12,7 @@ class FundPositionTests(unittest.TestCase):
         return next(m for m in position['metrics'] if m['key']==key)
 
     def test_only_five_named_habitat_funding_segments_returned(self):
-        for year in [2023,2024]:
+        for year in [2023,2024,2025]:
             result=fund_positions('UN-HABITAT',year,STAGE2)
             self.assertEqual(set(result),{'UN-HABITAT:segment:'+c for c in ['FNDN','FNDE','TECH','PSC','BEN']})
             self.assertTrue(all(p['asOf']==f'{year}-12-31' for p in result.values()))
@@ -59,7 +59,11 @@ class FundPositionTests(unittest.TestCase):
         folder=STAGE2.parent/'fund-position-research'
         quality=json.loads((folder/'quality-profile.json').read_text())
         self.assertEqual(quality['status'],'passed')
-        self.assertEqual(len(quality['checks']),93)
+        # 2023 and 2024: 93 checks; 2025 (A/81/5/Add.9, pp. 84-85): 49.
+        self.assertEqual(len(quality['checks']),142)
+        # 2025 net assets include the printed fair value reserves row.
+        self.assertEqual(self.metric(2025,'TECH','netAssets')['amount'],340671000)
+        self.assertEqual(self.metric(2025,'FNDN','netAssets')['amount'],8811000)
         with (folder/'itc-operating-reserve-facts.csv').open() as handle:
             reserves=list(csv.DictReader(handle))
         current=[r for r in reserves if r['report_year']==r['period_year']]

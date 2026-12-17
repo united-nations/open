@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 import json  # noqa: E402
 
-from secretariat_controls import check_overview_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
+from secretariat_controls import check_overview_controls, entity_statement_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
 from secretariat_expenses import load_secretariat_expenses  # noqa: E402
 
 # Last commit before the reviewed corrections (2026-12-16).
@@ -106,7 +106,16 @@ class OverviewControlTests(unittest.TestCase):
             if r["check"] == "voluntary_without_control"}
         found = {(k[1], k[2]) for k in overview_differences() if k[0] == "voluntary_without_control"}
         self.assertEqual(found, listed)
-        self.assertIn((2025, "UNEP:"), found)
+        # UNEP, UNODC and UN-Habitat have an audited-statement control in every year.
+        self.assertFalse({k for k in found if k[1] in {"UNEP:", "UNODC:", "UN-HABITAT:"}})
+
+    def test_separately_reported_entities_equal_their_statement_controls(self):
+        controls = entity_statement_controls()
+        self.assertEqual({(e, y) for e, y in controls if e in {"UNEP", "UNODC", "UN-HABITAT"}},
+                         {(e, y) for e in ("UNEP", "UNODC", "UN-HABITAT") for y in range(2019, 2026)})
+        # A/81/5/Add.7, p. 82: 829,265 - 26,645 thousand.
+        self.assertEqual(controls[("UNEP", 2025)], 802_620_000)
+        self.assertFalse([k for k in overview_differences() if k[0] == "entity_statement_expenses"])
 
     def test_peacekeeping_rows_equal_printed_expenditure(self):
         self.assertFalse([k for k in overview_differences() if k[0] == "peacekeeping_component"])

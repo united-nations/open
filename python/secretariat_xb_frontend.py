@@ -25,6 +25,16 @@ GROUPS = [
 ]
 
 
+SHORT_NAMES = {'UNEP': 'UNEP', 'UNODC': 'UNODC', 'UN-HABITAT': 'UN-Habitat', 'ITC': 'ITC'}
+
+
+def group_description(nodes: list[dict]) -> str:
+    """Name only the entities that have a total in this year."""
+    names = [SHORT_NAMES[n['code']] for n in nodes if n['tier'] == 'budget_unit']
+    listed = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+    return f'{listed}. XB expenditure from their separately published reports.'
+
+
 def read_csv(path: Path) -> list[dict]:
     with path.open() as handle:
         return list(csv.DictReader(handle))
@@ -191,7 +201,8 @@ def extend_spending(payload: dict, year: int, stage2: Path) -> dict:
     meta.update(total=baseline+total, sourceKind='mixed_trust_fund_sources',
         title='Trust funds and separately reported XB expenditure',
         scopeLabel='UN Secretariat trust-fund schedules and separately reported entity XB expenditure',
-        sourceGroups=[dict(g,amount=baseline if g['id']=='volume_i' else total if extra else None) for g in GROUPS],
+        sourceGroups=[dict(g,amount=baseline if g['id']=='volume_i' else total if extra else None,
+            **({} if g['id']=='volume_i' or not extra else {'description': group_description(extra)})) for g in GROUPS],
         sourceNote='The displayed sum is reported expenditure, not consolidated Secretariat expenditure. Source measures have different accounting boundaries, and cross-source transfers have not been reconciled or eliminated. Years without extracted report data remain unavailable. Contributor measures remain separate.',
         scopeWarning=meta['scopeWarning']+' Separate entity totals use audited non-RB expenditure where available; ITC uses reported gross XB programme delivery. Gross account/segment details must not be added to their parent total.')
     return payload

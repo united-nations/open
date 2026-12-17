@@ -1,11 +1,12 @@
 {
   "status": "passed_with_disclosed_source_gaps",
-  "source_documents": 12,
-  "facts": 3445,
+  "source_documents": 15,
+  "facts": 5161,
   "contributor_observations": 1421,
   "fund_accounts_by_source": {
     "unep-accounts-2023": 132,
-    "unep-accounts-2024": 133
+    "unep-accounts-2024": 133,
+    "unep-accounts-2025": 133
   },
   "blank_observations": [
     {
@@ -2135,6 +2136,1070 @@
       "object_id": "UNEP:account:WPL"
     },
     {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AFB"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ALL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AVL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:AWL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BBL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BDL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BGL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BTL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BWL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BYL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:BZL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CAP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CAR"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CBL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CLL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CNL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CSS"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:CTL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:DPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:EAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:EAP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ECL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ECR"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ESL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ESS"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ETL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:EUL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FBL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FEC"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FIL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FSL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:FTL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GBF"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GCF"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GPP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GPS"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:GRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:IAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:IEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:IML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:JCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:LDL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:LHN"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MCC"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MCP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MCV"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MDL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MOL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MSL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:MVL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:NFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:NPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:OTA"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:PCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:PES"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:PFP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:PGL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:PNL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:POL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QAC"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QAW"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QGL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QNL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QOL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QTL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QVL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:QWL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:RAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:RED"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:REL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:RGL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:ROL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:RPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:RVL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SCP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SEL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SFL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SLP"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SML"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SMU"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SNL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SOL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:SVL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TBL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TDL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TGL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:THL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TIL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TJL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TKL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TNL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TPL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TRL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:TSL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:UTL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:VBL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:VCL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:WAL"
+    },
+    {
+      "check": "fund_net_asset_equation",
+      "difference_usd": "0",
+      "tolerance_usd": "3000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "object_id": "UNEP:account:WPL"
+    },
+    {
       "check": "funds_to_annex",
       "difference_usd": "0",
       "tolerance_usd": "2000",
@@ -2351,6 +3416,114 @@
       "metric": "expenses"
     },
     {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "I",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "I",
+      "metric": "expenses"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "II",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "II",
+      "metric": "expenses"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "III",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "III",
+      "metric": "expenses"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "IV",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "IV",
+      "metric": "expenses"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "V",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "V",
+      "metric": "expenses"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "VI",
+      "metric": "revenue"
+    },
+    {
+      "check": "funds_to_annex",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "annex": "VI",
+      "metric": "expenses"
+    },
+    {
       "check": "segments_to_entity",
       "difference_usd": "0",
       "tolerance_usd": "2000",
@@ -2409,6 +3582,33 @@
       "difference_usd": "0",
       "tolerance_usd": "2000",
       "passed": true,
+      "source_id": "un-habitat-accounts-2025",
+      "period_year": 2025,
+      "metric": "revenue"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "un-habitat-accounts-2025",
+      "period_year": 2025,
+      "metric": "expenses"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "un-habitat-accounts-2025",
+      "period_year": 2025,
+      "metric": "surplus_deficit"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
       "source_id": "unep-accounts-2023",
       "period_year": 2023,
       "metric": "revenue"
@@ -2456,6 +3656,33 @@
       "passed": true,
       "source_id": "unep-accounts-2024",
       "period_year": 2024,
+      "metric": "surplus_deficit"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "period_year": 2025,
+      "metric": "revenue"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "period_year": 2025,
+      "metric": "expenses"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unep-accounts-2025",
+      "period_year": 2025,
       "metric": "surplus_deficit"
     },
     {
@@ -2564,6 +3791,60 @@
       "passed": true,
       "source_id": "unodc-accounts-2024",
       "period_year": 2024,
+      "metric": "surplus_deficit"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2024,
+      "metric": "revenue"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2024,
+      "metric": "expenses"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2024,
+      "metric": "surplus_deficit"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2025,
+      "metric": "revenue"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2025,
+      "metric": "expenses"
+    },
+    {
+      "check": "segments_to_entity",
+      "difference_usd": "0",
+      "tolerance_usd": "2000",
+      "passed": true,
+      "source_id": "unodc-accounts-2025",
+      "period_year": 2025,
       "metric": "surplus_deficit"
     },
     {
@@ -5660,5 +6941,5 @@
   ],
   "scope_policy": "No trust-fund-versus-XB exclusions decided; separate measures and aggregation levels are not additive.",
   "arwo_control_observations": 28,
-  "derived_non_rb_observations": 8
+  "derived_non_rb_observations": 12
 }
