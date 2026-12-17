@@ -1,4 +1,6 @@
 "use client";
+import { usePanelLink, rowLink } from "@/hooks/usePanelLink";
+import { PanelLinkArrow } from "@/components/PanelLinkArrow";
 import { useYearResource } from "@/hooks/useYearResource";
 import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 
@@ -8,7 +10,6 @@ import { formatBudget } from "@/lib/entities";
 import { SDG, SDGExpensesData, getSDGKey } from "@/lib/sdgs";
 import { SidebarControls } from "@/components/SidebarControls";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
   FinancialPanelHeading,
@@ -58,6 +59,7 @@ export default function SDGModal({
   color,
   entityExpenses,
 }: SDGModalProps) {
+  const panelLink = usePanelLink();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -220,7 +222,10 @@ export default function SDGModal({
                         key={entity.name}
                         label={entity.name}
                         value={formatBudget(entity.amount)}
-                        onClick={() => navigateToSidebar("entity", entity.name)}
+                        {...panelLink({
+                          drawer: "organization",
+                          value: entity.name,
+                        })}
                       >
                         <FinancialPanelBar
                           percent={normalizedWidth}
@@ -329,11 +334,14 @@ export default function SDGModal({
                             return (
                               <Tooltip key={iso3} delayDuration={200}>
                                 <TooltipTrigger asChild>
-                                  <button
-                                    onClick={() =>
-                                      navigateToSidebar("country", iso3)
-                                    }
-                                    className="group flex w-full items-center gap-2 rounded hover:bg-gray-50"
+                                  <a
+                                    {...rowLink(
+                                      panelLink({
+                                        drawer: "country",
+                                        value: iso3,
+                                      }),
+                                    )}
+                                    className="group flex min-h-10 w-full items-center gap-2 rounded px-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-7"
                                   >
                                     <span
                                       className="w-20 flex-shrink-0 truncate text-left text-xs font-normal text-gray-700 group-hover:text-un-blue group-hover:underline"
@@ -352,7 +360,8 @@ export default function SDGModal({
                                         />
                                       </div>
                                     </div>
-                                  </button>
+                                    <PanelLinkArrow />
+                                  </a>
                                 </TooltipTrigger>
                                 <TooltipContent
                                   side="top"

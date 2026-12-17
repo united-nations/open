@@ -4,7 +4,8 @@
  * replaced for such links (see panelHistory.ts), so browser Back closes the
  * panel; the back button of SidebarControls uses this trail to step back to
  * the previous panel instead. The trail lives in memory only, not in the URL
- * or in history.
+ * or in history. A link to a panel on another page (see usePanelLink) keeps
+ * the trail, so the back button can return to the page that was left.
  *
  * Panels without a hash (such as a region panel on the Locations map) are
  * not recorded.
@@ -18,6 +19,8 @@ export interface PanelTrailEntry {
   title: string;
   /** The page it was open on. */
   path: string;
+  /** The query of that page (year, stage), for a return from another page. */
+  search: string;
 }
 
 export const PANEL_TRAIL_MAX = 10;
@@ -35,6 +38,7 @@ export function nextPanelTrail(
     inPanel,
     title,
     path,
+    search = "",
     step,
   }: {
     current: string;
@@ -43,6 +47,7 @@ export function nextPanelTrail(
     inPanel: boolean;
     title: string;
     path: string;
+    search?: string;
     /**
      * "down": a step to a part of the open item (such as a subprogramme in a
      * budget panel) is recorded although it keeps the panel kind.
@@ -65,15 +70,18 @@ export function nextPanelTrail(
   // Other steps inside one panel kind (such as a selection in the chart
   // while a panel is open) are not recorded.
   if (step !== "down" && prefixOf(current) === prefixOf(next)) return trail;
-  const kept = trail.filter((entry) => entry.path === path);
-  return [...kept, { hash: current, title, path }].slice(-PANEL_TRAIL_MAX);
+  return [...trail, { hash: current, title, path, search }].slice(
+    -PANEL_TRAIL_MAX,
+  );
 }
 
-/** The panel that the back button returns to on page `path`, if any. */
+/**
+ * The panel that the back button returns to, if any: on this page or on the
+ * page that a link to another page left. The caller starts a new trail when
+ * the open panel was not reached through it (see useDeepLink).
+ */
 export function panelTrailBack(
   trail: readonly PanelTrailEntry[],
-  path: string,
 ): PanelTrailEntry | null {
-  const last = trail.at(-1);
-  return last && last.path === path ? last : null;
+  return trail.at(-1) ?? null;
 }

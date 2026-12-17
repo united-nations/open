@@ -10,7 +10,7 @@ import {
   PooledFundsRankedRows,
   type PooledRankedRow,
 } from "@/components/PooledFundsRankedRows";
-import { ochaFundHref, OCHA_SOURCE, sumOchaAmounts } from "@/lib/ochaFunds";
+import { OCHA_SOURCE, sumOchaAmounts } from "@/lib/ochaFunds";
 import { formatPooledAmount } from "@/lib/pooledFunds";
 
 type ProfileKind = "contributor" | "organization";
@@ -38,7 +38,7 @@ export function ochaFundRows(
             id,
             name: index.funds[id].name,
             amount: sumOchaAmounts(amounts),
-            href: ochaFundHref(id, year),
+            target: { drawer: "ochaFund", value: id, year },
           },
         ]
       : [];

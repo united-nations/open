@@ -12,9 +12,43 @@ const write = (trail, current, next, inPanel = true, title = "T") =>
 
 test("a link inside a panel records the panel that is left", () => {
   const trail = write([], "#entity=UNDP", "#country=UKR", true, "UNDP");
-  assert.deepEqual(trail, [{ hash: "#entity=UNDP", title: "UNDP", path }]);
-  assert.equal(panelTrailBack(trail, path).title, "UNDP");
-  assert.equal(panelTrailBack(trail, "/system/goals/"), null);
+  assert.deepEqual(trail, [
+    { hash: "#entity=UNDP", title: "UNDP", path, search: "" },
+  ]);
+  assert.equal(panelTrailBack(trail).title, "UNDP");
+});
+
+test("a link to a panel on another page keeps the trail and its query", () => {
+  const first = nextPanelTrail([], {
+    current: "#donor=Germany",
+    next: "#entity=UNDP",
+    inPanel: true,
+    title: "Germany",
+    path,
+    search: "?year=2024",
+  });
+  const across = nextPanelTrail(first, {
+    current: "#entity=UNDP",
+    next: "#regular-budget=UNDP",
+    inPanel: true,
+    title: "UNDP",
+    path,
+  });
+  const further = nextPanelTrail(across, {
+    current: "#regular-budget=UNDP",
+    next: "#trust-fund=A",
+    inPanel: true,
+    title: "Budget",
+    path: "/secretariat/programme-budget/",
+  });
+  assert.equal(further.length, 3);
+  assert.deepEqual(further[0], {
+    hash: "#donor=Germany",
+    title: "Germany",
+    path,
+    search: "?year=2024",
+  });
+  assert.equal(panelTrailBack(further).path, "/secretariat/programme-budget/");
 });
 
 test("a selection outside a panel, or a first open, starts anew", () => {
@@ -48,14 +82,21 @@ test("a step down to a part of the open item is recorded", () => {
     path,
     step: "down",
   });
-  assert.deepEqual(down, [{ hash: "#regular-budget=ECA", title: "ECA", path }]);
+  assert.deepEqual(down, [
+    { hash: "#regular-budget=ECA", title: "ECA", path, search: "" },
+  ]);
 });
 
 test("a step up cuts the trail back and records nothing", () => {
   const trail = [
-    { hash: "#entity=UNDP", title: "UNDP", path },
-    { hash: "#regular-budget=ECA", title: "ECA", path },
-    { hash: "#regular-budget=ECA~pow", title: "Programme of work", path },
+    { hash: "#entity=UNDP", title: "UNDP", path, search: "" },
+    { hash: "#regular-budget=ECA", title: "ECA", path, search: "" },
+    {
+      hash: "#regular-budget=ECA~pow",
+      title: "Programme of work",
+      path,
+      search: "",
+    },
   ];
   const up = (next) =>
     nextPanelTrail(trail, {

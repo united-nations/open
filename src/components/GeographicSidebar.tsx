@@ -1,6 +1,6 @@
 "use client";
 
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import { DetailDrawer, DrawerTitle } from "./DetailDrawer";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -35,6 +35,7 @@ export function GeographicSidebar({
   years: number[];
   onClose: () => void;
 }) {
+  const panelLink = usePanelLink();
   const year = useGlobalYear();
   const entries = Object.entries(row?.entities ?? {}).sort(
     (a, b) => b[1] - a[1],
@@ -89,7 +90,7 @@ export function GeographicSidebar({
                   key={entity}
                   label={row.entityLabels?.[entity] ?? entity}
                   value={formatBudget(amount)}
-                  onClick={() => navigateToSidebar("entity", entity)}
+                  {...panelLink({ drawer: "organization", value: entity })}
                 >
                   <FinancialPanelBar
                     percent={(Math.max(0, amount) / max) * 100}

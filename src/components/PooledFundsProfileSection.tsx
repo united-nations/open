@@ -17,11 +17,7 @@ import {
   groupPooledRows,
   type PooledRankedRow,
 } from "@/components/PooledFundsRankedRows";
-import {
-  formatPooledAmount,
-  pooledFundHref,
-  sumPooledAmounts,
-} from "@/lib/pooledFunds";
+import { formatPooledAmount, sumPooledAmounts } from "@/lib/pooledFunds";
 
 type ProfileKind = "contributor" | "organization";
 
@@ -148,7 +144,7 @@ function mptfFundRows(
               id,
               name: index.funds[id].name,
               amount: sumPooledAmounts(matches),
-              href: pooledFundHref(id, year),
+              target: { drawer: "pooledFund", value: id, year },
             },
           ]
         : [];

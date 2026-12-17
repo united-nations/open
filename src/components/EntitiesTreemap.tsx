@@ -22,6 +22,7 @@ import { CebAssessmentRevenueNote } from "@/components/CebAssessmentRevenueNote"
 import { ColorKeyDisclosure } from "@/components/ColorKeyDisclosure";
 import { KEY_ACTIVE_GROUP_COLOR, keyLabelColor } from "@/lib/colorKey";
 import type { ReactNode } from "react";
+import { PanelNotFound } from "@/components/PanelNotFound";
 import { EntitySidebar } from "@/components/EntitySidebar";
 import { YearNotice } from "@/components/YearNotice";
 import { BinaryToggle } from "@un-eosg/ui/components/binary-toggle";
@@ -102,8 +103,13 @@ export function EntitiesTreemap({
   const currentYear = useGlobalYear();
   const [pendingDeepLink, setPendingDeepLink] = useDeepLink({
     hashPrefix: "entity",
-    onNavigateAway: () => setSelectedEntity(null),
+    onNavigateAway: () => {
+      setSelectedEntity(null);
+      setNotFound(null);
+    },
   });
+  /** A link to an organization that is not in the data. */
+  const [notFound, setNotFound] = useState<string | null>(null);
 
   // ?group= zooms the chart into one group (read before paint).
   const { zoomPath, onZoomPathChange } = useTreemapZoomParam();
@@ -255,12 +261,12 @@ export function EntitiesTreemap({
     if (!active || !pendingDeepLink || dataAvailable || entities.length === 0)
       return;
     const timer = window.setTimeout(() => {
-      setSelectedEntity(
-        normalizeEntityForDisplay(
-          entities.find((candidate) => candidate.entity === pendingDeepLink) ??
-            createUncategorizedEntity(pendingDeepLink),
-        ),
+      // Without data for the year, only the directory knows the item.
+      const listed = entities.find(
+        (candidate) => candidate.entity === pendingDeepLink,
       );
+      setSelectedEntity(listed ? normalizeEntityForDisplay(listed) : null);
+      setNotFound(listed ? null : pendingDeepLink);
       setPendingDeepLink(null);
     }, 0);
     return () => window.clearTimeout(timer);
@@ -297,16 +303,20 @@ export function EntitiesTreemap({
             )
           : false;
       if (!currentRequest) return;
+      // An organization of the directory opens without a record for the
+      // year too (its panel says which years have data), as on the other
+      // System pages; a name without a record or entry is not in the data.
+      const listed = entities.find(
+        (candidate) => candidate.entity === requestedEntity,
+      );
       const entity =
-        hasFinancialRecord || hasOutstandingRecord
+        listed || hasFinancialRecord || hasOutstandingRecord
           ? normalizeEntityForDisplay(
-              entities.find(
-                (candidate) => candidate.entity === requestedEntity,
-              ) ?? createUncategorizedEntity(requestedEntity),
+              listed ?? createUncategorizedEntity(requestedEntity),
             )
           : null;
       setSelectedEntity(entity);
-      if (!entity) clearSidebarHash();
+      setNotFound(entity ? null : requestedEntity);
       setPendingDeepLink(null);
     }, 0);
     return () => {
@@ -328,6 +338,7 @@ export function EntitiesTreemap({
   ]);
 
   const openEntity = useCallback((entity: Entity) => {
+    setNotFound(null);
     setSelectedEntity(entity);
     replaceToSidebar("entity", entity.entity);
   }, []);
@@ -618,6 +629,16 @@ export function EntitiesTreemap({
         {children}
       </div>
 
+      {active && notFound && (
+        <PanelNotFound
+          value={notFound}
+          what="organization"
+          onClose={() => {
+            setNotFound(null);
+            clearSidebarHash();
+          }}
+        />
+      )}
       {active && selectedEntity && (
         <EntitySidebar
           key={selectedEntity.entity}

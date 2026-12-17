@@ -1,11 +1,11 @@
 "use client";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import {
   FinancialPanelHeading,
   FinancialPanelRankedRow,
   FinancialPanelBar,
 } from "@un-eosg/ui/components/financial-panel-parts";
 import { useFunctionExpenses } from "@/hooks/useFunctionExpenses";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { UN_FUNCTIONS } from "@/lib/functions";
 import { formatBudget } from "@/lib/entities";
 
@@ -16,6 +16,7 @@ export function EntityFunctions({
   entity: string;
   year: number;
 }) {
+  const panelLink = usePanelLink();
   const { data, error } = useFunctionExpenses();
   const amounts = data?.data.find((row) => row.year === year)?.entities[entity];
   if (!amounts)
@@ -52,7 +53,7 @@ export function EntityFunctions({
           <FinancialPanelRankedRow
             key={item.key}
             label={item.label}
-            onClick={() => navigateToSidebar("function", item.key)}
+            {...panelLink({ drawer: "function", value: item.key })}
             value={
               amounts[item.key] === undefined
                 ? "—"

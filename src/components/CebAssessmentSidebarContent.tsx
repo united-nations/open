@@ -17,7 +17,7 @@ import {
 import { CebAssessmentTrendsChart } from "@/components/CebAssessmentTrendsChart";
 import { PageSourceLink } from "@/components/PageSources";
 import { useYearResource } from "@/hooks/useYearResource";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import {
   assessmentEntities,
   assessmentContributorsForEntity,
@@ -25,7 +25,6 @@ import {
   assessmentCoverageNotes,
   assessmentMeasures,
   CEB_ASSESSMENT_COLORS,
-  CEB_ASSESSMENTS_HASH,
   formatAssessmentAmount,
   loadCebAssessments,
   sumAssessments,
@@ -83,6 +82,7 @@ export function CebAssessmentSidebarContent({
   year: number;
   breakdown?: "organizations" | "contributors";
 }) {
+  const panelLink = usePanelLink();
   const [showAllEntities, setShowAllEntities] = useState(false);
   const measures = assessmentMeasures(year);
   const selected = history?.find((point) => point.year === year);
@@ -278,20 +278,23 @@ export function CebAssessmentSidebarContent({
                         <FinancialPanelRankedRow
                           label={entity}
                           value={assessmentLabel}
-                          // The name opens its own panel: the contributor
-                          // (by assessment id) or the organization.
-                          onClick={() =>
+                          // The row opens its own panel: the contributor
+                          // (by assessment id) or the organization. The
+                          // bar's tooltip figures are in the link name.
+                          {...panelLink(
                             byContributor
-                              ? navigateToSidebar(CEB_ASSESSMENTS_HASH, key)
-                              : navigateToSidebar("entity", key)
-                          }
+                              ? { drawer: "assessment", value: key }
+                              : { drawer: "organization", value: key },
+                          )}
+                          openLabel={tooltipRows
+                            .map(({ label, value }) => `${label}: ${value}`)
+                            .join(". ")}
                         >
                           <Tooltip delayDuration={200}>
                             <TooltipTrigger asChild>
                               <div
-                                tabIndex={0}
-                                className="relative isolate flex min-w-0 flex-1 cursor-help"
-                                aria-label={`${entity}. ${tooltipRows.map(({ label, value }) => `${label}: ${value}`).join(". ")}`}
+                                aria-hidden="true"
+                                className="relative isolate flex min-w-0 flex-1"
                               >
                                 {amount > 0 && (
                                   <span

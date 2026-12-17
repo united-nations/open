@@ -1,4 +1,6 @@
 "use client";
+import { usePanelLink, rowLink } from "@/hooks/usePanelLink";
+import { PanelLinkArrow } from "@/components/PanelLinkArrow";
 import { Src, SrcAggregate } from "@/components/sources/Sourced";
 import { partsId } from "@/lib/sources/parts";
 import { cebFrom, countryAggregate } from "@/lib/sources/cebSrc";
@@ -8,10 +10,9 @@ import { DelayedChartLoading } from "@/components/DelayedChartLoading";
 
 import { ExternalLink } from "lucide-react";
 import { SidebarControls } from "@/components/SidebarControls";
-import { useCallback, useEffect, useState } from "react";
+import { type ElementType, useCallback, useEffect, useState } from "react";
 import { formatBudget } from "@/lib/entities";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
-import { navigateToSidebar } from "@/hooks/useDeepLink";
 import memberStates from "@/lib/search/member-states.json";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
 import {
@@ -85,6 +86,7 @@ interface CountrySidebarProps {
 const formatBudgetFixed = sharedFormatBudget;
 
 export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
+  const panelLink = usePanelLink();
   const [showAllEntities, setShowAllEntities] = useState(false);
 
   // Year selection
@@ -206,15 +208,14 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                 {memberState && (
                   <>
                     {" "}
-                    <button
-                      type="button"
+                    <a
+                      {...rowLink(
+                        panelLink({ drawer: "donor", value: memberState.name }),
+                      )}
                       className="text-un-blue underline underline-offset-2 hover:text-un-blue-dark"
-                      onClick={() =>
-                        navigateToSidebar("donor", memberState.name)
-                      }
                     >
                       Contributions from {memberState.name}
-                    </button>
+                    </a>
                   </>
                 )}
               </p>
@@ -287,7 +288,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                           formatBudgetFixed(amount)
                         )
                       }
-                      onClick={() => navigateToSidebar("entity", entity)}
+                      {...panelLink({ drawer: "organization", value: entity })}
                     >
                       <FinancialPanelBar
                         percent={normalizedWidth}
@@ -422,7 +423,10 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                 const color = unclassified
                                   ? "#6b7280"
                                   : SDG_COLORS[sdg];
-                                const Row = unclassified ? "div" : "button";
+                                // A link, or a tooltip target without a panel.
+                                const Row = (
+                                  unclassified ? "div" : "a"
+                                ) as ElementType;
                                 const barWidth =
                                   (Math.max(
                                     0,
@@ -438,13 +442,15 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                       <Row
                                         data-uninfo-sdg={sdgNum}
                                         tabIndex={unclassified ? 0 : undefined}
-                                        onClick={
-                                          unclassified
-                                            ? undefined
-                                            : () =>
-                                                navigateToSidebar("sdg", sdg)
-                                        }
-                                        className={`group flex w-full items-center gap-2 rounded ${unclassified ? "" : "hover:bg-gray-50"}`}
+                                        {...(unclassified
+                                          ? {}
+                                          : rowLink(
+                                              panelLink({
+                                                drawer: "goal",
+                                                value: String(sdg),
+                                              }),
+                                            ))}
+                                        className={`group flex min-h-10 w-full items-center gap-2 rounded px-1 sm:min-h-7 ${unclassified ? "" : "hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue"}`}
                                       >
                                         <span
                                           className={
@@ -476,6 +482,7 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                             />
                                           </div>
                                         </div>
+                                        <PanelLinkArrow blank={unclassified} />
                                       </Row>
                                     </TooltipTrigger>
                                     <TooltipContent

@@ -1,4 +1,4 @@
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Info } from "lucide-react";
 
 const ICON_CLASS =
   "inline-flex size-4 items-center justify-center rounded-full bg-secondary";
@@ -13,16 +13,25 @@ const ICON_CLASS =
 export function ExpandHint({
   detail = "its parts",
   openDetail,
+  toggle = "parts",
 }: {
   /** What an arrow row shows, after "to see"; null when no row has an arrow. */
   detail?: string | null;
   /** What a row link opens, after "to see". */
   openDetail?: string;
+  /** The round button of row links: a chevron (parts) or an info icon. */
+  toggle?: "parts" | "details";
 } = {}) {
   const partsButton = (
     <span className={ICON_CLASS}>
-      <ChevronRight aria-hidden="true" className="size-3" />
-      <span className="sr-only">parts</span>
+      {toggle === "details" ? (
+        <Info aria-hidden="true" className="size-3" />
+      ) : (
+        <ChevronRight aria-hidden="true" className="size-3" />
+      )}
+      <span className="sr-only">
+        {toggle === "details" ? "details" : "parts"}
+      </span>
     </span>
   );
   if (openDetail)
@@ -33,7 +42,8 @@ export function ExpandHint({
           "."
         ) : (
           <>
-            , or its round {partsButton} button to see {detail} here.
+            , or its {toggle === "parts" && "round "}
+            {partsButton} button to see {detail} here.
           </>
         )}
       </p>

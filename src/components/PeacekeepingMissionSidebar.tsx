@@ -5,7 +5,6 @@ import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import { ExpandHint } from "@/components/ExpandHint";
 
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { FinancialDetailPanel } from "@un-eosg/ui/components/financial-detail-panel";
@@ -43,7 +42,7 @@ import { collectBudgetNodeSources } from "@/lib/budgetSourceCollection";
 import { formatBudget } from "@/lib/entities";
 import { cycleLabel, peacekeepingCalendarYear } from "@/lib/globalYear";
 import { useYearRanges } from "@/lib/useYearRanges";
-import { deepLinkHref } from "@/lib/deepLinks";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import type {
   BudgetData,
   BudgetNodeSource,
@@ -283,6 +282,7 @@ export function MissionAssessments({
     keys.includes(key) ? [key] : [],
   );
   const [showAll, setShowAll] = useState(false);
+  const panelLink = usePanelLink();
   if (files.error) throw new Error(files.error);
   const data = files.files?.[0]?.data;
   if (!data) return null;
@@ -318,24 +318,20 @@ export function MissionAssessments({
       <ul className="mt-3 space-y-1">
         {shown.map((row) => (
           <li key={row.name}>
-            <Link
-              href={deepLinkHref({
+            <FinancialPanelRankedRow
+              label={row.name}
+              value={formatBudget(row.amount)}
+              {...panelLink({
                 drawer: "peacekeepingContributor",
                 value: row.name,
                 year: calendarYear,
               })}
-              className="block rounded-sm hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue"
             >
-              <FinancialPanelRankedRow
-                label={row.name}
-                value={formatBudget(row.amount)}
-              >
-                <FinancialPanelBar
-                  percent={largest > 0 ? (row.amount / largest) * 100 : 0}
-                  color="var(--color-un-blue)"
-                />
-              </FinancialPanelRankedRow>
-            </Link>
+              <FinancialPanelBar
+                percent={largest > 0 ? (row.amount / largest) * 100 : 0}
+                color="var(--color-un-blue)"
+              />
+            </FinancialPanelRankedRow>
           </li>
         ))}
       </ul>

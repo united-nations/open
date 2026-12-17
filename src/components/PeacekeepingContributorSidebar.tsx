@@ -2,9 +2,8 @@
 import { SourceCalculation } from "@/components/SourceCalculation";
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 
-import { ArrowRight, ChevronRight, ExternalLink } from "lucide-react";
-import Link from "next/link";
-import { deepLinkHref } from "@/lib/deepLinks";
+import { ChevronRight, ExternalLink } from "lucide-react";
+import { usePanelLink } from "@/hooks/usePanelLink";
 import { peacekeepingPageCodes } from "@/lib/peacekeepingPage";
 import { useEffect, useMemo, useState } from "react";
 import { FinancialBreakdownRow } from "@un-eosg/ui/components/financial-breakdown-row";
@@ -393,6 +392,7 @@ function MissionAssessmentRows({
       active = false;
     };
   }, [calendarYear]);
+  const panelLink = usePanelLink();
   const toggle = (code: string) =>
     setExpanded((current) => {
       const next = new Set(current);
@@ -402,7 +402,11 @@ function MissionAssessmentRows({
     });
   return (
     <>
-      <ExpandHint detail="its amounts and sources" />
+      <ExpandHint
+        openDetail="the mission's budget"
+        detail="its amounts and sources"
+        toggle="details"
+      />
       <ul className="space-y-0.5">
         {missions.map((mission) => (
           <FinancialBreakdownRow
@@ -422,22 +426,20 @@ function MissionAssessmentRows({
             }
             expanded={expanded.has(mission.code)}
             onToggle={() => toggle(mission.code)}
+            toggleKind="details"
+            // Only missions on the Peacekeeping budget page in this cycle
+            // link there (a closed mission can still have assessments).
+            {...(linkable?.has(mission.code)
+              ? panelLink({
+                  drawer: "peacekeepingMission",
+                  value: mission.code,
+                  year: calendarYear,
+                })
+              : { href: null })}
+            openLabel="open its budget"
           >
             <RowDetails>
               <p className="font-medium text-gray-900">{mission.name}</p>
-              {linkable?.has(mission.code) && (
-                <Link
-                  href={deepLinkHref({
-                    drawer: "peacekeepingMission",
-                    value: mission.code,
-                    year: calendarYear,
-                  })}
-                  className="inline-flex items-center gap-1 text-un-blue hover:underline"
-                >
-                  {mission.code} in the peacekeeping budget
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
-                </Link>
-              )}
               <p>
                 Calculated for the cycle by adding assessment sections and
                 subtracting credits.

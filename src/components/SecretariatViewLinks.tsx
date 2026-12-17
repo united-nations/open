@@ -1,14 +1,20 @@
 "use client";
 
+import { PanelLinkArrow } from "@/components/PanelLinkArrow";
+import {
+  type PanelLinkTarget,
+  rowLink,
+  usePanelLink,
+} from "@/hooks/usePanelLink";
+import { DRAWERS, type DrawerKind } from "@/lib/deepLinks";
+
 import { FinancialPanelSection } from "@un-eosg/ui/components/financial-panel-parts";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { loadStaticData, loadYearData } from "@/lib/data";
 import { isRouteEnabled } from "@/lib/navigation";
-import { PEACEKEEPING_SIDEBAR_HASH } from "@/lib/peacekeepingBudget";
 import { onPeacekeepingPage } from "@/lib/peacekeepingPage";
 import type { SecretariatPpbCrosswalk } from "@/lib/secretariatBudgetBreakdown";
-import { linkWithYear } from "@/lib/yearParam";
 import type { BudgetData } from "@/types";
 import manifest from "../../public/data/manifest.json";
 
@@ -24,10 +30,6 @@ import manifest from "../../public/data/manifest.json";
 
 const CROSSWALK_FILE = "secretariat-ppb-crosswalk.json";
 const FAQ_HREF = "/about/faq/#faq-secretariat-three-totals";
-const OVERVIEW_PATH = "/secretariat/";
-const PPB_PATH = "/secretariat/programme-budget/";
-const PKO_PATH = "/secretariat/peacekeeping-budget/";
-const TRUST_FUNDS_PATH = "/secretariat/trust-funds/";
 /** Reverse links from a shared budget unit list at most this many entities. */
 const MAX_REVERSE = 3;
 
@@ -38,17 +40,16 @@ export type SecretariatViewFrom =
   | { page: "trust-funds"; code: string };
 
 interface ViewLink {
-  href: string;
+  target: PanelLinkTarget & { drawer: DrawerKind };
   label: string;
 }
 
-const search = () =>
-  typeof window === "undefined" ? "" : window.location.search;
-
-const link = (path: string, year: number, hash: string, label: string) => ({
-  href: linkWithYear(path, search(), year, hash),
-  label,
-});
+const link = (
+  drawer: DrawerKind,
+  year: number,
+  value: string,
+  label: string,
+): ViewLink => ({ target: { drawer, value, year }, label });
 
 interface OverviewFile {
   entities: { code: string; name: string }[];
@@ -75,9 +76,9 @@ async function viewLinks(
     if (entry && entry.match !== "none")
       links.push(
         link(
-          PPB_PATH,
+          "budget",
           year,
-          `#regular-budget=${encodeURIComponent(entry.unit)}`,
+          entry.unit,
           entry.match === "shared"
             ? `Section ${entry.section} of the programme budget, which includes ${name}`
             : `${name} in the programme budget`,
@@ -90,9 +91,9 @@ async function viewLinks(
     )
       links.push(
         link(
-          PKO_PATH,
+          "peacekeepingMission",
           year,
-          `#${PEACEKEEPING_SIDEBAR_HASH}=${encodeURIComponent(from.code)}`,
+          from.code,
           `${name} in the peacekeeping budget`,
         ),
       );
@@ -103,9 +104,9 @@ async function viewLinks(
     if (trustFunds?.nodes.some((node) => node.id === trustFundId))
       links.push(
         link(
-          TRUST_FUNDS_PATH,
+          "trustFund",
           year,
-          `#trust-fund=${encodeURIComponent(trustFundId)}`,
+          trustFundId,
           `${name} in the extrabudgetary resources`,
         ),
       );
@@ -126,20 +127,13 @@ async function viewLinks(
   if (known.length === 0 || known.length > MAX_REVERSE) return [];
   return known.map((code) =>
     link(
-      OVERVIEW_PATH,
+      "secretariatEntity",
       year,
-      `#secretariat-entity=${encodeURIComponent(code)}`,
+      code,
       `${code} in the Secretariat overview`,
     ),
   );
 }
-
-const PAGE_PATHS: Record<string, string> = {
-  [OVERVIEW_PATH]: "/secretariat",
-  [PPB_PATH]: "/secretariat/programme-budget",
-  [PKO_PATH]: "/secretariat/peacekeeping-budget",
-  [TRUST_FUNDS_PATH]: "/secretariat/trust-funds",
-};
 
 export function SecretariatViewLinks({
   from,
@@ -149,6 +143,7 @@ export function SecretariatViewLinks({
   /** Calendar year (peacekeeping: the year in which the cycle ends). */
   year: number;
 }) {
+  const panelLink = usePanelLink();
   const key = JSON.stringify([from, year]);
   const [loaded, setLoaded] = useState<{
     key: string;
@@ -187,7 +182,7 @@ export function SecretariatViewLinks({
     );
   if (!loaded || loaded.key !== key) return null;
   const links = loaded.links.filter((item) =>
-    isRouteEnabled(PAGE_PATHS[item.href.replace(/[?#].*$/, "")] ?? item.href),
+    isRouteEnabled(DRAWERS[item.target.drawer].route),
   );
   if (links.length === 0) return null;
   const showFaq = isRouteEnabled("/about/faq");
@@ -195,13 +190,14 @@ export function SecretariatViewLinks({
     <FinancialPanelSection heading="On other pages">
       <ul className="space-y-1 text-sm">
         {links.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className="text-un-blue-text underline underline-offset-2"
+          <li key={`${item.target.drawer}:${item.target.value}`}>
+            <a
+              {...rowLink(panelLink(item.target))}
+              className="group inline-flex items-center gap-1.5 text-un-blue-text underline underline-offset-2"
             >
               {item.label}
-            </Link>
+              <PanelLinkArrow />
+            </a>
           </li>
         ))}
       </ul>

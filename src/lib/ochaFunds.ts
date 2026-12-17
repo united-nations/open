@@ -23,9 +23,6 @@ export const OCHA_METRICS: Record<
     color: "#bb663c",
   },
 };
-export function ochaFundHref(id: string, year: number) {
-  return `/system/pooled-funds/?year=${year}#ocha-fund=${encodeURIComponent(id)}`;
-}
 /** Sum observed source amounts; a group without an observation stays unavailable. */
 export function sumOchaAmounts(values: (number | null | undefined)[]) {
   const observed = values.filter((value): value is number => value != null);

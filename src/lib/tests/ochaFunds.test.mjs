@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { moduleAt } from "./moduleAt.mjs";
 
-const { sumOchaAmounts, ochaFundHref } = await moduleAt("src/lib/ochaFunds.ts");
+const { sumOchaAmounts } = await moduleAt("src/lib/ochaFunds.ts");
+const { deepLinkHref } = await moduleAt("src/lib/deepLinks.ts");
 test("OCHA portfolios sum observed measures without inventing missing observations", () => {
   assert.equal(sumOchaAmounts([]), null);
   assert.equal(sumOchaAmounts([null, undefined]), null);
@@ -11,7 +12,11 @@ test("OCHA portfolios sum observed measures without inventing missing observatio
 });
 test("OCHA fund links retain the independent fund and year", () => {
   assert.equal(
-    ochaFundHref("cbpf-pakistan-ap-rhpf", 2025),
+    deepLinkHref({
+      drawer: "ochaFund",
+      value: "cbpf-pakistan-ap-rhpf",
+      year: 2025,
+    }),
     "/system/pooled-funds/?year=2025#ocha-fund=cbpf-pakistan-ap-rhpf",
   );
 });
