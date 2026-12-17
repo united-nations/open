@@ -23,18 +23,9 @@ import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 import { squarifyDense, type Rect as TreemapBounds } from "@/lib/treemapLayout";
-import {
-  BIG_CHART_HEIGHT,
-  TREEMAP_ROW_BAND_HEIGHT,
-} from "@/components/charts/treemapSizing";
 import { pooledFundColor } from "@/lib/pooledFunds";
 import { OCHA_TYPES } from "@/lib/ochaFunds";
-import {
-  fixedPooledFundsScale,
-  fixedScalePlotHeight,
-  POOLED_FUNDS_MAX_PLOT_HEIGHT,
-  SHARED_FUND_COLOR,
-} from "@/lib/pooledFundsOverlap";
+import { SHARED_FUND_COLOR } from "@/lib/pooledFundsOverlap";
 import { HOME_MAP_LAND_PATH, projectHomeMapPoint } from "@/lib/home-map";
 import { getFinancingInstrumentColor } from "@/lib/financingInstruments";
 import { fundingShade } from "@/lib/budgetGroupings";
@@ -114,21 +105,15 @@ type Trend = {
  *   strip share one strip side by side (`orderedBands`, `minBandHeight`).
  */
 type RowArrangement = "value" | "input" | "ordered-bands";
-/** One treemap with row label bands: a row is a tile, its leaves its children. */
+/** One treemap of rows: a row is a tile, its leaves its children. */
 type RowPanel = {
   rows: Tile[];
   arrangement: RowArrangement;
-  /** Plot height in page pixels (pages with a fixed scale); default the full height. */
-  plotHeight?: number;
-  /** The page's `rowGap` in pixels; without one, GroupedTreemap uses 0.4% of the plot height. */
-  rowGap?: number;
 };
 type Preview = {
   tiles?: Tile[];
-  /** Treemaps with row bands; two panels sit side by side, as on the page. */
+  /** Treemaps with rows; two panels sit side by side, as on the page. */
   panels?: RowPanel[];
-  /** Page pixels that the thumbnail height shows; default BIG_CHART_HEIGHT. */
-  frameHeight?: number;
   countries?: Country[];
   goals?: boolean;
   trend?: Trend;
@@ -136,7 +121,6 @@ type Preview = {
   bands?: "entities";
 };
 type Rect = Tile & TreemapBounds & { key?: string };
-type Band = TreemapBounds & { key: string; color?: string };
 
 // Read the existing exports on the server so these navigation thumbnails add
 // neither chart-library JavaScript nor multi-megabyte data fetches to the page.
@@ -260,7 +244,6 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       panels: [
         {
           arrangement: "ordered-bands",
-          rowGap: ROW_GAP,
           rows: organizationRows(spending, entityGroups),
         },
       ],
@@ -301,7 +284,6 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
       panels: [
         {
           arrangement: "ordered-bands",
-          rowGap: ROW_GAP,
           rows: overviewRows(overview),
         },
       ],
@@ -311,7 +293,6 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
         ? [
             {
               arrangement: "ordered-bands",
-              rowGap: ROW_GAP,
               rows: programmeRows(programme),
             },
           ]
@@ -365,7 +346,6 @@ const loadPreviews = cache(async (): Promise<Record<string, Preview>> => {
         ? [
             {
               arrangement: "value",
-              rowGap: ROW_GAP,
               rows: trustFundRows(funds),
             },
           ]
@@ -669,7 +649,7 @@ function trustFundRows(data: BudgetData): Tile[] {
 
 /**
  * Pooled funds: the two portfolios side by side, each on the page's default
- * measure, at the page's one fixed scale, so their sizes compare.
+ * measure, with the outlines of the funds that both report.
  */
 function pooledFundPanels(
   mptf: PooledFundsIndex,
@@ -720,30 +700,13 @@ function pooledFundPanels(
         borderColor: sharedOcha.has(id) ? SHARED_FUND_COLOR : undefined,
       })),
   }));
-  const scale = fixedPooledFundsScale(mptf, ocha);
-  const panel = (rows: Tile[]): RowPanel => {
-    const drawn = rows.filter((row) => row.children?.length);
-    return {
-      arrangement: "value",
-      rows: drawn,
-      plotHeight: fixedScalePlotHeight(
-        drawn
-          .flatMap((row) => row.children ?? [])
-          .reduce((sum, leaf) => sum + leaf.value, 0),
-        drawn.length,
-        {
-          maxTotal: scale.maxTotal,
-          maxRows: scale.maxRows,
-          maxHeight: POOLED_FUNDS_MAX_PLOT_HEIGHT,
-          band: TREEMAP_ROW_BAND_HEIGHT,
-        },
-      ),
-    };
-  };
-  return {
-    frameHeight: POOLED_FUNDS_MAX_PLOT_HEIGHT,
-    panels: [panel(mptfRows), panel(ochaRows)],
-  };
+  // Stylized: each portfolio fills the thumbnail height, unlike the page's
+  // fixed scale, so the card reads like the others.
+  const panel = (rows: Tile[]): RowPanel => ({
+    arrangement: "value",
+    rows: rows.filter((row) => row.children?.length),
+  });
+  return { panels: [panel(mptfRows), panel(ochaRows)] };
 }
 
 function budgetChildren(data: BudgetData) {
@@ -780,27 +743,26 @@ function layoutDensePreview(
 
 const VIEW_WIDTH = 320;
 const VIEW_HEIGHT = 168;
-/** Gap between the two side-by-side panels, in page pixels (`gap-x-10`). */
-const PANEL_GAP = 40;
-/** The pages' `minBandHeight` and `minRowContentHeight`, in page pixels. */
-const MIN_ROW_CONTENT = 28;
-/** The `rowGap` that most data pages set, in page pixels. */
-const ROW_GAP = 3;
+/** Gap between two side-by-side panels, in thumbnail units. */
+const PANEL_GAP = 10;
+/**
+ * Smallest strip height in thumbnail units. Higher than the pages' 28 px
+ * (7 units), so small rows merge sooner and the thumbnail stays calm.
+ */
+const MIN_STRIP_HEIGHT = 12;
 
 type LayoutRow = { tile: Tile; leaves: Tile[]; value: number };
 
 /**
- * A thumbnail of GroupedTreemap's banded layout: a label band above each
- * strip, and tile areas in proportion to their values in the rest. It works
- * in page pixels (`unit` is thumbnail units per pixel) so that the band
- * height and the merge thresholds are the page's; leaves use the same
- * balanced split as the page.
+ * A stylized thumbnail of GroupedTreemap's row layout. It keeps the page's
+ * row order and its kind of rule for small rows, but leaves out the label
+ * bands and row gaps, so the rows read as one area. Leaves use the page's
+ * balanced split.
  */
 function layoutRowPanel(
-  { rows, arrangement, rowGap: pageRowGap }: RowPanel,
+  { rows, arrangement }: RowPanel,
   bounds: TreemapBounds,
-  unit: number,
-): { bands: Band[]; tiles: Rect[] } {
+): Rect[] {
   const positive = (tiles: Tile[]) =>
     tiles.filter((tile) => Number.isFinite(tile.value) && tile.value > 0);
   let items: LayoutRow[] = rows
@@ -822,21 +784,14 @@ function layoutRowPanel(
       (a, b) => b.value - a.value || a.tile.label.localeCompare(b.tile.label),
     );
   const total = items.reduce((sum, item) => sum + item.value, 0);
-  if (total <= 0 || bounds.width <= 0 || bounds.height <= 0)
-    return { bands: [], tiles: [] };
-  const band = TREEMAP_ROW_BAND_HEIGHT * unit;
-  const minContent = MIN_ROW_CONTENT * unit;
-  const rowGap =
-    pageRowGap === undefined ? bounds.height * 0.004 : pageRowGap * unit;
+  if (total <= 0 || bounds.width <= 0 || bounds.height <= 0) return [];
 
   let strips: LayoutRow[][];
   if (arrangement === "value") {
     const kept = separateRowCount(
       items.map((item) => item.value),
       bounds.height,
-      band,
-      rowGap,
-      minContent,
+      MIN_STRIP_HEIGHT,
     );
     if (kept < items.length) {
       const merged = items.slice(kept);
@@ -844,6 +799,7 @@ function layoutRowPanel(
       items = [
         ...items.slice(0, kept),
         {
+          // Grey is only a fallback for merged rows without a colour.
           tile: {
             label: "Other",
             value: 0,
@@ -861,8 +817,7 @@ function layoutRowPanel(
     strips = items.map((item) => [item]);
   } else if (arrangement === "ordered-bands") {
     // Neighbours too small for their own strip share one, side by side.
-    const net = Math.max(1, bounds.height - items.length * (band + rowGap));
-    const minimum = ((minContent + rowGap) / net) * total;
+    const minimum = (MIN_STRIP_HEIGHT / bounds.height) * total;
     strips = [];
     for (let start = 0; start < items.length; ) {
       let end = start;
@@ -879,67 +834,46 @@ function layoutRowPanel(
     strips = items.map((item) => [item]);
   }
 
-  const gap = Math.min(
-    rowGap,
-    strips.length > 1 ? bounds.height / (strips.length * 4) : 0,
-  );
-  const net = Math.max(
-    0,
-    bounds.height - strips.length * band - (strips.length - 1) * gap,
-  );
-  const bands: Band[] = [];
   const tiles: Rect[] = [];
   let y = bounds.y;
   strips.forEach((strip, stripIndex) => {
     const stripValue = strip.reduce((sum, item) => sum + item.value, 0);
-    const contentHeight =
+    // The last strip and the last tile take the rest: no seam from rounding.
+    const height =
       stripIndex === strips.length - 1
-        ? Math.max(0, bounds.y + bounds.height - y - band)
-        : (stripValue / total) * net;
-    const gapX =
-      strip.length > 1 ? Math.min(gap, bounds.width / (strip.length * 4)) : 0;
-    const available = bounds.width - (strip.length - 1) * gapX;
+        ? bounds.y + bounds.height - y
+        : (stripValue / total) * bounds.height;
     let x = bounds.x;
     strip.forEach((item, index) => {
       const width =
         index === strip.length - 1
-          ? Math.max(0, bounds.x + bounds.width - x)
-          : (item.value / stripValue) * available;
-      bands.push({
-        key: item.tile.label,
-        x,
-        y,
-        width,
-        height: band,
-        color: item.tile.color,
-      });
+          ? bounds.x + bounds.width - x
+          : (item.value / stripValue) * bounds.width;
       tiles.push(
         ...layoutDensePreview(
           item.leaves.map((leaf) => ({
             ...leaf,
             color: leaf.color ?? item.tile.color,
           })),
-          { x, y: y + band, width, height: contentHeight },
+          { x, y, width, height },
         ).map((tile) => ({ ...tile, key: `${item.tile.label}:${tile.label}` })),
       );
-      x += width + gapX;
+      x += width;
     });
-    y += band + contentHeight + gap;
+    y += height;
   });
-  return { bands, tiles };
+  return tiles;
 }
 
 /**
  * How many rows (largest first) keep their own strip; the rest merge into
- * one other row. The rule of GroupedTreemap's `chooseSeparateRowCount`: the
- * shortest separate row's tiles must reach `minContent`; a single short row
- * is never merged.
+ * one other row. GroupedTreemap's `chooseSeparateRowCount` rule without
+ * label bands or gaps: the shortest separate row must reach `minContent`;
+ * a single short row is never merged.
  */
 function separateRowCount(
   values: number[],
   height: number,
-  band: number,
-  rowGap: number,
   minContent: number,
 ): number {
   const count = values.length;
@@ -947,41 +881,29 @@ function separateRowCount(
   if (count === 0 || total <= 0) return count;
   for (let kept = count; kept > 1; kept -= 1) {
     if (count - kept === 1) continue;
-    const strips = kept === count ? count : kept + 1;
-    const net = height - strips * band - (strips - 1) * rowGap;
     const shortest = kept === count ? count - 2 : kept - 1;
-    if (shortest < 0 || (values[shortest] / total) * net >= minContent)
+    if (shortest < 0 || (values[shortest] / total) * height >= minContent)
       return kept;
   }
   return Math.min(1, count);
 }
 
 function MiniTreemap({ preview }: { preview: Preview }) {
-  const bands: Band[] = [];
   const rects: Rect[] = [];
   if (preview.panels) {
-    // The thumbnail height shows `frameHeight` page pixels; panels sit side
-    // by side at the top, as the page's columns do.
-    const unit = VIEW_HEIGHT / (preview.frameHeight ?? BIG_CHART_HEIGHT);
+    // Side-by-side panels (pooled funds) each fill the thumbnail height.
     const count = preview.panels.length;
-    const gap = count > 1 ? PANEL_GAP * unit : 0;
+    const gap = count > 1 ? PANEL_GAP : 0;
     const width = (VIEW_WIDTH - (count - 1) * gap) / count;
     preview.panels.forEach((panel, index) => {
-      const layout = layoutRowPanel(
-        panel,
-        {
+      rects.push(
+        ...layoutRowPanel(panel, {
           x: index * (width + gap),
           y: 0,
           width,
-          height: Math.min(
-            VIEW_HEIGHT,
-            (panel.plotHeight ?? BIG_CHART_HEIGHT) * unit,
-          ),
-        },
-        unit,
+          height: VIEW_HEIGHT,
+        }),
       );
-      bands.push(...layout.bands);
-      rects.push(...layout.tiles);
     });
   } else {
     // Dense pages without row labels keep their largest-first order.
@@ -1004,18 +926,6 @@ function MiniTreemap({ preview }: { preview: Preview }) {
       aria-hidden="true"
       focusable="false"
     >
-      {/* The row label band: the page's colour bar, without its text. */}
-      {bands.map((band) => (
-        <rect
-          key={`band:${band.key}`}
-          x={band.x + 1}
-          y={band.y + band.height * 0.25}
-          width={Math.min(1.5, band.width)}
-          height={band.height * 0.5}
-          rx="0.75"
-          fill={band.color}
-        />
-      ))}
       {rects.map((tile) => (
         <g key={tile.key ?? tile.label}>
           <rect
