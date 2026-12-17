@@ -309,7 +309,6 @@ export function ContributorsTreemap() {
         ([, value]) => value < 0,
       );
       // Tiles draw only the positive instruments, scaled to fill the tile.
-      // The signed breakdown stays in the sidebar.
       const positiveEntries = breakdownEntries.filter(([, value]) => value > 0);
       const netTotal = getTotalContributions(contributor.contributions);
       return {
@@ -331,8 +330,10 @@ export function ContributorsTreemap() {
           ? describeSignedBreakdown(breakdownEntries, netTotal)
           : undefined,
         data: contributor,
+        // Every non-zero instrument, signed, so that the tooltip's parts add
+        // up to its net total; the tile draws the positive ones only.
         segments: !isUnattributed(contributor)
-          ? [...positiveEntries].reverse().map(([type, value]) => ({
+          ? [...breakdownEntries].reverse().map(([type, value]) => ({
               key: type,
               label: getFinancingInstrumentLabel(type),
               value,

@@ -44,6 +44,7 @@ import {
   type FinancingInstrumentType,
 } from "@/lib/financingInstruments";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import { signedParts } from "@/lib/signedParts";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { loadCebAssessmentOutstanding } from "@/lib/cebAssessmentOutstanding";
 import type { BudgetEntry, Entity, EntityRevenue } from "@/types";
@@ -419,22 +420,26 @@ export function EntitiesTreemap({
                   : undefined;
               })(),
               data: entity,
+              // Every non-zero instrument, signed, so that the tooltip's
+              // parts add up to its net total; the tile draws the positive
+              // ones only.
               segments: showRevenue
-                ? [...FINANCING_INSTRUMENT_ORDER]
-                    .reverse()
-                    .filter((type) => !hiddenFunding.includes(type))
-                    .map((type) => ({
-                      key: type,
-                      label: type,
-                      value: revenueData[entity.entity]?.by_type[type] ?? 0,
-                      // By default the tile keeps its group hue; the split
-                      // shows only while the financing key is active.
-                      color: byFunding
-                        ? getFinancingInstrumentColor(type)
-                        : (style.hexColor ?? "var(--color-un-blue)"),
-                      data: type,
-                    }))
-                    .filter((segment) => segment.value > 0)
+                ? signedParts(
+                    [...FINANCING_INSTRUMENT_ORDER]
+                      .reverse()
+                      .filter((type) => !hiddenFunding.includes(type))
+                      .map((type) => ({
+                        key: type,
+                        label: getFinancingInstrumentLabel(type),
+                        value: revenueData[entity.entity]?.by_type[type] ?? 0,
+                        // By default the tile keeps its group hue; the split
+                        // shows only while the financing key is active.
+                        color: byFunding
+                          ? getFinancingInstrumentColor(type)
+                          : (style.hexColor ?? "var(--color-un-blue)"),
+                        data: type,
+                      })),
+                  )
                 : undefined,
               onActivate: () => openEntity(entity),
             })),

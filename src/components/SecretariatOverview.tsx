@@ -47,6 +47,7 @@ import type {
   SecretariatOverviewEntity,
 } from "@/types";
 import { useListOptions } from "@/hooks/useListOptions";
+import { signedParts } from "@/lib/signedParts";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -236,34 +237,29 @@ export function SecretariatOverview() {
   }, [current, fundingSet]);
 
   // By default a tile keeps its priority-area hue; the funding-source split
-  // shows only while the funding key is active. Tiles with a negative
-  // source amount stay unsplit.
+  // shows only while the funding key is active. Every non-zero source is a
+  // segment, signed, so that the tooltip's parts add up to its net total;
+  // the tile draws the positive sources only.
   const fundingSplit = useCallback(
     (tile: OverviewTile, color: string) => {
-      const values = BUDGET_FUNDING_SOURCES.map(
-        (source) =>
-          [
-            source,
-            sumCells(
-              tile.cells.filter((cell) => cell.funding_source === source),
-            ),
-          ] as const,
-      );
-      if (values.some(([, value]) => value < 0))
-        return { color: byFunding ? KEY_ACTIVE_GROUP_COLOR : undefined };
-      const segments = values
-        .filter(([, value]) => value > 0)
-        .map(([source, value]) => ({
+      const segments = signedParts(
+        BUDGET_FUNDING_SOURCES.map((source) => ({
           key: source,
           label: fundingSources[source].label,
-          value,
+          value: sumCells(
+            tile.cells.filter((cell) => cell.funding_source === source),
+          ),
           color: byFunding ? fundingSources[source].color : color,
-        }));
+        })),
+      );
       return {
         color: byFunding ? KEY_ACTIVE_GROUP_COLOR : undefined,
-        // The label sits on the last drawn segment.
+        // The label sits on the last drawn (positive) segment.
         textColor: byFunding
-          ? keyLabelColor(segments.at(-1)?.key, ["extrabudgetary"])
+          ? keyLabelColor(
+              segments.filter((segment) => segment.value > 0).at(-1)?.key,
+              ["extrabudgetary"],
+            )
           : undefined,
         segments,
       };

@@ -91,6 +91,11 @@ import {
   addChf,
 } from "@/lib/budgetFunding";
 import {
+  hasNegativePart,
+  NEGATIVE_PARTS_NOTE,
+  signedParts,
+} from "@/lib/signedParts";
+import {
   collectBudgetNodeSources,
   uniqueBudgetSources,
 } from "@/lib/budgetSourceCollection";
@@ -160,12 +165,28 @@ const COMPACT_PROGRAMME_PARTS = new Set([
   "XIV",
 ]);
 
+/** The funding sources that a tile draws: positive amounts only. */
 function positiveFundingValues(
   node: BudgetNode,
 ): [BudgetFundingSource, number][] {
   return BUDGET_FUNDING_SOURCES.map(
     (key) => [key, node.values?.[key] ?? 0] as [BudgetFundingSource, number],
   ).filter(([, amount]) => amount > 0);
+}
+
+/**
+ * The funding sources that a tooltip prints: every non-zero amount with its
+ * sign, so that the printed parts add up to the node's net amount.
+ */
+function signedFundingValues(
+  node: BudgetNode,
+): { key: BudgetFundingSource; value: number }[] {
+  return signedParts(
+    BUDGET_FUNDING_SOURCES.map((key) => ({
+      key,
+      value: node.values?.[key] ?? 0,
+    })),
+  );
 }
 
 interface Tile {
@@ -1728,7 +1749,9 @@ export function BudgetTreemap({
       layoutValue: node.amount,
       color,
       data: { node, sidebarNodeId, note },
-      segments: positiveFundingValues(node).map(([source, value]) => ({
+      // Signed: the tooltip lists every source; the tile draws the positive
+      // ones only.
+      segments: signedFundingValues(node).map(({ key: source, value }) => ({
         key: source,
         label: fundingLabel(source),
         valueLabel: formatBudgetFunding(node, source),
@@ -3195,19 +3218,23 @@ export function BudgetTreemap({
                       : "Proposed budget",
                 value: formatBudgetNode(tooltip.tile.node),
               }}
-              rows={positiveFundingValues(tooltip.tile.node)
+              rows={signedFundingValues(tooltip.tile.node)
                 .filter(() => !isTrustFund)
-                .map(([key, amount]) => ({
+                .map(({ key, value: amount }) => ({
                   label: fundingLabel(key),
                   value: formatBudgetFunding(tooltip.tile.node, key),
                   color: FUNDING_SOURCES[key].color,
                   share:
-                    tooltip.tile.node.amount > 0
+                    amount >= 0 && tooltip.tile.node.amount > 0
                       ? amount / tooltip.tile.node.amount
                       : undefined,
                 }))}
               notes={
                 <>
+                  {!isTrustFund &&
+                    hasNegativePart(signedFundingValues(tooltip.tile.node)) && (
+                      <p>{NEGATIVE_PARTS_NOTE}</p>
+                    )}
                   {formatVariance(tooltip.tile.variance) && (
                     <p>{formatVariance(tooltip.tile.variance)}</p>
                   )}
@@ -3268,19 +3295,23 @@ export function BudgetTreemap({
                     : "Proposed budget",
               value: formatBudgetNode(tooltip.tile.node),
             }}
-            rows={positiveFundingValues(tooltip.tile.node)
+            rows={signedFundingValues(tooltip.tile.node)
               .filter(() => !isTrustFund)
-              .map(([key, amount]) => ({
+              .map(({ key, value: amount }) => ({
                 label: fundingLabel(key),
                 value: formatBudgetFunding(tooltip.tile.node, key),
                 color: FUNDING_SOURCES[key].color,
                 share:
-                  tooltip.tile.node.amount > 0
+                  amount >= 0 && tooltip.tile.node.amount > 0
                     ? amount / tooltip.tile.node.amount
                     : undefined,
               }))}
             notes={
               <>
+                {!isTrustFund &&
+                  hasNegativePart(signedFundingValues(tooltip.tile.node)) && (
+                    <p>{NEGATIVE_PARTS_NOTE}</p>
+                  )}
                 {formatVariance(tooltip.tile.variance) && (
                   <p>{formatVariance(tooltip.tile.variance)}</p>
                 )}
