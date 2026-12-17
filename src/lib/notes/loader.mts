@@ -25,7 +25,6 @@ export const FAQ_GROUPS = [
   "who-is-counted",
   "which-number",
   "money-terms",
-  "payments",
 ] as const;
 
 export const SHORT_MAX = 200;

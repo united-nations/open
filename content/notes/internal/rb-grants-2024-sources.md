@@ -4,7 +4,6 @@ kind: limitation
 audience: internal
 datasets: [ppb, arwo]
 short: "Regular-budget grants to UNODC ($37m), UNEP ($24m) and UN-Habitat ($16m) in the FAQ draft come from Vol. I note 33. The repo has other, budget-basis values."
-uses: [unep-habitat-unodc-itc]
 owner: open-data
 last_checked: 2026-12-06
 status: current

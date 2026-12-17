@@ -15,14 +15,14 @@ sources:
   - { label: "CEB Data Standards, Standard II (UN System function)", url: "https://unsceb.org/assets/media/pages/UN-Data-Standards-for-system-wide-reporting-of-financial-data.pdf" }
 uses: [functions-2018-classification]
 owner: open-data
-last_checked: 2026-12-16
+last_checked: 2026-12-17
 status: current
 ---
 Organizations report each part of their expenditure to CEB under one of four functions, by type of work. For 2025:
 
-- **Development assistance ({{functions.2025.development}}):** work to support the long-term sustainable development of countries.
+- **Development assistance ({{functions.2025.development}}):** support for the long-term sustainable development of countries.
 - **Humanitarian assistance ({{functions.2025.humanitarian}}):** work to save lives, relieve suffering and protect people during and after crises and disasters.
 - **Peace operations ({{functions.2025.peace}}):** peacekeeping operations and special political missions.
-- **Global agenda and specialized assistance ({{functions.2025.global}}):** work on global and regional challenges outside the other three areas, such as setting norms and standards, and specialized technical support.
+- **Global agenda and specialized assistance ({{functions.2025.global}}):** global and regional work outside the other three, such as norms, standards and specialized technical support.
 
-Each organization decides which function fits its work. CEB introduced these four functions in 2018. Years before 2018 also have an “Other” category from the older classification, so compare them with care.
+Each organization decides which function fits its work. The four functions start in 2018; earlier years also have an “Other” category.

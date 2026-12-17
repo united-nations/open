@@ -19,104 +19,63 @@ export const PAGES = {
   },
   "system-organizations": {
     path: "/system/organizations",
-    faq: [
-      "total-un-cost",
-      "quote-safely",
-      "revenue-vs-expenditure",
-      "secretariat-two-tiles",
-      "world-bank-imf-excluded",
-    ],
+    faq: ["world-bank-imf-excluded"],
   },
   "system-contributors": {
     path: "/system/contributors",
-    faq: [
-      "country-total",
-      "contributor-change",
-      "earmarked-share",
-      "unattributed",
-      "funding-terms",
-    ],
+    faq: [],
   },
   "system-assessments": {
     path: "/system/contributors/assessments",
-    faq: [
-      "ceb-outstanding-assessments",
-      "peacekeeping-payments",
-      "funding-terms",
-      "country-total",
-    ],
+    faq: [],
   },
   "system-locations": {
     path: "/system/locations",
-    faq: [
-      "location-country-figure",
-      "location-totals",
-      "location-coverage-by-year",
-      "other-sources-differ",
-    ],
+    faq: [],
   },
   "system-functions": {
     path: "/system/functions",
-    faq: ["functions", "overhead"],
+    faq: ["functions"],
   },
   "system-goals": {
     path: "/system/goals",
-    faq: ["goals-not-specified"],
+    faq: [],
   },
   "system-pooled-funds": {
     path: "/system/pooled-funds",
-    faq: ["pooled-funds-not-additive"],
+    faq: [],
   },
   "secretariat-overview": {
     path: "/secretariat",
-    faq: [
-      "secretariat-three-totals",
-      "unep-habitat-unodc-itc",
-      "extrabudgetary-four-figures",
-    ],
+    faq: ["secretariat-three-totals"],
   },
   "secretariat-programme-budget": {
     path: "/secretariat/programme-budget",
-    faq: [
-      "programme-vs-regular-budget",
-      "budget-stages",
-      "unhcr-unrwa-unwomen",
-      "extrabudgetary-four-figures",
-      "secretariat-three-totals",
-    ],
+    faq: ["budget-stages", "unhcr-unrwa-unwomen", "secretariat-three-totals"],
   },
   "secretariat-programme-budget-contributors": {
     path: "/secretariat/programme-budget/contributors",
-    faq: [
-      "assessment-scale",
-      "who-pays-not-paid",
-      "outstanding-over-100",
-      "country-total",
-    ],
+    faq: [],
   },
   "secretariat-peacekeeping-budget": {
     path: "/secretariat/peacekeeping-budget",
-    faq: ["un-dpo", "budget-stages"],
+    faq: ["budget-stages"],
   },
   "secretariat-peacekeeping-contributors": {
     path: "/secretariat/peacekeeping-budget/contributors",
-    faq: ["peacekeeping-payments", "assessment-scale", "country-total"],
+    faq: [],
   },
   "secretariat-peace-operations": {
     path: "/secretariat/peacekeeping-budget/peace-operations",
-    faq: ["un-dpo"],
+    faq: [],
   },
   "secretariat-trust-funds": {
     path: "/secretariat/trust-funds",
-    faq: [
-      "extrabudgetary-four-figures",
-      "funding-terms",
-      "pooled-funds-not-additive",
-    ],
+    faq: [],
   },
   "secretariat-trust-fund-contributors": {
     path: "/secretariat/trust-funds/contributors",
-    faq: ["extrabudgetary-four-figures", "funding-terms", "country-total"],
+    faq: [],
   },
 } as const satisfies Record<
   string,
@@ -130,14 +89,13 @@ export const PAGE_IDS = Object.keys(PAGES) as PageId[];
 /** Groups of the central FAQ, in order. */
 /**
  * FAQ sections in reading order: how to use the site, then who is counted,
- * then which total to use, then the terms, then payments.
+ * then which total to use, then the terms.
  */
 export const FAQ_GROUP_TITLES = {
   "using-data": "Using the data",
   "who-is-counted": "Organizations and scope",
   "which-number": "Totals and figures",
   "money-terms": "Budget and funding terms",
-  payments: "Contributions and payments",
 } as const;
 
 /**
@@ -149,11 +107,6 @@ export const GENERAL_FAQ = [
   "compare-over-time",
   "latest-year",
   "system-vs-secretariat",
-  "data-currency",
   "find-organization",
-  "download-data",
-  "cite-and-trust",
-  "amount-abbreviations",
   "official-source",
-  "country-names",
 ] as const satisfies readonly PublicFaqId[];
