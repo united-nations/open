@@ -24,7 +24,7 @@ status: current
 ---
 Each total measures something different:
 
-- **UN System pages: UN Secretariat and Peacekeeping Operations.** Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are presented as separate organizations there.
+- **UN System pages: UN Secretariat and Peacekeeping Operations.** Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are shown separately there.
 - **Secretariat overview.** Uses data from the Secretary-General’s annual report, by department, office and mission, including some funds and programmes and international tribunals.
 - **Programme budget page.** Regular-budget expenditure only, from the proposed programme budget documents, including staff assessment.
 
