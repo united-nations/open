@@ -13,7 +13,6 @@ import {
   loadCebAssessmentOutstanding,
   outstandingDate,
   outstandingRows,
-  outstandingSourceUrl,
   annualAssessmentReferences,
   outstandingAssessmentPercent,
 } from "@/lib/cebAssessmentOutstanding";
@@ -136,44 +135,32 @@ export function CebAssessmentOutstandingChart() {
               return (
                 <li key={record.key}>
                   <Tooltip
-                    interactive
-                    touch="activates"
                     width={320}
                     content={
-                      <>
-                        <FinancialTooltip
-                          title={record.label}
-                          rows={[
-                            {
-                              label: "Reported outstanding",
-                              value,
-                              color: OUTSTANDING_TOTAL_COLOR,
-                            },
-                            { label: "As at", value: outstandingDate(record) },
-                            {
-                              label: `Annual assessments (${year})`,
-                              value:
-                                annual?.amount !== null &&
-                                annual?.amount !== undefined
-                                  ? formatBudget(annual.amount) +
-                                    (annual.complete ? "" : " (incomplete)")
-                                  : "Unavailable",
-                            },
-                            {
-                              label: "Balance / annual assessments",
-                              value: percent,
-                            },
-                          ]}
-                        />
-                        <a
-                          className="mt-2 block text-xs underline"
-                          href={outstandingSourceUrl(data, record)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {data.source.symbol}, Table {data.source.table}
-                        </a>
-                      </>
+                      <FinancialTooltip
+                        title={record.label}
+                        rows={[
+                          {
+                            label: "Reported outstanding",
+                            value,
+                            color: OUTSTANDING_TOTAL_COLOR,
+                          },
+                          { label: "As at", value: outstandingDate(record) },
+                          {
+                            label: `Annual assessments (${year})`,
+                            value:
+                              annual?.amount !== null &&
+                              annual?.amount !== undefined
+                                ? formatBudget(annual.amount) +
+                                  (annual.complete ? "" : " (incomplete)")
+                                : "Unavailable",
+                          },
+                          {
+                            label: "Balance / annual assessments",
+                            value: percent,
+                          },
+                        ]}
+                      />
                     }
                   >
                     <button

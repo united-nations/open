@@ -15,7 +15,6 @@ import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import {
   outstandingDate,
   outstandingHistory,
-  outstandingSourceUrl,
   outstandingTrend,
 } from "@/lib/cebAssessmentOutstanding";
 import { formatBudget } from "@/lib/contributors";
@@ -80,14 +79,6 @@ export function CebAssessmentOutstandingPlot({
                       { label: "As at", value: outstandingDate(record) },
                     ]}
                   />
-                  <a
-                    href={outstandingSourceUrl(data, record)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 block text-xs underline"
-                  >
-                    {data.source.symbol}, Table {data.source.table}
-                  </a>
                 </div>
               );
             }}
