@@ -3,11 +3,7 @@ import { cn } from "@/lib/utils";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 
 import { Info } from "lucide-react";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { formatBudget } from "@/lib/entities";
 import type { SecretariatGroup, SecretariatGroupDefinition } from "@/types";
 
@@ -50,24 +46,19 @@ export function SecretariatStackedBar({
         <div className="flex items-center gap-1.5">
           <p className="text-base font-semibold text-gray-900">{label}</p>
           {info && (
-            <Tooltip delayDuration={75}>
-              <TooltipTrigger asChild>
-                <button
-                  type="button"
-                  aria-label={`About ${label.toLowerCase()}`}
-                  className="rounded-full text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none"
-                >
-                  <Info className="size-3.5" aria-hidden="true" />
-                </button>
-              </TooltipTrigger>
-              <TooltipContent
-                side="top"
-                sideOffset={8}
-                collisionPadding={12}
-                className="max-w-sm border border-slate-200 bg-white text-left leading-relaxed text-slate-600 shadow-lg"
+            <Tooltip
+              interactive
+              touch="toggles"
+              width={320}
+              content={<>{info}</>}
+            >
+              <button
+                type="button"
+                aria-label={`About ${label.toLowerCase()}`}
+                className="rounded-full text-gray-400 hover:text-gray-600 focus-visible:ring-2 focus-visible:ring-un-blue focus-visible:outline-none"
               >
-                {info}
-              </TooltipContent>
+                <Info className="size-3.5" aria-hidden="true" />
+              </button>
             </Tooltip>
           )}
         </div>
@@ -115,48 +106,48 @@ export function SecretariatStackedBar({
             };
 
             return (
-              <Tooltip key={segment.key} delayDuration={75}>
-                <TooltipTrigger asChild>
-                  {onSelect ? (
-                    <button
-                      type="button"
-                      aria-label={description}
-                      aria-pressed={selected === segment.key}
-                      onClick={() =>
-                        onSelect(selected === segment.key ? null : segment.key)
-                      }
-                      className={className}
-                      style={style}
-                    >
-                      {content}
-                    </button>
-                  ) : (
-                    <div
-                      aria-label={description}
-                      className={className}
-                      style={style}
-                    >
-                      {content}
-                    </div>
-                  )}
-                </TooltipTrigger>
-                <TooltipContent
-                  side="top"
-                  sideOffset={8}
-                  collisionPadding={12}
-                  hideWhenDetached
-                  className="border border-slate-200 bg-white text-slate-800 shadow-lg"
-                >
-                  <p className="font-medium">{segment.label}</p>
-                  <p className="mt-0.5 text-slate-500">
-                    {formatBudget(segment.amount)} · {formatPercent(share)}
-                  </p>
-                  {onSelect && (
-                    <p className="mt-1 text-[10px] text-slate-400">
-                      Select to {selected === segment.key ? "clear" : "filter"}
+              <Tooltip
+                key={segment.key}
+                interactive
+                touch={onSelect ? "activates" : "toggles"}
+                width={250}
+                content={
+                  <>
+                    <p className="font-medium">{segment.label}</p>
+                    <p className="mt-0.5 text-slate-500">
+                      {formatBudget(segment.amount)} · {formatPercent(share)}
                     </p>
-                  )}
-                </TooltipContent>
+                    {onSelect && (
+                      <p className="mt-1 text-[10px] text-slate-400">
+                        Select to{" "}
+                        {selected === segment.key ? "clear" : "filter"}
+                      </p>
+                    )}
+                  </>
+                }
+              >
+                {onSelect ? (
+                  <button
+                    type="button"
+                    aria-label={description}
+                    aria-pressed={selected === segment.key}
+                    onClick={() =>
+                      onSelect(selected === segment.key ? null : segment.key)
+                    }
+                    className={className}
+                    style={style}
+                  >
+                    {content}
+                  </button>
+                ) : (
+                  <div
+                    aria-label={description}
+                    className={className}
+                    style={style}
+                  >
+                    {content}
+                  </div>
+                )}
               </Tooltip>
             );
           })}

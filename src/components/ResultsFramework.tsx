@@ -4,11 +4,7 @@ import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import { FrameworkNode } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 
 const UN_BLUE = "#009edb";
 
@@ -82,58 +78,59 @@ function FrameworkNodeItem({ node, level, maxRequired }: FrameworkNodeProps) {
 
   return (
     <div className={level > 0 ? "ml-3 border-l border-gray-200 pl-3" : ""}>
-      <Tooltip delayDuration={200}>
-        <TooltipTrigger asChild>
-          <button
-            onClick={() => hasChildren && setExpanded(!expanded)}
-            className={`mb-1 w-full rounded-lg bg-gray-50 p-2 text-left ${hasChildren ? "cursor-pointer hover:bg-gray-100" : "cursor-default"}`}
-          >
-            {/* Top row: chevron + circle + bar */}
-            <div className="flex items-center gap-2">
-              {hasChildren && (
-                <ChevronRight
-                  className={`h-3 w-3 flex-shrink-0 text-gray-400 transition-transform ${expanded ? "rotate-90" : ""}`}
-                />
-              )}
-              {!hasChildren && <span className="w-3 flex-shrink-0" />}
+      <Tooltip
+        interactive
+        touch={hasChildren ? "activates" : "toggles"}
+        width={320}
+        content={
+          <>
+            <div className="mb-2 flex items-start gap-2">
               {displayCode && <CodeBadge code={displayCode} />}
-              {!displayCode && <span className="w-5 flex-shrink-0" />}
-              <div className="min-w-0 flex-1">
-                <div style={{ width: `${barWidth}%` }}>
-                  <UninfoFundingBar
-                    required={node.required}
-                    available={node.available}
-                    spent={node.spent}
-                    notReported={node.notReported}
-                    showLabels={false}
-                  />
-                </div>
+              <p className="text-xs font-medium">{displayName}</p>
+            </div>
+            <UninfoFundingBar
+              required={node.required}
+              available={node.available}
+              spent={node.spent}
+              notReported={node.notReported}
+              compact
+            />
+          </>
+        }
+      >
+        <button
+          onClick={() => hasChildren && setExpanded(!expanded)}
+          className={`mb-1 w-full rounded-lg bg-gray-50 p-2 text-left ${hasChildren ? "cursor-pointer hover:bg-gray-100" : "cursor-default"}`}
+        >
+          {/* Top row: chevron + circle + bar */}
+          <div className="flex items-center gap-2">
+            {hasChildren && (
+              <ChevronRight
+                className={`h-3 w-3 flex-shrink-0 text-gray-400 transition-transform ${expanded ? "rotate-90" : ""}`}
+              />
+            )}
+            {!hasChildren && <span className="w-3 flex-shrink-0" />}
+            {displayCode && <CodeBadge code={displayCode} />}
+            {!displayCode && <span className="w-5 flex-shrink-0" />}
+            <div className="min-w-0 flex-1">
+              <div style={{ width: `${barWidth}%` }}>
+                <UninfoFundingBar
+                  required={node.required}
+                  available={node.available}
+                  spent={node.spent}
+                  notReported={node.notReported}
+                  showLabels={false}
+                />
               </div>
             </div>
-            {/* Bottom row: text aligned with bar */}
-            <div className="mt-1.5 ml-[calc(12px+8px+20px+8px)]">
-              <span className="line-clamp-2 text-xs font-medium text-gray-700">
-                {displayName}
-              </span>
-            </div>
-          </button>
-        </TooltipTrigger>
-        <TooltipContent
-          side="left"
-          className="max-w-xs border border-slate-200 bg-white p-3 text-slate-800 shadow-lg"
-        >
-          <div className="mb-2 flex items-start gap-2">
-            {displayCode && <CodeBadge code={displayCode} />}
-            <p className="text-xs font-medium">{displayName}</p>
           </div>
-          <UninfoFundingBar
-            required={node.required}
-            available={node.available}
-            spent={node.spent}
-            notReported={node.notReported}
-            compact
-          />
-        </TooltipContent>
+          {/* Bottom row: text aligned with bar */}
+          <div className="mt-1.5 ml-[calc(12px+8px+20px+8px)]">
+            <span className="line-clamp-2 text-xs font-medium text-gray-700">
+              {displayName}
+            </span>
+          </div>
+        </button>
       </Tooltip>
 
       {expanded && hasChildren && (

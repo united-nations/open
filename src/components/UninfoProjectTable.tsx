@@ -6,11 +6,7 @@ import { ChevronDown } from "lucide-react";
 import { UninfoProject } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
 import { SDG_COLORS } from "@/lib/sdgs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 
 interface UninfoProjectTableProps {
   projects: UninfoProject[];
@@ -88,32 +84,33 @@ function ProjectCard({
             {formatAmt(project.available)}
           </div>
         </div>
-        <Tooltip delayDuration={200}>
-          <TooltipTrigger asChild>
-            <div className="mt-2">
-              <div style={{ width: `${barWidth}%` }}>
-                <UninfoFundingBar
-                  required={project.required}
-                  available={project.available}
-                  spent={project.spent}
-                  notReported={project.notReported}
-                  showLabels={false}
-                />
-              </div>
+        <Tooltip
+          interactive
+          touch={hasDetails ? "activates" : "toggles"}
+          width={320}
+          content={
+            <>
+              <UninfoFundingBar
+                required={project.required}
+                available={project.available}
+                spent={project.spent}
+                notReported={project.notReported}
+                compact
+              />
+            </>
+          }
+        >
+          <div className="mt-2">
+            <div style={{ width: `${barWidth}%` }}>
+              <UninfoFundingBar
+                required={project.required}
+                available={project.available}
+                spent={project.spent}
+                notReported={project.notReported}
+                showLabels={false}
+              />
             </div>
-          </TooltipTrigger>
-          <TooltipContent
-            side="top"
-            className="border border-slate-200 bg-white p-3 text-slate-800 shadow-lg"
-          >
-            <UninfoFundingBar
-              required={project.required}
-              available={project.available}
-              spent={project.spent}
-              notReported={project.notReported}
-              compact
-            />
-          </TooltipContent>
+          </div>
         </Tooltip>
       </button>
 

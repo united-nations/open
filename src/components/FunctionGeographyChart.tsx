@@ -8,11 +8,7 @@ import { ChartFrame } from "@un-eosg/ui/components/chart-frame";
 import { ChartHeader } from "@un-eosg/ui/components/chart-header";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { LegendLabel } from "@un-eosg/ui/components/legend-label";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { YearNotice } from "@/components/YearNotice";
 import { useYearResource } from "@/hooks/useYearResource";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -179,69 +175,71 @@ export function FunctionGeographyChart() {
                           {column.cells
                             .filter((cell) => cell.height > 0)
                             .map((cell) => (
-                              <Tooltip key={cell.level} delayDuration={80}>
-                                <TooltipTrigger asChild>
-                                  <button
-                                    type="button"
-                                    data-level={cell.level}
-                                    data-amount={cell.amount}
-                                    data-share={cell.share}
-                                    aria-label={`${column.label}, ${cell.label}: ${formatBudget(cell.amount)}, ${percent(cell.share)} of function expenditure`}
-                                    className="absolute left-0 w-full overflow-hidden text-white shadow-[inset_0_0_0_1px_white] hover:brightness-110 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-                                    style={{
-                                      top: `${cell.top * 100}%`,
-                                      height: `${cell.height * 100}%`,
-                                      backgroundColor: cell.color,
-                                      color: cell.textColor,
-                                    }}
-                                  >
-                                    {cell.height >= 0.09 &&
-                                      column.width >= 0.08 && (
-                                        <span className="text-sm font-semibold tabular-nums">
-                                          {percent(cell.share)}
-                                        </span>
-                                      )}
-                                  </button>
-                                </TooltipTrigger>
-                                <TooltipContent
-                                  side="top"
-                                  className="max-w-sm border bg-white p-3 shadow-lg"
+                              <Tooltip
+                                key={cell.level}
+                                interactive
+                                touch="toggles"
+                                width={320}
+                                content={
+                                  <>
+                                    <FinancialTooltip
+                                      title={cell.label}
+                                      parents={[{ label: column.label }]}
+                                      total={{
+                                        label: "Expenditure",
+                                        value: formatBudget(cell.amount),
+                                      }}
+                                      rows={[
+                                        {
+                                          label: "Share of function",
+                                          value: percent(cell.share),
+                                        },
+                                        {
+                                          label:
+                                            "Share of all geographic expenditure",
+                                          value: percent(
+                                            data && data.total > 0
+                                              ? cell.amount / data.total
+                                              : null,
+                                          ),
+                                        },
+                                        ...(cell.negativeAdjustments < 0
+                                          ? [
+                                              {
+                                                label:
+                                                  "Negative source amounts included",
+                                                value: formatBudget(
+                                                  cell.negativeAdjustments,
+                                                ),
+                                              },
+                                            ]
+                                          : []),
+                                      ]}
+                                    />
+                                  </>
+                                }
+                              >
+                                <button
+                                  type="button"
+                                  data-level={cell.level}
+                                  data-amount={cell.amount}
+                                  data-share={cell.share}
+                                  aria-label={`${column.label}, ${cell.label}: ${formatBudget(cell.amount)}, ${percent(cell.share)} of function expenditure`}
+                                  className="absolute left-0 w-full overflow-hidden text-white shadow-[inset_0_0_0_1px_white] hover:brightness-110 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                                  style={{
+                                    top: `${cell.top * 100}%`,
+                                    height: `${cell.height * 100}%`,
+                                    backgroundColor: cell.color,
+                                    color: cell.textColor,
+                                  }}
                                 >
-                                  <FinancialTooltip
-                                    title={cell.label}
-                                    parents={[{ label: column.label }]}
-                                    total={{
-                                      label: "Expenditure",
-                                      value: formatBudget(cell.amount),
-                                    }}
-                                    rows={[
-                                      {
-                                        label: "Share of function",
-                                        value: percent(cell.share),
-                                      },
-                                      {
-                                        label:
-                                          "Share of all geographic expenditure",
-                                        value: percent(
-                                          data && data.total > 0
-                                            ? cell.amount / data.total
-                                            : null,
-                                        ),
-                                      },
-                                      ...(cell.negativeAdjustments < 0
-                                        ? [
-                                            {
-                                              label:
-                                                "Negative source amounts included",
-                                              value: formatBudget(
-                                                cell.negativeAdjustments,
-                                              ),
-                                            },
-                                          ]
-                                        : []),
-                                    ]}
-                                  />
-                                </TooltipContent>
+                                  {cell.height >= 0.09 &&
+                                    column.width >= 0.08 && (
+                                      <span className="text-sm font-semibold tabular-nums">
+                                        {percent(cell.share)}
+                                      </span>
+                                    )}
+                                </button>
                               </Tooltip>
                             ))}
                         </div>

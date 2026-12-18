@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useSyncExternalStore } from "react";
 
 /** Phones: below the `sm` breakpoint. Matches the shared treemap. */
 export const NARROW_SCREEN_QUERY = "(max-width: 639px)";
@@ -9,6 +9,24 @@ export function isNarrowScreen() {
   return (
     typeof window !== "undefined" &&
     window.matchMedia(NARROW_SCREEN_QUERY).matches
+  );
+}
+
+/** Phones in either orientation: narrow, or short in landscape. */
+export const SMALL_SCREEN_QUERY = `${NARROW_SCREEN_QUERY}, (max-height: 500px)`;
+
+function subscribeSmall(onChange: () => void) {
+  const query = window.matchMedia(SMALL_SCREEN_QUERY);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+/** True on a phone in either orientation, and it follows changes. */
+export function useSmallScreen() {
+  return useSyncExternalStore(
+    subscribeSmall,
+    () => window.matchMedia(SMALL_SCREEN_QUERY).matches,
+    () => false,
   );
 }
 

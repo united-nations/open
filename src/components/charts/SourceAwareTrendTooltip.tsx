@@ -143,12 +143,10 @@ function TrendTooltipContent({
 
 /** Keep hovered evidence still and reachable without changing chart hover behavior. */
 export function SourceAwareTrendTooltip({
-  interactive = false,
   constrainToViewport = false,
   filterNull,
   content,
 }: {
-  interactive?: boolean;
   constrainToViewport?: boolean;
   filterNull?: boolean;
   content: (props: ContentProps) => ReactNode;
@@ -160,7 +158,9 @@ export function SourceAwareTrendTooltip({
       current?.x === next.x && current?.y === next.y ? current : next,
     );
   }, []);
-  const canInteract = interactive || constrainToViewport;
+  // A tooltip kept in the viewport can be long: it takes the pointer, so
+  // that it can scroll.
+  const canInteract = constrainToViewport;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancel = () => {
     if (timer.current) clearTimeout(timer.current);

@@ -37,11 +37,7 @@ import {
 import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { useNearestHeadingText } from "@/components/charts/chartName";
 import { useTrendYearSelect } from "./useTrendYearSelect";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import {
   getFinancingInstrumentLabel,
   FINANCING_SOURCE_KEYS,
@@ -173,17 +169,17 @@ function LegendChip({
   );
   if (!tooltip) return chip;
   return (
-    <Tooltip delayDuration={200}>
-      <TooltipTrigger asChild>
-        <div className="cursor-help">{chip}</div>
-      </TooltipTrigger>
-      <TooltipContent
-        side="top"
-        sideOffset={4}
-        className="max-w-[250px] border border-slate-200 bg-white text-slate-800 shadow-lg"
-      >
-        <p className="text-xs">{tooltip}</p>
-      </TooltipContent>
+    <Tooltip
+      interactive
+      touch="toggles"
+      width={250}
+      content={
+        <>
+          <p className="text-xs">{tooltip}</p>
+        </>
+      }
+    >
+      <div className="cursor-help">{chip}</div>
     </Tooltip>
   );
 }
@@ -594,10 +590,7 @@ export function FinancingInstrumentChart({
                   )}
                   <SourceAwareTrendTooltip
                     key={`${visibleSeries.map((series) => series.key).join("|")}`}
-                    interactive={Boolean(tooltipSources)}
-                    constrainToViewport={
-                      Boolean(tooltipSources) || visibleSeries.length > 10
-                    }
+                    constrainToViewport={visibleSeries.length > 10}
                     filterNull={!showShare}
                     content={(props) => {
                       const year = String(props.label ?? "");

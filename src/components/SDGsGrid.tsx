@@ -44,11 +44,7 @@ import {
 } from "@/components/OrganizationHierarchySelect";
 import { loadStaticData } from "@/lib/data";
 import type { Entity } from "@/types";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SegmentedControl } from "@un-eosg/ui/components/segmented-control";
 import { formatBudget } from "@/lib/entities";
 import { useYearRanges } from "@/lib/useYearRanges";
@@ -662,177 +658,173 @@ export default function SDGsGrid({
                   : [];
 
               return (
-                <Tooltip key={sdgNumber} delayDuration={50}>
-                  <TooltipTrigger asChild>
-                    <div
-                      className={`absolute overflow-hidden text-white ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"}`}
-                      role={activate ? "button" : undefined}
-                      tabIndex={sdgNumber <= 0 && !showSpending ? -1 : 0}
-                      aria-hidden={
-                        sdgNumber <= 0 && !showSpending ? true : undefined
-                      }
-                      aria-label={
-                        sdgNumber > 0
-                          ? `SDG ${sdgNumber}: ${shortTitle}`
-                          : shortTitle
-                      }
+                <Tooltip
+                  key={sdgNumber}
+                  interactive
+                  touch={activate ? "activates" : "toggles"}
+                  width={320}
+                  content={
+                    <>
+                      <FinancialTooltip
+                        title={
+                          sdgNumber <= 0
+                            ? getSDGLabel(sdgNumber)
+                            : `SDG ${sdgNumber}: ${shortTitle}`
+                        }
+                        context={
+                          sdgNumber <= 0
+                            ? SDG_EXTRA_GROUPS[sdgNumber].description
+                            : sdg?.title
+                        }
+                        total={{
+                          label: "Expenditure",
+                          value: formatBudget(sdgData.total),
+                        }}
+                        actionHint="Select to explore details"
+                      />
+                    </>
+                  }
+                >
+                  <div
+                    className={`absolute overflow-hidden text-white ${treemapTileLayoutTransitionClassName} ${activate ? treemapTileInteractionClassName : "focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-inset"}`}
+                    role={activate ? "button" : undefined}
+                    tabIndex={sdgNumber <= 0 && !showSpending ? -1 : 0}
+                    aria-hidden={
+                      sdgNumber <= 0 && !showSpending ? true : undefined
+                    }
+                    aria-label={
+                      sdgNumber > 0
+                        ? `SDG ${sdgNumber}: ${shortTitle}`
+                        : shortTitle
+                    }
+                    style={{
+                      left: `${pos.x}%`,
+                      top: `${pos.y}%`,
+                      width: `${pos.width}%`,
+                      height: `${pos.height}%`,
+                      transitionDuration: `${SDG_TRANSITION_MS}ms`,
+                      pointerEvents:
+                        sdgNumber <= 0 && !showSpending ? "none" : undefined,
+                    }}
+                    onClick={activate}
+                    onKeyDown={
+                      activate
+                        ? (event) =>
+                            activateTreemapTileOnKeyDown(event, activate)
+                        : undefined
+                    }
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : "motion-safe:transition-[background-color] motion-reduce:transition-none"}`}
                       style={{
-                        left: `${pos.x}%`,
-                        top: `${pos.y}%`,
-                        width: `${pos.width}%`,
-                        height: `${pos.height}%`,
-                        transitionDuration: `${SDG_TRANSITION_MS}ms`,
-                        pointerEvents:
-                          sdgNumber <= 0 && !showSpending ? "none" : undefined,
+                        backgroundColor: color,
+                        transitionDuration: `${SDG_TRANSITION_MS}ms,150ms`,
                       }}
-                      onClick={activate}
-                      onKeyDown={
-                        activate
-                          ? (event) =>
-                              activateTreemapTileOnKeyDown(event, activate)
-                          : undefined
-                      }
+                    />
+                    {/* Entity sub-treemap with fade */}
+                    <div
+                      className="absolute inset-0 transition-opacity"
+                      style={{
+                        opacity: showEntities ? 1 : 0,
+                        transitionDuration: "1000ms",
+                      }}
+                    >
+                      {entityRects.map((rect, i) => (
+                        <div
+                          key={`${sdgNumber}-entity-${i}`}
+                          className={styles.entityTile}
+                          style={
+                            {
+                              "--tile-left": `${rect.x}%`,
+                              "--tile-top": `${rect.y}%`,
+                              "--tile-right": `${rect.x + rect.width}%`,
+                              "--tile-bottom": `${rect.y + rect.height}%`,
+                            } as React.CSSProperties
+                          }
+                        >
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : ""}`}
+                            style={{ backgroundColor: color }}
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]"
+                          />
+                          <TreemapLabel
+                            data-entity-label
+                            minWidth={Math.max(40, containerSize.width * 0.04)}
+                            minHeight={Math.max(
+                              28,
+                              containerSize.height * 0.03,
+                            )}
+                            className="relative z-[2] flex h-full items-end overflow-hidden p-1.5"
+                          >
+                            <div className="text-xs leading-tight font-medium whitespace-nowrap">
+                              {rect.data.name}
+                            </div>
+                          </TreemapLabel>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* SDG label - full cell in grid mode, corner overlay in spending mode */}
+                    <TreemapLabel
+                      data-sdg-heading
+                      fit={false}
+                      className="absolute z-10 overflow-hidden transition-all"
+                      style={{
+                        left: showSpending ? SDG_LABEL_INSET : 0,
+                        top: showSpending ? SDG_LABEL_INSET : 0,
+                        maxWidth: showSpending
+                          ? `max(0px, calc(100% - ${2 * SDG_LABEL_INSET}px))`
+                          : undefined,
+                        maxHeight: showSpending
+                          ? `max(0px, calc(100% - ${2 * SDG_LABEL_INSET}px))`
+                          : undefined,
+                        transitionDuration: `${SDG_TRANSITION_MS}ms`,
+                      }}
                     >
                       <span
                         aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : "motion-safe:transition-[background-color] motion-reduce:transition-none"}`}
+                        className={`pointer-events-none absolute inset-0 -z-10 ${activate ? treemapTileFillInteractionClassName : ""}`}
                         style={{
-                          backgroundColor: color,
-                          transitionDuration: `${SDG_TRANSITION_MS}ms,150ms`,
+                          backgroundColor: showSpending ? color : "transparent",
                         }}
                       />
-                      {/* Entity sub-treemap with fade */}
                       <div
-                        className="absolute inset-0 transition-opacity"
-                        style={{
-                          opacity: showEntities ? 1 : 0,
-                          transitionDuration: "1000ms",
-                        }}
+                        className={
+                          showSpending
+                            ? "flex p-2"
+                            : "flex flex-col gap-0.5 p-1.5 @4xl:flex-row @4xl:gap-0 @4xl:p-4"
+                        }
                       >
-                        {entityRects.map((rect, i) => (
-                          <div
-                            key={`${sdgNumber}-entity-${i}`}
-                            className={styles.entityTile}
-                            style={
-                              {
-                                "--tile-left": `${rect.x}%`,
-                                "--tile-top": `${rect.y}%`,
-                                "--tile-right": `${rect.x + rect.width}%`,
-                                "--tile-bottom": `${rect.y + rect.height}%`,
-                              } as React.CSSProperties
-                            }
-                          >
-                            <span
-                              aria-hidden="true"
-                              className={`pointer-events-none absolute inset-0 ${activate ? treemapTileFillInteractionClassName : ""}`}
-                              style={{ backgroundColor: color }}
-                            />
-                            <span
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)]"
-                            />
-                            <TreemapLabel
-                              data-entity-label
-                              minWidth={Math.max(
-                                40,
-                                containerSize.width * 0.04,
-                              )}
-                              minHeight={Math.max(
-                                28,
-                                containerSize.height * 0.03,
-                              )}
-                              className="relative z-[2] flex h-full items-end overflow-hidden p-1.5"
-                            >
-                              <div className="text-xs leading-tight font-medium whitespace-nowrap">
-                                {rect.data.name}
-                              </div>
-                            </TreemapLabel>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* SDG label - full cell in grid mode, corner overlay in spending mode */}
-                      <TreemapLabel
-                        data-sdg-heading
-                        fit={false}
-                        className="absolute z-10 overflow-hidden transition-all"
-                        style={{
-                          left: showSpending ? SDG_LABEL_INSET : 0,
-                          top: showSpending ? SDG_LABEL_INSET : 0,
-                          maxWidth: showSpending
-                            ? `max(0px, calc(100% - ${2 * SDG_LABEL_INSET}px))`
-                            : undefined,
-                          maxHeight: showSpending
-                            ? `max(0px, calc(100% - ${2 * SDG_LABEL_INSET}px))`
-                            : undefined,
-                          transitionDuration: `${SDG_TRANSITION_MS}ms`,
-                        }}
-                      >
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-0 -z-10 ${activate ? treemapTileFillInteractionClassName : ""}`}
-                          style={{
-                            backgroundColor: showSpending
-                              ? color
-                              : "transparent",
-                          }}
-                        />
-                        <div
-                          className={
-                            showSpending
-                              ? "flex p-2"
-                              : "flex flex-col gap-0.5 p-1.5 @4xl:flex-row @4xl:gap-0 @4xl:p-4"
-                          }
-                        >
-                          <span className="mr-2 shrink-0 text-xl leading-none font-bold @4xl:text-3xl">
-                            {sdgNumber > 0 ? sdgNumber : ""}
+                        <span className="mr-2 shrink-0 text-xl leading-none font-bold @4xl:text-3xl">
+                          {sdgNumber > 0 ? sdgNumber : ""}
+                        </span>
+                        <div className="flex flex-col pt-0.5">
+                          <span className="text-left text-xs leading-tight font-semibold break-words @4xl:text-sm">
+                            {shortTitle}
                           </span>
-                          <div className="flex flex-col pt-0.5">
-                            <span className="text-left text-xs leading-tight font-semibold break-words @4xl:text-sm">
-                              {shortTitle}
-                            </span>
-                            <span
-                              className="mt-0.5 text-xs opacity-90 transition-opacity sm:text-sm"
-                              style={{
-                                opacity: showSpending ? 1 : 0,
-                                transitionDuration: "600ms",
-                              }}
-                            >
-                              {formatBudget(sdgData.total)}
-                            </span>
-                          </div>
+                          <span
+                            className="mt-0.5 text-xs opacity-90 transition-opacity sm:text-sm"
+                            style={{
+                              opacity: showSpending ? 1 : 0,
+                              transitionDuration: "600ms",
+                            }}
+                          >
+                            {formatBudget(sdgData.total)}
+                          </span>
                         </div>
-                      </TreemapLabel>
-                      <span
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)] ${activate ? treemapTileBaseBorderClassName : ""}`}
-                      />
-                      {activate && <TreemapTileInteractionCue />}
-                    </div>
-                  </TooltipTrigger>
-                  <TooltipContent
-                    side="top"
-                    sideOffset={8}
-                    className="max-w-xs border border-slate-200 bg-white text-slate-800 shadow-lg sm:max-w-sm"
-                  >
-                    <FinancialTooltip
-                      title={
-                        sdgNumber <= 0
-                          ? getSDGLabel(sdgNumber)
-                          : `SDG ${sdgNumber}: ${shortTitle}`
-                      }
-                      context={
-                        sdgNumber <= 0
-                          ? SDG_EXTRA_GROUPS[sdgNumber].description
-                          : sdg?.title
-                      }
-                      total={{
-                        label: "Expenditure",
-                        value: formatBudget(sdgData.total),
-                      }}
-                      actionHint="Select to explore details"
+                      </div>
+                    </TreemapLabel>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 z-[1] shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.8)] ${activate ? treemapTileBaseBorderClassName : ""}`}
                     />
-                  </TooltipContent>
+                    {activate && <TreemapTileInteractionCue />}
+                  </div>
                 </Tooltip>
               );
             })}

@@ -9,11 +9,7 @@ import {
   FinancialPanelHeading,
   FinancialPanelRankedRow,
 } from "@un-eosg/ui/components/financial-panel-parts";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { PageSourceLink } from "@/components/PageSources";
 import { useYearResource } from "@/hooks/useYearResource";
 import { usePanelLink } from "@/hooks/usePanelLink";
@@ -293,51 +289,52 @@ export function CebAssessmentSidebarContent({
                             .map(({ label, value }) => `${label}: ${value}`)
                             .join(". ")}
                         >
-                          <Tooltip delayDuration={200}>
-                            <TooltipTrigger asChild>
-                              <div
-                                aria-hidden="true"
-                                className="relative isolate flex min-w-0 flex-1"
-                              >
-                                {amount > 0 && (
-                                  <span
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute top-1/2 left-0 -z-10 h-px -translate-y-1/2 bg-gray-300"
-                                    style={{ width: assessmentPosition }}
-                                  />
-                                )}
-                                <FinancialPanelBar
-                                  percent={(stack / maxBar) * 100}
-                                  segments={receipts.map(
-                                    ({ label, amount, color }) => ({
-                                      id: label,
-                                      percent:
-                                        stack > 0 ? (amount / stack) * 100 : 0,
-                                      color,
-                                    }),
-                                  )}
+                          <Tooltip
+                            interactive
+                            touch="activates"
+                            width={320}
+                            content={
+                              <>
+                                <FinancialTooltip
+                                  title={entity}
+                                  rows={tooltipRows}
                                 />
-                                {assessed.value !== null && amount >= 0 && (
-                                  <span
-                                    aria-hidden="true"
-                                    className="pointer-events-none absolute top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                                    style={{
-                                      left: assessmentPosition,
-                                      backgroundColor: colors.assessed,
-                                    }}
-                                  />
-                                )}
-                              </div>
-                            </TooltipTrigger>
-                            <TooltipContent
-                              side="top"
-                              className="border border-slate-200 bg-white text-slate-800 shadow-lg"
+                              </>
+                            }
+                          >
+                            <div
+                              aria-hidden="true"
+                              className="relative isolate flex min-w-0 flex-1"
                             >
-                              <FinancialTooltip
-                                title={entity}
-                                rows={tooltipRows}
+                              {amount > 0 && (
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute top-1/2 left-0 -z-10 h-px -translate-y-1/2 bg-gray-300"
+                                  style={{ width: assessmentPosition }}
+                                />
+                              )}
+                              <FinancialPanelBar
+                                percent={(stack / maxBar) * 100}
+                                segments={receipts.map(
+                                  ({ label, amount, color }) => ({
+                                    id: label,
+                                    percent:
+                                      stack > 0 ? (amount / stack) * 100 : 0,
+                                    color,
+                                  }),
+                                )}
                               />
-                            </TooltipContent>
+                              {assessed.value !== null && amount >= 0 && (
+                                <span
+                                  aria-hidden="true"
+                                  className="pointer-events-none absolute top-1/2 h-3 w-0.5 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                                  style={{
+                                    left: assessmentPosition,
+                                    backgroundColor: colors.assessed,
+                                  }}
+                                />
+                              )}
+                            </div>
                           </Tooltip>
                         </FinancialPanelRankedRow>
                       </div>

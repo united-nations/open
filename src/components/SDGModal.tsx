@@ -31,11 +31,7 @@ import {
 } from "@/lib/data";
 import { UninfoFundingBar } from "@/components/UninfoFundingBar";
 import { compareUninfo, isUninfoSortKey } from "@/lib/uninfoSort";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SHOW_UNINFO, SHOW_UNINFO_SORT_CONTROLS } from "@/lib/featureFlags";
 import { SortSelector, SortOption } from "@/components/ui/sort-selector";
 
@@ -341,52 +337,54 @@ export default function SDGModal({
                               100;
                             const name = countryNames[iso3] || iso3;
                             return (
-                              <Tooltip key={iso3} delayDuration={200}>
-                                <TooltipTrigger asChild>
-                                  <a
-                                    {...rowLink(
-                                      panelLink({
-                                        drawer: "country",
-                                        value: iso3,
-                                      }),
-                                    )}
-                                    className="group flex min-h-10 w-full items-center gap-2 rounded px-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-7"
-                                  >
-                                    <span
-                                      className="w-20 flex-shrink-0 truncate text-left text-xs font-normal text-gray-700 group-hover:text-un-blue group-hover:underline"
-                                      title={name}
-                                    >
+                              <Tooltip
+                                key={iso3}
+                                interactive
+                                touch="activates"
+                                width={320}
+                                content={
+                                  <>
+                                    <p className="mb-2 text-xs font-medium">
                                       {name}
-                                    </span>
-                                    <div className="flex flex-1 flex-col gap-px">
-                                      <div style={{ width: `${barWidth}%` }}>
-                                        <UninfoFundingBar
-                                          required={metrics.required}
-                                          available={metrics.available}
-                                          spent={metrics.spent}
-                                          notReported={metrics.notReported}
-                                          showLabels={false}
-                                        />
-                                      </div>
-                                    </div>
-                                    <PanelLinkArrow />
-                                  </a>
-                                </TooltipTrigger>
-                                <TooltipContent
-                                  side="top"
-                                  className="border border-slate-200 bg-white p-3 text-slate-800 shadow-lg"
+                                    </p>
+                                    <UninfoFundingBar
+                                      required={metrics.required}
+                                      available={metrics.available}
+                                      spent={metrics.spent}
+                                      notReported={metrics.notReported}
+                                      compact
+                                    />
+                                  </>
+                                }
+                              >
+                                <a
+                                  {...rowLink(
+                                    panelLink({
+                                      drawer: "country",
+                                      value: iso3,
+                                    }),
+                                  )}
+                                  className="group flex min-h-10 w-full items-center gap-2 rounded px-1 hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue sm:min-h-7"
                                 >
-                                  <p className="mb-2 text-xs font-medium">
+                                  <span
+                                    className="w-20 flex-shrink-0 truncate text-left text-xs font-normal text-gray-700 group-hover:text-un-blue group-hover:underline"
+                                    title={name}
+                                  >
                                     {name}
-                                  </p>
-                                  <UninfoFundingBar
-                                    required={metrics.required}
-                                    available={metrics.available}
-                                    spent={metrics.spent}
-                                    notReported={metrics.notReported}
-                                    compact
-                                  />
-                                </TooltipContent>
+                                  </span>
+                                  <div className="flex flex-1 flex-col gap-px">
+                                    <div style={{ width: `${barWidth}%` }}>
+                                      <UninfoFundingBar
+                                        required={metrics.required}
+                                        available={metrics.available}
+                                        spent={metrics.spent}
+                                        notReported={metrics.notReported}
+                                        showLabels={false}
+                                      />
+                                    </div>
+                                  </div>
+                                  <PanelLinkArrow />
+                                </a>
                               </Tooltip>
                             );
                           });
