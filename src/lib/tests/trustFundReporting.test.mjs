@@ -120,12 +120,18 @@ test("schedule grouping preserves every signed fund and its original sidebar ide
       data.meta.sourceGroups.find((group) => group.id === "volume_i").amount,
     );
     assert.ok(funds.some((fund) => fund.amount <= 0));
-    // Unmapped funds: DVA, EER and GNA in 2017-2020, MWF in 2024-2025 (no
-    // schedule names its department); 2021-2023 have none since SWE, ANC and
-    // YEA are mapped. Every year keeps its funds either way.
+    // 2017 and 2018 have no entity attribution (the annual report data start
+    // in 2019): every fund is in the NOT_ATTRIBUTED group. From 2019 the
+    // zero-expense CERF loan component (CLR) is unmapped in every year. Every
+    // year keeps its funds either way.
+    assert.equal(
+      funds.every((fund) => fund.id.includes(":NOT_ATTRIBUTED:")),
+      year <= 2018,
+    );
+    assert.equal(data.meta.entityAttribution, year >= 2019);
     assert.equal(
       funds.some((fund) => fund.id.includes("UNMAPPED")),
-      year <= 2020 || year >= 2024,
+      year >= 2019,
     );
     assert.equal(
       funds.find((fund) => fund.code === "SIM").scheduleGroup.code,

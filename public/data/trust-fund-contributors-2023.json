@@ -10,12 +10,13 @@
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
     "unresolved_entity_amount_usd": 0,
+    "entityAttribution": true,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2023",
       "url": "https://digitallibrary.un.org/record/4060617"
     },
     "method_note": "Includes recognized voluntary contributions, inter-agency contributions and transfers (including UNDP MPTF), and internal transfers, net of reported refunds and adjustments. Receivable balances are excluded. Present-value and voluntary-schedule internal adjustments are reported separately. These are gross fund-level flows, not cash receipts or new external funding: transfers between funds can count the same money again. Unallocated extraction residuals are not assigned to contributors. Schedule 8.1 adds reported MPTF voluntary contributions by recipient fund, without a contributor breakdown. Named-row reconciliation covers the individually coded funds.",
-    "mapping_note": "Entity destinations are reconstructed organizational assignments for the fund, not proof that a donor financed a particular expense.",
+    "mapping_note": "Each fund has the entity that the annual report data give it for this year. The entity does not prove that a donor financed a particular expense.",
     "mptf_voluntary_contributions_usd": 204897570
   },
   "contributors": [

@@ -12,6 +12,7 @@ import pymupdf
 
 from secretariat_input_corrections import corrected_dict_rows
 from trust_fund_entity_crosswalk import normalize_fund_name
+from trust_fund_frontend_exports import NOT_ATTRIBUTED_CODE, entity_name
 from trust_fund_schedules import parse_amount
 from utils import normalize_entity
 
@@ -268,11 +269,18 @@ def entity_crosswalk() -> dict[str, dict]:
     for slug, aliases in ARWO_NOTES.items():
         keys = {normalize_fund_name(alias) for alias in aliases}
         matched = [row for row in evidence if normalize_fund_name(row["NOTE"]) in keys]
-        codes = {normalize_entity(row["ENTITY"]) for row in matched}
-        if len(codes) != 1:
-            raise ValueError(f"Missing or ambiguous MPTF entity assignment: {slug}: {codes}")
+        if not matched:
+            raise ValueError(f"Missing MPTF entity assignment: {slug}")
+        by_year: dict[str, set[str]] = {}
+        for row in matched:
+            by_year.setdefault(str(int(row["YEAR"])), set()).add(normalize_entity(row["ENTITY"]))
+        ambiguous = {year: codes for year, codes in by_year.items() if len(codes) != 1}
+        if ambiguous:
+            raise ValueError(f"Ambiguous MPTF entity assignment: {slug}: {ambiguous}")
         output["mptf:" + slug] = {
-            "entity_code": codes.pop(), "mapping_method": "reviewed_exact_arwo_note",
+            # Each year takes that year's annual-report tag; other years are unmapped.
+            "entity_code_by_year": {year: codes.pop() for year, codes in sorted(by_year.items())},
+            "mapping_method": "reviewed_exact_arwo_note",
             "evidence": [{key: row[key] for key in ["input_path", "csv_row", "YEAR", "ENTITY", "NOTE"]} for row in matched],
         }
     return output
@@ -334,8 +342,10 @@ def extend_contributors(
             refs = [*refs, {key: value for key, value in transfer_ref.items() if key != "operand"}]
         destinations.append({
             "fund_code": None, "fund_id": fund["id"], "fund_name": fund["label"],
-            "entity_code": entity["code"], "entity_name": entity["label"], "entity_id": entity["id"],
-            "mapping_status": "unresolved" if entity["code"] == "UNMAPPED" else "mapped",
+            **({"entity_code": None, "entity_name": None, "entity_id": None, "mapping_status": "not_attributed"}
+               if entity["code"] == NOT_ATTRIBUTED_CODE else
+               {"entity_code": entity["code"], "entity_name": entity["label"], "entity_id": entity["id"],
+                "mapping_status": "unresolved" if entity["code"] == "UNMAPPED" else "mapped"}),
             "amount_usd": amount, "supportingSources": refs,
             "flows": flows,
         })
@@ -380,9 +390,10 @@ def extend_contributors(
     meta["mptf_voluntary_contributions_usd"] = total
     meta["statement_total_usd"] += total
     meta["contributor_total_usd"] += total
-    meta["unresolved_entity_amount_usd"] += sum(
-        fund["amount_usd"] for fund in destinations if fund["mapping_status"] == "unresolved"
-    )
+    if meta["entityAttribution"]:
+        meta["unresolved_entity_amount_usd"] += sum(
+            fund["amount_usd"] for fund in destinations if fund["mapping_status"] == "unresolved"
+        )
     meta["method_note"] += (
         " Schedule 8.1 adds reported MPTF voluntary contributions by recipient fund, "
         "without a contributor breakdown. Named-row reconciliation covers the individually coded funds."
@@ -441,22 +452,28 @@ def extend_spending(payload: dict, year: int, facts: pd.DataFrame, source: dict,
     if any(node.get("fundAccountType") == "mptf" for node in nodes):
         raise ValueError("MPTF accounts have already been added")
     by_id = {node["id"]: node for node in nodes}
+    attributed = payload["meta"]["entityAttribution"]
+    if not attributed and f"trust-fund-entity:{NOT_ATTRIBUTED_CODE}" not in by_id:
+        raise ValueError(f"{year}: the coded-fund export lacks the group of funds without entity attribution")
     section_id = "trust-funds~entities"
     positions = {}
     total = 0
     coverage = "Schedule 8.1 reports aggregate contributions but does not name contributors."
     for row in expenses.to_dict("records"):
         identifier = row["fund_id"]
-        code = crosswalk.get(identifier, {}).get("entity_code", "UNMAPPED")
+        if not attributed:
+            code = NOT_ATTRIBUTED_CODE
+        else:
+            code = crosswalk.get(identifier, {}).get("entity_code_by_year", {}).get(str(year), "UNMAPPED")
         entity_id = f"trust-fund-entity:{code}"
         if entity_id not in by_id:
-            name = FUND_ACCOUNT_ENTITIES.get(code, entity_names.get(code, code))
-            if code == "UNMAPPED": name = "Unmapped Trust Funds"
+            name = FUND_ACCOUNT_ENTITIES.get(code) or entity_name(code, entity_names)
             node = {"id": entity_id, "parentId": section_id, "tier": "budget_unit", "kind": "entity",
                     "code": code, "label": name, "amount": 0, "values": {"extrabudgetary": 0},
                     "basis": "derived_from_printed_fund_totals", "unitType": "entity", "role": "source_node",
                     "entity": {"name": name, "acronym": None if code in FUND_ACCOUNT_ENTITIES else code,
-                               "relationship": "fund_account" if code in FUND_ACCOUNT_ENTITIES else "trust_fund_crosswalk"},
+                               "relationship": "fund_account" if code in FUND_ACCOUNT_ENTITIES
+                               else "unmapped" if code == "UNMAPPED" else "trust_fund_crosswalk"},
                     "contributorsAvailable": False, "contributorCoverageNote": coverage}
             if code in FUND_ACCOUNT_ENTITIES:
                 node["note"] = "ARWO reports this fund-account grouping separately; it is not a Secretariat department."
@@ -501,10 +518,12 @@ def extend_spending(payload: dict, year: int, facts: pd.DataFrame, source: dict,
     meta["verification"]["mptf_total_usd"] = str(total)
     meta["verification"]["mptf_funds"] = str(len(expenses))
     meta["verification"]["schedule_total_usd"] = str(meta["total"])
-    mapped = expenses.loc[expenses.fund_id.isin(crosswalk)]
+    in_year = {identifier for identifier, mapping in crosswalk.items()
+               if attributed and str(year) in mapping["entity_code_by_year"]}
+    mapped = expenses.loc[expenses.fund_id.isin(in_year)]
     meta["verification"]["mapped_funds"] = str(int(meta["verification"]["mapped_funds"]) + len(mapped))
     meta["verification"]["mapped_total_usd"] = str(int(meta["verification"]["mapped_total_usd"]) + int(mapped.amount_usd.sum()))
-    unknown = expenses.loc[~expenses.fund_id.isin(crosswalk)]
+    unknown = expenses.loc[~expenses.fund_id.isin(in_year)]
     meta["verification"]["unresolved_funds"] = str(int(meta["verification"]["unresolved_funds"]) + len(unknown))
     if not unknown.empty:
         meta["verification"]["unresolved_fund_codes"] += ", " + ", ".join(unknown.fund_id)

@@ -9,13 +9,14 @@
     "adjustment_total_usd": 1850401,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 15000,
+    "unresolved_entity_amount_usd": 0,
+    "entityAttribution": true,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2025",
       "url": "https://digitallibrary.un.org/record/4125943"
     },
     "method_note": "Includes recognized voluntary contributions, inter-agency contributions and transfers (including UNDP MPTF), and internal transfers, net of reported refunds and adjustments. Receivable balances are excluded. Present-value and voluntary-schedule internal adjustments are reported separately. These are gross fund-level flows, not cash receipts or new external funding: transfers between funds can count the same money again. Unallocated extraction residuals are not assigned to contributors. Schedule 8.1 adds reported MPTF voluntary contributions by recipient fund, without a contributor breakdown. Named-row reconciliation covers the individually coded funds.",
-    "mapping_note": "Entity destinations are reconstructed organizational assignments for the fund, not proof that a donor financed a particular expense.",
+    "mapping_note": "Each fund has the entity that the annual report data give it for this year. The entity does not prove that a donor financed a particular expense.",
     "mptf_voluntary_contributions_usd": 147355357
   },
   "contributors": [
@@ -857,9 +858,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -9077,9 +9078,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -16560,10 +16561,10 @@
         {
           "fund_code": "MWF",
           "fund_name": "Trust Fund for the Memorial Wall for Fallen UN Peacekeepers",
-          "entity_code": "UNMAPPED",
-          "entity_name": "Unmapped Trust Funds",
-          "entity_id": "trust-fund-entity:UNMAPPED",
-          "mapping_status": "unresolved",
+          "entity_code": "DPO",
+          "entity_name": "Department of Peace Operations",
+          "entity_id": "trust-fund-entity:DPO",
+          "mapping_status": "mapped",
           "flows": [
             {
               "type": "voluntary_contribution",
@@ -21604,9 +21605,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -38487,9 +38488,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -62670,9 +62671,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {
@@ -81856,9 +81857,9 @@
         {
           "fund_code": "MSS",
           "fund_name": "Trust Fund in Support of the Multinational Security Support (MSS) Mission and the Gang Suppression Force (GSF) Mission in Haiti",
-          "entity_code": "OTHER",
-          "entity_name": "Unallocated to an entity",
-          "entity_id": "trust-fund-entity:OTHER",
+          "entity_code": "DPPA",
+          "entity_name": "Department of Political and Peacebuilding Affairs",
+          "entity_id": "trust-fund-entity:DPPA",
           "mapping_status": "mapped",
           "flows": [
             {

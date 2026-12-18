@@ -951,7 +951,7 @@ export function BudgetTreemap({
   const [lens, setLens] = useState<PkoLens>("mission");
   const [hovered, setHovered] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [trustFundGrouping, setTrustFundGrouping] =
+  const [chosenTrustFundGrouping, setTrustFundGrouping] =
     useState<TrustFundGrouping>("group");
   const [trustFundSources, setTrustFundSources] = useState<
     TrustFundSourceGroup[]
@@ -1641,6 +1641,12 @@ export function BudgetTreemap({
   };
 
   const meta = filteredData?.meta;
+  // Years without entity attribution (before the annual report data start)
+  // have no entity grouping; they show the schedule groups only.
+  const trustFundEntityGrouping = meta?.entityAttribution !== false;
+  const trustFundGrouping: TrustFundGrouping = trustFundEntityGrouping
+    ? chosenTrustFundGrouping
+    : "group";
   let selected = selectedId ? sidebarById[selectedId] : null;
   // UNEP printed groups expand within their entity panel, including when an
   // older group hash is encountered; they do not open standalone sidebars.
@@ -2595,16 +2601,17 @@ export function BudgetTreemap({
           ))}
         </div>
       ) : undefined;
-    const groupingControl = usesSharedTrustFundExpenses ? (
-      <GroupBySelect<"group" | "entity">
-        value={trustFundGrouping}
-        options={[
-          { value: "group", label: "Groups" },
-          { value: "entity", label: "Entities" },
-        ]}
-        onChange={setTrustFundGrouping}
-      />
-    ) : undefined;
+    const groupingControl =
+      usesSharedTrustFundExpenses && trustFundEntityGrouping ? (
+        <GroupBySelect<"group" | "entity">
+          value={trustFundGrouping}
+          options={[
+            { value: "group", label: "Groups" },
+            { value: "entity", label: "Entities" },
+          ]}
+          onChange={setTrustFundGrouping}
+        />
+      ) : undefined;
     // Programme budget (pilot of the site-wide controls): grouping is a
     // "Group by" segmented control after the measure, and Chart / List is a
     // small icon toggle at the very left.

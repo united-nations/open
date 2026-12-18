@@ -231,6 +231,64 @@ function TrustFundContributorDetails({
     return [...grouped.values()].sort((a, b) => b.amount - a.amount);
   }, [contributor]);
 
+  // Years before the annual report data have no entity: the panel lists the
+  // funds directly instead of grouping them by entity.
+  const attributed = contributor.destinations.some(
+    (destination) => destination.mapping_status !== "not_attributed",
+  );
+  const maximum = Math.max(
+    0,
+    ...groups.flatMap((item) => [
+      item.amount,
+      ...item.funds.map((fund) => fund.amount_usd),
+    ]),
+  );
+  const bar = (amount: number) => (
+    <FinancialPanelBar
+      percent={maximum > 0 ? (Math.max(0, amount) / maximum) * 100 : 0}
+      color="var(--color-un-blue)"
+    />
+  );
+  const fundRow = (
+    fund: TrustFundContributor["destinations"][number],
+    parentKey: string,
+    depth: 0 | 1,
+  ) => {
+    const label = fund.fund_code
+      ? `${fund.fund_code} · ${fund.fund_name}`
+      : fund.fund_name;
+    const fundKey = `${parentKey}/${fund.fund_id ?? fund.fund_code}`;
+    return (
+      <FinancialBreakdownRow
+        key={fund.fund_id ?? fund.fund_code}
+        label={label}
+        value={currency(fund.amount_usd)}
+        bar={bar(fund.amount_usd)}
+        depth={depth}
+        tooltip={label}
+        expanded={expanded.has(fundKey)}
+        onToggle={() => toggle(fundKey)}
+        toggleKind="details"
+        {...(fund.fund_id && canLinkToFunds
+          ? panelLink({
+              drawer: "trustFund",
+              value: fund.fund_id,
+            })
+          : { href: null })}
+        openLabel="open the fund"
+      >
+        <RowDetails depth={depth}>
+          <p className="font-medium text-gray-900">{label}</p>
+          <RowDetailsAmount
+            label="Contributions and transfers"
+            value={currency(fund.amount_usd)}
+          />
+          <SourceReferenceLinks references={fund.supportingSources ?? []} />
+        </RowDetails>
+      </FinancialBreakdownRow>
+    );
+  };
+
   return (
     <DetailDrawer
       titleId="trust-fund-contributor-title"
@@ -358,103 +416,64 @@ function TrustFundContributorDetails({
               </p>
             )}
           </FinancialPanelSection>
-          <FinancialPanelSection heading="Offices and trust funds">
+          <FinancialPanelSection
+            heading={attributed ? "Offices and trust funds" : "Trust funds"}
+          >
             <ExpandHint
-              open="the office or fund on the Trust Funds page"
-              parts="its funds"
+              open={
+                attributed
+                  ? "the office or fund on the Trust Funds page"
+                  : "the fund on the Trust Funds page"
+              }
+              parts={attributed ? "its funds" : undefined}
               info="the sources of a fund"
             />
+            {!attributed && (
+              <p className="mb-2 text-sm text-gray-500">{meta.mapping_note}</p>
+            )}
             <ul className="space-y-1">
-              {groups.map((group) => {
-                const key = group.entity_id ?? "unresolved";
-                const maximum = Math.max(
-                  0,
-                  ...groups.flatMap((item) => [
-                    item.amount,
-                    ...item.funds.map((fund) => fund.amount_usd),
-                  ]),
-                );
-                const bar = (amount: number) => (
-                  <FinancialPanelBar
-                    percent={
-                      maximum > 0 ? (Math.max(0, amount) / maximum) * 100 : 0
-                    }
-                    color="var(--color-un-blue)"
-                  />
-                );
-                return (
-                  <FinancialBreakdownRow
-                    key={key}
-                    label={group.entity_name}
-                    value={currency(group.amount)}
-                    bar={bar(group.amount)}
-                    tooltip={group.entity_name}
-                    expanded={expanded.has(key)}
-                    onToggle={() => toggle(key)}
-                    controls={partsId(key)}
-                    reserveDetails
-                    {...(group.entity_id && (!isUnitemized || canLinkToFunds)
-                      ? panelLink({
-                          drawer: "trustFund",
-                          value: group.entity_id,
-                        })
-                      : { href: null })}
-                    openLabel={
-                      isUnitemized
-                        ? "open its expenditure"
-                        : "open the office's funds"
-                    }
-                  >
-                    <BreakdownParts
-                      id={partsId(key)}
-                      depth={0}
-                      label={partsCount(group.funds.length, "fund", "funds")}
+              {!attributed &&
+                [...contributor.destinations]
+                  .sort((a, b) => b.amount_usd - a.amount_usd)
+                  .map((fund) => fundRow(fund, "funds", 0))}
+              {attributed &&
+                groups.map((group) => {
+                  const key = group.entity_id ?? "unresolved";
+                  return (
+                    <FinancialBreakdownRow
+                      key={key}
+                      label={group.entity_name}
+                      value={currency(group.amount)}
+                      bar={bar(group.amount)}
+                      tooltip={group.entity_name}
+                      expanded={expanded.has(key)}
+                      onToggle={() => toggle(key)}
+                      controls={partsId(key)}
+                      reserveDetails
+                      {...(group.entity_id && (!isUnitemized || canLinkToFunds)
+                        ? panelLink({
+                            drawer: "trustFund",
+                            value: group.entity_id,
+                          })
+                        : { href: null })}
+                      openLabel={
+                        isUnitemized
+                          ? "open its expenditure"
+                          : "open the office's funds"
+                      }
                     >
-                      {[...group.funds]
-                        .sort((a, b) => b.amount_usd - a.amount_usd)
-                        .map((fund) => {
-                          const label = fund.fund_code
-                            ? `${fund.fund_code} · ${fund.fund_name}`
-                            : fund.fund_name;
-                          const fundKey = `${key}/${fund.fund_id ?? fund.fund_code}`;
-                          return (
-                            <FinancialBreakdownRow
-                              key={fund.fund_id ?? fund.fund_code}
-                              label={label}
-                              value={currency(fund.amount_usd)}
-                              bar={bar(fund.amount_usd)}
-                              depth={1}
-                              tooltip={label}
-                              expanded={expanded.has(fundKey)}
-                              onToggle={() => toggle(fundKey)}
-                              toggleKind="details"
-                              {...(fund.fund_id && canLinkToFunds
-                                ? panelLink({
-                                    drawer: "trustFund",
-                                    value: fund.fund_id,
-                                  })
-                                : { href: null })}
-                              openLabel="open the fund"
-                            >
-                              <RowDetails depth={1}>
-                                <p className="font-medium text-gray-900">
-                                  {label}
-                                </p>
-                                <RowDetailsAmount
-                                  label="Contributions and transfers"
-                                  value={currency(fund.amount_usd)}
-                                />
-                                <SourceReferenceLinks
-                                  references={fund.supportingSources ?? []}
-                                />
-                              </RowDetails>
-                            </FinancialBreakdownRow>
-                          );
-                        })}
-                    </BreakdownParts>
-                  </FinancialBreakdownRow>
-                );
-              })}
+                      <BreakdownParts
+                        id={partsId(key)}
+                        depth={0}
+                        label={partsCount(group.funds.length, "fund", "funds")}
+                      >
+                        {[...group.funds]
+                          .sort((a, b) => b.amount_usd - a.amount_usd)
+                          .map((fund) => fundRow(fund, key, 1))}
+                      </BreakdownParts>
+                    </FinancialBreakdownRow>
+                  );
+                })}
             </ul>
           </FinancialPanelSection>
           <details

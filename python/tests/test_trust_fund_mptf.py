@@ -118,9 +118,11 @@ class TrustFundMptfTests(unittest.TestCase):
 
     def test_attribution_uses_arwo_evidence_without_copying_amounts(self):
         mapping = entity_crosswalk()
-        self.assertEqual(mapping["mptf:common-humanitarian-fund"]["entity_code"], "OCHA")
-        self.assertEqual(mapping["mptf:digital-cooperation-fund"]["entity_code"], "ODET")
-        self.assertEqual(mapping["mptf:peacebuilding-fund"]["entity_code"], "MPTF-PBF")
+        by_year = {key: row["entity_code_by_year"] for key, row in mapping.items()}
+        self.assertEqual(set(by_year["mptf:common-humanitarian-fund"].values()), {"OCHA"})
+        self.assertEqual(by_year["mptf:digital-cooperation-fund"]["2025"], "ODET")
+        self.assertEqual(sorted(by_year["mptf:peacebuilding-fund"]), [str(y) for y in range(2019, 2026)])
+        self.assertNotIn("2021", by_year["mptf:migration-fund"])
         self.assertTrue(all(row["evidence"] for row in mapping.values()))
         self.assertTrue(all("AMOUNT" not in evidence for row in mapping.values() for evidence in row["evidence"]))
 

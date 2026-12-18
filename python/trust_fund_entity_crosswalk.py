@@ -1,10 +1,16 @@
-"""Build an auditable trust-fund-to-Secretariat-entity crosswalk.
+"""Build the trust-fund-to-Secretariat-entity crosswalk, one row per fund and year.
 
-The schedule supplies stable three-character fund codes. The old Transparency
-Gateway extract supplies a fund name in ``NOTE`` and its audited Secretariat
-entity, priority area, and programme-budget section. This module joins those
-sources conservatively: normalized exact names are automatic, reviewed aliases
-are explicit input data, and unresolved funds remain unresolved.
+The schedule supplies stable three-character fund codes. The internal annual
+report compilation (ARWO; the compiled inputs ``data/un-secretariat-expenses*.csv``
+with the reviewed corrections applied) tags each trust fund of a year with a
+Secretariat entity. That year's tag is the fund's entity in that year.
+
+An ARWO row is joined to a fund code by the schedule number that its reviewed
+correction cites, by the exact normalized fund name, or by a reviewed name
+alias. Fund-years without an ARWO row take the entity only where the reviewed
+CSV records that the schedule title or annex names it (``schedule_entity``);
+the others stay unresolved. Years outside the ARWO coverage have no entity
+attribution at all (``not_attributed``).
 """
 
 from __future__ import annotations
@@ -19,26 +25,10 @@ from typing import Any
 import pandas as pd
 from utils import normalize_entity
 
-DEFAULT_FUNDS = Path("data/trust-fund-schedules/stage2/funds.csv")
+DEFAULT_FUND_YEARS = Path("data/trust-fund-schedules/stage2/fund-years.csv")
 DEFAULT_FACTS = Path("data/trust-fund-schedules/stage2/statement-facts.csv")
-DEFAULT_OLD_OPEN = Path("data/un-secretariat-expenses.csv")
 DEFAULT_REVIEW = Path("data/trust-fund-entity-crosswalk-review.csv")
-DEFAULT_PPB_ENTITIES = Path("data/references/programme-budget-data-ppb-entities")
 DEFAULT_OUTPUT = Path("data/trust-fund-schedules/crosswalk")
-
-# Audited-extract identifiers and PPB entity-dimension acronyms are not one
-# controlled vocabulary. These are institutional aliases, not fund mappings.
-PPB_ENTITY_KEYS = {
-    "DCO": "RC system",
-    "OCT": "UNOCT",
-    "OSC-SEA": "SEA Coordinator",
-    "OSRSG-CAAC": "SRSG-CAAC",
-    "OSRSG-SVC": "SRSG-SVC",
-    "OSRSG-VAC": "SRSG-VAC",
-    "UNOAU": "United Nations Office to the African Union",
-    "VRA": "OVRA",
-}
-
 
 def normalize_fund_name(value: str) -> str:
     """Normalize presentation differences without deleting semantic words."""
@@ -53,543 +43,232 @@ def joined(values: pd.Series) -> str:
     return " | ".join(sorted({str(value) for value in values.dropna()}))
 
 
-def load_old_open(path: Path) -> pd.DataFrame:
-    # The compiled input with the reviewed corrections applied.
-    from secretariat_input_corrections import read_corrected_csv
-    frame = read_corrected_csv(path)
-    required = {
-        "PRIORITY_AREA",
-        "PART_ID",
-        "PART_DESCRIPTION",
-        "SECTION_ID",
-        "SECTION_DESCRIPTION",
-        "ENTITY",
-        "YEAR",
-        "AMOUNT",
-        "SOURCE_TYPE",
-        "NOTE",
-    }
-    missing = required - set(frame.columns)
+SCHEDULE_REFERENCE = re.compile(r"trust-fund schedule (\d+\.\d+)")
+STATUSES = ("mapped", "unresolved", "not_attributed")
+MPTF_SCHEDULE = "8.1"
+
+
+def load_arwo_rows() -> pd.DataFrame:
+    """Named voluntary rows of the compiled ARWO inputs, reviewed corrections applied."""
+    from secretariat_expenses import load_secretariat_expenses
+
+    frame = load_secretariat_expenses()
+    note = frame["NOTE"].fillna("").astype(str).str.strip()
+    rows = frame.loc[frame["SOURCE_TYPE"].eq("Voluntary") & note.ne("")].copy()
+    rows["NOTE"] = note.loc[rows.index]
+    rows["YEAR"] = rows["YEAR"].astype(int)
+    rows["audited_entity_code"] = rows["ENTITY"].map(normalize_entity)
+    rows["normalized_fund_name"] = rows["NOTE"].map(normalize_fund_name)
+    return rows.reset_index(drop=True)
+
+
+def read_review(path: Path, codes: set[str]) -> pd.DataFrame:
+    review = pd.read_csv(path)
+    required = {"fund_code", "decision", "old_open_fund_name", "candidate_entity_code", "confidence", "reason"}
+    missing = required - set(review.columns)
     if missing:
-        raise ValueError(f"Old-open extract is missing columns: {sorted(missing)}")
-    voluntary = frame.loc[
-        frame["SOURCE_TYPE"].eq("Voluntary") & frame["NOTE"].notna()
-    ].copy()
-    voluntary["audited_entity_code"] = voluntary["ENTITY"].map(normalize_entity)
-    voluntary["normalized_fund_name"] = voluntary["NOTE"].map(normalize_fund_name)
-    return voluntary
+        raise ValueError(f"Review file is missing columns: {sorted(missing)}")
+    unexpected = set(review["decision"]) - {"map", "schedule_entity", "unresolved"}
+    if unexpected:
+        raise ValueError(f"Unexpected review decisions: {unexpected}")
+    unknown = set(review["fund_code"]) - codes
+    if unknown:
+        raise ValueError(f"Review decisions contain unknown codes: {unknown}")
+    single = review.loc[review["decision"].ne("map")]
+    unresolved = set(review.loc[review["decision"].eq("unresolved"), "fund_code"])
+    if single["fund_code"].duplicated().any() or unresolved & set(review.loc[review["decision"].eq("map"), "fund_code"]):
+        raise ValueError("A fund code has more than one non-alias review decision, or an alias and an unresolved decision")
+    aliases = review.loc[review["decision"].eq("map"), "old_open_fund_name"].map(normalize_fund_name)
+    if aliases.duplicated().any():
+        raise ValueError(f"Review aliases repeat a label: {sorted(aliases[aliases.duplicated()])}")
+    for row in single.itertuples():
+        if row.decision == "schedule_entity" and (pd.isna(row.candidate_entity_code) or pd.isna(row.reason)):
+            raise ValueError(f"Schedule entity review is incomplete for {row.fund_code}")
+    return review
 
 
-def validate_old_open(voluntary: pd.DataFrame) -> dict[str, Any]:
-    by_label = voluntary.groupby("NOTE", dropna=False).agg(
-        entity_count=("audited_entity_code", "nunique"),
-        priority_count=("PRIORITY_AREA", "nunique"),
-        section_count=("SECTION_ID", "nunique"),
-    )
-    entity_ambiguous = by_label.loc[by_label["entity_count"].ne(1)]
-    priority_ambiguous = by_label.loc[by_label["priority_count"].ne(1)]
-    if not entity_ambiguous.empty:
-        raise ValueError(
-            "Old-open fund labels map to multiple entities: "
-            f"{entity_ambiguous.index.tolist()}"
-        )
-    if not priority_ambiguous.empty:
-        raise ValueError(
-            "Old-open fund labels map to multiple priority areas: "
-            f"{priority_ambiguous.index.tolist()}"
-        )
-
-    normalized = voluntary.groupby("normalized_fund_name").agg(
-        entity_count=("audited_entity_code", "nunique"),
-        priority_count=("PRIORITY_AREA", "nunique"),
-    )
-    normalized_ambiguous = normalized.loc[
-        normalized["entity_count"].ne(1) | normalized["priority_count"].ne(1)
-    ]
-    if not normalized_ambiguous.empty:
-        raise ValueError(
-            "Normalized old-open names collapse incompatible mappings: "
-            f"{normalized_ambiguous.index.tolist()}"
-        )
-
-    section_changes = []
-    for label, row in by_label.loc[by_label["section_count"].gt(1)].iterrows():
-        subset = voluntary.loc[voluntary["NOTE"].eq(label)]
-        section_changes.append(
-            {
-                "old_open_fund_name": label,
-                "audited_entity_code": subset["audited_entity_code"].iloc[0],
-                "section_ids": joined(subset["SECTION_ID"]),
-                "years": joined(subset["YEAR"]),
-            }
-        )
-    return {
-        "named_rows": len(voluntary),
-        "distinct_labels": int(voluntary["NOTE"].nunique()),
-        "distinct_entities": int(voluntary["audited_entity_code"].nunique()),
-        "entity_ambiguous_labels": 0,
-        "priority_ambiguous_labels": 0,
-        "section_changing_labels": section_changes,
-    }
+def match_arwo_rows(rows: pd.DataFrame, fund_years: pd.DataFrame, review: pd.DataFrame) -> pd.DataFrame:
+    """Give each ARWO row the schedule fund code it reports, or none."""
+    by_number = {(int(r.calendar_year), str(r.base_schedule_number)): r.fund_code for r in fund_years.itertuples()}
+    by_name: dict[str, set[str]] = {}
+    for row in fund_years.itertuples():
+        by_name.setdefault(normalize_fund_name(row.fund_name), set()).add(row.fund_code)
+    ambiguous = {name: codes for name, codes in by_name.items() if len(codes) > 1}
+    if ambiguous:
+        raise ValueError(f"Schedule fund names shared by several codes: {ambiguous}")
+    by_alias = {normalize_fund_name(r.old_open_fund_name): r.fund_code
+                for r in review.loc[review["decision"].eq("map")].itertuples()}
+    codes, methods = [], []
+    for row in rows.itertuples():
+        found = {}
+        reference = SCHEDULE_REFERENCE.search(str(row.REFERENCE))
+        # Schedule 8.1 is the matrix of named MPTF accounts, which have no fund code.
+        if reference and reference.group(1) != MPTF_SCHEDULE:
+            key = (row.YEAR, reference.group(1))
+            if key not in by_number:
+                raise ValueError(f"ARWO row cites a schedule that the {row.YEAR} schedule lacks: {key}, {row.NOTE}")
+            found["arwo_schedule_reference"] = by_number[key]
+        if row.normalized_fund_name in by_name:
+            found["arwo_exact_name"] = next(iter(by_name[row.normalized_fund_name]))
+        if row.normalized_fund_name in by_alias:
+            found["arwo_reviewed_alias"] = by_alias[row.normalized_fund_name]
+        if len(set(found.values())) > 1:
+            raise ValueError(f"ARWO row {row.YEAR} {row.NOTE!r} matches several fund codes: {found}")
+        codes.append(next(iter(found.values()), None))
+        methods.append(next(iter(found), None))
+    matched = rows.copy()
+    matched["fund_code"] = codes
+    matched["mapping_method"] = methods
+    return matched
 
 
-def load_ppb_dimension(directory: Path) -> dict[str, dict[str, Any]]:
-    """Index the stable PPB entity dimension across every local edition."""
-    by_key: dict[str, dict[str, Any]] = {}
-    for path in sorted(directory.glob("*.json")):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        entities = payload.get("entityDimension", {}).get("entities", [])
-        for entity in entities:
-            keys = [
-                entity.get("acronym"),
-                entity.get("canonicalName"),
-                *entity.get("aliases", []),
-            ]
-            for key in filter(None, keys):
-                normalized = normalize_fund_name(str(key))
-                existing = by_key.get(normalized)
-                if existing and existing["entityId"] != entity["entityId"]:
-                    continue
-                by_key[normalized] = entity
-    return by_key
-
-
-def ppb_match(
-    audited_entity_code: str | None, ppb_index: dict[str, dict[str, Any]]
-) -> dict[str, Any]:
-    if not audited_entity_code:
-        return {
-            "ppb_mapping_status": "not_applicable",
-            "ppb_entity_id": None,
-            "ppb_entity_name": None,
-            "ppb_entity_acronym": None,
-        }
-    lookup = PPB_ENTITY_KEYS.get(audited_entity_code, audited_entity_code)
-    entity = ppb_index.get(normalize_fund_name(lookup))
-    if entity is None:
-        return {
-            "ppb_mapping_status": "not_in_ppb_dimension",
-            "ppb_entity_id": None,
-            "ppb_entity_name": None,
-            "ppb_entity_acronym": None,
-        }
-    return {
-        "ppb_mapping_status": "matched",
-        "ppb_entity_id": entity["entityId"],
-        "ppb_entity_name": entity["canonicalName"],
-        "ppb_entity_acronym": entity.get("acronym"),
-    }
-
-
-def evidence_fields(subset: pd.DataFrame) -> dict[str, Any]:
-    return {
-        "old_open_fund_name": joined(subset["NOTE"]),
-        "audited_entity_code": subset["audited_entity_code"].iloc[0],
-        "priority_area": subset["PRIORITY_AREA"].iloc[0],
-        "part_ids": joined(subset["PART_ID"]),
-        "part_descriptions": joined(subset["PART_DESCRIPTION"]),
-        "section_ids": joined(subset["SECTION_ID"]),
-        "section_descriptions": joined(subset["SECTION_DESCRIPTION"]),
-        "old_open_first_year": int(subset["YEAR"].min()),
-        "old_open_last_year": int(subset["YEAR"].max()),
-        "old_open_row_count": len(subset),
-    }
-
-
-def expense_fingerprint(
-    fund_code: str,
-    source_rows: pd.DataFrame,
-    facts: pd.DataFrame,
-) -> dict[str, Any]:
-    schedule = facts.loc[
-        facts["fund_code"].eq(fund_code)
-        & facts["statement_type"].eq("financial_performance")
+def schedule_expenses(facts: pd.DataFrame) -> pd.Series:
+    return facts.loc[
+        facts["statement_type"].eq("financial_performance")
         & facts["line_item"].eq("Total expenses")
         & facts["calendar_year"].eq(facts["period_year"])
-    ].set_index("calendar_year")["amount_usd"]
-    old = source_rows.groupby("YEAR")["AMOUNT"].sum()
-    years = sorted(set(schedule.index) & set(old.index))
-    differences = [abs(int(schedule[year]) - round(float(old[year]))) for year in years]
-    schedule_abs = sum(abs(int(schedule[year])) for year in years)
-    return {
-        "expense_overlap_years": " | ".join(map(str, years)),
-        "expense_exact_years": sum(
-            int(schedule[year]) == round(float(old[year])) for year in years
-        ),
-        "expense_absolute_difference_usd": sum(differences),
-        "expense_schedule_absolute_usd": schedule_abs,
-        "expense_relative_absolute_difference": (
-            sum(differences) / schedule_abs if schedule_abs else None
-        ),
-    }
-
-
-def empty_expense_fingerprint() -> dict[str, Any]:
-    return {
-        "expense_overlap_years": None,
-        "expense_exact_years": None,
-        "expense_absolute_difference_usd": None,
-        "expense_schedule_absolute_usd": None,
-        "expense_relative_absolute_difference": None,
-    }
+    ].groupby(["calendar_year", "fund_code"])["amount_usd"].sum()
 
 
 def build_crosswalk(
-    funds: pd.DataFrame,
+    fund_years: pd.DataFrame,
     facts: pd.DataFrame,
-    voluntary: pd.DataFrame,
+    arwo: pd.DataFrame,
     review: pd.DataFrame,
-    ppb_index: dict[str, dict[str, Any]],
 ) -> pd.DataFrame:
-    required_review = {
-        "fund_code",
-        "decision",
-        "old_open_fund_name",
-        "candidate_entity_code",
-        "confidence",
-        "reason",
-    }
-    missing_review = required_review - set(review.columns)
-    if missing_review:
-        raise ValueError(f"Review file is missing columns: {sorted(missing_review)}")
-    unexpected_decisions = set(review["decision"]) - {"map", "schedule_entity", "unresolved"}
-    if unexpected_decisions:
-        raise ValueError(f"Unexpected review decisions: {unexpected_decisions}")
-    if funds["fund_code"].duplicated().any():
-        raise ValueError("Schedule fund codes are not unique")
-    if review["fund_code"].duplicated().any():
-        raise ValueError("Review decisions contain duplicate fund codes")
-    unknown_review_codes = set(review["fund_code"]) - set(funds["fund_code"])
-    if unknown_review_codes:
-        raise ValueError(
-            f"Review decisions contain unknown codes: {unknown_review_codes}"
-        )
-
-    old_by_normalized = {
-        name: group for name, group in voluntary.groupby("normalized_fund_name")
-    }
-    review_by_code = review.set_index("fund_code", drop=False)
+    """One row per schedule fund and year, with that year's ARWO entity."""
+    if fund_years.duplicated(["calendar_year", "fund_code"]).any():
+        raise ValueError("Schedule fund-years are not unique")
+    matched = arwo.dropna(subset=["fund_code"])
+    arwo_years = set(arwo["YEAR"])
+    expenses = schedule_expenses(facts)
+    decisions = review.loc[review["decision"].ne("map")].set_index("fund_code")
+    stale = sorted(set(decisions.index[decisions["decision"].eq("unresolved")]) & set(matched["fund_code"]))
+    if stale:
+        raise ValueError(f"Funds reviewed as unresolved have ARWO rows; update the review: {stale}")
+    groups = {key: group for key, group in matched.groupby(["YEAR", "fund_code"])}
     output: list[dict[str, Any]] = []
-
-    for fund in funds.itertuples(index=False):
-        normalized_name = normalize_fund_name(fund.fund_name)
-        source_rows = old_by_normalized.get(normalized_name)
-        method = "exact_normalized_name" if source_rows is not None else None
-        decision = (
-            review_by_code.loc[fund.fund_code]
-            if fund.fund_code in review_by_code.index
-            else None
-        )
-
+    for fund in fund_years.sort_values(["calendar_year", "fund_code"]).itertuples():
+        year, code = int(fund.calendar_year), fund.fund_code
+        expense = expenses.get((year, code))
         base: dict[str, Any] = {
-            "fund_code": fund.fund_code,
-            "fund_name": fund.fund_name,
-            "fund_first_year": int(fund.first_year),
-            "fund_last_year": int(fund.last_year),
-            "fund_observed_years": int(fund.observed_years),
-            "mapping_status": "unresolved",
-            "approved_for_aggregation": False,
-            "mapping_method": None,
-            "relation_type": None,
-            "confidence": None,
-            "mapping_reason": None,
-            "candidate_entity_code": None,
+            "calendar_year": year, "fund_code": code, "fund_name": fund.fund_name,
+            "schedule_expense_usd": None if expense is None else int(expense),
+            "mapping_status": "unresolved", "approved_for_aggregation": False,
+            "mapping_method": None, "audited_entity_code": None, "arwo_entity_code": None,
+            "arwo_note": None, "arwo_amount_usd": None, "priority_area": None, "section_ids": None,
+            "mapping_reason": None, "candidate_entity_code": None,
         }
-
-        if (
-            source_rows is None
-            and decision is not None
-            and decision["decision"] == "map"
-        ):
-            target = str(decision["old_open_fund_name"])
-            source_rows = voluntary.loc[voluntary["NOTE"].eq(target)]
-            if source_rows.empty:
-                raise ValueError(
-                    f"Reviewed target for {fund.fund_code} is absent: {target}"
-                )
-            method = "curated_alias"
-
-        if source_rows is not None:
-            confidence = (
-                str(decision["confidence"])
-                if decision is not None and decision["decision"] == "map"
-                else "high"
-            )
-            relation_type = "name_match" if confidence == "high" else "inferred"
-            evidence = evidence_fields(source_rows)
-            if decision is not None and decision["decision"] == "map":
-                reviewed_entity = normalize_entity(
-                    str(decision["candidate_entity_code"])
-                )
-                if reviewed_entity != evidence["audited_entity_code"]:
-                    raise ValueError(
-                        f"Reviewed entity for {fund.fund_code} is {reviewed_entity}, "
-                        f"but its old-open target maps to {evidence['audited_entity_code']}"
-                    )
-            base.update(evidence)
+        decision = decisions.loc[code] if code in decisions.index else None
+        rows = groups.get((year, code))
+        if year not in arwo_years:
+            base.update(mapping_status="not_attributed",
+                        mapping_reason="The annual-report compilation (ARWO) does not cover this year.")
+        elif rows is not None:
+            entities = set(rows["audited_entity_code"])
+            if len(entities) != 1:
+                raise ValueError(f"ARWO tags {code} in {year} with several entities: {sorted(entities)}")
+            entity = entities.pop()
+            if decision is not None and decision["decision"] == "schedule_entity" \
+                    and normalize_entity(str(decision["candidate_entity_code"])) != entity:
+                raise ValueError(f"{code} {year}: ARWO entity {entity} differs from the reviewed schedule-title "
+                                 f"entity {decision['candidate_entity_code']}")
             base.update(
-                expense_fingerprint(fund.fund_code, source_rows, facts)
-                if relation_type == "name_match"
-                else empty_expense_fingerprint()
+                mapping_status="mapped", approved_for_aggregation=True,
+                mapping_method=joined(rows["mapping_method"]), audited_entity_code=entity,
+                arwo_entity_code=joined(rows["ENTITY"]), arwo_note=joined(rows["NOTE"]),
+                arwo_amount_usd=round(float(rows["AMOUNT"].sum()), 2),
+                priority_area=joined(rows["PRIORITY_AREA"]), section_ids=joined(rows["SECTION_ID"].astype(str)),
+                mapping_reason=f"Entity tag of the {year} annual-report compilation (ARWO).",
             )
+        elif decision is not None and decision["decision"] == "schedule_entity":
             base.update(
-                {
-                    "mapping_status": "mapped",
-                    "approved_for_aggregation": True,
-                    "mapping_method": method,
-                    "relation_type": relation_type,
-                    "confidence": confidence,
-                    "mapping_reason": (
-                        str(decision["reason"])
-                        if decision is not None and decision["decision"] == "map"
-                        else "Schedule and old-open fund names match after presentation-only normalization."
-                    ),
-                }
+                mapping_status="mapped", approved_for_aggregation=True,
+                mapping_method="reviewed_schedule_title",
+                audited_entity_code=normalize_entity(str(decision["candidate_entity_code"])),
+                mapping_reason=str(decision["reason"]),
             )
-            base.update(ppb_match(base["audited_entity_code"], ppb_index))
+        elif decision is not None:
+            base.update(
+                mapping_reason=str(decision["reason"]),
+                candidate_entity_code=None if pd.isna(decision["candidate_entity_code"])
+                else str(decision["candidate_entity_code"]),
+            )
         else:
-            base.update(
-                {
-                    "old_open_fund_name": None,
-                    "audited_entity_code": None,
-                    "priority_area": None,
-                    "part_ids": None,
-                    "part_descriptions": None,
-                    "section_ids": None,
-                    "section_descriptions": None,
-                    "old_open_first_year": None,
-                    "old_open_last_year": None,
-                    "old_open_row_count": None,
-                    **empty_expense_fingerprint(),
-                }
-            )
-            if decision is not None and decision["decision"] == "schedule_entity":
-                if pd.isna(decision["candidate_entity_code"]) or pd.isna(decision["reason"]):
-                    raise ValueError(f"Schedule entity review is incomplete for {fund.fund_code}")
-                code = normalize_entity(str(decision["candidate_entity_code"]))
-                base.update({
-                    "audited_entity_code": code,
-                    "mapping_status": "mapped",
-                    "approved_for_aggregation": True,
-                    "mapping_method": "reviewed_schedule_entity",
-                    "relation_type": "source_attribution",
-                    "confidence": str(decision["confidence"]),
-                    "mapping_reason": str(decision["reason"]),
-                })
-            elif decision is not None:
-                if decision["decision"] != "unresolved":
-                    raise ValueError(f"Unexpected review decision for {fund.fund_code}")
-                base.update(
-                    {
-                        "confidence": None
-                        if pd.isna(decision["confidence"])
-                        else str(decision["confidence"]),
-                        "mapping_reason": str(decision["reason"]),
-                        "candidate_entity_code": None
-                        if pd.isna(decision["candidate_entity_code"])
-                        else str(decision["candidate_entity_code"]),
-                    }
-                )
-            else:
-                base["mapping_reason"] = (
-                    "No matching old-open fund label or reviewed decision."
-                )
-            base.update(ppb_match(base["audited_entity_code"], ppb_index))
+            base["mapping_reason"] = f"The {year} annual-report compilation (ARWO) has no row for this fund."
         output.append(base)
-
-    crosswalk = pd.DataFrame(output).sort_values("fund_code").reset_index(drop=True)
-    if len(crosswalk) != len(funds) or crosswalk["fund_code"].duplicated().any():
-        raise ValueError(
-            "Crosswalk grain is not exactly one row per schedule fund code"
-        )
-    missing_decisions = crosswalk.loc[
-        crosswalk["mapping_status"].eq("unresolved")
-        & crosswalk["mapping_reason"].eq(
-            "No matching old-open fund label or reviewed decision."
-        ),
-        "fund_code",
-    ].tolist()
-    if missing_decisions:
-        raise ValueError(f"Unreviewed unresolved fund codes: {missing_decisions}")
+    crosswalk = pd.DataFrame(output)
+    if len(crosswalk) != len(fund_years):
+        raise ValueError("Crosswalk grain is not exactly one row per schedule fund and year")
     return crosswalk
 
 
-def value_coverage(
-    crosswalk: pd.DataFrame, facts: pd.DataFrame
-) -> list[dict[str, Any]]:
-    approved = set(crosswalk.loc[crosswalk["approved_for_aggregation"], "fund_code"])
-    current = facts.loc[
-        facts["calendar_year"].eq(facts["period_year"])
-        & facts["statement_type"].eq("financial_performance")
-        & facts["line_item"].isin(["Total expenses", "Voluntary contributions"])
-    ].copy()
-    current["mapped"] = current["fund_code"].isin(approved)
+def value_coverage(crosswalk: pd.DataFrame) -> list[dict[str, Any]]:
     rows = []
-    for (year, line_item), group in current.groupby(["calendar_year", "line_item"]):
-        total = int(group["amount_usd"].sum())
-        mapped = int(group.loc[group["mapped"], "amount_usd"].sum())
-        absolute_total = int(group["amount_usd"].abs().sum())
-        absolute_mapped = int(group.loc[group["mapped"], "amount_usd"].abs().sum())
-        rows.append(
-            {
-                "calendar_year": int(year),
-                "measure": (
-                    "expenses"
-                    if line_item == "Total expenses"
-                    else "voluntary_contributions"
-                ),
-                "total_usd": total,
-                "mapped_usd": mapped,
-                "unmapped_usd": total - mapped,
-                "absolute_total_usd": absolute_total,
-                "absolute_mapped_usd": absolute_mapped,
-                "mapped_absolute_share": (
-                    absolute_mapped / absolute_total if absolute_total else None
-                ),
-            }
-        )
+    for year, group in crosswalk.groupby("calendar_year"):
+        amount = group["schedule_expense_usd"].fillna(0)
+        mapped = group["approved_for_aggregation"].astype(bool)
+        total, covered = int(amount.sum()), int(amount[mapped].sum())
+        rows.append({
+            "calendar_year": int(year),
+            "attributed": bool(group["mapping_status"].ne("not_attributed").all()),
+            "funds": len(group), "mapped_funds": int(mapped.sum()),
+            "funds_by_method": {str(k): int(v) for k, v in group["mapping_method"].fillna("none").value_counts().sort_index().items()},
+            "expenses_usd": total, "mapped_expenses_usd": covered, "unmapped_expenses_usd": total - covered,
+            "mapped_absolute_share": (float(amount[mapped].abs().sum() / amount.abs().sum())
+                                      if amount.abs().sum() else None),
+        })
     return rows
 
 
+def entity_changes(crosswalk: pd.DataFrame) -> list[dict[str, Any]]:
+    mapped = crosswalk.loc[crosswalk["approved_for_aggregation"].astype(bool)]
+    changes = []
+    for code, group in mapped.groupby("fund_code"):
+        if group["audited_entity_code"].nunique() > 1:
+            changes.append({"fund_code": code, "entities_by_year": dict(zip(
+                group["calendar_year"].astype(str), group["audited_entity_code"]))})
+    return changes
+
+
 def quality_profile(
-    crosswalk: pd.DataFrame,
-    old_profile: dict[str, Any],
-    facts: pd.DataFrame,
-    source_paths: dict[str, str] | None = None,
+    crosswalk: pd.DataFrame, arwo: pd.DataFrame, source_paths: dict[str, Any],
 ) -> dict[str, Any]:
-    mapped = crosswalk.loc[crosswalk["mapping_status"].eq("mapped")]
+    unmatched = arwo.loc[arwo["fund_code"].isna()]
+    unmatched_labels = (
+        unmatched.groupby(["audited_entity_code", "NOTE"])
+        .agg(years=("YEAR", lambda s: " | ".join(map(str, sorted(set(s))))), amount_usd=("AMOUNT", "sum"))
+        .reset_index().sort_values("amount_usd", ascending=False)
+    )
     unresolved = crosswalk.loc[crosswalk["mapping_status"].eq("unresolved")]
-    ppb_matched = mapped.loc[mapped["ppb_mapping_status"].eq("matched")]
-    medium = mapped.loc[mapped["confidence"].ne("high")]
-    comparable = mapped.loc[
-        mapped["relation_type"].eq("name_match")
-        & mapped["expense_schedule_absolute_usd"].fillna(0).gt(0)
-    ].copy()
-    fingerprint_difference = float(comparable["expense_absolute_difference_usd"].sum())
-    fingerprint_schedule = float(comparable["expense_schedule_absolute_usd"].sum())
-    largest_fingerprint_differences = comparable.nlargest(
-        5, "expense_absolute_difference_usd"
-    )[
-        [
-            "fund_code",
-            "fund_name",
-            "audited_entity_code",
-            "expense_absolute_difference_usd",
-            "expense_schedule_absolute_usd",
-            "expense_relative_absolute_difference",
-        ]
-    ].to_dict("records")
     return {
         "validation_status": "pass",
-        "expected_grain": "one row per Schedule of Individual Trust Funds fund_code",
-        "source": source_paths
-        or {
-            "schedule_funds": str(DEFAULT_FUNDS),
-            "schedule_statement_facts": str(DEFAULT_FACTS),
-            "old_open_extract": str(DEFAULT_OLD_OPEN),
-            "review_decisions": str(DEFAULT_REVIEW),
-            "ppb_entity_dimension": str(DEFAULT_PPB_ENTITIES),
+        "expected_grain": "one row per Schedule of Individual Trust Funds fund_code and calendar year",
+        "source": source_paths,
+        "arwo_rows": {
+            "named_voluntary_rows": len(arwo),
+            "matched_rows_by_method": {str(k): int(v) for k, v in arwo["mapping_method"].fillna("none").value_counts().sort_index().items()},
+            "years": sorted(int(y) for y in arwo["YEAR"].unique()),
+            "rows_without_schedule_fund": [
+                {"entity": r.audited_entity_code, "note": r.NOTE, "years": r.years, "amount_usd": round(float(r.amount_usd), 2)}
+                for r in unmatched_labels.itertuples()
+            ],
         },
-        "input_checks": old_profile,
-        "mapping": {
-            "total_funds": len(crosswalk),
-            "mapped_funds": len(mapped),
-            "mapped_share": float(len(mapped) / len(crosswalk)),
-            "exact_normalized_name": int(
-                mapped["mapping_method"].eq("exact_normalized_name").sum()
-            ),
-            "curated_alias": int(mapped["mapping_method"].eq("curated_alias").sum()),
-            "high_confidence": int(mapped["confidence"].eq("high").sum()),
-            "medium_confidence": int(mapped["confidence"].eq("medium").sum()),
-            "unresolved_funds": len(unresolved),
-            "distinct_audited_entities": int(mapped["audited_entity_code"].nunique()),
-            "ppb_entity_id_funds": len(ppb_matched),
-            "ppb_entity_id_share": float(len(ppb_matched) / len(mapped)),
-        },
-        "non_high_confidence_mappings": medium[
-            ["fund_code", "fund_name", "audited_entity_code", "mapping_reason"]
-        ].to_dict("records"),
-        "expense_fingerprint_diagnostic": {
-            "purpose": "Independent diagnostic only; expense equality is not a join rule.",
-            "comparable_mapped_funds": len(comparable),
-            "within_one_percent": int(
-                comparable["expense_relative_absolute_difference"].le(0.01).sum()
-            ),
-            "within_five_percent": int(
-                comparable["expense_relative_absolute_difference"].le(0.05).sum()
-            ),
-            "weighted_absolute_difference_share": (
-                fingerprint_difference / fingerprint_schedule
-                if fingerprint_schedule
-                else None
-            ),
-            "largest_absolute_differences": largest_fingerprint_differences,
-        },
-        "unresolved": unresolved[
-            [
-                "fund_code",
-                "fund_name",
-                "candidate_entity_code",
-                "confidence",
-                "mapping_reason",
-            ]
-        ].to_dict("records"),
-        "value_coverage": value_coverage(crosswalk, facts),
+        "value_coverage": value_coverage(crosswalk),
+        "entity_changes_between_years": entity_changes(crosswalk),
+        "unresolved": unresolved[["calendar_year", "fund_code", "fund_name", "schedule_expense_usd",
+                                  "candidate_entity_code", "mapping_reason"]].to_dict("records"),
         "limitations": [
-            "The old-open mapping procedure is not published; exact names and reviewed aliases reproduce its observed fund-to-entity assignments but do not make them an official crosswalk.",
-            "Old-open expense amounts do not exactly reconcile to schedule expense in every year; expense fingerprints are diagnostics only and are never used to auto-accept a mapping.",
-            "An audited entity may own many funds. The output is one entity per mapped fund, not one fund per entity.",
-            "Programme-budget section is not a stable key: three old-open fund labels change section during 2019-2023. Section history is evidence only.",
+            "The ARWO tagging procedure is not published; the crosswalk reproduces its tags for each year but does not make them an official crosswalk.",
+            "Years outside the ARWO coverage have no entity attribution; their funds are shown by schedule group only.",
+            "A fund can move between entities from one year to the next when the annual-report tag changes.",
             "A trust-fund-to-entity relationship is organizational attribution. It does not prove that a donor financed a particular entity expense or subprogramme in the same year.",
             "The trust-fund schedule is gross fund accounting and contains transfers. Mapped amounts must not be added to PPB extrabudgetary expenditure or consolidated Secretariat totals.",
-            "The audited entity universe is broader than the PPB entity dimension, especially for missions, envoys, pooled funds, and residual mechanisms; missing PPB entity IDs are expected.",
         ],
     }
 
 
-def extend_from_arwo(
-    crosswalk: pd.DataFrame, workbook: Path, facts: pd.DataFrame,
-    ppb_index: dict[str, dict[str, Any]],
-    reviewed_unresolved: frozenset[str] = frozenset(),
-) -> pd.DataFrame:
-    """Resolve only previously missing mappings with unique exact-name evidence.
-
-    Funds that the reviewed CSV keeps unresolved (`reviewed_unresolved`) stay
-    unresolved: the review decision outranks an annual-report name match.
-    """
-    import hashlib
-
-    result = crosswalk.copy()
-    if not workbook.exists():
-        return result
-    frame = pd.read_excel(workbook, sheet_name="Data_Raw_19-25")
-    frame = frame.loc[frame["SOURCE_TYPE"].eq("Voluntary") & frame["NOTE"].notna()].copy()
-    frame["normalized_fund_name"] = frame["NOTE"].map(normalize_fund_name)
-    frame["audited_entity_code"] = frame["ENTITY"].map(normalize_entity)
-    digest = hashlib.sha256(workbook.read_bytes()).hexdigest()
-    open_funds = ~result["approved_for_aggregation"].astype(bool) & ~result["fund_code"].isin(reviewed_unresolved)
-    for index, fund in result.loc[open_funds].iterrows():
-        matches = frame.loc[frame["normalized_fund_name"].eq(normalize_fund_name(fund["fund_name"]))]
-        if matches.empty or matches["audited_entity_code"].nunique() != 1 or matches["PRIORITY_AREA"].nunique() != 1:
-            continue
-        evidence = evidence_fields(matches)
-        evidence.update(expense_fingerprint(fund["fund_code"], matches, facts))
-        evidence.update(ppb_match(evidence["audited_entity_code"], ppb_index))
-        evidence.update({
-            "mapping_status": "mapped", "approved_for_aggregation": True,
-            "mapping_method": "arwo_exact_normalized_name", "relation_type": "name_match",
-            "confidence": "high", "mapping_reason": "Exact fund name and unique entity in latest ARWO consolidated sheet.",
-            "mapping_workbook": workbook.name, "mapping_sheet": "Data_Raw_19-25",
-            "mapping_sha256": digest,
-        })
-        for key, value in evidence.items():
-            result.loc[index, key] = value
-    return result
-
-
-def write_outputs(
-    output: Path, crosswalk: pd.DataFrame, profile: dict[str, Any]
-) -> None:
+def write_outputs(output: Path, crosswalk: pd.DataFrame, profile: dict[str, Any]) -> None:
     output.mkdir(parents=True, exist_ok=True)
     crosswalk.to_csv(output / "trust-fund-entity-crosswalk.csv", index=False)
     records = (
@@ -610,41 +289,32 @@ def write_outputs(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--funds", type=Path, default=DEFAULT_FUNDS)
+    parser.add_argument("--fund-years", type=Path, default=DEFAULT_FUND_YEARS)
     parser.add_argument("--statement-facts", type=Path, default=DEFAULT_FACTS)
-    parser.add_argument("--old-open", type=Path, default=DEFAULT_OLD_OPEN)
     parser.add_argument("--review", type=Path, default=DEFAULT_REVIEW)
-    parser.add_argument("--ppb-entities", type=Path, default=DEFAULT_PPB_ENTITIES)
-    parser.add_argument("--arwo-workbook", type=Path, default=Path("data/internal/ARWO_2019-2025.xlsx"))
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    funds = pd.read_csv(args.funds)
-    facts = pd.read_csv(args.statement_facts)
-    voluntary = load_old_open(args.old_open)
-    old_profile = validate_old_open(voluntary)
-    review = pd.read_csv(args.review)
-    ppb_index = load_ppb_dimension(args.ppb_entities)
-    crosswalk = build_crosswalk(funds, facts, voluntary, review, ppb_index)
-    reviewed_unresolved = frozenset(review.loc[review["decision"].eq("unresolved"), "fund_code"])
-    crosswalk = extend_from_arwo(crosswalk, args.arwo_workbook, facts, ppb_index, reviewed_unresolved)
-    profile = quality_profile(
-        crosswalk,
-        old_profile,
-        facts,
-        source_paths={
-            "schedule_funds": str(args.funds),
-            "schedule_statement_facts": str(args.statement_facts),
-            "old_open_extract": str(args.old_open),
-            "review_decisions": str(args.review),
-            "ppb_entity_dimension": str(args.ppb_entities),
-        },
-    )
+    from trust_fund_frontend_exports import read_stage2_csv
+    from secretariat_input_corrections import CORRECTIONS, corrected_sha256, source_paths
+
+    fund_years = read_stage2_csv(args.fund_years)
+    facts = read_stage2_csv(args.statement_facts)
+    review = read_review(args.review, set(fund_years["fund_code"]))
+    arwo = match_arwo_rows(load_arwo_rows(), fund_years, review)
+    crosswalk = build_crosswalk(fund_years, facts, arwo, review)
+    profile = quality_profile(crosswalk, arwo, {
+        "schedule_fund_years": str(args.fund_years),
+        "schedule_statement_facts": str(args.statement_facts),
+        "arwo_inputs": {str(path): corrected_sha256(path) for path in source_paths()},
+        "arwo_reviewed_corrections": str(CORRECTIONS),
+        "review_decisions": str(args.review),
+    })
     write_outputs(args.output_dir, crosswalk, profile)
-    print(json.dumps(profile, indent=2, ensure_ascii=False))
+    print(json.dumps(profile["value_coverage"], indent=1))
     return 0
 
 

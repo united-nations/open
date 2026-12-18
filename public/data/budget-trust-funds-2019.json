@@ -11,6 +11,7 @@
     "total": 2967359430,
     "scopeLabel": "UN Secretariat trust-fund schedules and separately reported entity XB expenditure",
     "scopeWarning": "This is gross fund-level accounting and is not additive to PPB or consolidated Secretariat expenditure. Funds without a verified entity assignment are shown under Unmapped Trust Funds; this is a display group, not a UN entity. Separate entity totals use audited non-RB expenditure where available; ITC uses reported gross XB programme delivery. Gross account/segment details must not be added to their parent total.",
+    "entityAttribution": true,
     "fundingSources": [
       "extrabudgetary"
     ],
@@ -22,9 +23,9 @@
     "verification": {
       "schedule_total_usd": "2967359430",
       "mapped_total_usd": "2967359426",
-      "mapped_funds": "142",
-      "unresolved_funds": "3",
-      "unresolved_fund_codes": "DVA, EER, GNA",
+      "mapped_funds": "141",
+      "unresolved_funds": "4",
+      "unresolved_fund_codes": "CLR, DVA, EER, GNA",
       "coded_fund_total_usd": "2382567766",
       "mptf_total_usd": "584791664",
       "mptf_funds": "4"
@@ -34906,13 +34907,13 @@
       },
       "financialPosition": {
         "asOf": "2019-12-31",
-        "fundCount": 4,
+        "fundCount": 3,
         "metrics": [
           {
             "key": "cash",
             "label": "Cash and cash equivalents",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -34926,21 +34927,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 141623396,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -34966,7 +34952,7 @@
             "key": "investments",
             "label": "Investments",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -34995,36 +34981,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 92025848,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -35065,7 +35021,7 @@
             "key": "contributionsReceivable",
             "label": "Contributions receivable",
             "amount": 813071832,
-            "fundsCovered": 4,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -35094,36 +35050,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 281510382,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -35178,7 +35104,7 @@
             "key": "otherReceivables",
             "label": "Other receivables",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -35203,36 +35129,6 @@
                 "columnHeader": "2019",
                 "tableTitle": "Schedule 4.2 — Financial position",
                 "pdfPage": 293,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -35271,13 +35167,13 @@
                 }
               }
             ],
-            "partialAmount": 33748312
+            "partialAmount": 3748312
           },
           {
             "key": "totalAssets",
             "label": "Total assets",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -35297,21 +35193,6 @@
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
                 "label": "DDN — Total assets",
                 "rowLabel": "Assets > Non-current assets — Total Assets",
                 "columnHeader": "2019",
@@ -35325,13 +35206,13 @@
                 }
               }
             ],
-            "partialAmount": 2077813667
+            "partialAmount": 2047813667
           },
           {
             "key": "totalLiabilities",
             "label": "Total liabilities",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -35345,21 +35226,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 368639,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -35384,8 +35250,8 @@
           {
             "key": "netAssets",
             "label": "Net assets",
-            "amount": 2267335105,
-            "fundsCovered": 4,
+            "amount": 2237335105,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
@@ -35399,21 +35265,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 967391935,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
                   "currency": "USD"
                 }
               },
@@ -36174,319 +36025,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 967391935,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:OCHA:fund:CLR",
-      "parentId": "trust-fund-entity:OCHA",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "CLR",
-      "label": "Trust Fund Central Emergency Response Fund Loan Component",
-      "note": null,
-      "amount": 0,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 0
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-        "url": "https://digitallibrary.un.org/record/3875594",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2019"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-          "label": "CLR — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2019",
-          "tableTitle": "Schedule 4.5 — Financial performance",
-          "pdfPage": 304,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 0,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "4",
-        "label": "Human rights and humanitarian affairs",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-          "pdfPage": 8,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Human rights and humanitarian affairs"
-        }
-      },
-      "description": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF).",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF)."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-          "label": "CLR — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 449,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2019-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 30000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 30000000
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 30000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 30000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
-                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
-                "label": "CLR — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2019",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 303,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
                   "currency": "USD"
                 }
               }
@@ -63879,14 +63417,29 @@
       },
       "financialPosition": {
         "asOf": "2019-12-31",
-        "fundCount": 3,
+        "fundCount": 4,
         "metrics": [
           {
             "key": "cash",
             "label": "Cash and cash equivalents",
             "amount": 0,
-            "fundsCovered": 3,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -63939,8 +63492,38 @@
             "key": "investments",
             "label": "Investments",
             "amount": 0,
-            "fundsCovered": 3,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64047,8 +63630,38 @@
             "key": "contributionsReceivable",
             "label": "Contributions receivable",
             "amount": 0,
-            "fundsCovered": 3,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64154,9 +63767,39 @@
           {
             "key": "otherReceivables",
             "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 3,
+            "amount": 30000000,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64251,7 +63894,7 @@
             "components": [
               {
                 "label": "Current",
-                "amount": 0
+                "amount": 30000000
               },
               {
                 "label": "Non-current",
@@ -64262,9 +63905,24 @@
           {
             "key": "totalAssets",
             "label": "Total assets",
-            "amount": 0,
-            "fundsCovered": 3,
+            "amount": 30000000,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64317,8 +63975,23 @@
             "key": "totalLiabilities",
             "label": "Total liabilities",
             "amount": 0,
-            "fundsCovered": 3,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64370,9 +64043,24 @@
           {
             "key": "netAssets",
             "label": "Net assets",
-            "amount": 0,
-            "fundsCovered": 3,
+            "amount": 30000000,
+            "fundsCovered": 4,
             "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
                 "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
@@ -64745,6 +64433,319 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNMAPPED:fund:CLR",
+      "parentId": "trust-fund-entity:UNMAPPED",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "CLR",
+      "label": "Trust Fund Central Emergency Response Fund Loan Component",
+      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
+      "amount": 0,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 0
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+        "url": "https://digitallibrary.un.org/record/3875594",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2019"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+          "label": "CLR — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2019",
+          "tableTitle": "Schedule 4.5 — Financial performance",
+          "pdfPage": 304,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 0,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "4",
+        "label": "Human rights and humanitarian affairs",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+          "pdfPage": 8,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Human rights and humanitarian affairs"
+        }
+      },
+      "description": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF).",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF)."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+          "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+          "label": "CLR — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 449,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2019-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 30000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 30000000
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 30000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 30000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2019",
+                "url": "https://digitallibrary.un.org/record/3875594/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2019-EN.pdf",
+                "label": "CLR — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2019",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 303,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
                   "currency": "USD"
                 }
               }

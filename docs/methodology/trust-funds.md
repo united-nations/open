@@ -79,11 +79,12 @@ remain gitignored; see that directory's README for the retention policy.
 - `quality-profile.json`: validation gates, source exceptions, warnings, and
   per-year extraction counts.
 - `crosswalk/trust-fund-entity-crosswalk.csv` and `.json`: one row per fund
-  code, with audited entity, historical priority/section evidence, match method,
-  confidence, and optional PPB entity ID.
-- `crosswalk/unresolved-review.csv`: funds displayed under Unmapped Trust Funds pending verified entity assignment.
-- `crosswalk/quality-profile.json`: mapping cardinality, value-weighted coverage,
-  unresolved cases, section changes, and known limitations.
+  code and year, with that year's ARWO entity, ARWO label and amount, join method,
+  schedule expense. Entity names come from the site's shared names (the overview
+  classification and `entities.json`); an entity without a name fails the export.
+- `crosswalk/unresolved-review.csv`: fund-years displayed under Unmapped Trust Funds.
+- `crosswalk/quality-profile.json`: coverage by year and join method, ARWO rows
+  without a schedule fund, entity changes between years, unresolved fund-years, and limitations.
 - `public/data/budget-trust-funds-{year}.json`: current-period trust-fund expenses for every source fund, grouped by entity or Unmapped Trust Funds, with individual funds as children.
 - `public/data/trust-fund-contributors-{year}.json`: signed contributor rows
   and Schedule 8.1 voluntary contribution amounts, with recipient funds and
@@ -159,40 +160,49 @@ difference is not silently corrected.
 
 ## Entity crosswalk policy and limitations
 
-The old Secretariat expense extract stores the trust-fund label in `NOTE` and
-assigns each observed label to one `ENTITY` and one `PRIORITY_AREA`. The
-crosswalk accepts presentation-only normalized name matches and the reviewed
-aliases in `data/trust-fund-entity-crosswalk-review.csv`; it never auto-accepts
-a fuzzy match. Its expected grain is exactly one row per schedule fund code.
+The schedules do not name an entity for each fund. The crosswalk gives each fund,
+**in each year**, the entity that the annual-report compilation of that year (ARWO)
+tags it with. Its grain is one row per schedule fund code and calendar year.
 
-The mapping is one-way, not one-to-one: a mapped fund has one audited entity in
-the 2019–2023 extract, while an entity commonly has many funds. Section is not
-used as the entity key because three historical fund labels move between
-sections over those five years. All observed parts and sections remain in the
-output as audit evidence.
+- **Source of the tags.** The compiled inputs `data/un-secretariat-expenses.csv`
+  (2019–2023) and `data/un-secretariat-expenses-{2024,2025}.csv`, with the reviewed
+  corrections in `data/secretariat-expenses-reviewed-corrections.json` applied — the
+  same rows as the Secretariat overview. The 2019–2023 rows equal the old
+  open.un.org extract and the later ARWO workbooks.
+- **Joining an ARWO row to a fund code**, in this order: the schedule number that the
+  row's reviewed correction cites (`arwo_schedule_reference`; Schedule 8.1 is the MPTF
+  matrix and has no fund code), the exact normalized fund name of any schedule year
+  (`arwo_exact_name`), or a reviewed alias in `data/trust-fund-entity-crosswalk-review.csv`
+  (`arwo_reviewed_alias`). Two methods that give different codes fail the build; so
+  does a fund-year with two ARWO entities. Fuzzy matches are never accepted.
+- **A fund can change entity between years** when the ARWO tag changes. The quality
+  profile lists these funds (`entity_changes_between_years`): MSS is OTHER in
+  2023–2024 and DPPA in 2025; UIC is OTHER in 2019–2024 and UNOCI in 2025.
+- **Fund-years without an ARWO row** stay unresolved and appear under Unmapped Trust
+  Funds, except where the reviewed CSV records that the schedule title or annex
+  names the entity (`schedule_entity`: ANC, MPS, SWE, TSO and YEA). Such a decision
+  never overrides an ARWO row; an ARWO row with another entity fails the build.
+  In 2019–2025 the unresolved fund-years have zero expenses, except FII in 2020
+  ($41,445; ARWO has no row for it that year).
+- **2017 and 2018 have no entity attribution** (`not_attributed`): ARWO starts in
+  2019. The Trust Funds page shows these years by schedule group only, and the
+  contributor panels list the funds without entities. Funds are not given an
+  entity from a later year.
+- **Reviewed corrections of ARWO tags** are kept only where the schedule makes them
+  certain: the SWE rows are the JIU fund (title and annex; equal expenses in every
+  year). The 2025 tags of MSS (DPPA) and UIC (UNOCI) are kept as compiled (owner
+  decision of 18 December 2026).
+- An `unresolved` decision in the reviewed CSV is for dormant funds without ARWO
+  rows (CLR, DVA, EER and GNA); one for a fund that has ARWO rows fails the build.
 
-The old site's procedure for assigning fund names to entities was not
-published, so this is a reproducible reconstruction of observed assignments,
-not an official UN crosswalk. Four fund codes (DVA, EER, GNA and MWF) remain unresolved rather than assigned from institutional guesswork; MWF (Memorial Wall for Fallen UN Peacekeepers, 2024 and 2025) is shown under Unmapped Trust Funds because no schedule names its administering department. Five funds without an old-extract row are mapped from the entity that their schedule title or annex names, as recorded in the reviewed CSV (ANC, MPS, SWE, TSO and YEA). The reviewed CSV records candidates and
-reasons for manual verification. One accepted mapping, the CERF loan component
-(`CLR`) to OCHA, is medium confidence because the old extract includes CERF but
-does not itemize the dormant loan component separately; it is marked
-`relation_type=inferred` rather than `name_match`.
+The ARWO tagging procedure is not published, so the crosswalk reproduces internal
+tags; it is not an official UN crosswalk. Open questions for desk research: ESW is
+DMSPC in ARWO, but its annex names the System-Wide Evaluation Office.
 
-Annual expense patterns are retained as an independent diagnostic, not as a
-join rule. The old extract does not exactly reproduce every schedule expense:
-it contains rounding and larger legacy adjustments. This prevents a false
-claim that the reconstructed name bridge is also an accounting reconciliation.
-
-PPB entity IDs are attached when the audited entity has a stable match in the
-local PPB entity dimension. Missing PPB IDs are expected for missions, envoys,
-pooled funds, residual mechanisms, and other entities outside the PPB
-dimension; this does not invalidate their audited-entity mapping.
-
-Finally, the relationship is organizational attribution only. It does not show
-that a donor financed a particular entity expense or subprogramme in the same
-year. Schedule amounts are gross fund accounts with transfers and must not be
-added to PPB extrabudgetary expenditure or consolidated Secretariat totals.
+The relationship is organizational attribution only. It does not show that a donor
+financed a particular entity expense or subprogramme in the same year. Schedule
+amounts are gross fund accounts with transfers and must not be added to PPB
+extrabudgetary expenditure or consolidated Secretariat totals.
 
 ## Frontend metric and contributor limitations
 
@@ -209,7 +219,8 @@ The expenditure page defaults to **By group**, using each fund's selected-year
 table-of-contents heading and stable colours keyed by schedule prefix. Search
 matches group names and includes signed amounts in the total. The balanced
 treemap packs small categories into a shared bottom block.
-**By entity** uses the existing organizational crosswalk. Funds keep the same sidebar
+**By entity** uses the crosswalk of the selected year; it is not offered for 2017
+and 2018. Funds keep the same sidebar
 identities, descriptions, amounts and source references under both lenses.
 Groups are independent of PPB parts and entity ownership: entities can span
 headings, and a fund can change headings across years (SIM moves from group 4
@@ -329,25 +340,11 @@ money again. Do not add them to original government contributions or consolidate
 Secretariat revenue. Investment/other revenue is not attributed to invented
 contributors.
 
-### Latest ARWO mapping evidence
+### MPTF accounts
 
-The crosswalk builder optionally reads `data/internal/ARWO_2019-2025.xlsx`, sheet
-`Data_Raw_19-25` (also presented in its `TF-Entity` pivot). It fills only unresolved
-mappings with exact normalized fund names and a unique entity and priority area;
-existing mappings are preserved. The output records the file name, sheet and
-SHA-256. Without that file, unresolved funds still appear under the fallback
-pseudo-entity. A command-line option of the crosswalk builder selects the input file explicitly (see its `--help`).
-
-The reviewed CSV maps ANC to UNAMA and SWE to the JIU from their schedule
-titles, YEA (Yemen Special Envoy) to the Office of the Special Envoy for Yemen
-from its title. These are the same entities as in the overview. MWF (Memorial
-Wall for Fallen UN Peacekeepers) stays unresolved: its annual-report rows are DPO
-in the overview, but no schedule names its administering department. A reviewed
-`unresolved` decision outranks the annual-report name match, so the fund is shown
-under Unmapped Trust Funds in 2024 and 2025 on the Trust Funds page; the Secretariat
-overview keeps its annual-report entity. DVA, EER and GNA have no exact-name match
-and remain unresolved; none of them occurs in the 2024 or 2025 schedule. All 145
-source accounts are included in the 2024 export.
+Schedule 8.1 accounts take the entity of the reviewed ARWO note of the same year
+(`crosswalk/mptf-entity-crosswalk.json`, `entity_code_by_year`). Accounts without
+a note in a year are under Unmapped Trust Funds that year.
 
 Organizational attribution is not proof that a contributor funded a specific
 entity expense or activity. This source still covers the **Schedule of Individual
