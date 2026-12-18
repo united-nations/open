@@ -37,7 +37,7 @@
       "budget cycle"
     ],
     "short": "Proposed is the amount that the Secretary-General requests, approved is the amount that the General Assembly approves, and expenditure is the amount used; each comes from a different document.",
-    "html": "<p>Each budget goes through three stages, and each stage is published in a different document:</p>\n<ul>\n<li><strong>Proposed:</strong> the amount that the Secretary-General requests, for example in A/81/6 for 2027.</li>\n<li><strong>Approved:</strong> the amount that the General Assembly approves, usually in December of the year before. The amount shown is the one that the next proposed programme budget reports, so it may not include later revisions.</li>\n<li><strong>Expenditure:</strong> the amount used in the year, on the budget basis.</li>\n</ul>\n<p>For example, for 2024 the proposal is in A/78/6, the approved amount in A/79/6 and the expenditure in A/80/6. The amounts are gross: they include staff assessment. For peacekeeping, the year runs from 1 July to 30 June. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.</p>",
+    "html": "<ul>\n<li><strong>Proposed:</strong> the amount that the Secretary-General requests, for example in A/81/6 for 2027.</li>\n<li><strong>Approved:</strong> the amount that the General Assembly approves.</li>\n<li><strong>Expenditure:</strong> the amount used in the year, on the budget basis.</li>\n</ul>\n<p>For example, for 2024 the proposal is in A/78/6, the approved amount in A/79/6 and the expenditure in A/80/6. The amounts include staff assessment. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.</p>",
     "sources": [
       {
         "label": "Fifth Committee, documents for the programme budget",
@@ -236,12 +236,7 @@
     "short": "Type the name in the search field, or select a tile, bar or row in any chart to open its details.",
     "html": "<p>Type a name in the search field on the home page or at the top of any page. You can search for an organization, a country, a Member State or a goal. Then select the view you want.</p>\n<p>You can also select a tile, bar or row in a chart. A details panel opens with the figures and trends for that item.</p>\n<p>To share what you see, copy the link from the address bar.</p>",
     "sources": [],
-    "see": [
-      {
-        "label": "UNICEF in the Organizations chart",
-        "href": "/system/organizations/#entity=UNICEF"
-      }
-    ],
+    "see": [],
     "datasets": ["site"],
     "charts": ["entities-treemap"]
   },
@@ -658,7 +653,7 @@
       "regular budget"
     ],
     "short": "Each total measures something different: the audited accounts (UN System pages), the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
-    "html": "<p>Each total measures something different:</p>\n<ul>\n<li><strong>UN System pages: UN Secretariat and Peacekeeping Operations.</strong> Expenses from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.</li>\n<li><strong>Secretariat overview.</strong> The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for the July–June year that ends in the year shown.</li>\n<li><strong>Programme budget page.</strong> Regular-budget expenditure only, from the budget documents, gross of staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
+    "html": "<p>Each total measures something different:</p>\n<ul>\n<li><strong>UN System pages: UN Secretariat and Peacekeeping Operations.</strong> Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.</li>\n<li><strong>Secretariat overview.</strong> Uses data from the Secretary-General’s annual report, by department, office and mission. It also includes some entities that are not strictly part of the Secretariat.</li>\n<li><strong>Programme budget page.</strong> Regular-budget expenditure only, from the proposed programme budget documents, including staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
