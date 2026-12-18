@@ -1,4 +1,4 @@
-name: Validate preview and full profiles
+name: Validate public and extended profiles
 
 # Run separately while the extended portal is being refined.
 on:
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [preview, full]
+        variant: [public, extended]
     env:
       SITE_VARIANT: ${{ matrix.variant }}
     steps:

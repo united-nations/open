@@ -167,7 +167,7 @@ reproducible public sources for this view.
 The `regularBudgetOutstanding` feature flag controls the outstanding-balance
 section, its sidebar history and additional years, section headings, and related
 introductory/source/methodology text. It is disabled in the public profile and
-enabled in the preview and full profiles. The extraction and source data remain available for future use.
+enabled in the public and extended profiles. The extraction and source data remain available for future use.
 
 `python/24-export_regular_budget_outstanding.py` runs after step 13 and produces
 `regular-budget-outstanding-{year}.json` for 2018–2026. Regenerate the manifest

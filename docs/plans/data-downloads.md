@@ -39,7 +39,7 @@ E. **CEB assessment data: 2024 and 2025 only, on every view** (main charts, tren
 Review fixes accepted:
 
 - Years come from the page's own year logic (`pageYears`), not the manifest alone. Peacekeeping uses cycle keys.
-- Each registry table has an optional `flag` (for example `regularBudgetOutstanding`). Flag tests use the preview and full profiles (public has no portal).
+- Each registry table has an optional `flag` (for example `regularBudgetOutstanding`). Flag tests use the public and extended profiles (landing has no portal).
 - `assessment_rate_percent` with format `0.000`.
 - Trust-fund contributions: adjustments and the residual are rows; test against `statement_total_usd`.
 - `row_type` uses the data's `record_kind` words (`reported_named`, `reported_aggregate`, `calculated_balance`) plus `derived_total` and `memo`.

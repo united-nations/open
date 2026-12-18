@@ -4,7 +4,7 @@ import config from "../config/features.json" with { type: "json" };
 import { moduleAt } from "../src/lib/tests/moduleAt.mjs";
 
 const variant = process.env.SITE_VARIANT ?? "public";
-if (!["public", "preview", "full"].includes(variant)) {
+if (!["landing", "public", "extended"].includes(variant)) {
   throw new Error(`Invalid SITE_VARIANT: ${variant}`);
 }
 // Use the profile embedded in the build, even if this script is called separately.
@@ -41,7 +41,7 @@ for (const [route, name] of Object.entries(config.routes)) {
   }
 }
 
-// Data files of disabled features (e.g. staff data on preview). A pattern
+// Data files of disabled features (e.g. staff data on public). A pattern
 // is a path under out/ whose file name may contain "*".
 for (const [name, patterns] of Object.entries(config.dataFiles)) {
   if (feature(name)) continue;
@@ -71,7 +71,7 @@ for (const [name, patterns] of Object.entries(config.dataFiles)) {
 }
 
 // The exported manifest lists no years of a disabled dataset (e.g. staff).
-// The source manifest in public/data stays complete for the full profile.
+// The source manifest in public/data stays complete for the extended profile.
 const manifestFile = path.join(out, "data/manifest.json");
 const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
 let manifestChanged = false;
@@ -88,7 +88,7 @@ for (const [name, keys] of Object.entries(config.manifestKeys)) {
 if (manifestChanged)
   fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 2) + "\n");
 
-// The search index has every target of the full profile. Keep only the
+// The search index has every target of the extended profile. Keep only the
 // targets this profile shows, so a disabled drawer (staff) or FAQ item is
 // not in the exported file at all.
 process.env.NEXT_PUBLIC_SITE_VARIANT = variant;

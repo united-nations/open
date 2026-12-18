@@ -5,7 +5,7 @@
 //
 // Each record names its targets as [drawer, value, years(, label)] or
 // ["page", path, label]; src/lib/deepLinks.ts turns them into links. Every
-// target is a drawer or page that is enabled in the `full` profile. `years`
+// target is a drawer or page that is enabled in the `extended` profile. `years`
 // lists the calendar years in which the page can open the value
 // (peacekeeping: the year in which the July–June cycle ends), e.g.
 // "2011-2025" or "2019,2021-2025". Values never carry a year: search opens
@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUTPUT = "public/data/search-index.json";
 
-process.env.NEXT_PUBLIC_SITE_VARIANT = "full";
+process.env.NEXT_PUBLIC_SITE_VARIANT = "extended";
 
 function read(file) {
   return JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));

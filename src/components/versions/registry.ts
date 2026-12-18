@@ -6,11 +6,11 @@
 import { SITE_VARIANT } from "@/lib/featureFlags";
 
 /**
- * Versions and their switch exist in the `preview` and `full` profiles,
- * for the owner's comparison, and never in `public` (the teaser).
+ * Versions and their switch exist in the `public` and `extended` profiles,
+ * for the owner's comparison, and never in `landing` (the teaser).
  */
 export const SHOW_VERSIONS =
-  SITE_VARIANT === "preview" || SITE_VARIANT === "full";
+  SITE_VARIANT === "public" || SITE_VARIANT === "extended";
 
 export const VIEW_PARAM = "view";
 
@@ -29,7 +29,7 @@ export type VersionSet = {
 /** The version sets by page (pathname without trailing slash, "/" for home). */
 export const versionSets: Record<string, VersionSet> = {};
 
-/** The versions of a page; none in the `public` profile (SHOW_VERSIONS). */
+/** The versions of a page; none in the `landing` profile (SHOW_VERSIONS). */
 export function versionSetFor(pathname: string | null) {
   const path = (pathname ?? "/").replace(/(.)\/$/, "$1");
   const set = SHOW_VERSIONS ? versionSets[path] : undefined;

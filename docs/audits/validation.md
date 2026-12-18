@@ -60,7 +60,7 @@ Run `node tests/budget-funding.mjs` and
 `uv run python -m unittest discover -s python/tests -p 'test_ppb_funding_coverage.py'`
 for the focused data checks. `tests/browser/budget-funding.mjs` checks restored
 EOSG funding, a failed trend year remaining unavailable, and signed amounts.
-The budget routes require a `SITE_VARIANT=preview pnpm build` for browser tests.
+The budget routes require a `SITE_VARIANT=public pnpm build` for browser tests.
 
 ## PPB year ranges and CHF layout
 

@@ -75,11 +75,11 @@ test("every data page with a footer has a download page or is out of scope", asy
 });
 
 test("the public profile has no downloads (no portal pages)", () => {
-  const result = inVariant("public", RUN_BUILDERS);
+  const result = inVariant("landing", RUN_BUILDERS);
   assert.deepEqual(result, {});
 });
 
-for (const variant of ["preview", "full"]) {
+for (const variant of ["public", "extended"]) {
   test(`every ${variant} download builds, passes its controls and has the README`, () => {
     const result = inVariant(variant, RUN_BUILDERS);
     assert.equal(Object.keys(result).length, 13);
@@ -145,12 +145,12 @@ test("the built index matches its profile when present", () => {
   const file = path.resolve("public/downloads/data/index.json");
   if (!fs.existsSync(file)) return;
   const index = JSON.parse(fs.readFileSync(file, "utf8"));
-  assert.ok(["public", "preview", "full"].includes(index.siteVariant));
+  assert.ok(["landing", "public", "extended"].includes(index.siteVariant));
 });
 
 test("Secretariat overview download: no two rows differ only in amount", () => {
   const result = inVariant(
-    "full",
+    "extended",
     `
 import fs from "node:fs";
 import path from "node:path";
@@ -175,7 +175,7 @@ console.log(JSON.stringify({ rows: table.rows.length, duplicates }));
 
 test("downloads mark amounts that are not reported expenditure and corrected rows", () => {
   const result = inVariant(
-    "full",
+    "extended",
     `
 import fs from "node:fs";
 import path from "node:path";

@@ -4,12 +4,12 @@ import { test } from "node:test";
 import profiles from "../../../config/features.json" with { type: "json" };
 
 test("full enables all flags; preview keeps UNINFO disabled", () => {
-  const keys = Object.keys(profiles.public).sort();
-  assert.equal(profiles.preview.uninfo, false);
-  assert.equal(profiles.public.pooledFunds, false);
-  assert.equal(profiles.preview.pooledFunds, true);
-  assert.equal(profiles.full.pooledFunds, true);
-  for (const variant of ["public", "preview", "full"]) {
+  const keys = Object.keys(profiles.landing).sort();
+  assert.equal(profiles.public.uninfo, false);
+  assert.equal(profiles.landing.pooledFunds, false);
+  assert.equal(profiles.public.pooledFunds, true);
+  assert.equal(profiles.extended.pooledFunds, true);
+  for (const variant of ["landing", "public", "extended"]) {
     assert.deepEqual(Object.keys(profiles[variant]).sort(), keys);
     assert.ok(
       Object.values(profiles[variant]).every(
@@ -17,11 +17,11 @@ test("full enables all flags; preview keeps UNINFO disabled", () => {
       ),
     );
   }
-  assert.ok(Object.values(profiles.full).every((value) => value === true));
+  assert.ok(Object.values(profiles.extended).every((value) => value === true));
 });
 
 test("frontend resolves each build profile and its route visibility", () => {
-  for (const variant of ["public", "preview", "full"]) {
+  for (const variant of ["landing", "public", "extended"]) {
     const actual = JSON.parse(
       execFileSync(
         process.execPath,
@@ -48,12 +48,12 @@ test("frontend resolves each build profile and its route visibility", () => {
     assert.equal(actual.variant, variant);
     assert.equal(
       actual.systemNav.some((item) => item.href === "/system/pooled-funds"),
-      variant !== "public",
+      variant !== "landing",
     );
-    assert.equal(actual.pooledFunds, variant !== "public");
-    assert.equal(actual.ochaFunds, variant !== "public");
+    assert.equal(actual.pooledFunds, variant !== "landing");
+    assert.equal(actual.ochaFunds, variant !== "landing");
     assert.deepEqual(actual.flags, profiles[variant]);
-    if (variant === "public") {
+    if (variant === "landing") {
       assert.deepEqual(actual.nav, []);
       assert.deepEqual(actual.systemNav, []);
     }

@@ -34,8 +34,8 @@ test("matrix accounts have no invented history before their first source column"
 });
 
 test("additional trust funds default to off in both site versions", () => {
+  assert.equal(profiles.landing.additionalTrustFunds, false);
   assert.equal(profiles.public.additionalTrustFunds, false);
-  assert.equal(profiles.preview.additionalTrustFunds, false);
 });
 
 test("disabled additional reports preserve each year's signed Volume I ledger and root total", () => {

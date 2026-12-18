@@ -6,7 +6,7 @@ import { moduleAt } from "../src/lib/tests/moduleAt.mjs";
 
 const variant = process.env.SITE_VARIANT ?? "public";
 assert.ok(
-  ["public", "preview", "full"].includes(variant),
+  ["landing", "public", "extended"].includes(variant),
   "Invalid SITE_VARIANT",
 );
 process.env.NEXT_PUBLIC_SITE_VARIANT = variant;
@@ -14,11 +14,11 @@ const { SECRETARIAT_NAV, isRouteEnabled, visibleSecretariatNav } =
   await moduleAt("src/lib/navigation.ts");
 const { FEATURES } = await moduleAt("src/lib/featureFlags.ts");
 const home = fs.readFileSync("out/index.html", "utf8");
-if (variant === "public") {
+if (variant === "landing") {
   assert.match(home, /Launching December 2026/);
   assert.match(home, /More UN resources/);
   for (const route of ["system", "secretariat", "about"]) {
-    assert.ok(!fs.existsSync(`out/${route}`), `Public excludes ${route}`);
+    assert.ok(!fs.existsSync(`out/${route}`), `Landing excludes ${route}`);
     assert.ok(
       !home.includes(`href="${process.env.BASE_PATH ?? ""}/${route}/"`),
     );
@@ -34,7 +34,7 @@ if (variant === "public") {
     );
     assert.ok(fs.existsSync(`out/downloads/legacy/${dataset.file}`));
   }
-  console.log("Feature export checks passed (public teaser).");
+  console.log("Feature export checks passed (landing teaser).");
   process.exit(0);
 }
 const secretariat = fs.readFileSync("out/secretariat/index.html", "utf8");
@@ -51,7 +51,7 @@ assert.ok(
   !fs.existsSync("out/system/personnel/index.html"),
   "Personnel route removed",
 );
-// Staff data (CEB Human Resources Statistics) is full-variant only.
+// Staff data (CEB Human Resources Statistics) is extended-variant only.
 const about = fs.readFileSync("out/about/index.html", "utf8");
 const locations = fs.readFileSync("out/system/locations/index.html", "utf8");
 const staff = FEATURES.staff;

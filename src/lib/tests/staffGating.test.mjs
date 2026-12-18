@@ -5,31 +5,31 @@ import { test } from "node:test";
 import profiles from "../../../config/features.json" with { type: "json" };
 import notes from "../notes/generated/notes.json" with { type: "json" };
 
-// Staff data (CEB Human Resources Statistics) shows only on the full variant.
+// Staff data (CEB Human Resources Statistics) shows only on the extended variant.
 
-test("staff is a full-only feature; its gates name real things", async () => {
+test("staff is an extended-only feature; its gates name real things", async () => {
+  assert.equal(profiles.landing.staff, false);
   assert.equal(profiles.public.staff, false);
-  assert.equal(profiles.preview.staff, false);
-  assert.equal(profiles.full.staff, true);
+  assert.equal(profiles.extended.staff, true);
   const drawers = await moduleDrawers();
   for (const [drawer, feature] of Object.entries(profiles.drawers)) {
     assert.ok(drawer in drawers, `drawer ${drawer}`);
-    assert.ok(feature in profiles.full, feature);
+    assert.ok(feature in profiles.extended, feature);
   }
   for (const [id, feature] of Object.entries(profiles.notes)) {
     assert.ok(id in notes, `note ${id} (run pnpm notes after a rename)`);
-    assert.ok(feature in profiles.full, feature);
+    assert.ok(feature in profiles.extended, feature);
   }
   const manifest = JSON.parse(
     fs.readFileSync("public/data/manifest.json", "utf8"),
   );
   for (const [feature, keys] of Object.entries(profiles.manifestKeys)) {
-    assert.ok(feature in profiles.full, feature);
+    assert.ok(feature in profiles.extended, feature);
     // The source manifest stays complete; the export step removes the keys.
     for (const key of keys) assert.ok(key in manifest, `manifest ${key}`);
   }
   for (const [feature, patterns] of Object.entries(profiles.dataFiles)) {
-    assert.ok(feature in profiles.full, feature);
+    assert.ok(feature in profiles.extended, feature);
     for (const pattern of patterns) {
       const [dir, name] = [
         pattern.slice(0, pattern.lastIndexOf("/")),
@@ -83,7 +83,7 @@ const SEARCH = `
 `;
 
 test("the preview search index has no staff drawer and no staff FAQ", () => {
-  const preview = inVariant("preview", SEARCH);
+  const preview = inVariant("public", SEARCH);
   assert.equal(preview.staff, false);
   assert.ok(!preview.drawers.includes("personnel"));
   assert.ok(preview.drawers.includes("organization"));
@@ -96,11 +96,11 @@ test("the preview search index has no staff drawer and no staff FAQ", () => {
 });
 
 test("the full search index keeps the staff drawer and FAQ", () => {
-  const full = inVariant("full", SEARCH);
+  const full = inVariant("extended", SEARCH);
   assert.equal(full.staff, true);
   assert.ok(full.drawers.includes("personnel"));
   // Both profiles show the same questions while there are no staff FAQs.
-  const preview = inVariant("preview", SEARCH);
+  const preview = inVariant("public", SEARCH);
   assert.deepEqual(full.faqPage, preview.faqPage);
 });
 
@@ -162,8 +162,8 @@ const TRUST_FUNDS = `
   }));
 `;
 
-test("every trust-fund search target opens on the page, in preview and full", () => {
-  for (const variant of ["preview", "full"]) {
+test("every trust-fund search target opens on the page, in public and extended", () => {
+  for (const variant of ["public", "extended"]) {
     const result = inVariant(variant, TRUST_FUNDS);
     assert.ok(result.count > 100, variant);
     assert.deepEqual(result.dead, [], variant);
