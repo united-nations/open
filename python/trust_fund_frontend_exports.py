@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+from domain_taxonomies import entity_short_name
 from trust_fund_descriptions import extract_descriptions
 from trust_fund_groups import annotate_groups
 from trust_fund_schedules import COUNTERPARTY_GROUPS, REVIEWED_CATEGORY_SUBTOTALS, UNNAMED_CONTRIBUTOR
@@ -409,7 +410,8 @@ def entity_name(code: str, entity_names: dict[str, str]) -> str:
 
 
 def entity_acronym(code: str) -> str:
-    return PSEUDO_ENTITY_NAMES.get(code, compact(code))
+    """The displayed short name (data/secretariat-taxonomies.json); `code` stays the key."""
+    return PSEUDO_ENTITY_NAMES.get(code) or entity_short_name(compact(code))
 
 
 def row_references(

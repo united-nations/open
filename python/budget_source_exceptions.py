@@ -8,6 +8,8 @@ import re
 from pathlib import Path
 from urllib.parse import quote
 
+from domain_taxonomies import entity_short_name
+
 
 PDF_REVIEWS = json.loads(
     (Path(__file__).resolve().parents[1] / "data/ppb-reviewed-pdf-pages.json")
@@ -1578,45 +1580,41 @@ def group_a75_special_political_missions(payload, metric, financial, citation_so
 
 
 # --------------------------------------------------------------------------
-# Entity acronyms of PPB 2026 (A/80/6), and UN Women in every edition
+# Displayed entity acronyms: the site's short names, and UN Women
 # --------------------------------------------------------------------------
 
-# The entity dimension of edition 2026 gives four entities other acronyms than
-# the other six editions, which use the System Chart short names. The tile
-# caption shows the acronym, so the same office would change its name for one
-# year. Only `entity.acronym` changes; the citations and the section label
-# keep the printed labels ("17. UN-Women").
+# The tile caption shows `entity.acronym`. The editions give some entities an
+# old or other form (SRSG-CAAC, CoC, UNEO, OSESG-SYRIA; edition 2026 VRA);
+# the site shows one short name for each entity in every view
+# (`entity_short_names` in data/secretariat-taxonomies.json; an entity
+# without an acronym shows its full name). Only `entity.acronym` changes; the
+# citations, the node labels and the section labels keep the printed labels.
 # UN Women: the site's display name is "UN Women" (System Chart short name,
 # python/utils.py ENTITY_MAPPING), which edition 2026 already gives; the other
 # editions give "UN-Women" as printed in the budget documents.
 # edition -> entity id -> (release acronym, displayed acronym).
 UN_WOMEN_ENTITY = 'entity:united-nations-entity-for-gender-equality-and-the-empowe:db39785d0f'
 REVIEWED_ENTITY_ACRONYMS = {
-    2026: {
-        'entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f': ('OSRSG-CAAC', 'SRSG-CAAC'),
-        'entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2': ('OSRSG-SVC', 'SRSG-SVC'),
-        'entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19': ('OSRSG-VAC', 'SRSG-VAC'),
-        'entity:office-of-the-victims-rights-advocate:5e396287da': ('VRA', 'OVRA'),
-    },
-    **{
-        edition: {UN_WOMEN_ENTITY: ('UN-Women', 'UN Women')}
-        for edition in (2021, 2022, 2023, 2024, 2025, 2027)
-    },
+    edition: {UN_WOMEN_ENTITY: ('UN-Women', 'UN Women')}
+    for edition in (2021, 2022, 2023, 2024, 2025, 2027)
 }
 
 
 def normalize_entity_acronyms(payload, edition):
-    """Give an entity the acronym that the other editions use (`REVIEWED_ENTITY_ACRONYMS`)."""
+    """Give each entity the site's displayed acronym (`REVIEWED_ENTITY_ACRONYMS`, `entity_short_names`)."""
     reviewed = REVIEWED_ENTITY_ACRONYMS.get(edition, {})
     applied = set()
     for node in payload['nodes']:
         entity = node.get('entity')
-        if not entity or entity['id'] not in reviewed:
+        if not entity:
             continue
-        release, common = reviewed[entity['id']]
-        if entity.get('acronym') != release:
-            raise ValueError(f"PPB {edition} {node['id']}: acronym {entity.get('acronym')!r} is not the reviewed {release!r}")
-        node['entity'] = {**entity, 'acronym': common}
-        applied.add(entity['id'])
+        if entity['id'] in reviewed:
+            release, common = reviewed[entity['id']]
+            if entity.get('acronym') != release:
+                raise ValueError(f"PPB {edition} {node['id']}: acronym {entity.get('acronym')!r} is not the reviewed {release!r}")
+            node['entity'] = {**entity, 'acronym': common}
+            applied.add(entity['id'])
+        elif entity.get('acronym'):
+            node['entity'] = {**entity, 'acronym': entity_short_name(entity['acronym'])}
     if applied != set(reviewed):
         raise ValueError(f'PPB {edition}: reviewed acronyms not applied: {sorted(set(reviewed) - applied)}')

@@ -27,7 +27,7 @@ import {
   replaceToSidebar,
   useDeepLink,
 } from "@/hooks/useDeepLink";
-import { formatBudget } from "@/lib/entities";
+import { entityShortName, formatBudget } from "@/lib/entities";
 import {
   BUDGET_FUNDING_SOURCES,
   type BudgetFundingSource,
@@ -183,7 +183,7 @@ export function SecretariatOverview() {
     return entity.split_across_priorities
       ? (current?.meta.priorities ?? []).map((priority) => ({
           group: priority,
-          label: entity.code,
+          label: entityShortName(entity.code),
           amount: sumCells(
             cells.filter((cell) => cell.priority_area === priority),
           ),
@@ -191,7 +191,7 @@ export function SecretariatOverview() {
       : [
           {
             group: entity.primary_priority,
-            label: entity.code,
+            label: entityShortName(entity.code),
             amount: sumCells(cells),
           },
         ];
@@ -293,12 +293,15 @@ export function SecretariatOverview() {
       ): GroupedTreemapLeaf<OverviewTile, never> => ({
         key: tile.id,
         label:
-          tile.entity.code === "STA" ? "Staff Assessment" : tile.entity.code,
+          tile.entity.code === "STA"
+            ? "Staff Assessment"
+            : entityShortName(tile.entity.code),
         fullLabel:
           tile.entity.name || entityNames[tile.entity.code] || undefined,
         listLabel:
-          tile.entity.name && tile.entity.name !== tile.entity.code
-            ? `${tile.entity.name} (${tile.entity.code})`
+          tile.entity.name &&
+          tile.entity.name !== entityShortName(tile.entity.code)
+            ? `${tile.entity.name} (${entityShortName(tile.entity.code)})`
             : undefined,
         value: tile.value,
         data: tile,

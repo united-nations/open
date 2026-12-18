@@ -442,16 +442,22 @@ class ReaderLabelsTest(unittest.TestCase):
                 if label == exceptions.SECTION8_TWO_COURTS:
                     self.assertEqual((node["id"], node["label"]), (courts, label_2025))
 
-    def test_a80_files_use_the_common_acronyms(self):
-        import budget_source_exceptions as exceptions
-        reviewed = exceptions.REVIEWED_ENTITY_ACRONYMS[2026]
-        for name in ("expenditure-2024", "approved-2025", "proposed-2026", "expenditure-2023", "expenditure-2025"):
-            data = self.load(name)
-            found = {n["entity"]["id"]: n["entity"]["acronym"] for n in data["nodes"]
-                     if n.get("entity") and n["entity"]["id"] in reviewed}
-            with self.subTest(name=name):
-                self.assertGreaterEqual(len(found), 3)
-                self.assertEqual(found, {entity: reviewed[entity][1] for entity in found})
+    def test_ppb_files_use_the_site_short_names(self):
+        import glob
+        import json
+        from domain_taxonomies import load_secretariat_taxonomies
+        short_names = load_secretariat_taxonomies()["entity_short_names"]
+        shown = set()
+        for path in sorted(glob.glob(str(ROOT / "public/data/budget-ppb-*.json"))):
+            acronyms = {n["entity"]["acronym"] for n in json.loads(Path(path).read_text())["nodes"]
+                        if n.get("entity") and n["entity"].get("acronym")}
+            with self.subTest(path=Path(path).name):
+                self.assertFalse(acronyms & set(short_names), "an old form is shown")
+            shown |= acronyms
+        for short in ("OSRSG-CAAC", "OSRSG-SVC", "OSRSG-VAC", "OVRA", "OSESG-Syria",
+                      "United Nations Ethics Office", "Committee on Contributions",
+                      "United Nations Youth Office"):
+            self.assertIn(short, shown)
 
     def test_un_women_acronym_in_every_ppb_file(self):
         import glob

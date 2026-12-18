@@ -33,6 +33,8 @@ import json
 import re
 from pathlib import Path
 
+from domain_taxonomies import entity_short_name
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "public" / "data"
 OUTPUT = DATA / "secretariat-ppb-crosswalk.json"
@@ -46,22 +48,17 @@ MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "CMP-CYPRUS": ("CMP", None),
     "DCO": ("RCS", None),  # Resident coordinator system; RB 13.4m in both (2024)
     "DHIP": ("Hammarskjöld investigation", None),
-    "EO": ("UNEO", None),
     "IIMP-SYRIA": ("IIMP", None),
-    "OMBUD": ("UNOMS", None),
-    "UNYO": ("UN Youth", None),
     "CONS": ("id:section-33~section-special-purpose-allocations", None),
     "DEV-ACCT": ("id:section-35~section-special-purpose-allocations", None),
     "STA": ("id:section-36~section-special-purpose-allocations", None),
     "Special Expenses": ("id:section-32~section-special-purpose-allocations", None),
-    # The budget files name these units with their System Chart short names
-    # (edition 2026 too: REVIEWED_ENTITY_ACRONYMS in budget_source_exceptions.py).
+    # The budget files name these units with the site's short names
+    # (entity_short_names in data/secretariat-taxonomies.json), not with the
+    # overview code.
     **{
-        code: (acronym, None)
-        for code, acronym in (
-            ("OSRSG-CAAC", "SRSG-CAAC"), ("OSRSG-SVC", "SRSG-SVC"),
-            ("OSRSG-VAC", "SRSG-VAC"), ("VRA", "OVRA"),
-        )
+        code: (entity_short_name(code), None)
+        for code in ("COC", "EO", "OMBUD", "UNYO", "VRA")
     },
 }
 

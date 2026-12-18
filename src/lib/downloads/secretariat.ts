@@ -8,6 +8,7 @@ import { programmeBudget } from "@/lib/downloads/programmeBudget";
 import { regularBudgetContributors } from "@/lib/downloads/regularBudget";
 import { FUNDING_SOURCE_LABELS } from "@/lib/downloads/secretariatCommon";
 import { AMOUNT_BASES } from "@/lib/secretariatAmountBasis";
+import { entityShortName } from "@/lib/entities";
 import {
   trustFundContributions,
   trustFundExpenses,
@@ -198,7 +199,7 @@ const overview: DownloadBuilder = {
         rows.push({
           year: record.year,
           financial_year: record.financial_year,
-          entity_code: record.code,
+          entity_code: entityShortName(record.code),
           source_entity_code: record.original_code,
           entity_name: record.code === "STA" ? "Staff Assessment" : record.name,
           priority_area: record.priority_area,

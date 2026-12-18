@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -66,4 +67,26 @@ def load_secretariat_taxonomies() -> dict[str, Any]:
     ]
     if len(source_labels) != len(set(source_labels)):
         raise ValueError("secretariat funding source labels must be unique")
+
+    # entity_short_names: the displayed short name of an entity whose key,
+    # source code or budget acronym is an old or other form (VRA -> OVRA,
+    # MICT -> IRMCT). Entities without an acronym show their full name
+    # (EO -> "United Nations Ethics Office"). Keys stay as they are; only
+    # labels change. A short name is never itself a key of the map.
+    short_names = payload.get("entity_short_names", {})
+    for code, short in short_names.items():
+        if not isinstance(short, str) or not short.strip() or short == code:
+            raise ValueError(f"secretariat entity_short_names.{code}: invalid short name {short!r}")
+        if short in short_names:
+            raise ValueError(f"secretariat entity_short_names.{code}: {short!r} is also a key")
     return payload
+
+
+@cache
+def _entity_short_names() -> dict[str, str]:
+    return dict(load_secretariat_taxonomies()["entity_short_names"])
+
+
+def entity_short_name(code: str) -> str:
+    """The displayed short name of an entity code or acronym (itself if unmapped)."""
+    return _entity_short_names().get(code, code)

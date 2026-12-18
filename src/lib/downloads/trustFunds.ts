@@ -1,5 +1,6 @@
 /** Table builders for the trust-fund pages. */
 import { SHOW_ADDITIONAL_TRUST_FUNDS } from "@/lib/featureFlags";
+import { entityShortName } from "@/lib/entities";
 import {
   isTrustFundAccountingNode,
   TRUST_FUND_CONTRIBUTOR_GROUP_STYLES,
@@ -173,9 +174,9 @@ function expenseRows(raw: BudgetData, year: number): Row[] {
 
 /** Entities with one total from their own report, by year (see the notes). */
 const SEPARATE_ENTITY_ROWS = [
-  "2023: ITC, UN-HABITAT, UNEP, UNODC",
-  "2024: ITC, UN-HABITAT, UNEP, UNODC",
-  "2025: UN-HABITAT, UNEP, UNODC",
+  "2023: ITC, UN-Habitat, UNEP, UNODC",
+  "2024: ITC, UN-Habitat, UNEP, UNODC",
+  "2025: UN-Habitat, UNEP, UNODC",
 ];
 
 export const trustFundExpenses: DownloadBuilder = {
@@ -338,7 +339,10 @@ function contributionRows(data: TrustFundContributorsData, year: number) {
           flow_group: label(FLOW_GROUP_LABELS, flow.group, "flow group"),
           fund_code: destination.fund_code,
           fund_name: destination.fund_name,
-          entity_code: destination.entity_code,
+          entity_code:
+            destination.entity_code === null
+              ? null
+              : entityShortName(destination.entity_code),
           entity_mapping_status: destination.mapping_status ?? null,
           amount_usd: cents(flow.amount_usd),
           row_type:

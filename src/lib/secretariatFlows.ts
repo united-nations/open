@@ -5,6 +5,7 @@ import type {
   SankeySelection,
 } from "@un-eosg/ui/sankey";
 import type { SecretariatOverviewData } from "@/types";
+import { entityShortName } from "./entities";
 import {
   fundingArrangementColor,
   priorityAreaColor,
@@ -190,7 +191,7 @@ function dimensionNode(
       return {
         id: "entity:" + row.code,
         column,
-        label: row.code,
+        label: entityShortName(row.code),
         fullLabel: row.name,
         color: "var(--color-dusty-gray)",
       };
@@ -209,7 +210,10 @@ function dimensionNode(
 // Expand by reporting entity without inventing named funds or allocations.
 const arrangementIdentity = (row: SecretariatRecord) =>
   row.arrangement.family === "unitemized"
-    ? { id: `unitemized:entity:${row.code}`, label: `${row.code} XB` }
+    ? {
+        id: `unitemized:entity:${row.code}`,
+        label: `${entityShortName(row.code)} XB`,
+      }
     : row.arrangement;
 
 function arrangementPaths(

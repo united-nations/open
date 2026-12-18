@@ -13,6 +13,7 @@ import { SidebarControls } from "@/components/SidebarControls";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
+import { entityShortName } from "@/lib/entities";
 import {
   formatPeople,
   personnelSexTotals,
@@ -255,7 +256,7 @@ function personnelView(
     detail.kind === "entity"
       ? detail.key === "NA"
         ? "Entity not reported"
-        : detail.key
+        : entityShortName(detail.key)
       : detail.kind === "org"
         ? detail.key
         : (records[0]?.country ?? detail.key);
@@ -328,7 +329,7 @@ function personnelView(
                         label:
                           item.entity === "NA"
                             ? "Entity not reported"
-                            : item.entity,
+                            : entityShortName(item.entity),
                         count: item.count,
                       }))
                       .sort((a, b) => b.count - a.count),

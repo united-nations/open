@@ -1,5 +1,6 @@
 import { formatBudget as sharedFormatBudget } from "@un-eosg/ui/format-budget";
 import { Entity, BudgetEntry } from "@/types";
+import secretariatTaxonomies from "../../data/secretariat-taxonomies.json";
 
 export const UNCATEGORIZED_SYSTEM_GROUP = "Uncategorized";
 
@@ -90,6 +91,21 @@ export function findEntityBySlug(
       return entitySlug === decodedSlug;
     }) || null
   );
+}
+
+const ENTITY_SHORT_NAMES: Readonly<Record<string, string>> =
+  secretariatTaxonomies.entity_short_names;
+
+/**
+ * The displayed short name of an entity code or budget acronym. Some keys and
+ * source codes are old or other forms (VRA, MICT, OJSRS, SRSG-CAAC); the site
+ * shows one short name for each entity (`entity_short_names` in
+ * data/secretariat-taxonomies.json, which the pipeline also uses). Entities
+ * without an acronym show their full name. Use it for labels only: keys,
+ * links and source codes keep the code.
+ */
+export function entityShortName(code: string): string {
+  return ENTITY_SHORT_NAMES[code] ?? code;
 }
 
 /**

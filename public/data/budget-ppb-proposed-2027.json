@@ -9204,7 +9204,7 @@
       "entity": {
         "id": "systemchart:recarBduCii0diPVg",
         "name": "Office of the Special Envoy of the Secretary-General for Syria",
-        "acronym": "OSESG-SYRIA",
+        "acronym": "OSESG-Syria",
         "relationship": "direct_financial_entity",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%203%29%2FAdd.1&l=en&t=docx"
       },
@@ -18866,7 +18866,7 @@
       "entity": {
         "id": "entity:ethics-office:e419af2e45",
         "name": "Ethics Office",
-        "acronym": "UNEO",
+        "acronym": "United Nations Ethics Office",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -19764,7 +19764,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:36aaf7096f",
         "name": "Office of the Special Representative of the Secretary-General for Children and Armed Conflict",
-        "acronym": "SRSG-CAAC",
+        "acronym": "OSRSG-CAAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -19874,7 +19874,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:69920669e2",
         "name": "Office of the Special Representative of the Secretary-General on Sexual Violence in Conflict",
-        "acronym": "SRSG-SVC",
+        "acronym": "OSRSG-SVC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -19984,7 +19984,7 @@
       "entity": {
         "id": "entity:office-of-the-special-representative-of-the-secretary-ge:9a789bfb19",
         "name": "Office of the Special Representative of the Secretary-General on Violence against Children",
-        "acronym": "SRSG-VAC",
+        "acronym": "OSRSG-VAC",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -20760,7 +20760,7 @@
       "entity": {
         "id": "entity:united-nations-youth-office:975034650b",
         "name": "United Nations Youth Office",
-        "acronym": "UN Youth",
+        "acronym": "United Nations Youth Office",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },
@@ -21035,7 +21035,7 @@
       "entity": {
         "id": "entity:committee-on-contributions:1037ad42ac",
         "name": "Committee on Contributions",
-        "acronym": "CoC",
+        "acronym": "Committee on Contributions",
         "relationship": "organizational_unit",
         "evidenceUrl": "https://documents.un.org/api/symbol/access?s=A%2F81%2F6%20%28Sect.%201%29&l=en&t=docx"
       },

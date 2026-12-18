@@ -701,7 +701,11 @@ function TrustFundDetails({
       <FinancialDetailPanel
         title={<DrawerTitle>{node.label}</DrawerTitle>}
         titleId="trust-fund-title"
-        subtitle={node.code && node.code !== node.label ? node.code : undefined}
+        subtitle={
+          node.code && (node.entity?.acronym ?? node.code) !== node.label
+            ? (node.entity?.acronym ?? node.code)
+            : undefined
+        }
         controls={controls}
         metadata={
           node.description ? (
@@ -884,7 +888,7 @@ function TrustFundDetails({
                   {children.map((child) => (
                     <FinancialPanelRankedRow
                       key={child.id}
-                      label={child.code ?? child.label}
+                      label={child.entity?.acronym ?? child.code ?? child.label}
                       title={child.label}
                       value={formatBudget(child.amount)}
                       {...panelLink({

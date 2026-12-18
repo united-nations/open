@@ -24,7 +24,7 @@ import { Src } from "@/components/sources/Sourced";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
 import { YearNotice } from "@/components/YearNotice";
-import { formatBudget } from "@/lib/entities";
+import { entityShortName, formatBudget } from "@/lib/entities";
 import { fundingSources } from "@un-eosg/ui/funding-sources";
 import { FundingSourceLabel } from "@un-eosg/ui/components/funding-source-label";
 import {
@@ -150,7 +150,9 @@ export function SecretariatEntitySidebar({
   return (
     <DetailDrawer titleId={titleId} onClose={onClose} className="sm:w-[32rem]">
       <FinancialDetailPanel
-        title={<DrawerTitle>{anyEntity?.name || code}</DrawerTitle>}
+        title={
+          <DrawerTitle>{anyEntity?.name || entityShortName(code)}</DrawerTitle>
+        }
         titleId={titleId}
         controls={controls}
         busy={loading}
@@ -164,7 +166,7 @@ export function SecretariatEntitySidebar({
                 : itemYears.length === 0
                   ? {
                       tone: "empty",
-                      description: `No expenditure is published for ${code} in any year.`,
+                      description: `No expenditure is published for ${entityShortName(code)} in any year.`,
                     }
                   : undefined
         }
@@ -185,7 +187,7 @@ export function SecretariatEntitySidebar({
             <YearNotice
               year={year}
               years={itemYears}
-              what={`Expenditure of ${anyEntity?.name || code}`}
+              what={`Expenditure of ${anyEntity?.name || entityShortName(code)}`}
             />
           )}
       </FinancialDetailPanel>
@@ -384,7 +386,7 @@ function SecretariatEntityDetails({
       <FinancialDetailPanel
         title={
           <DrawerTitle>
-            {displayed.entity.name || displayed.entity.code}
+            {displayed.entity.name || entityShortName(displayed.entity.code)}
           </DrawerTitle>
         }
         titleId={titleId}

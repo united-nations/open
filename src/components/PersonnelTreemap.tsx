@@ -11,6 +11,7 @@ import {
 } from "@/components/charts/treemapSizing";
 import {
   createUncategorizedEntity,
+  entityShortName,
   normalizeEntityForDisplay,
 } from "@/lib/entities";
 import { getSystemGroupingStyle } from "@/lib/systemGroupings";
@@ -62,7 +63,10 @@ export function PersonnelTreemap({
       for (const child of item.entities) {
         add(meta.system_grouping, {
           key: `UN:${child.entity}`,
-          label: child.entity === "NA" ? "Entity not reported" : child.entity,
+          label:
+            child.entity === "NA"
+              ? "Entity not reported"
+              : entityShortName(child.entity),
           org: item.org,
           entity: child.entity,
           count: child.count,

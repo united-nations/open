@@ -25,7 +25,7 @@ import { YearNotice } from "@/components/YearNotice";
 import { useGlobalYear } from "@/lib/globalYear";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { loadStaticData, loadYearData } from "@/lib/data";
-import { formatBudget } from "@/lib/entities";
+import { entityShortName, formatBudget } from "@/lib/entities";
 import {
   isJulyJuneRecord,
   locationPeriodSentence,
@@ -303,14 +303,14 @@ export function FieldMissionsMap({
     if (selectedMissionYears.length === 0)
       return (
         <p role="status" className="text-sm text-gray-600">
-          No expenditure is shown for {code} in any year.
+          No expenditure is shown for {entityShortName(code)} in any year.
         </p>
       );
     return (
       <YearNotice
         year={year}
         years={selectedMissionYears}
-        what={`Expenditure of ${code}`}
+        what={`Expenditure of ${entityShortName(code)}`}
       />
     );
   };
@@ -326,8 +326,8 @@ export function FieldMissionsMap({
           className="text-xl font-bold"
           title={
             selectedLocation
-              ? `${selectedMission} · ${selectedLocation.name}`
-              : selectedMission
+              ? `${entityShortName(selectedMission)} · ${selectedLocation.name}`
+              : entityShortName(selectedMission)
           }
           controls={
             <>
@@ -437,7 +437,7 @@ export function FieldMissionsMap({
           items={model.points.map((point) => ({
             id: point.label,
             label: point.data.location.name,
-            description: point.label,
+            description: entityShortName(point.label),
             amount: point.data.amount,
             value: formatBudget(point.data.amount),
             group: {
@@ -500,7 +500,7 @@ export function FieldMissionsMap({
               }}
               tooltip={(point: MissionPoint) => (
                 <FinancialTooltip
-                  title={`${point.data.location.code} · ${point.data.location.name}`}
+                  title={`${entityShortName(point.data.location.code)} · ${point.data.location.name}`}
                   actionHint="Select to explore details"
                   parents={[{ label: model.groups[point.data.group].label }]}
                   context={missionLocationLabel(point.data.location)}

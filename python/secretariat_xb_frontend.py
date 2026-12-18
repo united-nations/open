@@ -11,6 +11,8 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
+from domain_taxonomies import entity_short_name
+
 ENTITIES = {
     'UNEP': 'United Nations Environment Programme',
     'UNODC': 'United Nations Office on Drugs and Crime',
@@ -118,7 +120,7 @@ def extend_spending(payload: dict, year: int, stage2: Path) -> dict:
         node = dict(id=entity_id, parentId='xb-source:entities', tier='budget_unit', kind='entity',
             code=entity, label=name, amount=amount, values={'extrabudgetary': amount},
             basis='derived_from_printed_totals' if source else 'directly_printed',
-            unitType='entity', role='source_node', entity={'name': name, 'acronym': entity,
+            unitType='entity', role='source_node', entity={'name': name, 'acronym': entity_short_name(entity),
             'relationship': 'separate_financial_reporting_entity'}, sourceGroup='separate_entities',
             chartAsAggregate=True, sourceMeasure=measure, contributorsAvailable=False,
             xbEntity=entity, contributorScope='entity',

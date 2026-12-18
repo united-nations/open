@@ -182,6 +182,17 @@ export async function buildSearchIndex() {
       ? [drawer, value, compactYears(years), label]
       : [drawer, value, compactYears(years)];
 
+  // The displayed short names of Secretariat entities (VRA -> OVRA); the
+  // old forms stay searchable as aliases.
+  const SHORT_NAMES = loadStatic(
+    "data/secretariat-taxonomies.json",
+  ).entity_short_names;
+  const shortName = (code) => SHORT_NAMES[code] ?? code;
+  const oldForms = (short) =>
+    short
+      ? Object.keys(SHORT_NAMES).filter((code) => SHORT_NAMES[code] === short)
+      : [];
+
   const records = new Map();
   const add = (record) => {
     if (records.has(record.id)) throw new Error(`duplicate id ${record.id}`);
@@ -277,12 +288,13 @@ export async function buildSearchIndex() {
   }
 
   // ---- Secretariat entities ---------------------------------------------
-  // Reviewed codes of one entity (OSRSG-VAC and SRSG-VAC, MICT and IRMCT):
-  // budget editions and the overview spell some codes differently.
+  // Reviewed codes of one entity: budget editions and the overview spell
+  // some codes differently. The overview aliases name the budget form; the
+  // site's short names (VRA and OVRA, MICT and IRMCT) join the rest.
   const codeAliases = loadStatic(
     "data/secretariat-overview-classification.json",
   ).aliases;
-  const sameCode = (code) => codeAliases[code] ?? code;
+  const sameCode = (code) => codeAliases[code] ?? shortName(code);
   /** The entity that a budget node is the budget of (not a section owner). */
   const entityOf = (node) =>
     node.entity?.acronym && node.entity.relationship !== "section_owner"
@@ -380,11 +392,13 @@ export async function buildSearchIndex() {
         org.aliases = uniq([...(org.aliases ?? []), code]);
       continue;
     }
+    const short = shortName(code);
     const record = add({
       id: `sec:${code}`,
       type: "secretariatEntity",
-      label: entity.name && entity.name !== code ? entity.name : code,
-      code: entity.name && entity.name !== code ? code : undefined,
+      label: entity.name && entity.name !== short ? entity.name : short,
+      code: entity.name && entity.name !== short ? short : undefined,
+      aliases: short !== code ? [code] : undefined,
       context: entity.primary_priority ?? undefined,
       targets,
     });
@@ -825,7 +839,11 @@ export async function buildSearchIndex() {
         : `ppb:${latest.id}`,
       type: "budget",
       ...record,
-      aliases: uniq([...(record.aliases ?? []), ...earlier]),
+      aliases: uniq([
+        ...(record.aliases ?? []),
+        ...earlier,
+        ...oldForms(record.code),
+      ]),
       targets,
     });
     const key = `${added.label}\u0000${added.context}`;
@@ -873,7 +891,7 @@ export async function buildSearchIndex() {
         label: node.label,
         aliases: earlier.length ? earlier : undefined,
         code: node.code ?? undefined,
-        context: entity ? `Trust fund · ${entity}` : "Trust fund",
+        context: entity ? `Trust fund · ${shortName(entity)}` : "Trust fund",
         targets: [target("trustFund", id, years)],
       });
       // The description of the fund's latest year.
@@ -887,11 +905,13 @@ export async function buildSearchIndex() {
       node.kind === "entity" &&
       !matchedUnits.has(id)
     ) {
+      const short = node.entity?.acronym ?? node.code;
       add({
         id: `tf:${id}`,
         type: "trustFund",
         label: node.label,
-        code: node.code && node.code !== node.label ? node.code : undefined,
+        code: short && short !== node.label ? short : undefined,
+        aliases: oldForms(short),
         context: "Trust funds of an entity",
         targets: [target("trustFund", id, years)],
       });
