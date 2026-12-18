@@ -97,9 +97,7 @@ function ProgrammeLinksBlock({ row }: { row: ProgrammeLinkRow }) {
               <CountLink item={mandates[0]} />
             )}
           </Fact>
-        ) : (
-          <div />
-        )}
+        ) : null}
         <Fact
           label="Results"
           title="Results in the proposed programme budget 2027 (UN Results)"
