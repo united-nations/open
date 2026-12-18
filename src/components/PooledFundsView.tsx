@@ -234,7 +234,7 @@ export function PooledFundsView({
           }
         />
         <Column
-          heading="OCHA humanitarian pooled funds"
+          heading="Humanitarian pooled funds (OCHA)"
           treemap={
             ochaAnnual ? (
               <OchaFundsTreemap

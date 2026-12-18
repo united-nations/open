@@ -68,7 +68,7 @@ export const DRAWERS = {
   ochaFund: {
     route: "/system/pooled-funds",
     hash: "ocha-fund",
-    label: "OCHA pooled fund",
+    label: "Humanitarian pooled fund (OCHA)",
   },
   secretariatEntity: {
     route: "/secretariat",

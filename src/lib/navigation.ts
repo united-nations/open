@@ -100,10 +100,11 @@ export function visibleSystemNav(): SectionNavItem[] {
 const budgetSubpages = (
   base: string,
   main: string,
+  contributors: string,
   extra: readonly SectionNavItem[] = [],
 ): SectionNavItem[] => [
   { href: base, label: main },
-  { href: `${base}/contributors`, label: "Contributors" },
+  { href: `${base}/contributors`, label: contributors },
   ...extra,
 ];
 
@@ -118,10 +119,12 @@ export function subpages(href: string): SectionNavItem[] {
     "/secretariat/programme-budget": budgetSubpages(
       "/secretariat/programme-budget",
       "Budget",
+      "Assessed Contributions",
     ),
     "/secretariat/peacekeeping-budget": budgetSubpages(
       "/secretariat/peacekeeping-budget",
       "Budget",
+      "Assessed Contributions",
       [
         {
           href: "/secretariat/peacekeeping-budget/peace-operations",
@@ -132,6 +135,7 @@ export function subpages(href: string): SectionNavItem[] {
     "/secretariat/trust-funds": budgetSubpages(
       "/secretariat/trust-funds",
       "Expenditure",
+      "Contributors",
     ),
   };
   return (items[href] ?? []).filter((item) => isRouteEnabled(item.href));

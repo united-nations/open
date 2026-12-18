@@ -7,7 +7,7 @@ import { PageHeading } from "@/components/PageHeading";
 import { PeacekeepingContributorsTreemap } from "@/components/PeacekeepingContributorsTreemap";
 
 export const metadata: Metadata = {
-  title: "UN Peacekeeping Budget — Contributors",
+  title: "UN Peacekeeping Budget — Assessed Contributions",
 };
 
 export default function ContributorsPage() {
@@ -23,7 +23,7 @@ export default function ContributorsPage() {
         title="Who funds UN peacekeeping?"
         description="Member States pay for UN peacekeeping missions through assessed contributions: amounts that the General Assembly sets for each Member State with an agreed scale. Explore the assessments by Member State and mission."
       />
-      <section id="peacekeeping-contributors" aria-label="Contributors">
+      <section id="peacekeeping-contributors" aria-label="Assessed contributions">
         <PageBody>
           <PeacekeepingContributorsTreemap />
         </PageBody>
