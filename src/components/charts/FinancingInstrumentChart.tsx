@@ -547,6 +547,7 @@ export function FinancingInstrumentChart({
                   margin={TREND_CHART_MARGIN}
                   stackOffset={offset}
                   onClick={years.onClick}
+                  onMouseLeave={years.onMouseLeave}
                   className={years.className}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />

@@ -2,6 +2,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
+import { ChartTooltipTouchDismiss } from "@/components/charts/ChartTooltipTouchDismiss";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SourceOverlayLoader } from "@/components/sources/SourceOverlayLoader";
@@ -68,6 +69,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <SourceOverlayLoader />
+        <ChartTooltipTouchDismiss />
         <GoogleAnalytics gaId="G-XYZ" />
       </body>
     </html>

@@ -415,6 +415,7 @@ export function EntityTrendsChart() {
                   data={revenueExpensesData}
                   margin={TREND_CHART_MARGIN}
                   onClick={singleYears.onClick}
+                  onMouseLeave={singleYears.onMouseLeave}
                   className={singleYears.className}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -542,6 +543,7 @@ export function EntityTrendsChart() {
                   data={compareData}
                   margin={TREND_CHART_MARGIN}
                   onClick={compareYears.onClick}
+                  onMouseLeave={compareYears.onMouseLeave}
                   className={compareYears.className}
                 >
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
