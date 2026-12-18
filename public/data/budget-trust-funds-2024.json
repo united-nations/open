@@ -3055,1026 +3055,6 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:DCO",
-      "parentId": "trust-funds~entities",
-      "tier": "budget_unit",
-      "kind": "entity",
-      "code": "DCO",
-      "label": "Development Coordination Office",
-      "amount": 227298794,
-      "basis": "derived_from_printed_fund_totals",
-      "values": {
-        "extrabudgetary": 227298794
-      },
-      "unitType": "entity",
-      "role": "source_node",
-      "entity": {
-        "name": "Development Coordination Office",
-        "acronym": "DCO",
-        "relationship": "trust_fund_crosswalk"
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-        "url": "https://digitallibrary.un.org/record/4087012",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2024"
-      },
-      "financialPosition": {
-        "asOf": "2024-12-31",
-        "fundCount": 2,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 6194174,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 4946478,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1247696,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 50539840,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 29510147,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 10793131,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 7495233,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2741329,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 37005380
-              },
-              {
-                "label": "Non-current",
-                "amount": 13534460
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 97656174,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 63698148,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 32014497,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1403116,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 540413,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 65101264
-              },
-              {
-                "label": "Non-current",
-                "amount": 32554910
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 198179,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 198179,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 165177662,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 151669092,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 13508570,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 40215684,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 37498939,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2716745,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 124961978,
-            "fundsCovered": 2,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Net assets",
-                "rowLabel": "Net assets — Total net assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 114170153,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Net assets",
-                "rowLabel": "Net assets — Total net assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 10791825,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:DCO:fund:DSA",
-      "parentId": "trust-fund-entity:DCO",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "DSA",
-      "label": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-      "note": null,
-      "amount": 220006287,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 220006287
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-        "url": "https://digitallibrary.un.org/record/4087012",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2024"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "label": "DSA — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2024",
-          "tableTitle": "Schedule 6.22 — Financial performance",
-          "pdfPage": 403,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 220006287,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "6",
-        "label": "Common support and miscellaneous",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "pdfPage": 8,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Common support and miscellaneous"
-        }
-      },
-      "description": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "label": "DSA — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 470,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2024-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 4946478,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 4946478,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 40303278,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 29510147,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 10793131,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 29510147
-              },
-              {
-                "label": "Non-current",
-                "amount": 10793131
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 95712645,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 63698148,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 32014497,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 63698148
-              },
-              {
-                "label": "Non-current",
-                "amount": 32014497
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 198179,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 198179,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 198179
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 151669092,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 151669092,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 37498939,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 37498939,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 114170153,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "DSA — Net assets",
-                "rowLabel": "Net assets — Total net assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 402,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 114170153,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:DCO:fund:LMR",
-      "parentId": "trust-fund-entity:DCO",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "LMR",
-      "label": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
-      "note": null,
-      "amount": 7292507,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 7292507
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-        "url": "https://digitallibrary.un.org/record/4087012",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2024"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "label": "LMR — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2024",
-          "tableTitle": "Schedule 6.25 — Financial performance",
-          "pdfPage": 410,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 7292507,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "6",
-        "label": "Common support and miscellaneous",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "pdfPage": 8,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Common support and miscellaneous"
-        }
-      },
-      "description": "This Trust Fund was established on 01 January 2022 by the Secretary‑General to account for noncore resources mobilized at the local level by Resident Coordinators in support of their offices. The Trust Fund will account for all contributions by third parties mobilized locally by the RCOs for functions that go beyond the core focus of the Special Purpose Trust Fund (SPTF) for the Reinvigorated Resident Coordinator System and are not accounted for in the SPTF.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established on 01 January 2022 by the Secretary‑General to account for noncore resources mobilized at the local level by Resident Coordinators in support of their offices. The Trust Fund will account for all contributions by third parties mobilized locally by the RCOs for functions that go beyond the core focus of the Special Purpose Trust Fund (SPTF) for the Reinvigorated Resident Coordinator System and are not accounted for in the SPTF."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "label": "LMR — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 470,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        },
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-          "label": "LMR — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 471,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2024-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 1247696,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1247696,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 10236562,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 7495233,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2741329,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 7495233
-              },
-              {
-                "label": "Non-current",
-                "amount": 2741329
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 1943529,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1403116,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 540413,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 1403116
-              },
-              {
-                "label": "Non-current",
-                "amount": 540413
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 13508570,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 13508570,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 2716745,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 2716745,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 10791825,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
-                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
-                "label": "LMR — Net assets",
-                "rowLabel": "Net assets — Total net assets",
-                "columnHeader": "2024",
-                "tableTitle": "Schedule 6.25 — Financial position",
-                "pdfPage": 409,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 10791825,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
       "id": "trust-fund-entity:DESA",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
@@ -58741,6 +57721,1026 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 197883,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:RCS",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "RCS",
+      "label": "Resident coordinator system",
+      "amount": 227298794,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 227298794
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "Resident coordinator system",
+        "acronym": "RCS",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+        "url": "https://digitallibrary.un.org/record/4087012",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2024"
+      },
+      "financialPosition": {
+        "asOf": "2024-12-31",
+        "fundCount": 2,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 6194174,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 4946478,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1247696,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 50539840,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 29510147,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 10793131,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 7495233,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2741329,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 37005380
+              },
+              {
+                "label": "Non-current",
+                "amount": 13534460
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 97656174,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 63698148,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 32014497,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1403116,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 540413,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 65101264
+              },
+              {
+                "label": "Non-current",
+                "amount": 32554910
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 198179,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 198179,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 165177662,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 151669092,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 13508570,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 40215684,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 37498939,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2716745,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 124961978,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Net assets",
+                "rowLabel": "Net assets — Total net assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 114170153,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Net assets",
+                "rowLabel": "Net assets — Total net assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 10791825,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:RCS:fund:DSA",
+      "parentId": "trust-fund-entity:RCS",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "DSA",
+      "label": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+      "note": null,
+      "amount": 220006287,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 220006287
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+        "url": "https://digitallibrary.un.org/record/4087012",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2024"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "label": "DSA — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2024",
+          "tableTitle": "Schedule 6.22 — Financial performance",
+          "pdfPage": 403,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 220006287,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "6",
+        "label": "Common support and miscellaneous",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "pdfPage": 8,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Common support and miscellaneous"
+        }
+      },
+      "description": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "label": "DSA — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 470,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2024-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 4946478,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 4946478,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 40303278,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 29510147,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 10793131,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 29510147
+              },
+              {
+                "label": "Non-current",
+                "amount": 10793131
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 95712645,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 63698148,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 32014497,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 63698148
+              },
+              {
+                "label": "Non-current",
+                "amount": 32014497
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 198179,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 198179,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 198179
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 151669092,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 151669092,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 37498939,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 37498939,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 114170153,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "DSA — Net assets",
+                "rowLabel": "Net assets — Total net assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 402,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 114170153,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:RCS:fund:LMR",
+      "parentId": "trust-fund-entity:RCS",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "LMR",
+      "label": "Trust Fund for Locally Mobilized Non-Core Support for the UN Resident Coordinator Offices",
+      "note": null,
+      "amount": 7292507,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 7292507
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+        "url": "https://digitallibrary.un.org/record/4087012",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2024"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "label": "LMR — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2024",
+          "tableTitle": "Schedule 6.25 — Financial performance",
+          "pdfPage": 410,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 7292507,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "6",
+        "label": "Common support and miscellaneous",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "pdfPage": 8,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Common support and miscellaneous"
+        }
+      },
+      "description": "This Trust Fund was established on 01 January 2022 by the Secretary‑General to account for noncore resources mobilized at the local level by Resident Coordinators in support of their offices. The Trust Fund will account for all contributions by third parties mobilized locally by the RCOs for functions that go beyond the core focus of the Special Purpose Trust Fund (SPTF) for the Reinvigorated Resident Coordinator System and are not accounted for in the SPTF.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established on 01 January 2022 by the Secretary‑General to account for noncore resources mobilized at the local level by Resident Coordinators in support of their offices. The Trust Fund will account for all contributions by third parties mobilized locally by the RCOs for functions that go beyond the core focus of the Special Purpose Trust Fund (SPTF) for the Reinvigorated Resident Coordinator System and are not accounted for in the SPTF."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "label": "LMR — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 470,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        },
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+          "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+          "label": "LMR — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 471,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2024-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 1247696,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1247696,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 10236562,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 7495233,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2741329,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 7495233
+              },
+              {
+                "label": "Non-current",
+                "amount": 2741329
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 1943529,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1403116,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 540413,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1403116
+              },
+              {
+                "label": "Non-current",
+                "amount": 540413
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 13508570,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 13508570,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 2716745,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total liabilities",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 2716745,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 10791825,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2024",
+                "url": "https://digitallibrary.un.org/record/4087012/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2024-EN.pdf",
+                "label": "LMR — Net assets",
+                "rowLabel": "Net assets — Total net assets",
+                "columnHeader": "2024",
+                "tableTitle": "Schedule 6.25 — Financial position",
+                "pdfPage": 409,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 10791825,
                   "currency": "USD"
                 }
               }

@@ -2,6 +2,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
 import Script from "next/script";
+import { renamePanelHashScript } from "@/lib/renamedPanelCodes";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { ChartTooltipTouchDismiss } from "@/components/charts/ChartTooltipTouchDismiss";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -69,6 +70,10 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        {/* Old panel links with a renamed entity code (DCO -> RCS). */}
+        <Script id="renamed-panel-codes" strategy="beforeInteractive">
+          {renamePanelHashScript}
+        </Script>
         <SourceOverlayLoader />
         <ChartTooltipTouchDismiss />
         <GoogleAnalytics gaId="G-XYZ" />

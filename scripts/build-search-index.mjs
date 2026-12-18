@@ -47,6 +47,15 @@ const COMMON_NAMES = {
   "Venezuela (Bolivarian Republic of)": ["Venezuela"],
 };
 
+/**
+ * Other names of a Secretariat entity code; search aliases only, never a
+ * data join. The resident coordinator system (RCS, as the budget names the
+ * unit) includes the Development Coordination Office.
+ */
+const SECRETARIAT_SEARCH_ALIASES = {
+  RCS: ["DCO", "Development Coordination Office"],
+};
+
 /** Pages that the nav lists only as aliases of a tab. */
 const SUBPAGE_LABELS = {
   "/system/contributors/assessments": "Assessed contributions",
@@ -398,7 +407,13 @@ export async function buildSearchIndex() {
       type: "secretariatEntity",
       label: entity.name && entity.name !== short ? entity.name : short,
       code: entity.name && entity.name !== short ? short : undefined,
-      aliases: short !== code ? [code] : undefined,
+      aliases:
+        short !== code || SECRETARIAT_SEARCH_ALIASES[code]
+          ? uniq([
+              ...(short !== code ? [code] : []),
+              ...(SECRETARIAT_SEARCH_ALIASES[code] ?? []),
+            ])
+          : undefined,
       context: entity.primary_priority ?? undefined,
       targets,
     });

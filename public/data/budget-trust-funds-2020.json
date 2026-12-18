@@ -3055,592 +3055,6 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:DCO",
-      "parentId": "trust-funds~entities",
-      "tier": "budget_unit",
-      "kind": "entity",
-      "code": "DCO",
-      "label": "Development Coordination Office",
-      "amount": 197767538,
-      "basis": "derived_from_printed_fund_totals",
-      "values": {
-        "extrabudgetary": 197767538
-      },
-      "unitType": "entity",
-      "role": "source_node",
-      "entity": {
-        "name": "Development Coordination Office",
-        "acronym": "DCO",
-        "relationship": "trust_fund_crosswalk"
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-        "url": "https://docs.un.org/en/(DMSPC%2FOPPFB)%20FINANCIAL%20STATEMENTS%20FOR%20THE%20YEAR%20ENDED%2031%20DECEMBER%202020",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2020"
-      },
-      "financialPosition": {
-        "asOf": "2020-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 8563926,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 8563926,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 69931232,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 52612747,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 17318485,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 52612747
-              },
-              {
-                "label": "Non-current",
-                "amount": 17318485
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 55122843,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 31045103,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 24077740,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 31045103
-              },
-              {
-                "label": "Non-current",
-                "amount": 24077740
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 487,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 487,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 487
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 156134031,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 156134031,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 27457410,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 27457410,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 128676621,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 128676621,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:DCO:fund:DSA",
-      "parentId": "trust-fund-entity:DCO",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "DSA",
-      "label": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
-      "note": null,
-      "amount": 197767538,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 197767538
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-        "url": "https://docs.un.org/en/(DMSPC%2FOPPFB)%20FINANCIAL%20STATEMENTS%20FOR%20THE%20YEAR%20ENDED%2031%20DECEMBER%202020",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2020"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-          "label": "DSA — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2020",
-          "tableTitle": "Schedule 6.22 — Financial performance",
-          "pdfPage": 421,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 197767538,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "6",
-        "label": "Common support and miscellaneous",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-          "pdfPage": 9,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Common support and miscellaneous"
-        }
-      },
-      "description": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-          "label": "DSA — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 475,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2020-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 8563926,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 8563926,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 69931232,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 52612747,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 17318485,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 52612747
-              },
-              {
-                "label": "Non-current",
-                "amount": 17318485
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 55122843,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 31045103,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 24077740,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 31045103
-              },
-              {
-                "label": "Non-current",
-                "amount": 24077740
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 487,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 487,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 487
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 156134031,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 156134031,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 27457410,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 27457410,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 128676621,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
-                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
-                "label": "DSA — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2020",
-                "tableTitle": "Schedule 6.22 — Financial position",
-                "pdfPage": 420,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 128676621,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
       "id": "trust-fund-entity:DESA",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
@@ -55649,6 +55063,592 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 178021,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:RCS",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "RCS",
+      "label": "Resident coordinator system",
+      "amount": 197767538,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 197767538
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "Resident coordinator system",
+        "acronym": "RCS",
+        "relationship": "trust_fund_crosswalk"
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+        "url": "https://docs.un.org/en/(DMSPC%2FOPPFB)%20FINANCIAL%20STATEMENTS%20FOR%20THE%20YEAR%20ENDED%2031%20DECEMBER%202020",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2020"
+      },
+      "financialPosition": {
+        "asOf": "2020-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 8563926,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 8563926,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 69931232,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 52612747,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 17318485,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 52612747
+              },
+              {
+                "label": "Non-current",
+                "amount": 17318485
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 55122843,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 31045103,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 24077740,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 31045103
+              },
+              {
+                "label": "Non-current",
+                "amount": 24077740
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 487,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 487,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 487
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 156134031,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 156134031,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 27457410,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 27457410,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 128676621,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 128676621,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:RCS:fund:DSA",
+      "parentId": "trust-fund-entity:RCS",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "DSA",
+      "label": "Special Purpose Trust Fund for the Reinvigorated Resident Coordinator (RC) System",
+      "note": null,
+      "amount": 197767538,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 197767538
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+        "url": "https://docs.un.org/en/(DMSPC%2FOPPFB)%20FINANCIAL%20STATEMENTS%20FOR%20THE%20YEAR%20ENDED%2031%20DECEMBER%202020",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2020"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+          "label": "DSA — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2020",
+          "tableTitle": "Schedule 6.22 — Financial performance",
+          "pdfPage": 421,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 197767538,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "6",
+        "label": "Common support and miscellaneous",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+          "pdfPage": 9,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Common support and miscellaneous"
+        }
+      },
+      "description": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established on 07 November 2018 by the Secretary-General to record all transactions (revenue and expenses) related to the operations of the reinvigorated RC system, including UNDCO in New York and the operations in the field."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+          "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+          "label": "DSA — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 475,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2020-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 8563926,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 8563926,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 69931232,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 52612747,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 17318485,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 52612747
+              },
+              {
+                "label": "Non-current",
+                "amount": 17318485
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 55122843,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 31045103,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 24077740,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 31045103
+              },
+              {
+                "label": "Non-current",
+                "amount": 24077740
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 487,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 487,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 487
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 156134031,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 156134031,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 27457410,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 27457410,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 128676621,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2020",
+                "url": "https://documents.un.org/doc/undoc/gen/n21/219/81/pdf/n2121981.pdf",
+                "label": "DSA — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2020",
+                "tableTitle": "Schedule 6.22 — Financial position",
+                "pdfPage": 420,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 128676621,
                   "currency": "USD"
                 }
               }

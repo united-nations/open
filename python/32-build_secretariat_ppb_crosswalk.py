@@ -46,7 +46,7 @@ OUTPUT = DATA / "secretariat-ppb-crosswalk.json"
 MANUAL_UNITS: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "BOA": ("Board of Auditors", None),
     "CMP-CYPRUS": ("CMP", None),
-    "DCO": ("RCS", None),  # Resident coordinator system; RB 13.4m in both (2024)
+    "RCS": ("RCS", None),  # Resident coordinator system; RB 13.4m in both (2024)
     "DHIP": ("Hammarskjöld investigation", None),
     "IIMP-SYRIA": ("IIMP", None),
     "CONS": ("id:section-33~section-special-purpose-allocations", None),

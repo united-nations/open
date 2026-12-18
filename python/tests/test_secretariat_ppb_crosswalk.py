@@ -88,7 +88,7 @@ class SecretariatPpbCrosswalkTests(unittest.TestCase):
         self.assertEqual(entities["OCHA"]["unit"], "section-27~office-for-the-coordination-of-humanitarian-affairs")
         self.assertEqual(entities["UNAMA"]["match"], "shared")
         self.assertEqual(entities["MINUSCA"], {"match": "none", "reason": "peacekeeping"})
-        self.assertEqual(entities["DCO"]["unit"], "section-1~resident-coordinator-system")
+        self.assertEqual(entities["RCS"]["unit"], "section-1~resident-coordinator-system")
         self.assertEqual(entities["UNAOC"]["unit"], "section-1~united-nations-alliance-of-civilizations")
         self.assertEqual(self.committed["years"]["2023"]["entities"]["UNAOC"], {"match": "none", "reason": "no-unit"})
 
