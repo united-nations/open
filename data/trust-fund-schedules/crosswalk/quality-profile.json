@@ -5,19 +5,18 @@
     "schedule_fund_years": "data/trust-fund-schedules/stage2/fund-years.csv",
     "schedule_statement_facts": "data/trust-fund-schedules/stage2/statement-facts.csv",
     "arwo_inputs": {
-      "data/un-secretariat-expenses.csv": "f744ae782f78b6fb57613c611f0f95b30f2ce93fbee1acd59a0be4fa7218c101",
-      "data/un-secretariat-expenses-2024.csv": "7d22cb9e088ecd7296b20ac9fc3418205b7f1311b1d4fabfd80e787ee40df6f9",
-      "data/un-secretariat-expenses-2025.csv": "0eda37d5c530948f8687bad25fadb802234e8991463dab41b7b60d87138924d7"
+      "data/un-secretariat-expenses.csv": "5fd86a83890e748f5205ad1a6bd5ae63041c58ed93a3401003a4bb4287ed8bad",
+      "data/un-secretariat-expenses-2024.csv": "62ea284d2b49383d0b74ac2c62f20dfc67b7e4e5735e34db4ccbad979227651a",
+      "data/un-secretariat-expenses-2025.csv": "59ce55df52da9720bcd4c1b91ad076f779a2c408d3bde5dd7b35660a70c112b3"
     },
     "arwo_reviewed_corrections": "data/secretariat-expenses-reviewed-corrections.json",
     "review_decisions": "data/trust-fund-entity-crosswalk-review.csv"
   },
   "arwo_rows": {
-    "named_voluntary_rows": 1122,
+    "named_voluntary_rows": 1126,
     "matched_rows_by_method": {
-      "arwo_exact_name": 576,
-      "arwo_reviewed_alias": 36,
-      "arwo_schedule_reference": 454,
+      "arwo_exact_name": 1005,
+      "arwo_reviewed_alias": 65,
       "none": 56
     },
     "years": [
@@ -31,16 +30,16 @@
     ],
     "rows_without_schedule_fund": [
       {
-        "entity": "OCHA",
-        "note": "MPTF - Human Rights and Humanitarian Affairs",
-        "years": "2019 | 2020 | 2021 | 2022",
-        "amount_usd": 1772320645.0
-      },
-      {
         "entity": "MPTF-PBF",
         "note": "MPTF - Peacebuilding Fund",
         "years": "2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025",
-        "amount_usd": 1157037330.0
+        "amount_usd": 1122287445.37
+      },
+      {
+        "entity": "OCHA",
+        "note": "MPTF - Human Rights and Humanitarian Affairs",
+        "years": "2019 | 2020 | 2021 | 2022",
+        "amount_usd": 444651597.0
       },
       {
         "entity": "OCHA",
@@ -94,7 +93,7 @@
         "entity": "MPTF-CVD",
         "note": "MPTF - COVID-19",
         "years": "2020 | 2021 | 2022",
-        "amount_usd": 84891075.0
+        "amount_usd": 84464979.0
       },
       {
         "entity": "OTHER",
@@ -106,7 +105,7 @@
         "entity": "MPTF-HTI",
         "note": "MPTF - Haiti Cholera Response Fund",
         "years": "2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025",
-        "amount_usd": 17722410.0
+        "amount_usd": 17605285.0
       },
       {
         "entity": "ODET",
@@ -221,10 +220,8 @@
       "funds": 141,
       "mapped_funds": 137,
       "funds_by_method": {
-        "arwo_exact_name": 62,
-        "arwo_exact_name | arwo_schedule_reference": 13,
-        "arwo_reviewed_alias": 5,
-        "arwo_schedule_reference": 57,
+        "arwo_exact_name": 129,
+        "arwo_reviewed_alias": 8,
         "none": 4
       },
       "expenses_usd": 2382567766,
@@ -238,9 +235,8 @@
       "funds": 145,
       "mapped_funds": 141,
       "funds_by_method": {
-        "arwo_exact_name": 45,
-        "arwo_reviewed_alias": 3,
-        "arwo_schedule_reference": 93,
+        "arwo_exact_name": 131,
+        "arwo_reviewed_alias": 10,
         "none": 4
       },
       "expenses_usd": 2807473452,
@@ -254,9 +250,8 @@
       "funds": 137,
       "mapped_funds": 135,
       "funds_by_method": {
-        "arwo_exact_name": 104,
-        "arwo_reviewed_alias": 8,
-        "arwo_schedule_reference": 23,
+        "arwo_exact_name": 126,
+        "arwo_reviewed_alias": 9,
         "none": 2
       },
       "expenses_usd": 2593761971,
@@ -270,10 +265,9 @@
       "funds": 140,
       "mapped_funds": 138,
       "funds_by_method": {
-        "arwo_exact_name": 97,
+        "arwo_exact_name": 127,
         "arwo_exact_name | arwo_reviewed_alias": 1,
-        "arwo_reviewed_alias": 9,
-        "arwo_schedule_reference": 31,
+        "arwo_reviewed_alias": 10,
         "none": 2
       },
       "expenses_usd": 3330854614,
@@ -287,10 +281,8 @@
       "funds": 143,
       "mapped_funds": 142,
       "funds_by_method": {
-        "arwo_exact_name": 49,
-        "arwo_exact_name | arwo_schedule_reference": 10,
-        "arwo_reviewed_alias": 2,
-        "arwo_schedule_reference": 81,
+        "arwo_exact_name": 133,
+        "arwo_reviewed_alias": 9,
         "none": 1
       },
       "expenses_usd": 3381396352,
@@ -304,10 +296,8 @@
       "funds": 145,
       "mapped_funds": 144,
       "funds_by_method": {
-        "arwo_exact_name": 76,
-        "arwo_exact_name | arwo_schedule_reference": 8,
-        "arwo_reviewed_alias": 4,
-        "arwo_schedule_reference": 56,
+        "arwo_exact_name": 135,
+        "arwo_reviewed_alias": 9,
         "none": 1
       },
       "expenses_usd": 3198967527,
@@ -321,10 +311,8 @@
       "funds": 147,
       "mapped_funds": 143,
       "funds_by_method": {
-        "arwo_exact_name": 56,
-        "arwo_exact_name | arwo_schedule_reference": 2,
-        "arwo_reviewed_alias": 4,
-        "arwo_schedule_reference": 80,
+        "arwo_exact_name": 133,
+        "arwo_reviewed_alias": 9,
         "none": 4,
         "reviewed_schedule_title": 1
       },

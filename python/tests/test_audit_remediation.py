@@ -213,11 +213,8 @@ class AuditRemediationTests(unittest.TestCase):
             from secretariat_input_corrections import corrected_dict_rows
             arwo_total = sum(float(row['AMOUNT']) for row in corrected_dict_rows(Path('data') / path)
                              if int(row['YEAR']) == reporting_year and row['REFERENCE'] in references)
-            # Review F11: the RSCE row excludes the programme-budget share,
-            # which the overview has as a regular-budget row.
-            sys.path.insert(0, str(ROOT / 'python'))
-            from secretariat_controls import RSCE_PROGRAMME_BUDGET_SHARE
-            self.assertAlmostEqual(arwo_total + RSCE_PROGRAMME_BUDGET_SHARE[reporting_year], controls[lens], places=2)
+            # The RSCE row keeps the printed expenditure (with the programme-budget share).
+            self.assertAlmostEqual(arwo_total, controls[lens], places=2)
 
     def test_curacao_normalization(self):
         self.assertEqual(normalize_country_name('Cura├ºao'),'Curaçao')

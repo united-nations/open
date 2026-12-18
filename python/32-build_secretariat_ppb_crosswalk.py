@@ -95,6 +95,7 @@ NO_UNIT: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "UNMAS": ("no-unit", _ALL),
     "UNOP": ("no-unit", _ALL),
     "UNRISD": ("no-unit", _ALL),
+    "SWEO": ("no-unit", (2019, 2020, 2021, 2022, 2024)),
     # Tribunals and mechanisms with their own budgets.
     "ECCC": ("no-unit", _ALL),
     "MICT": ("no-unit", _ALL),
@@ -106,6 +107,7 @@ NO_UNIT: dict[str, tuple[str, tuple[int, ...] | None]] = {
     "MPTF-HTI": ("unallocated", _ALL),
     "MPTF-PBF": ("unallocated", _ALL),
     "OTHER": ("unallocated", _ALL),
+    "SPM": ("unallocated", (2022,)),
 }
 
 
