@@ -30,10 +30,7 @@ import {
   isJulyJuneRecord,
   locationPeriodSentence,
   peacekeepingPeriod,
-  recordsMeasure,
 } from "@/lib/secretariatAmountBasis";
-
-const capitalize = (text: string) => text[0].toUpperCase() + text.slice(1);
 import { useYearRanges } from "@/lib/useYearRanges";
 import {
   buildFieldMissionModel,
@@ -238,12 +235,6 @@ export function FieldMissionsMap({
             (entitiesData.aliases[record.code] ?? record.code) === code,
         )
       : [];
-  const mapMeasure =
-    model && current
-      ? recordsMeasure(
-          model.points.flatMap((point) => locationRecords(point.label)),
-        )
-      : "expenditure";
   const hasPeacekeeping = !!model?.points.some((point) =>
     locationRecords(point.label).some(isJulyJuneRecord),
   );
@@ -278,10 +269,7 @@ export function FieldMissionsMap({
             {missionLocationLabel(selectedPoint.data.location)}
           </p>
           <dl className="mt-4">
-            <dt>
-              {capitalize(recordsMeasure(locationRecords(selectedPoint.label)))}{" "}
-              in {overview.meta.year}
-            </dt>
+            <dt>Expenditure in {overview.meta.year}</dt>
             <dd className="text-xl font-bold tabular-nums">
               {formatBudget(selectedPoint.data.amount)}
             </dd>
@@ -529,8 +517,8 @@ export function FieldMissionsMap({
 
       <div className="mt-3 text-xs leading-relaxed text-gray-500">
         <p className="mb-2 max-w-2xl">
-          Groups cover all Secretariat expenditure. The map shows positive{" "}
-          {mapMeasure} for mission entities with geographic locations.
+          Groups cover all Secretariat expenditure. The map shows positive
+          expenditure for mission entities with geographic locations.
           {hasPeacekeeping &&
             ` Peacekeeping budget amounts cover ${peacekeepingPeriod(year, [])}.`}{" "}
           Support offices and bodies without a geographic location are outside

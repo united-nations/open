@@ -46,22 +46,19 @@ test("the full annual composition conserves expenditure and anchors each mission
   const model = buildFieldMissionModel(read(2025), geography, ["spm", "pko"]);
   near(
     model.totals.regional + model.totals.common + model.totals.unallocated,
-    // Round 3: + 5,635,161.63 (Peacebuilding Fund 2025 at schedule 8.1).
-    // Round 5: + 1,076,423.11 (every trust-fund year at schedule Total expenses).
-    // Review r6: + 39,532,806.41 (MSS and UIC 2025 under OTHER, as in 2023-2024).
-    // Owner decision 2026-12-18: - 39,532,806.41 (MSS 2025 under DPPA and UIC
-    // 2025 under UNOCI, the tags of the 2025 annual report data).
-    1121384803.53,
+    // Owner decision 2026-12-18: the tags of the 2025 annual report data (MSS
+    // under DPPA, UIC under UNOCI) and the compiled trust-fund amounts (no
+    // schedule totals: - 5,635,161.63 Peacebuilding Fund, - 1,076,423.11 others).
+    1114673218.79,
   );
   near(
     model.connectors.reduce(
       (sum, connector) => sum + connector.end - connector.start,
       0,
     ),
-    // Owner decision B3: ITC 2025 at 0.8322 lowers the 2025 total by 9,940,609.
-    // Round 5: trust funds at schedule Total expenses raise the 2025 total.
-    // Review r6c B1: UNEP 2025 extrabudgetary 2,810,000 lower (A/81/5/Add.7, p. 82).
-    42.577319502165444,
+    // Owner decision 2026-12-18: compiled trust-fund amounts (a lower 2025
+    // total); ITC 2025 at 0.8322; UNEP 2025 (A/81/5/Add.7, p. 82).
+    42.86527206991084,
   );
 });
 

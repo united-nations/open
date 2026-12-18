@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import ts from "typescript";
 
-// Exercise the production collector, following tests/secretariat-flows.mjs.
+// Exercise the production collector.
 function load(relative, overrides = {}) {
   const filename = path.resolve(relative);
   const source = ts.transpileModule(fs.readFileSync(filename, "utf8"), {

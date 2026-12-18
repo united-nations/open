@@ -148,7 +148,7 @@ test("the built index matches its profile when present", () => {
   assert.ok(["public", "preview", "full"].includes(index.siteVariant));
 });
 
-test("Secretariat overview download: no two rows differ only in amount", () => {
+test("Secretariat overview download: the old Open UN columns; only the source's own repeated rows differ only in amount", () => {
   const result = inVariant(
     "full",
     `
@@ -161,19 +161,38 @@ const [table] = downloadBuilder("/secretariat").build(reader).tables;
 const seen = new Set();
 let duplicates = 0;
 for (const row of table.rows) {
-  const { expenditure_usd, ...rest } = row;
+  const { amount, ...rest } = row;
   const key = JSON.stringify(rest);
   if (seen.has(key)) duplicates += 1;
   seen.add(key);
 }
-console.log(JSON.stringify({ rows: table.rows.length, duplicates }));
+console.log(JSON.stringify({ rows: table.rows.length, duplicates, columns: Object.keys(table.rows[0]) }));
 `,
   );
   assert.ok(result.rows > 2000);
-  assert.equal(result.duplicates, 0);
+  // The annual-report data itself has such rows (one fund-year in two rows);
+  // the earlier Open UN download has 117 of them for 2019-2023.
+  assert.equal(result.duplicates, 161);
+  assert.deepEqual(result.columns, [
+    "priority_area",
+    "part_id",
+    "part_description",
+    "section_id",
+    "section_description",
+    "un_entity",
+    "entity_code",
+    "entity_name",
+    "year",
+    "financial_year",
+    "amount",
+    "source_type",
+    "reference",
+    "note",
+    "fund_codes",
+  ]);
 });
 
-test("downloads mark amounts that are not reported expenditure and corrected rows", () => {
+test("downloads mark corrected peacekeeping assessment rows", () => {
   const result = inVariant(
     "full",
     `
@@ -182,36 +201,14 @@ import path from "node:path";
 import { moduleAt } from "./src/lib/tests/moduleAt.mjs";
 const { downloadBuilder } = await moduleAt("src/lib/downloads/registry.ts");
 const reader = { json: (file) => JSON.parse(fs.readFileSync(path.join("public/data", file), "utf8")) };
-const [overview] = downloadBuilder("/secretariat").build(reader).tables;
-const special = overview.rows
-  .filter((row) => !row.amount_basis.endsWith("_expenditure") && row.amount_basis !== "financial_statement_expenses")
-  .map((row) => [row.year, row.entity_code, row.amount_basis].join(" "));
-const converted = overview.rows
-  .filter((row) => row.amount_basis === "converted_expenditure")
-  .map((row) => [row.year, row.entity_code].join(" "));
 const [assessments] = downloadBuilder("/secretariat/peacekeeping-budget/contributors").build(reader).tables;
 const corrected = assessments.rows.filter((row) => row.source_correction);
 console.log(JSON.stringify({
-  special: special.sort(),
-  converted: converted.sort(),
   corrected: corrected.map((row) => [row.cycle, row.mission_code].join(" ")),
   parts: corrected.reduce((n, row) => n + (row.source_correction.match(/printed as/g) ?? []).length, 0),
 }));
 `,
   );
-  // Review S3-05/S3-06: ITC 2021 is converted expenditure; IRMCT 2025 is
-  // audited expenditure (A/81/5/Add.15). No row is an estimate or a budget.
-  // Owner decision (review r6b DL-02): ITC 2019 and 2020 are converted too.
-  assert.deepEqual(result.special, []);
-  assert.deepEqual(result.converted, [
-    "2019 ITC",
-    "2020 ITC",
-    "2021 ITC",
-    "2022 ITC",
-    "2023 ITC",
-    "2024 ITC",
-    "2025 ITC",
-  ]);
   assert.ok(result.corrected.every((row) => row.startsWith("2023/24 ")));
   // data/peacekeeping-source-corrections.json lists 18 reviewed rows.
   assert.equal(result.parts, 18);

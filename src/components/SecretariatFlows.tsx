@@ -29,10 +29,7 @@ import type { SecretariatOverviewData } from "@/types";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const columnOptions = {
-  funding: [
-    { value: "mechanism", label: "Funding mechanism" },
-    { value: "arrangement", label: "Funding arrangement" },
-  ],
+  funding: [{ value: "mechanism", label: "Funding mechanism" }],
   entity: [
     ...(SHOW_SECRETARIAT_ENTITY_CATEGORIES
       ? [{ value: "category", label: "Entity category" } as const]
