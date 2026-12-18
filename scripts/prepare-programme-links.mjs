@@ -82,21 +82,26 @@ for (const [id, keys] of Object.entries(source.byOpenNode)) {
   byNode[id] = chosen[0];
 }
 
-// Match keys for other years and stages; a key of nodes with different rows
+// Match keys for other years and stages. A key that 2025 nodes with
+// different rows share, or a node without links shares (e.g. subprogramme 1
+// of UNEP executive direction and subprogramme 1 of its programme of work),
 // is ambiguous and left out.
 const candidates = new Map();
-for (const [id, rowKey] of Object.entries(byNode)) {
-  const node = byId.get(id);
+for (const node of nodes) {
   const key = programmeLinkKey(node, budgetAncestors(node, byId));
   if (!key) continue;
-  (candidates.get(key) ?? candidates.set(key, new Set()).get(key)).add(rowKey);
+  (candidates.get(key) ?? candidates.set(key, new Set()).get(key)).add(
+    byNode[node.id] ?? null,
+  );
 }
 const byKey = {};
 const ambiguous = [];
 for (const [key, rowKeys] of [...candidates].sort(([a], [b]) =>
   a.localeCompare(b),
 )) {
-  if (rowKeys.size === 1) byKey[key] = [...rowKeys][0];
+  if (rowKeys.has(null)) {
+    if (rowKeys.size > 1) ambiguous.push(key);
+  } else if (rowKeys.size === 1) byKey[key] = [...rowKeys][0];
   else ambiguous.push(key);
 }
 
