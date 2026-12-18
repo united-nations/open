@@ -68,11 +68,15 @@ function Fact({
 }
 
 function ProgrammeLinksBlock({ row }: { row: ProgrammeLinkRow }) {
+  // A mandate count of 0 is not shown: not all entities list their mandates
+  // in the programme budget, the source of mandates.un.org, so 0 does not
+  // mean that there are no mandates.
+  const mandates = row.mandates.filter((scope) => scope.count > 0);
   const several = row.mandates.length > 1;
   return (
     <div>
       <div className="grid grid-cols-2 gap-4">
-        {row.mandates.length > 0 ? (
+        {mandates.length > 0 ? (
           <Fact
             label="Mandates"
             title="Documents cited for this part of the proposed programme budget 2027 (Mandate Registry)"
@@ -80,7 +84,7 @@ function ProgrammeLinksBlock({ row }: { row: ProgrammeLinkRow }) {
           >
             {several ? (
               <ul className="space-y-0.5">
-                {row.mandates.map((scope) => (
+                {mandates.map((scope) => (
                   <li key={scope.href}>
                     <span className="text-xs text-gray-600">
                       {mandateScopeLabel(scope.label)}:
@@ -90,7 +94,7 @@ function ProgrammeLinksBlock({ row }: { row: ProgrammeLinkRow }) {
                 ))}
               </ul>
             ) : (
-              <CountLink item={row.mandates[0]} />
+              <CountLink item={mandates[0]} />
             )}
           </Fact>
         ) : (
