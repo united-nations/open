@@ -224,7 +224,6 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
       "Trust funds are one part of extrabudgetary resources; other extrabudgetary resources are not shown.",
       "Only entities that report through the schedules of individual trust funds are included.",
       "An entity’s amount here can be lower than the extrabudgetary expenditure in the programme budget.",
-      "Expenditure comes from each fund’s schedule.",
       "Transfers between funds can appear in more than one account.",
     ],
   },
