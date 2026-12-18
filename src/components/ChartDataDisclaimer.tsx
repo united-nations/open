@@ -11,8 +11,8 @@ export function ChartDataDisclaimer() {
         aria-label="Data disclaimer"
         className="max-w-3xl rounded-lg border border-border bg-muted/30 px-4 py-3 text-sm leading-relaxed text-muted-foreground"
       >
-        Data on this website is not authoritative. Consult the original sources
-        for official figures, definitions and methods.{" "}
+        Figures on this website are compiled from published sources and can
+        contain errors. For official figures, check the original source.{" "}
         <Link
           href="/about/#disclaimer"
           className="underline underline-offset-2 hover:text-foreground"

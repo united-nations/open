@@ -94,7 +94,7 @@ for (const variant of ["public", "extended"]) {
         "Tables",
       ])
         assert.ok(page.headings.includes(heading), `${route}: ${heading}`);
-      assert.match(page.text, /not authoritative/, route);
+      assert.match(page.text, /authoritative source/, route);
       assert.doesNotMatch(page.text, /\bspending\b|workbook/i, route);
       for (const table of page.tables)
         for (const column of table.columns)

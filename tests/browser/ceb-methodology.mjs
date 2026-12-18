@@ -62,7 +62,7 @@ try {
               exact: true,
             })
             .innerText(),
-          /not authoritative/,
+          /check the original source/,
         );
         assert.equal(
           notice.includes("UNINFO"),
@@ -112,7 +112,7 @@ try {
       });
       assert.match(
         await disclaimer.innerText(),
-        /downloads is not authoritative/,
+        /its downloads are provided “as is” and “as available”/,
       );
       assert.equal(
         await disclaimer
