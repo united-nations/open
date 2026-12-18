@@ -15,7 +15,7 @@ see:
 sources:
   - { label: "UN System Chart", url: "https://sdgs.un.org/sites/default/files/2025-05/un_system_chart.pdf" }
 owner: open-data
-last_checked: 2026-12-16
+last_checked: 2026-12-18
 status: current
 ---
 The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.
@@ -23,4 +23,4 @@ The UN Secretariat is one of the organizations in the UN System, so the UN Syste
 - **UN System:** the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).
 - **UN Secretariat:** one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.
 
-On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some entities with their own financial statements, such as UNEP and UNODC, appear as organizations of their own.
+On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some entities with their own financial statements, such as UNEP and UNODC, appear separately.

@@ -37,7 +37,7 @@
       "budget cycle"
     ],
     "short": "Proposed is the amount that the Secretary-General requests, approved is the amount that the General Assembly approves, and expenditure is the amount used; each comes from a different document.",
-    "html": "<ul>\n<li><strong>Proposed:</strong> the amount that the Secretary-General requests for each budget period, for example in A/81/6 for 2027.</li>\n<li><strong>Approved:</strong> the amount that the General Assembly approves.</li>\n<li><strong>Expenditure:</strong> the amount used in the year, on the budget basis.</li>\n</ul>\n<p>For example, for 2024 the budget proposal is contained in A/78/6, the approved amount in A/79/6 and the expenditure in A/80/6. The amounts include staff assessment. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.</p>",
+    "html": "<ul>\n<li><strong>Proposed:</strong> the amount that the Secretary-General requests for each budget period, for example in A/81/6 for 2027.</li>\n<li><strong>Approved:</strong> the amount that the General Assembly approves, as reported in the next proposed programme budget.</li>\n<li><strong>Expenditure:</strong> the amount used in the year, on the budget basis.</li>\n</ul>\n<p>For example, for 2024 the budget proposal is contained in A/78/6, the approved amount as reported in A/79/6 and the expenditure in A/80/6. The amounts include staff assessment. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.</p>",
     "sources": [
       {
         "label": "Fifth Committee, documents for the programme budget",
@@ -473,7 +473,7 @@
       "accurate"
     ],
     "short": "The figures come from data that UN organizations and the UN Secretariat publish; check an important figure in its source.",
-    "html": "<p>The figures come from data that UN organizations and the UN Secretariat publish. Some figures are calculated from that data, such as sums and remainders, and some are extracted automatically from documents. Sources can also revise their data, so check an important figure in its source document or dataset. Most figures link to their source, and <a href=\"/about/\">Methodology</a> lists all sources. See also the <a href=\"/about/#disclaimer\">disclaimer</a>.</p>",
+    "html": "<p>The figures come from data that UN organizations and the UN Secretariat publish. Some figures are calculated from that data, such as sums and remainders, and some are extracted automatically from documents. Sources can also revise their data, so check an important figure in its source document or dataset. Most figures link to their source, and <a href=\"/about/\">Methodology</a> lists the sources. See also the <a href=\"/about/#disclaimer\">disclaimer</a>.</p>",
     "sources": [],
     "see": [],
     "datasets": ["site"],
@@ -653,7 +653,7 @@
       "regular budget"
     ],
     "short": "Each total measures something different: the audited accounts (UN System pages), the annual-report data (Secretariat overview) or regular-budget expenditure only (Programme budget).",
-    "html": "<p>Each total measures something different:</p>\n<ul>\n<li><strong>UN System pages: UN Secretariat and Peacekeeping Operations.</strong> Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are presented as separate organizations there.</li>\n<li><strong>Secretariat overview.</strong> Uses data from the Secretary-General’s annual report, by department, office and mission, including some funds and programmes and international tribunals.</li>\n<li><strong>Programme budget page.</strong> Regular-budget expenditure only, from the proposed programme budget documents, including staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
+    "html": "<p>Each total measures something different:</p>\n<ul>\n<li><strong>UN System pages: UN Secretariat and Peacekeeping Operations.</strong> Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are shown separately there.</li>\n<li><strong>Secretariat overview.</strong> Uses data from the Secretary-General’s annual report, by department, office and mission, including some funds and programmes and international tribunals.</li>\n<li><strong>Programme budget page.</strong> Regular-budget expenditure only, from the proposed programme budget documents, including staff assessment.</li>\n</ul>\n<p>Do not add these totals together or compare them as if they measured the same thing.</p>",
     "sources": [
       {
         "label": "CEB Financial Statistics",
@@ -718,7 +718,7 @@
       "specialized agencies"
     ],
     "short": "The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it and the two totals should not be added.",
-    "html": "<p>The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.</p>\n<ul>\n<li><strong>UN System:</strong> the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).</li>\n<li><strong>UN Secretariat:</strong> one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.</li>\n</ul>\n<p>On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some entities with their own financial statements, such as UNEP and UNODC, appear as organizations of their own.</p>",
+    "html": "<p>The UN Secretariat is one of the organizations in the UN System, so the UN System figures already include it. The two totals should not be added together.</p>\n<ul>\n<li><strong>UN System:</strong> the United Nations with its funds and programmes (such as UNICEF and UNDP), the specialized agencies (such as WHO and FAO) and related organizations (such as IAEA and IOM). The UN System pages show the financial statistics that these organizations report to the UN System Chief Executives Board for Coordination (CEB).</li>\n<li><strong>UN Secretariat:</strong> one of the six principal organs of the United Nations, led by the Secretary-General. It services the General Assembly, the Security Council and the other organs, and does the work they give it, through departments, offices, regional commissions, special political missions and peacekeeping operations. The UN Secretariat pages show its budgets in more detail, by department, office and mission.</li>\n</ul>\n<p>On the UN System pages, the Secretariat appears as “UN Secretariat” and “Peacekeeping Operations”, and some entities with their own financial statements, such as UNEP and UNODC, appear separately.</p>",
     "sources": [
       {
         "label": "UN System Chart",
@@ -765,7 +765,7 @@
   "unhcr-unrwa-unwomen": {
     "id": "unhcr-unrwa-unwomen",
     "kind": "faq",
-    "question": "Why do UNHCR, UNRWA and UN Women appear in the Secretariat’s budget?",
+    "question": "Why do UNHCR, UNRWA and UN Women appear in the programme budget?",
     "group": "who-is-counted",
     "rank": 2,
     "aliases": [
