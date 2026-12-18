@@ -87,7 +87,12 @@ const systemGroupingVisuals: Record<string, SystemGroupingVisual> = {
     textColor: "text-black",
     hexColor: "var(--color-open-system-category-neutral)",
   },
-  "Uncategorized": {
+  Other: {
+    bgColor: "bg-open-system-category-neutral",
+    textColor: "text-black",
+    hexColor: "var(--color-open-system-category-neutral)",
+  },
+  Uncategorized: {
     bgColor: "bg-open-system-category-neutral",
     textColor: "text-black",
     hexColor: "var(--color-open-system-category-neutral)",
@@ -120,6 +125,17 @@ export function getSystemGroupingStyle(grouping: string): SystemGroupingStyle {
       label: grouping,
     }
   );
+}
+
+// Groups that close a size-ordered treemap whatever their size.
+const TRAILING_SYSTEM_GROUPINGS = ["Other", "Uncategorized"];
+
+/**
+ * Sort rank for size-ordered views: 0 for System Chart groups, then the
+ * trailing groups in their fixed order.
+ */
+export function systemGroupingTrailingRank(grouping: string): number {
+  return TRAILING_SYSTEM_GROUPINGS.indexOf(grouping) + 1;
 }
 
 /**

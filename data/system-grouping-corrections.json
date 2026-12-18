@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "reference": {
+    "label": "UN System Chart (DGC 25-00005, March 2025)",
+    "url": "https://sdgs.un.org/sites/default/files/2025-05/un_system_chart.pdf"
+  },
+  "corrections": [
+    {
+      "entity": "IRMCT",
+      "derived": "Other Entities",
+      "corrected": "Other",
+      "citation": "System Chart lists IRMCT under Security Council subsidiary organs; established by S/RES/1966 (2010), https://digitallibrary.un.org/record/695418"
+    },
+    {
+      "entity": "UNAIDS",
+      "derived": "Other Entities",
+      "corrected": "Other",
+      "citation": "System Chart lists UNAIDS under ECOSOC Other Bodies; established by ECOSOC resolution 1994/24, https://www.unaids.org/sites/default/files/media_asset/Revised%20Governance%20Handbook_2020.pdf"
+    },
+    {
+      "entity": "UNCCD",
+      "derived": "Other Entities",
+      "corrected": "Other",
+      "citation": "Not on the System Chart; treaty secretariat with an institutional linkage to the UN approved by A/RES/52/198, https://www.unccd.int/news-stories/press-releases/unccd-executive-secretary-sworn-un-headquarters"
+    },
+    {
+      "entity": "UNFCCC",
+      "derived": "Related Organizations",
+      "corrected": "Other",
+      "citation": "Not on the System Chart and has no relationship agreement (Chart note 3); treaty secretariat with an institutional linkage to the UN endorsed by A/RES/50/115 and continued by A/RES/61/201, https://unfccc.int/node/188"
+    },
+    {
+      "entity": "UNITAID",
+      "derived": "Other Entities",
+      "corrected": "Specialized Agencies",
+      "citation": "Hosted by WHO and not a separate legal entity (Unitaid Constitution), https://www.who.int/about/collaboration/partnerships/hosted-partnerships"
+    }
+  ]
+}

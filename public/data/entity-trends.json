@@ -23,6 +23,7 @@
       "Funds and Programmes",
       "UN Secretariat",
       "Specialized Agencies",
+      "Other",
       "Research and Training"
     ],
     "entitiesByGroup": {
@@ -34,17 +35,12 @@
         "ISA",
         "ITLOS",
         "OPCW",
-        "UNFCCC",
         "WTO"
       ],
       "Other Entities": [
-        "IRMCT",
         "ITC",
         "UN Women",
-        "UNAIDS",
-        "UNCCD",
         "UNHCR",
-        "UNITAID",
         "UNOPS",
         "UNRWA"
       ],
@@ -75,10 +71,17 @@
         "UN Tourism",
         "UNESCO",
         "UNIDO",
+        "UNITAID",
         "UPU",
         "WHO",
         "WIPO",
         "WMO"
+      ],
+      "Other": [
+        "IRMCT",
+        "UNAIDS",
+        "UNCCD",
+        "UNFCCC"
       ],
       "Research and Training": [
         "UNICRI",
@@ -199,125 +202,125 @@
       },
       {
         "year": 2017,
-        "revenue": 2923947358.47,
-        "expenses": 2912636164.0
+        "revenue": 2838249245.12,
+        "expenses": 2817282330.0
       },
       {
         "year": 2018,
-        "revenue": 3255817217.85,
-        "expenses": 3225975333.35
+        "revenue": 3156765527.85,
+        "expenses": 3134817660.35
       },
       {
         "year": 2019,
-        "revenue": 3498072420.58,
-        "expenses": 3481236508.4205914
+        "revenue": 3412865060.15,
+        "expenses": 3389579896.4205914
       },
       {
         "year": 2020,
-        "revenue": 3699039727.68,
-        "expenses": 3616548557.6172304
+        "revenue": 3626323929.68,
+        "expenses": 3543319474.6172304
       },
       {
         "year": 2021,
-        "revenue": 4025110428.9099994,
-        "expenses": 3964720007.0729403
+        "revenue": 3932301605.9099994,
+        "expenses": 3871168692.0729403
       },
       {
         "year": 2022,
-        "revenue": 4452920178.2,
-        "expenses": 4460159010.6
+        "revenue": 4340248816.2,
+        "expenses": 4327651879.6
       },
       {
         "year": 2023,
-        "revenue": 5206379261.01,
-        "expenses": 5061778482.42
+        "revenue": 5090691378.01,
+        "expenses": 4937467265.42
       },
       {
         "year": 2024,
-        "revenue": 5333843917.94,
-        "expenses": 5231501113.97
+        "revenue": 5203380036.94,
+        "expenses": 5109119300.97
       },
       {
         "year": 2025,
-        "revenue": 4602117833.846488,
-        "expenses": 4789387390.229007
+        "revenue": 4481896117.846488,
+        "expenses": 4644112152.229007
       }
     ],
     "Other Entities": [
       {
         "year": 2011,
-        "revenue": 3260373985.65,
-        "expenses": 3480529099.0
+        "revenue": 2991160985.65,
+        "expenses": 3159728099.0
       },
       {
         "year": 2012,
-        "revenue": 4634641056.2,
-        "expenses": 4238606268.0
+        "revenue": 4381097031.2,
+        "expenses": 3958692777.0
       },
       {
         "year": 2013,
-        "revenue": 5716018854.7,
-        "expenses": 4756980753.0
+        "revenue": 5432550317.7,
+        "expenses": 4461785338.0
       },
       {
         "year": 2014,
-        "revenue": 5789693092.99,
-        "expenses": 5980590844.0
+        "revenue": 5512047125.99,
+        "expenses": 5684865647.0
       },
       {
         "year": 2015,
-        "revenue": 6093867563.51,
-        "expenses": 5995737410.0
+        "revenue": 5867960960.51,
+        "expenses": 5701800603.0
       },
       {
         "year": 2016,
-        "revenue": 6668494556.5,
-        "expenses": 6546307480.0
+        "revenue": 6439788151.5,
+        "expenses": 6364557425.0
       },
       {
         "year": 2017,
-        "revenue": 7038095161.49,
-        "expenses": 6669335115.0
+        "revenue": 6805057715.49,
+        "expenses": 6495964015.0
       },
       {
         "year": 2018,
-        "revenue": 7511237631.690001,
-        "expenses": 7057482465.47
+        "revenue": 7100837361.690001,
+        "expenses": 6656816568.47
       },
       {
         "year": 2019,
-        "revenue": 7527848777.99,
-        "expenses": 7594247939.98
+        "revenue": 7048333695.99,
+        "expenses": 7161495029.98
       },
       {
         "year": 2020,
-        "revenue": 8233613031.65,
-        "expenses": 7720389674.43341
+        "revenue": 7738766918.65,
+        "expenses": 7271604160.43341
       },
       {
         "year": 2021,
-        "revenue": 9086117523.22,
-        "expenses": 8315308432.038924
+        "revenue": 8615439268.71,
+        "expenses": 7725840042.038924
       },
       {
         "year": 2022,
-        "revenue": 9792238307.0,
-        "expenses": 9088838071.0
+        "revenue": 9283890710.0,
+        "expenses": 8595657375.0
       },
       {
         "year": 2023,
-        "revenue": 8834038921.02,
-        "expenses": 9227654951.0
+        "revenue": 8299370153.02,
+        "expenses": 8723926486.0
       },
       {
         "year": 2024,
-        "revenue": 8919119339.99,
-        "expenses": 8960761599.413801
+        "revenue": 8379604925.99,
+        "expenses": 8444719484.4138
       },
       {
         "year": 2025,
-        "revenue": 9272255274.348,
-        "expenses": 9445218248.449999
+        "revenue": 8850810387.727999,
+        "expenses": 8965338864.72
       }
     ],
     "Funds and Programmes": [
@@ -512,43 +515,120 @@
       },
       {
         "year": 2018,
-        "revenue": 9082049333.98,
-        "expenses": 8109275760.885
+        "revenue": 9272713333.98,
+        "expenses": 8325604760.885
       },
       {
         "year": 2019,
-        "revenue": 9322817829.26,
-        "expenses": 8783040867.519
+        "revenue": 9571820829.26,
+        "expenses": 9025066867.519
       },
       {
         "year": 2020,
-        "revenue": 10723393791.51,
-        "expenses": 9120920922.141705
+        "revenue": 10948771791.51,
+        "expenses": 9378170922.141705
       },
       {
         "year": 2021,
-        "revenue": 11379504913.83,
-        "expenses": 10092345210.028683
+        "revenue": 11573147913.83,
+        "expenses": 10454482210.028683
       },
       {
         "year": 2022,
-        "revenue": 12554056094.79,
-        "expenses": 10392348169.87
+        "revenue": 12738010094.79,
+        "expenses": 10582028169.87
       },
       {
         "year": 2023,
-        "revenue": 11314376607.11,
-        "expenses": 10906698986.55
+        "revenue": 11529697607.11,
+        "expenses": 11100063986.55
       },
       {
         "year": 2024,
-        "revenue": 11376776271.19,
-        "expenses": 10635937924.02
+        "revenue": 11559598271.19,
+        "expenses": 10812978924.02
       },
       {
         "year": 2025,
-        "revenue": 11754861582.224178,
-        "expenses": 10749612150.10604
+        "revenue": 11975361193.244179,
+        "expenses": 10946803150.10604
+      }
+    ],
+    "Other": [
+      {
+        "year": 2011,
+        "revenue": 269213000.0,
+        "expenses": 320801000.0
+      },
+      {
+        "year": 2012,
+        "revenue": 253544025.0,
+        "expenses": 279913491.0
+      },
+      {
+        "year": 2013,
+        "revenue": 283468537.0,
+        "expenses": 295195415.0
+      },
+      {
+        "year": 2014,
+        "revenue": 277645967.0,
+        "expenses": 295725197.0
+      },
+      {
+        "year": 2015,
+        "revenue": 225906603.0,
+        "expenses": 293936807.0
+      },
+      {
+        "year": 2016,
+        "revenue": 228706405.0,
+        "expenses": 181750055.0
+      },
+      {
+        "year": 2017,
+        "revenue": 318735559.35,
+        "expenses": 268724934.0
+      },
+      {
+        "year": 2018,
+        "revenue": 318787960.0,
+        "expenses": 275494570.0
+      },
+      {
+        "year": 2019,
+        "revenue": 315719442.43,
+        "expenses": 282383522.0
+      },
+      {
+        "year": 2020,
+        "revenue": 342183911.0,
+        "expenses": 264764597.0
+      },
+      {
+        "year": 2021,
+        "revenue": 369844077.51,
+        "expenses": 320882705.0
+      },
+      {
+        "year": 2022,
+        "revenue": 437064959.0,
+        "expenses": 436007827.0
+      },
+      {
+        "year": 2023,
+        "revenue": 435035651.0,
+        "expenses": 434674682.0
+      },
+      {
+        "year": 2024,
+        "revenue": 487156295.0,
+        "expenses": 461382928.0
+      },
+      {
+        "year": 2025,
+        "revenue": 321166991.6,
+        "expenses": 427963621.73
       }
     ],
     "Research and Training": [
