@@ -8,7 +8,7 @@ import { PageHeading } from "@/components/PageHeading";
 import { RegularBudgetContributorsTreemap } from "@/components/RegularBudgetContributorsTreemap";
 
 export const metadata: Metadata = {
-  title: "UN Programme Budget — Contributors",
+  title: "UN Programme Budget — Assessed Contributions",
 };
 
 export default function ContributorsPage() {
@@ -36,7 +36,7 @@ export default function ContributorsPage() {
             : "Member States pay for the UN regular budget through assessed contributions: amounts that the General Assembly sets for each Member State with an agreed scale. Compare the assessments and track payment status over time."
         }
       />
-      <section id="programme-budget-contributors" aria-label="Contributors">
+      <section id="programme-budget-contributors" aria-label="Assessed contributions">
         <PageBody>
           <RegularBudgetContributorsTreemap />
         </PageBody>
