@@ -170,43 +170,9 @@ export default function AboutPage() {
           </SectionHeading>
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
-              Figures are shown as the source publishes them. The exceptions are
-              currency conversions, labelled balances, two substitutions in the
-              2025 Secretariat overview and reviewed corrections of clear source
-              errors. Each correction uses the same or a later official
-              document:
-              <ul className="mt-1.5 list-[circle] space-y-1 pl-5">
-                <li>
-                  Programme budget: a wrong year header (A/76/6, table 8.32) is
-                  read as the year that the related tables give, the 2021
-                  proposed section 31 total comes from the annex, and the 2024
-                  extrabudgetary expenditure of the International, Impartial and
-                  Independent Mechanism, printed as 6 582.27 in A/80/6 (Sect.
-                  8), is read as 6,582.7 thousand, as its subtotal and total
-                  give. The detail panels link to the source page of each
-                  corrected figure.
-                </li>
-                <li>
-                  Peacekeeping assessments: in two 2023/24 circulars, rows
-                  printed against the wrong Member State are given under the
-                  Member State whose rates they carry. The detail panels and the
-                  download mark these rows.
-                </li>
-                <li>
-                  Secretariat overview: input rows that differ from the printed
-                  source, for example in the amount, the document or as a
-                  duplicate, are corrected. The download gives the note and the
-                  document of each row.
-                </li>
-                <li>
-                  The 2025 Secretariat overview gives peacekeeping and support
-                  account expenditure from the performance reports in place of
-                  the apportionments. The 2025 figure of the International
-                  Residual Mechanism for Criminal Tribunals is its expenditure
-                  in its audited financial statements (A/81/5/Add.15). The
-                  download gives the basis of each amount.
-                </li>
-              </ul>
+              Figures are shown as the source datasets and official reports give
+              them. Where a figure comes from a different official document, the
+              detail panels and downloads give that document.
             </li>
             <li>
               Totals are sums of the source figures. Where the parts and the
