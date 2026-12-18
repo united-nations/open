@@ -82,7 +82,9 @@ for (const [id, keys] of Object.entries(source.byOpenNode)) {
   byNode[id] = chosen[0];
 }
 
-// Match keys for other years and stages. A key that 2025 nodes with
+// Match keys for other years and stages (a subprogramme key includes its
+// name, so a renumbered subprogramme does not get the links of another one).
+// A key that 2025 nodes with
 // different rows share, or a node without links shares (e.g. subprogramme 1
 // of UNEP executive direction and subprogramme 1 of its programme of work),
 // is ambiguous and left out.

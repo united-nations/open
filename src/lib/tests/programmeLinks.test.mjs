@@ -14,6 +14,7 @@ const {
   entityProgrammeLinks,
   budgetAncestors,
   mandateScopeLabel,
+  subprogrammeNameKey,
 } = await moduleAt("src/lib/programmeLinks.ts");
 
 const json = (file) =>
@@ -81,7 +82,7 @@ test("2025 nodes: a node gets the row of its own level", () => {
   assert.equal(find("part-II"), null);
 });
 
-test("other years: the same node id, else the same section, unit, kind and code", () => {
+test("other years: the same node id, else the same section, unit, kind, code and name", () => {
   const find = lookup("budget-ppb-approved-2020.json");
   assert.equal(find("section-2").level, "section");
   const nodes = json("budget-ppb-approved-2020.json").nodes;
@@ -92,8 +93,11 @@ test("other years: the same node id, else the same section, unit, kind and code"
   assert.ok(matched.length > byId.length, `${matched.length}/${byId.length}`);
 });
 
-test("ambiguous keys are left out, and an unmatched node has no links", () => {
-  assert.equal(links.byKey["subprogramme|15|UN-Habitat|3"], undefined);
+test("an unmatched node has no links; keys carry the subprogramme name", () => {
+  // Without the name, UN-Habitat subprogramme 3 was ambiguous in 2025.
+  for (const key of Object.keys(links.byKey))
+    if (key.startsWith("subprogramme|"))
+      assert.equal(key.split("|").length, 5, key);
   const node = {
     id: "section-99~nothing~x",
     parentId: null,
@@ -105,6 +109,30 @@ test("ambiguous keys are left out, and an unmatched node has no links", () => {
     basis: "printed",
   };
   assert.equal(programmeLinksOf(links, node, []), null);
+});
+
+test("a subprogramme with the same number but another name gets no links", () => {
+  const nodes = json("budget-ppb-expenditure-2025.json").nodes;
+  const byId = new Map(nodes.map((node) => [node.id, node]));
+  const node = nodes.find(
+    (item) => item.kind === "subprogramme" && links.byNode[item.id],
+  );
+  const ancestors = budgetAncestors(node, byId);
+  const renamed = { ...node, id: `${node.id}-renamed`, label: "Another name" };
+  assert.equal(programmeLinksOf(links, renamed, ancestors), null);
+  const renumbered = {
+    ...node,
+    id: `${node.id}-renamed`,
+    label: `Subprogramme ${node.code}. ${node.label.toUpperCase()}`,
+  };
+  assert.equal(
+    programmeLinksOf(links, renumbered, ancestors),
+    links.rows[links.byNode[node.id]],
+  );
+  assert.equal(
+    subprogrammeNameKey("Sub-programme 3: Peace & Security"),
+    "peace and security",
+  );
 });
 
 test("overview entities by code", () => {

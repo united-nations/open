@@ -7,7 +7,8 @@
  * (scripts/prepare-programme-links.mjs). It is keyed by the node ids of
  * budget-ppb-expenditure-2025.json. Mandates and results have no year, so a
  * node of another year or stage gets the links of the same 2025 node: the
- * same id, else the same match key (section, budget unit, kind and code).
+ * same id, else the same match key (section, budget unit, kind and code;
+ * for a subprogramme also its name, because numbers change between years).
  * Mandate counts of different levels overlap; never add them up.
  */
 import type { BudgetNode } from "@/types";
@@ -59,9 +60,26 @@ export function programmeLinksContent(file: ProgrammeLinksFile): string {
 const ENTITY_VIEW_CLONE = "~entity-detail~";
 
 /**
+ * A subprogramme name for comparison: lower case, without accents, a
+ * "Subprogramme N" prefix or punctuation.
+ */
+export function subprogrammeNameKey(label: string): string {
+  return label
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/^\s*sub-?programme\s+\d+\s*[.:\-–—]?\s*/, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
+/**
  * The key that matches a node of any edition to the 2025 node: section code,
  * budget unit (entity acronym, else its id within the section), kind and
- * code. `ancestors` run from the parent up to the root. Null for nodes that
+ * code, and for a subprogramme its name (subprogrammeNameKey): special
+ * political missions and some entities number their subprogrammes again, so
+ * the number alone can point to a different subprogramme. `ancestors` run from the parent up to the root. Null for nodes that
  * have no links (not a section, budget unit or subprogramme).
  */
 export function programmeLinkKey(
@@ -79,8 +97,11 @@ export function programmeLinkKey(
   if (!unit.id.startsWith(`${section.id}~`) && !unit.entity?.acronym)
     return null;
   if (node === unit) return `unit|${section.code}|${unitKey}`;
-  if (node.kind === "subprogramme" && node.code)
-    return `subprogramme|${section.code}|${unitKey}|${node.code}`;
+  if (node.kind === "subprogramme" && node.code) {
+    const name = subprogrammeNameKey(node.label);
+    if (!name) return null;
+    return `subprogramme|${section.code}|${unitKey}|${node.code}|${name}`;
+  }
   return null;
 }
 
