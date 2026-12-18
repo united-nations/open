@@ -244,7 +244,6 @@ try {
   await checkControls(section);
   await checkLabelLayout(section);
   await checkRibbonColors(section);
-  await select(section, "Left column", "Funding arrangement");
   await select(section, "Middle column", "Entity");
   assert.equal(
     await section

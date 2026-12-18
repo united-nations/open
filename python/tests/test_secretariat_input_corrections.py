@@ -65,11 +65,14 @@ class InputCorrectionTests(unittest.TestCase):
 
     def test_every_record_is_cited_grouped_and_applied(self):
         doc = document()
-        self.assertEqual(doc["disabledGroups"], [])
+        # Owner decision 2026-12-18: only clear errors are applied; the other
+        # records stay as checks of the compiled values (groups "*-not-applied").
+        disabled = doc["disabledGroups"]
+        self.assertTrue(disabled and all(g.endswith("-not-applied") for g in disabled))
         self.assertEqual(len(doc["corrections"]), 554)
         _, applied = corrections.apply(doc, sources())
-        self.assertEqual(sum(applied.values()), 554)
-        self.assertEqual({g: v["records"] for g, v in doc["groups"].items()}, dict(applied))
+        self.assertEqual(sum(applied.values()), 60)
+        self.assertEqual({g: v["records"] for g, v in doc["groups"].items() if g not in disabled}, dict(applied))
         for record in doc["corrections"]:
             self.assertTrue(record["reason"], record["id"])
             self.assertTrue(all(c["document"] and c["page"] for c in record["citations"]), record["id"])
@@ -131,10 +134,10 @@ class InputCorrectionTests(unittest.TestCase):
 
     def test_disabled_group_keeps_the_compiled_values(self):
         doc, texts = document(), sources()
-        doc["disabledGroups"] = ["itc-chf-rate"]
+        doc["disabledGroups"] = [*doc["disabledGroups"], "itc-chf-rate"]
         corrected, applied = corrections.apply(doc, texts)
         self.assertNotIn("itc-chf-rate", applied)
-        self.assertEqual(sum(applied.values()), 547)
+        self.assertEqual(sum(applied.values()), 53)
         compiled = {k: list(csv.DictReader(io.StringIO(v))) for k, v in texts.items()}
         rows = {k: list(csv.DictReader(io.StringIO(v))) for k, v in corrected.items()}
         itc = lambda table: sorted(r["AMOUNT"] for t in table.values() for r in t

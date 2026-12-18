@@ -8,7 +8,6 @@ The export fails when an input row disagrees with a printed control and the
 difference is not in ``data/secretariat-overview-reviewed-differences.json``
 (``secretariat_controls.py``), or when an ITC row does not reproduce the
 Swiss-franc conversion in its note (``reconcile_arwo_chf_rates.py``).
-Every record carries ``amountBasis``: what its amount measures.
 """
 
 import json

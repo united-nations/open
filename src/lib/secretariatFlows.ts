@@ -5,10 +5,7 @@ import type {
   SankeySelection,
 } from "@un-eosg/ui/sankey";
 import type { SecretariatOverviewData } from "@/types";
-import {
-  fundingArrangementColor,
-  priorityAreaColor,
-} from "./secretariatGroupings";
+import { priorityAreaColor } from "./secretariatGroupings";
 
 export interface SecretariatRecord {
   id: string;
@@ -55,7 +52,6 @@ export const edgeKey = (source: string, target: string) =>
 
 export type SecretariatFlowDimension =
   | "mechanism"
-  | "arrangement"
   | "category"
   | "entity"
   | "priority";
@@ -64,11 +60,6 @@ export const SECRETARIAT_FLOW_DIMENSIONS = {
     column: 0,
     label: "Funding mechanism",
     heading: "Funding mechanisms",
-  },
-  arrangement: {
-    column: 0,
-    label: "Funding arrangement",
-    heading: "Funding arrangements",
   },
   category: {
     column: 1,
@@ -79,7 +70,7 @@ export const SECRETARIAT_FLOW_DIMENSIONS = {
   priority: { column: 2, label: "Priority area", heading: "Priority areas" },
 } as const;
 export interface SecretariatFlowChoices {
-  funding: "mechanism" | "arrangement" | "none";
+  funding: "mechanism" | "none";
   entity: "category" | "entity" | "none";
   priority: "priority" | "none";
 }
@@ -168,16 +159,6 @@ function dimensionNode(
         color: source.color,
       };
     }
-    case "arrangement":
-      return {
-        id: "fund:" + row.arrangement.family,
-        column,
-        label: data.meta.funding_families[row.arrangement.family],
-        color: fundingArrangementColor(row.arrangement.family),
-        order: Object.keys(data.meta.funding_families).indexOf(
-          row.arrangement.family,
-        ),
-      };
     case "category":
       return {
         id: "group:" + row.group,
@@ -205,69 +186,6 @@ function dimensionNode(
   }
 }
 
-// The source uses one generic arrangement for unitemized resources.
-// Expand by reporting entity without inventing named funds or allocations.
-const arrangementIdentity = (row: SecretariatRecord) =>
-  row.arrangement.family === "unitemized"
-    ? { id: `unitemized:entity:${row.code}`, label: `${row.code} XB` }
-    : row.arrangement;
-
-function arrangementPaths(
-  data: SecretariatOverviewData,
-  rows: SecretariatRecord[],
-  expanded: ReadonlySet<string>,
-  limit: number,
-) {
-  const visibleFunds = new Set<string>();
-  for (const family of expanded) {
-    const totals = new Map<string, number>();
-    for (const row of rows.filter((r) => r.arrangement.family === family)) {
-      const { id } = arrangementIdentity(row);
-      totals.set(id, (totals.get(id) ?? 0) + Math.abs(row.amount));
-    }
-    [...totals]
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-      .slice(0, limit)
-      .forEach(([id]) => visibleFunds.add(id));
-  }
-  return rows.map((row) => {
-    const { family } = row.arrangement;
-    const { id, label } = arrangementIdentity(row);
-    const detail = expanded.has(family);
-    const further = detail && !visibleFunds.has(id);
-    return {
-      ...dimensionNode(data, row, "arrangement", 0),
-      color: fundingArrangementColor(
-        family,
-        detail && !further ? row.code : undefined,
-      ),
-      id: "fund:" + (detail ? (further ? family + ":further" : id) : family),
-      label: detail
-        ? further
-          ? "Further identified arrangements"
-          : label
-        : data.meta.funding_families[family],
-      isAggregate: further,
-    };
-  });
-}
-
-export function buildSecretariatFlows(
-  data: SecretariatOverviewData,
-  rows: SecretariatRecord[],
-  expanded: ReadonlySet<string>,
-  limit = 12,
-) {
-  const arrangements = arrangementPaths(data, rows, expanded, limit);
-  return assembleFlows(
-    rows,
-    rows.map((row, index) => [
-      arrangements[index],
-      dimensionNode(data, row, "category", 1),
-      dimensionNode(data, row, "priority", 2),
-    ]),
-  );
-}
 export type SecretariatFlowModel = ReturnType<typeof assembleFlows>;
 
 /** Direct funding-source to priority-area flows, preserving signed source records. */
@@ -296,25 +214,14 @@ export function buildSecretariatColumnFlows(
   const dimensions = secretariatFlowDimensions(choices);
   if (dimensions.length < 2)
     throw new Error("Select at least two flow dimensions");
-  const arrangements =
-    choices.funding === "arrangement"
-      ? arrangementPaths(data, rows, new Set(["unitemized"]), Infinity)
-      : [];
-  const paths = rows.map((row, index) =>
-    dimensions.map((dimension) => {
-      const column = slots.indexOf(dimension);
-      return dimension === "arrangement"
-        ? { ...arrangements[index], column }
-        : dimensionNode(data, row, dimension, column);
-    }),
+  const paths = rows.map((row) =>
+    dimensions.map((dimension) =>
+      dimensionNode(data, row, dimension, slots.indexOf(dimension)),
+    ),
   );
   dimensions.forEach((dimension, index) => {
     const column = slots.indexOf(dimension);
-    if (
-      !Number.isFinite(limit) ||
-      (dimension !== "entity" && dimension !== "arrangement")
-    )
-      return;
+    if (!Number.isFinite(limit) || dimension !== "entity") return;
     const totals = new Map<string, number>();
     for (let rowIndex = 0; rowIndex < rows.length; rowIndex++) {
       const id = paths[rowIndex][index].id;
@@ -332,7 +239,7 @@ export function buildSecretariatColumnFlows(
         path[index] = {
           id: dimension + ":remaining",
           column,
-          label: `${tail.size} other ${dimension === "entity" ? "entities" : "arrangements"}`,
+          label: `${tail.size} other entities`,
           color: "var(--color-dusty-gray)",
           isAggregate: true,
         };

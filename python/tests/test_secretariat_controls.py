@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "python"))
 import json  # noqa: E402
 
-from secretariat_controls import check_overview_controls, entity_statement_controls, other_revenue_measure, overview_differences, unexplained  # noqa: E402
+from secretariat_controls import check_overview_controls, entity_statement_controls, overview_differences, unexplained  # noqa: E402
 from secretariat_expenses import load_secretariat_expenses  # noqa: E402
 
 # Last commit before the reviewed corrections (2026-12-16).
@@ -41,25 +41,20 @@ class OverviewControlTests(unittest.TestCase):
         for expected in ["('trust_fund_expenses', 2022, 'OCHA:DDN')",       # S-01
                          "('peacekeeping_component', 2025, 'UNMISS')",      # S-04
                          "('peacekeeping_component', 2025, 'SUPPORT_ACCOUNT')",
-                         "('peacekeeping_component', 2020, 'OTHER')",       # S-10
-                         "('regular_budget_section', 2020, '27')",          # S-06 Ebola
+                         "('regular_budget_section', 2020, '23')",          # UNCTAD in OHCHR
+                         "('entity_statement_expenses', 2025, 'UNEP')",
                          "('regular_budget_section', 2022, '29G')"]:        # S-15
             self.assertIn(expected, message)
 
-    def test_rsce_programme_budget_share_is_counted_once(self):
-        # Review F11: printed RSCE expenditure (e.g. A/78/726: 41,733,700 for
-        # 2022/23) is inclusive of the section 3 share (2,141,100), which is
-        # also the RSCE regular-budget row.
-        from secretariat_controls import RSCE_PROGRAMME_BUDGET_SHARE
+    def test_rsce_peacekeeping_rows_are_the_printed_expenditure(self):
+        # The compilation keeps the printed RSCE expenditure, which includes the
+        # share charged to programme budget section 3; the overview keeps it.
         frame = load_secretariat_expenses()
-        rsce = frame[frame.ENTITY == "RSCE"]
+        rsce = frame[(frame.ENTITY == "RSCE") & (frame.SOURCE_TYPE == "Other Assessed")]
         printed = {2019: 31_436_100, 2020: 35_375_900, 2021: 36_284_500, 2022: 39_751_400,
                    2023: 41_733_700, 2024: 43_533_200, 2025: 48_000_700}
         for year, expenditure in printed.items():
-            rows = rsce[rsce.YEAR.astype(int) == year]
-            self.assertAlmostEqual(rows.AMOUNT.sum(), expenditure, places=0)
-            budget = rows[rows.SOURCE_TYPE == "Regular assessed"].AMOUNT.sum()
-            self.assertAlmostEqual(budget, RSCE_PROGRAMME_BUDGET_SHARE[year], places=0)
+            self.assertAlmostEqual(rsce[rsce.YEAR.astype(int) == year].AMOUNT.sum(), expenditure, places=0)
 
     def test_regular_budget_control_is_the_printed_introduction(self):
         controls = json.loads((ROOT / "data/regular-budget-introduction-controls.json").read_text())["years"]
@@ -83,21 +78,11 @@ class OverviewControlTests(unittest.TestCase):
             self.assertTrue(entry["reason"] and entry["status"], entry)
             if entry["check"] != "voluntary_without_control":
                 self.assertGreater(abs(entry["difference"]), 1_000, entry)
-        # Owner decision: one measure. Trust-fund rows use the schedule's
-        # "Total expenses"; no difference is accepted as another measure.
-        self.assertFalse([e for e in reviewed if e["status"] == "reviewed_measure"])
 
-    def test_no_fund_year_uses_total_expenses_less_other_revenue(self):
-        self.assertEqual(other_revenue_measure(load_secretariat_expenses()), [])
-        try:
-            old = frame_at("8057aa7")
-        except subprocess.CalledProcessError:
-            self.skipTest("history not available")
-        self.assertEqual(len(other_revenue_measure(old)), 429)
-
-    def test_ocha_rows_equal_the_schedules(self):
-        keys = {k[2] for k in overview_differences() if k[0] == "trust_fund_expenses"}
-        self.assertFalse({k for k in keys if k.startswith("OCHA:")})
+    def test_ocha_ddn_2022_counts_once(self):
+        # The second DDN row of 2022 (246,847,737) is removed; the remaining row
+        # is within 0.1 million of the printed schedule Total expenses.
+        self.assertEqual(overview_differences()[("trust_fund_expenses", 2022, "OCHA:DDN")], 76_921)
 
     def test_every_voluntary_row_has_a_control_or_a_listed_reason(self):
         listed = {(r["year"], r["key"]) for r in json.loads(
@@ -117,7 +102,9 @@ class OverviewControlTests(unittest.TestCase):
         self.assertFalse([k for k in overview_differences() if k[0] == "entity_statement_expenses"])
 
     def test_peacekeeping_rows_equal_printed_expenditure(self):
-        self.assertFalse([k for k in overview_differences() if k[0] == "peacekeeping_component"])
+        # 2020: the compilation's budgeted voluntary contributions in kind (744,200) are kept.
+        self.assertEqual({k: v for k, v in overview_differences().items() if k[0] == "peacekeeping_component"},
+                         {("peacekeeping_component", 2020, "OTHER"): 744_200})
 
 
 class CorrectionRecordTests(unittest.TestCase):
