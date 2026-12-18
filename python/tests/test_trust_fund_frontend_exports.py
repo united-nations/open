@@ -217,6 +217,12 @@ class TrustFundFrontendExportTests(unittest.TestCase):
         self.assertEqual(selected.iloc[2].flow_type, "other_transfer_allocation_internal_transfers")
         self.assertEqual(canonical_counterparty("UNDP MPTF"), canonical_counterparty("UNDP Multi-Partner Trust Fund - MPTF"))
 
+    def test_entity_without_a_shared_name_fails(self) -> None:
+        from trust_fund_frontend_exports import entity_name
+        self.assertEqual(entity_name("UNMAPPED", {}), "Unmapped Trust Funds")
+        with self.assertRaises(ValueError):
+            entity_name("NEW-OFFICE", {})
+
     def test_missing_mapping_does_not_drop_funds_or_signed_expenses(self) -> None:
         facts = pd.DataFrame([
             {"calendar_year": 2024, "period_year": 2024, "fund_code": code,
@@ -231,7 +237,7 @@ class TrustFundFrontendExportTests(unittest.TestCase):
              "approved_for_aggregation": False, "audited_entity_code": None},
         ])
         funds = pd.DataFrame([{"fund_code": code, "fund_name": name} for code, name in [("AAA", "Fund A"), ("BBB", "Fund B"), ("CCC", "Fund C")]])
-        result = build_entity_export(2024, facts, crosswalk, {"symbol": "Source", "landing_page_url": "https://example.org"}, {}, funds)
+        result = build_entity_export(2024, facts, crosswalk, {"symbol": "Source", "landing_page_url": "https://example.org"}, {"ENTITY": "Entity"}, funds)
         self.assertEqual(result["meta"]["total"], 95)
         leaves = [node for node in result["nodes"] if node["tier"] == "detail"]
         self.assertEqual(len(leaves), 3)

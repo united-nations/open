@@ -10,8 +10,7 @@
       "data/un-secretariat-expenses-2025.csv": "0eda37d5c530948f8687bad25fadb802234e8991463dab41b7b60d87138924d7"
     },
     "arwo_reviewed_corrections": "data/secretariat-expenses-reviewed-corrections.json",
-    "review_decisions": "data/trust-fund-entity-crosswalk-review.csv",
-    "ppb_entity_dimension": "data/references/programme-budget-data-ppb-entities"
+    "review_decisions": "data/trust-fund-entity-crosswalk-review.csv"
   },
   "arwo_rows": {
     "named_voluntary_rows": 1122,

@@ -80,7 +80,8 @@ remain gitignored; see that directory's README for the retention policy.
   per-year extraction counts.
 - `crosswalk/trust-fund-entity-crosswalk.csv` and `.json`: one row per fund
   code and year, with that year's ARWO entity, ARWO label and amount, join method,
-  schedule expense, and optional PPB entity ID.
+  schedule expense. Entity names come from the site's shared names (the overview
+  classification and `entities.json`); an entity without a name fails the export.
 - `crosswalk/unresolved-review.csv`: fund-years displayed under Unmapped Trust Funds.
 - `crosswalk/quality-profile.json`: coverage by year and join method, ARWO rows
   without a schedule fund, entity changes between years, unresolved fund-years, and limitations.

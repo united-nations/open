@@ -37,6 +37,7 @@ UNMAPPED_NAME = "Unmapped Trust Funds"
 # Years outside the annual-report (ARWO) coverage: no entity attribution at all.
 NOT_ATTRIBUTED_CODE = "NOT_ATTRIBUTED"
 NOT_ATTRIBUTED_NAME = "Funds without entity attribution"
+PSEUDO_ENTITY_NAMES = {UNMAPPED_CODE: UNMAPPED_NAME, NOT_ATTRIBUTED_CODE: NOT_ATTRIBUTED_NAME}
 NOT_ATTRIBUTED_NOTE = ("The annual-report entity tags start in 2019. Funds of earlier years are shown "
                        "by schedule group only.")
 
@@ -398,17 +399,17 @@ def json_dump(path: Path, payload: dict[str, Any]) -> None:
     )
 
 
-def entity_name(row: pd.Series, entity_names: dict[str, str] | None = None) -> str:
-    if pd.notna(row.get("ppb_entity_name")):
-        return compact(row["ppb_entity_name"])
-    code = compact(row["audited_entity_code"])
-    return (entity_names or {}).get(code, code)
+def entity_name(code: str, entity_names: dict[str, str]) -> str:
+    """The site's one name of an entity (overview classification and entities.json)."""
+    if code in PSEUDO_ENTITY_NAMES:
+        return PSEUDO_ENTITY_NAMES[code]
+    if code not in entity_names:
+        raise ValueError(f"Trust-fund entity {code} has no name in the overview classification or entities.json")
+    return compact(entity_names[code])
 
 
-def entity_acronym(row: pd.Series) -> str:
-    if pd.notna(row.get("ppb_entity_acronym")):
-        return compact(row["ppb_entity_acronym"])
-    return compact(row["audited_entity_code"])
+def entity_acronym(code: str) -> str:
+    return PSEUDO_ENTITY_NAMES.get(code, compact(code))
 
 
 def row_references(
@@ -587,12 +588,8 @@ def build_entity_export(
     mapped_total = int(mapped["amount_usd"].sum())
 
     # Preserve every source fund, including codes absent from the crosswalk.
-    fallback_code, fallback_name = (UNMAPPED_CODE, UNMAPPED_NAME) if attributed else (NOT_ATTRIBUTED_CODE, NOT_ATTRIBUTED_NAME)
-    joined.loc[~approved, "audited_entity_code"] = fallback_code
-    for column in ("ppb_entity_name", "ppb_entity_acronym"):
-        joined[column] = joined[column].astype(object) if column in joined else None
-    joined.loc[~approved, "ppb_entity_name"] = fallback_name
-    joined.loc[~approved, "ppb_entity_acronym"] = fallback_name
+    joined["audited_entity_code"] = joined["audited_entity_code"].astype(object)
+    joined.loc[~approved, "audited_entity_code"] = UNMAPPED_CODE if attributed else NOT_ATTRIBUTED_CODE
     if funds is not None:
         joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"].map(funds.set_index("fund_code")["fund_name"]))
     joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"])
@@ -657,8 +654,8 @@ def build_entity_export(
         first = group.iloc[0]
         amount = int(group["amount_usd"].sum())
         entity_id = f"trust-fund-entity:{code}"
-        name = entity_name(first, entity_names)
-        acronym = entity_acronym(first)
+        name = entity_name(code, entity_names)
+        acronym = entity_acronym(code)
         entity_node = {
             "id": entity_id,
             "parentId": section_id,
@@ -1041,7 +1038,7 @@ def build_contributor_export(
                           "mapping_status": "not_attributed"}
             elif approved:
                 entity = {"entity_code": mapping["audited_entity_code"],
-                          "entity_name": entity_name(mapping, entity_names),
+                          "entity_name": entity_name(mapping["audited_entity_code"], entity_names),
                           "entity_id": f"trust-fund-entity:{mapping['audited_entity_code']}",
                           "mapping_status": "mapped"}
             else:

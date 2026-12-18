@@ -47,7 +47,7 @@ def review(rows: list[dict]) -> pd.DataFrame:
 def build(rows: list[tuple], decisions: list[dict] | None = None) -> pd.DataFrame:
     reviewed = review(decisions or [])
     matched = crosswalk.match_arwo_rows(arwo(rows), FUND_YEARS, reviewed)
-    return crosswalk.build_crosswalk(FUND_YEARS, FACTS, matched, reviewed, {}).set_index(["calendar_year", "fund_code"])
+    return crosswalk.build_crosswalk(FUND_YEARS, FACTS, matched, reviewed).set_index(["calendar_year", "fund_code"])
 
 
 class TrustFundEntityCrosswalkTests(unittest.TestCase):
@@ -109,11 +109,6 @@ class TrustFundEntityCrosswalkTests(unittest.TestCase):
             crosswalk.normalize_fund_name(" Trust Fund: A & B (UNHQ) "),
             "trust fund a and b unhq",
         )
-
-    def test_ppb_absence_is_explicit_not_a_failed_fund_mapping(self) -> None:
-        match = crosswalk.ppb_match("MISSION-X", {})
-        self.assertEqual(match["ppb_mapping_status"], "not_in_ppb_dimension")
-        self.assertIsNone(match["ppb_entity_id"])
 
 
 if __name__ == "__main__":

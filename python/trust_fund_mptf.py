@@ -12,7 +12,7 @@ import pymupdf
 
 from secretariat_input_corrections import corrected_dict_rows
 from trust_fund_entity_crosswalk import normalize_fund_name
-from trust_fund_frontend_exports import NOT_ATTRIBUTED_CODE
+from trust_fund_frontend_exports import NOT_ATTRIBUTED_CODE, entity_name
 from trust_fund_schedules import parse_amount
 from utils import normalize_entity
 
@@ -467,13 +467,13 @@ def extend_spending(payload: dict, year: int, facts: pd.DataFrame, source: dict,
             code = crosswalk.get(identifier, {}).get("entity_code_by_year", {}).get(str(year), "UNMAPPED")
         entity_id = f"trust-fund-entity:{code}"
         if entity_id not in by_id:
-            name = FUND_ACCOUNT_ENTITIES.get(code, entity_names.get(code, code))
-            if code == "UNMAPPED": name = "Unmapped Trust Funds"
+            name = FUND_ACCOUNT_ENTITIES.get(code) or entity_name(code, entity_names)
             node = {"id": entity_id, "parentId": section_id, "tier": "budget_unit", "kind": "entity",
                     "code": code, "label": name, "amount": 0, "values": {"extrabudgetary": 0},
                     "basis": "derived_from_printed_fund_totals", "unitType": "entity", "role": "source_node",
                     "entity": {"name": name, "acronym": None if code in FUND_ACCOUNT_ENTITIES else code,
-                               "relationship": "fund_account" if code in FUND_ACCOUNT_ENTITIES else "trust_fund_crosswalk"},
+                               "relationship": "fund_account" if code in FUND_ACCOUNT_ENTITIES
+                               else "unmapped" if code == "UNMAPPED" else "trust_fund_crosswalk"},
                     "contributorsAvailable": False, "contributorCoverageNote": coverage}
             if code in FUND_ACCOUNT_ENTITIES:
                 node["note"] = "ARWO reports this fund-account grouping separately; it is not a Secretariat department."

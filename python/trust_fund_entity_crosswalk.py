@@ -28,22 +28,7 @@ from utils import normalize_entity
 DEFAULT_FUND_YEARS = Path("data/trust-fund-schedules/stage2/fund-years.csv")
 DEFAULT_FACTS = Path("data/trust-fund-schedules/stage2/statement-facts.csv")
 DEFAULT_REVIEW = Path("data/trust-fund-entity-crosswalk-review.csv")
-DEFAULT_PPB_ENTITIES = Path("data/references/programme-budget-data-ppb-entities")
 DEFAULT_OUTPUT = Path("data/trust-fund-schedules/crosswalk")
-
-# Audited-extract identifiers and PPB entity-dimension acronyms are not one
-# controlled vocabulary. These are institutional aliases, not fund mappings.
-PPB_ENTITY_KEYS = {
-    "DCO": "RC system",
-    "OCT": "UNOCT",
-    "OSC-SEA": "SEA Coordinator",
-    "OSRSG-CAAC": "SRSG-CAAC",
-    "OSRSG-SVC": "SRSG-SVC",
-    "OSRSG-VAC": "SRSG-VAC",
-    "UNOAU": "United Nations Office to the African Union",
-    "VRA": "OVRA",
-}
-
 
 def normalize_fund_name(value: str) -> str:
     """Normalize presentation differences without deleting semantic words."""
@@ -56,54 +41,6 @@ def normalize_fund_name(value: str) -> str:
 def joined(values: pd.Series) -> str:
     """Return sorted, pipe-delimited distinct non-null values."""
     return " | ".join(sorted({str(value) for value in values.dropna()}))
-
-
-def load_ppb_dimension(directory: Path) -> dict[str, dict[str, Any]]:
-    """Index the stable PPB entity dimension across every local edition."""
-    by_key: dict[str, dict[str, Any]] = {}
-    for path in sorted(directory.glob("*.json")):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        entities = payload.get("entityDimension", {}).get("entities", [])
-        for entity in entities:
-            keys = [
-                entity.get("acronym"),
-                entity.get("canonicalName"),
-                *entity.get("aliases", []),
-            ]
-            for key in filter(None, keys):
-                normalized = normalize_fund_name(str(key))
-                existing = by_key.get(normalized)
-                if existing and existing["entityId"] != entity["entityId"]:
-                    continue
-                by_key[normalized] = entity
-    return by_key
-
-
-def ppb_match(
-    audited_entity_code: str | None, ppb_index: dict[str, dict[str, Any]]
-) -> dict[str, Any]:
-    if not audited_entity_code:
-        return {
-            "ppb_mapping_status": "not_applicable",
-            "ppb_entity_id": None,
-            "ppb_entity_name": None,
-            "ppb_entity_acronym": None,
-        }
-    lookup = PPB_ENTITY_KEYS.get(audited_entity_code, audited_entity_code)
-    entity = ppb_index.get(normalize_fund_name(lookup))
-    if entity is None:
-        return {
-            "ppb_mapping_status": "not_in_ppb_dimension",
-            "ppb_entity_id": None,
-            "ppb_entity_name": None,
-            "ppb_entity_acronym": None,
-        }
-    return {
-        "ppb_mapping_status": "matched",
-        "ppb_entity_id": entity["entityId"],
-        "ppb_entity_name": entity["canonicalName"],
-        "ppb_entity_acronym": entity.get("acronym"),
-    }
 
 
 SCHEDULE_REFERENCE = re.compile(r"trust-fund schedule (\d+\.\d+)")
@@ -198,7 +135,6 @@ def build_crosswalk(
     facts: pd.DataFrame,
     arwo: pd.DataFrame,
     review: pd.DataFrame,
-    ppb_index: dict[str, dict[str, Any]],
 ) -> pd.DataFrame:
     """One row per schedule fund and year, with that year's ARWO entity."""
     if fund_years.duplicated(["calendar_year", "fund_code"]).any():
@@ -260,7 +196,6 @@ def build_crosswalk(
             )
         else:
             base["mapping_reason"] = f"The {year} annual-report compilation (ARWO) has no row for this fund."
-        base.update(ppb_match(base["audited_entity_code"], ppb_index))
         output.append(base)
     crosswalk = pd.DataFrame(output)
     if len(crosswalk) != len(fund_years):
@@ -357,7 +292,6 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--fund-years", type=Path, default=DEFAULT_FUND_YEARS)
     parser.add_argument("--statement-facts", type=Path, default=DEFAULT_FACTS)
     parser.add_argument("--review", type=Path, default=DEFAULT_REVIEW)
-    parser.add_argument("--ppb-entities", type=Path, default=DEFAULT_PPB_ENTITIES)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT)
     return parser.parse_args()
 
@@ -371,14 +305,13 @@ def main() -> int:
     facts = read_stage2_csv(args.statement_facts)
     review = read_review(args.review, set(fund_years["fund_code"]))
     arwo = match_arwo_rows(load_arwo_rows(), fund_years, review)
-    crosswalk = build_crosswalk(fund_years, facts, arwo, review, load_ppb_dimension(args.ppb_entities))
+    crosswalk = build_crosswalk(fund_years, facts, arwo, review)
     profile = quality_profile(crosswalk, arwo, {
         "schedule_fund_years": str(args.fund_years),
         "schedule_statement_facts": str(args.statement_facts),
         "arwo_inputs": {str(path): corrected_sha256(path) for path in source_paths()},
         "arwo_reviewed_corrections": str(CORRECTIONS),
         "review_decisions": str(args.review),
-        "ppb_entity_dimension": str(args.ppb_entities),
     })
     write_outputs(args.output_dir, crosswalk, profile)
     print(json.dumps(profile["value_coverage"], indent=1))
