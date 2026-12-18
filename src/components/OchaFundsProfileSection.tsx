@@ -67,7 +67,7 @@ export function OchaFundsProfileSection({
     return (
       <section className="space-y-2" data-ocha-funds-profile>
         <FinancialPanelHeading subheading>
-          OCHA pooled funds
+          Humanitarian pooled funds (OCHA)
         </FinancialPanelHeading>
         <p role="status" className="text-sm text-gray-600">
           {status}
@@ -78,7 +78,7 @@ export function OchaFundsProfileSection({
   return (
     <section className="space-y-3" data-ocha-funds-profile>
       <FinancialPanelHeading subheading>
-        OCHA pooled funds
+        Humanitarian pooled funds (OCHA)
       </FinancialPanelHeading>
       <FinancialPanelTotalRow
         label={
