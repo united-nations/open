@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata, Viewport } from "next";
 import { Roboto } from "next/font/google";
+import Script from "next/script";
 import { AnimatedCornerLogo } from "@/components/AnimatedCornerLogo";
 import { ChartTooltipTouchDismiss } from "@/components/charts/ChartTooltipTouchDismiss";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -71,6 +72,12 @@ export default function RootLayout({
         <SourceOverlayLoader />
         <ChartTooltipTouchDismiss />
         <GoogleAnalytics gaId="G-XYZ" />
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="bc57c42f-f628-4e5a-bfa6-8c720cb3fe4c"
+          data-domains="open.un.org"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
