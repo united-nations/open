@@ -2,6 +2,7 @@ import {
   SiteFooter as UiSiteFooter,
   type FooterLabels,
 } from "@un-eosg/ui/components/site-footer";
+import { SiteFamily } from "@un-eosg/ui/components/site-family";
 import { isRouteEnabled } from "@/lib/navigation";
 
 const LABELS: FooterLabels = {
@@ -31,13 +32,19 @@ const EXTRA_LINKS = isRouteEnabled("/about/faq")
     ]
   : [];
 
+const CONTAINER = "max-w-6xl px-6 md:px-12 lg:px-16";
+
 export function SiteFooter() {
   return (
-    <UiSiteFooter
-      locale="en"
-      labels={LABELS}
-      extraLinks={EXTRA_LINKS}
-      containerClassName="max-w-6xl px-6 md:px-12 lg:px-16"
-    />
+    <>
+      {/* The four sister sites, directly above the un.org footer. */}
+      <SiteFamily current="openUn" containerClassName={CONTAINER} />
+      <UiSiteFooter
+        locale="en"
+        labels={LABELS}
+        extraLinks={EXTRA_LINKS}
+        containerClassName={CONTAINER}
+      />
+    </>
   );
 }

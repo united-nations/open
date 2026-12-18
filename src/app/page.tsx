@@ -37,21 +37,6 @@ export default function HomePage() {
               description="Reports and analysis on financing the UN Development System"
               href="https://financingun.report"
             />
-            <ResourceLink
-              title="UN Mandates"
-              description="Database of UN mandates and resolutions"
-              href="https://mandates.un.org"
-            />
-            <ResourceLink
-              title="UN Results"
-              description="Results and achievements of the United Nations"
-              href="https://results.un.org"
-            />
-            <ResourceLink
-              title="UN System Chart"
-              description="Interactive organizational chart of the United Nations System"
-              href="https://systemchart.un.org/"
-            />
           </div>
         </section>
       </PageBody>
