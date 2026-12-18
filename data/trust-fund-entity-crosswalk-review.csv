@@ -1,7 +1,7 @@
 fund_code,decision,old_open_fund_name,candidate_entity_code,confidence,reason
 AMR,map,Trust Fund for the Annual Ministerial Review (AMR) and the Development Cooperation Forum (DCF),DESA,high,The schedule omits the two parenthetical acronyms; the fund title and five-year expense pattern identify the old-open row.
 CAF,map,Trust Fund in Support of Peace and Security in the Central African Republic,MINUSCA,high,The old-open title uses peace and security where the schedule uses peacebuilding efforts; both identify the Central African Republic account and the expense pattern agrees.
-CLR,map,Central Emergency Response Fund,OCHA,medium,The loan component is part of the Central Emergency Response Fund administered by OCHA but the old extract does not itemize the zero-expense loan component separately.
+CLR,unresolved,,OCHA,low,"The loan component of the Central Emergency Response Fund has no row of its own in the annual-report compilation (ARWO), and its title does not name an entity. Its expenses are zero in every year."
 DJA,map,Trust Fund for the establishment of a Joint Investigative Mechanism (JIM) pursuant to UNSCR 2235 (2015),ODA,high,The schedule title has PDF font-encoding substitutions for JIM UNSCR and 2235 (2015); the corrected title exists in the old extract.
 DSA,map,Special Purpose Trust Fund for Reinvigorated RC System,DCO,high,The schedule adds articles and expands RC to Resident Coordinator; the title and expense pattern identify the same fund.
 DWA,map,Trust Fund for the United Nations Disarmament Info Programme,ODA,high,The schedule expands Info to Information; four of five overlapping expense values are exact.
@@ -19,12 +19,14 @@ ANC,schedule_entity,,UNAMA,high,"The schedule title names the United Nations Mis
 DVA,unresolved,,DESA,low,Development planning and projections suggests DESA but the fund is effectively dormant and has no named row in the old extract.
 EER,unresolved,,,none,The Ebola-response fund is dormant in the overlap and has no named row in the old extract; its administering entity cannot be established from these sources.
 GNA,unresolved,,MICT,low,The Rwanda Tribunal title suggests the residual mechanism but the fund is dormant in the overlap and has no named row in the old extract.
-MWF,unresolved,,DPO,low,"The memorial for fallen peacekeepers suggests DPO, and the 2024 and 2025 annual-report rows for this fund are DPO in the overview, but no schedule (schedule 6.29: 2024 PDF p. 421, 2025 PDF p. 426) names the administering department. The fund is shown under Unmapped Trust Funds."
-SWE,schedule_entity,,JIU,high,"The schedule title names the Joint Inspection Unit (JIU); the annual-report rows with the same expenses are now JIU in the overview (review S3-10)."
+SWE,schedule_entity,,JIU,high,The schedule title names the Joint Inspection Unit (JIU); the annual-report rows with the same expenses are now JIU in the overview (review S3-10).
 YEA,schedule_entity,,OSESG-Yemen,high,"The schedule title (schedule 1.54: 2024 and 2025 PDF p. 146) names the Office of the Special Envoy of the Secretary-General to Yemen (OSESGY), the entity the fund supports. The 2024 and 2025 annual-report rows for this fund are SESG-YEMEN in the overview."
 MPS,schedule_entity,,IIMP-SYRIA,high,The 2025 schedule annex (PDF p. 470) identifies the Independent Institution on Missing Persons in the Syrian Arab Republic as the entity supported by this fund.
 TSO,schedule_entity,,UNTSO,high,The 2025 schedule annex (PDF p. 452) states that the United Nations Truce Supervision Organization established this fund in December 2025.
-HBP,map,Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations System,CEB,high,"The 2025 schedule retains code HBP and names the Chief Executives Board for Coordination Secretariat in the updated title."
+HBP,map,Trust Fund for the Implementation of HLCM Plan of Action for the Harmonization of Business Practices in the United Nations System,CEB,high,The 2025 schedule retains code HBP and names the Chief Executives Board for Coordination Secretariat in the updated title.
 ICJ,map,Trust Fund for the Judicial Fellowship of the International Court of Justice,ICJ,high,The 2025 title adds Programme to the same judicial fellowship fund code.
 MSS,map,Trust Fund in Support of the Multinational Security Support (MSS) Mission in Haiti,OTHER,high,The 2025 schedule extends the same fund code to the Gang Suppression Force in Haiti.
 UDF,map,UN Democracy Trust Fund,UNOP,high,The 2025 title spells out United Nations for the same Democracy Trust Fund code.
+SBA,map,Trust Fund for the United Nations Programme on Space Applications,OOSA,high,"The 2019, 2020 and 2022 annual-report rows name the programme on space applications; SBA is the only Outer Space Affairs fund in the schedule and its expenses agree (2022 exact; 2019 1,469,550 against 1,467,870)."
+HBP,map,Trust Fund for Support of CEB Secretariat Geneva,CEB,high,"The 2021 annual-report row has the HBP expenses exactly (317,436); the 2025 schedule gives HBP this name (CEB Secretariat, Geneva)."
+SWE,map,General Trust Fund for Independent System-wide Evaluations,JIU,high,The annual-report rows under this name have the SWE expenses in every year 2019-2025 (reviewed corrections cite schedule 3.33 in 2020 and 2023).

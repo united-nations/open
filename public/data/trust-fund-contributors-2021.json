@@ -9,13 +9,14 @@
     "adjustment_total_usd": -18182608,
     "unallocated_residual_usd": 0,
     "named_row_completeness": 1.0,
-    "unresolved_entity_amount_usd": 0,
+    "unresolved_entity_amount_usd": -183171,
+    "entityAttribution": true,
     "source": {
       "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
       "url": "https://digitallibrary.un.org/record/3984139"
     },
     "method_note": "Includes recognized voluntary contributions, inter-agency contributions and transfers (including UNDP MPTF), and internal transfers, net of reported refunds and adjustments. Receivable balances are excluded. Present-value and voluntary-schedule internal adjustments are reported separately. These are gross fund-level flows, not cash receipts or new external funding: transfers between funds can count the same money again. Unallocated extraction residuals are not assigned to contributors. Schedule 8.1 adds reported MPTF voluntary contributions by recipient fund, without a contributor breakdown. Named-row reconciliation covers the individually coded funds.",
-    "mapping_note": "Entity destinations are reconstructed organizational assignments for the fund, not proof that a donor financed a particular expense.",
+    "mapping_note": "Each fund has the entity that the annual report data give it for this year. The entity does not prove that a donor financed a particular expense.",
     "mptf_voluntary_contributions_usd": 832404628
   },
   "contributors": [
@@ -237,12 +238,12 @@
         },
         {
           "fund_code": null,
-          "fund_id": "trust-fund-entity:OSRSG Migration:fund:mptf:migration-fund",
+          "fund_id": "trust-fund-entity:UNMAPPED:fund:mptf:migration-fund",
           "fund_name": "UN MPTF on Migration",
-          "entity_code": "OSRSG Migration",
-          "entity_name": "Office of the Special Representative of the Secretary-General for International Migration",
-          "entity_id": "trust-fund-entity:OSRSG Migration",
-          "mapping_status": "mapped",
+          "entity_code": "UNMAPPED",
+          "entity_name": "Unmapped Trust Funds",
+          "entity_id": "trust-fund-entity:UNMAPPED",
+          "mapping_status": "unresolved",
           "amount_usd": -183171,
           "supportingSources": [
             {

@@ -376,7 +376,7 @@ export interface TrustFundFlow {
 
 export interface TrustFundDestination {
   flows?: TrustFundFlow[];
-  mapping_status?: "mapped" | "unresolved";
+  mapping_status?: "mapped" | "unresolved" | "not_attributed";
   supportingSources?: BudgetNodeSource[];
   fund_code: string | null;
   fund_id?: string;
@@ -411,7 +411,9 @@ export interface TrustFundContributorsData {
     adjustment_total_usd: number;
     unallocated_residual_usd: number;
     named_row_completeness: number;
-    unresolved_entity_amount_usd: number;
+    /** Null for years without entity attribution. */
+    unresolved_entity_amount_usd: number | null;
+    entityAttribution?: boolean;
     source: { symbol: string; url: string };
     method_note: string;
     mapping_note: string;
@@ -945,6 +947,8 @@ export interface BudgetMeta {
   scopeWarning: string;
   /** True when the year publishes only some of the funding sources. */
   partial?: boolean;
+  /** Trust funds: false for years without entity attribution (no entity grouping). */
+  entityAttribution?: boolean;
   fundingStates?: Record<string, string>;
   edition?: number;
   cycle?: number;

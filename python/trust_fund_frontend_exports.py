@@ -34,6 +34,24 @@ DEFAULT_OUTPUT = Path("public/data")
 
 UNMAPPED_CODE = "UNMAPPED"
 UNMAPPED_NAME = "Unmapped Trust Funds"
+# Years outside the annual-report (ARWO) coverage: no entity attribution at all.
+NOT_ATTRIBUTED_CODE = "NOT_ATTRIBUTED"
+NOT_ATTRIBUTED_NAME = "Funds without entity attribution"
+NOT_ATTRIBUTED_NOTE = ("The annual-report entity tags start in 2019. Funds of earlier years are shown "
+                       "by schedule group only.")
+
+
+def crosswalk_for_year(crosswalk: pd.DataFrame, year: int) -> tuple[pd.DataFrame, bool]:
+    """The fund rows of one year and whether that year has entity attribution."""
+    annual = crosswalk.loc[crosswalk["calendar_year"].eq(year)].drop(columns="calendar_year")
+    if annual.empty:
+        raise ValueError(f"The trust-fund entity crosswalk has no rows for {year}")
+    if annual["fund_code"].duplicated().any():
+        raise ValueError(f"The trust-fund entity crosswalk repeats fund codes in {year}")
+    not_attributed = annual["mapping_status"].eq("not_attributed")
+    if not_attributed.any() and not not_attributed.all():
+        raise ValueError(f"Only part of {year} lacks entity attribution")
+    return annual, not bool(not_attributed.all())
 FLOW_LABELS = {
     "voluntary_contribution": "Voluntary contributions",
     "other_transfer_allocation_contributions": "Inter-agency contributions and transfers",
@@ -560,7 +578,8 @@ def build_entity_export(
     if expenses.duplicated(["fund_code"]).any():
         raise ValueError(f"Duplicate total-expense facts for {year}")
 
-    joined = expenses.merge(crosswalk, on="fund_code", how="left", validate="1:1")
+    annual, attributed = crosswalk_for_year(crosswalk, year)
+    joined = expenses.merge(annual, on="fund_code", how="left", validate="1:1")
     approved = joined["approved_for_aggregation"].eq(True)
     mapped = joined.loc[approved].copy()
     unmapped = joined.loc[~approved].copy()
@@ -568,9 +587,12 @@ def build_entity_export(
     mapped_total = int(mapped["amount_usd"].sum())
 
     # Preserve every source fund, including codes absent from the crosswalk.
-    joined.loc[~approved, "audited_entity_code"] = UNMAPPED_CODE
-    joined.loc[~approved, "ppb_entity_name"] = UNMAPPED_NAME
-    joined.loc[~approved, "ppb_entity_acronym"] = UNMAPPED_NAME
+    fallback_code, fallback_name = (UNMAPPED_CODE, UNMAPPED_NAME) if attributed else (NOT_ATTRIBUTED_CODE, NOT_ATTRIBUTED_NAME)
+    joined.loc[~approved, "audited_entity_code"] = fallback_code
+    for column in ("ppb_entity_name", "ppb_entity_acronym"):
+        joined[column] = joined[column].astype(object) if column in joined else None
+    joined.loc[~approved, "ppb_entity_name"] = fallback_name
+    joined.loc[~approved, "ppb_entity_acronym"] = fallback_name
     if funds is not None:
         joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"].map(funds.set_index("fund_code")["fund_name"]))
     joined["fund_name"] = joined["fund_name"].fillna(joined["fund_code"])
@@ -637,27 +659,29 @@ def build_entity_export(
         entity_id = f"trust-fund-entity:{code}"
         name = entity_name(first, entity_names)
         acronym = entity_acronym(first)
-        nodes.append(
-            {
-                "id": entity_id,
-                "parentId": section_id,
-                "tier": "budget_unit",
-                "kind": "entity",
-                "code": code,
-                "label": name,
-                "amount": amount,
-                "basis": "derived_from_printed_fund_totals",
-                "values": {"extrabudgetary": amount},
-                "unitType": "entity",
-                "role": "source_node",
-                "entity": {
-                    "name": name,
-                    "acronym": acronym,
-                    "relationship": "unmapped" if code == UNMAPPED_CODE else "trust_fund_crosswalk",
-                },
-                "source": common_source,
-            }
-        )
+        entity_node = {
+            "id": entity_id,
+            "parentId": section_id,
+            "tier": "budget_unit",
+            "kind": "entity",
+            "code": code,
+            "label": name,
+            "amount": amount,
+            "basis": "derived_from_printed_fund_totals",
+            "values": {"extrabudgetary": amount},
+            "unitType": "entity",
+            "role": "source_node",
+            "entity": {
+                "name": name,
+                "acronym": acronym,
+                "relationship": {UNMAPPED_CODE: "unmapped", NOT_ATTRIBUTED_CODE: "not_attributed"}.get(code, "trust_fund_crosswalk"),
+            },
+            "source": common_source,
+        }
+        if code == NOT_ATTRIBUTED_CODE:
+            # A structural group, not an entity: panels and back links skip it.
+            entity_node.update(detailGrouping=True, note=NOT_ATTRIBUTED_NOTE)
+        nodes.append(entity_node)
         for fund in group.sort_values("amount_usd", ascending=False).itertuples():
             fund_amount = as_int(fund.amount_usd)
             nodes.append(
@@ -709,7 +733,7 @@ def build_entity_export(
                     for page in annotation["pdf_pages"]
                 ]
             position_codes = [node["code"]]
-        elif node["tier"] == "budget_unit":
+        elif node["tier"] == "budget_unit" and node["code"] != NOT_ATTRIBUTED_CODE:
             position_codes = joined.loc[joined["audited_entity_code"].eq(node["code"]), "fund_code"].tolist()
         else:
             continue  # Structural treemap nodes have no financial-position sidebar.
@@ -734,7 +758,11 @@ def build_entity_export(
                 "This is gross fund-level accounting and is not additive to PPB or consolidated "
                 "Secretariat expenditure. Funds without a verified entity assignment are shown under "
                 "Unmapped Trust Funds; this is a display group, not a UN entity."
+                if attributed else
+                "This is gross fund-level accounting and is not additive to PPB or consolidated "
+                "Secretariat expenditure. " + NOT_ATTRIBUTED_NOTE
             ),
+            "entityAttribution": attributed,
             "fundingSources": ["extrabudgetary"],
             "fundingLabels": {"extrabudgetary": "Individual trust funds"},
             "documentSymbol": source["symbol"],
@@ -938,7 +966,8 @@ def build_contributor_export(
     damaged = sorted(code for code, title in fund_lookup.items() if DAMAGED_TITLE.search(str(title)))
     if damaged:
         raise ValueError(f"Damaged-font fund titles need a reviewed title: {damaged}")
-    crosswalk_lookup = crosswalk.set_index("fund_code")
+    annual, attributed = crosswalk_for_year(crosswalk, year)
+    crosswalk_lookup = annual.set_index("fund_code")
     # Restore reviewed and merged labels first, then classify the printed row:
     # a fund-to-fund transfer in the voluntary section is an adjustment.
     rows["source_counterparty"] = rows["counterparty"]
@@ -1007,20 +1036,22 @@ def build_contributor_export(
             fund_amount = int(destination["effective_amount_usd"].sum())
             mapping = crosswalk_lookup.loc[fund_code] if fund_code in crosswalk_lookup.index else pd.Series(dtype=object)
             approved = pd.notna(mapping.get("approved_for_aggregation")) and bool(mapping.get("approved_for_aggregation", False))
+            if not attributed:
+                entity = {"entity_code": None, "entity_name": None, "entity_id": None,
+                          "mapping_status": "not_attributed"}
+            elif approved:
+                entity = {"entity_code": mapping["audited_entity_code"],
+                          "entity_name": entity_name(mapping, entity_names),
+                          "entity_id": f"trust-fund-entity:{mapping['audited_entity_code']}",
+                          "mapping_status": "mapped"}
+            else:
+                entity = {"entity_code": UNMAPPED_CODE, "entity_name": UNMAPPED_NAME,
+                          "entity_id": f"trust-fund-entity:{UNMAPPED_CODE}", "mapping_status": "unresolved"}
             destinations.append(
                 {
                     "fund_code": fund_code,
                     "fund_name": (printed_titles or {}).get(fund_code, fund_lookup[fund_code]),
-                    "entity_code": mapping["audited_entity_code"] if approved else UNMAPPED_CODE,
-                    "entity_name": (
-                        entity_name(mapping, entity_names) if approved else UNMAPPED_NAME
-                    ),
-                    "entity_id": (
-                        f"trust-fund-entity:{mapping['audited_entity_code']}"
-                        if approved
-                        else f"trust-fund-entity:{UNMAPPED_CODE}"
-                    ),
-                    "mapping_status": "mapped" if approved else "unresolved",
+                    **entity,
                     "flows": flow_breakdown(destination, source, year),
                     "amount_usd": fund_amount,
                     "supportingSources": row_references(destination, source, year, contributions=True),
@@ -1074,7 +1105,7 @@ def build_contributor_export(
         else 1.0
     )
     unresolved_codes = set(fund_lookup) - set(
-        crosswalk.loc[crosswalk["approved_for_aggregation"].astype(bool), "fund_code"]
+        annual.loc[annual["approved_for_aggregation"].astype(bool), "fund_code"]
     )
     unresolved_total = int(
         contributor_rows.loc[
@@ -1094,7 +1125,8 @@ def build_contributor_export(
             "adjustment_total_usd": adjustment_total,
             "unallocated_residual_usd": statement_total - named_total,
             "named_row_completeness": round(completeness, 6),
-            "unresolved_entity_amount_usd": unresolved_total,
+            "unresolved_entity_amount_usd": unresolved_total if attributed else None,
+            "entityAttribution": attributed,
             "source": {
                 "symbol": source["symbol"],
                 "url": source["landing_page_url"],
@@ -1108,8 +1140,10 @@ def build_contributor_export(
                 "again. Unallocated extraction residuals are not assigned to contributors."
             ),
             "mapping_note": (
-                "Entity destinations are reconstructed organizational assignments for the "
-                "fund, not proof that a donor financed a particular expense."
+                "Each fund has the entity that the annual report data give it for this year. "
+                "The entity does not prove that a donor financed a particular expense."
+                if attributed else
+                "The annual report data start in 2019, so the funds of this year have no entity."
             ),
         },
         "contributors": contributors,

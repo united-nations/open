@@ -849,8 +849,19 @@ export async function buildSearchIndex() {
   }
 
   // ---- Trust funds ------------------------------------------------------
+  // Years without entity attribution (2017-2018) keep their funds in a
+  // NOT_ATTRIBUTED group: those ids add a target to the fund's record from the
+  // years with an entity, matched by fund code (or MPTF account), not a record.
+  const NOT_ATTRIBUTED = /^trust-fund-entity:NOT_ATTRIBUTED:fund:(.+)$/;
+  const unattributed = [];
+  const fundKeyRecords = new Map();
   for (const [id, { years, info }] of trustFundNodes) {
     const { node } = info;
+    if (node.detailGrouping && node.tier === "budget_unit") continue;
+    if (node.tier === "detail" && NOT_ATTRIBUTED.test(id)) {
+      unattributed.push([id, years, id.match(NOT_ATTRIBUTED)[1]]);
+      continue;
+    }
     if (node.tier === "detail") {
       const entity = id.match(/^trust-fund-entity:([^:]+):fund:/)?.[1];
       const earlier = [...trustFundTitles.get(id)].filter(
@@ -867,6 +878,10 @@ export async function buildSearchIndex() {
       });
       // The description of the fund's latest year.
       addDerivedAliases(record, node.description, { initials: true });
+      const fundKey = id.split(":fund:")[1];
+      const known = fundKeyRecords.get(fundKey);
+      if (!known || Math.max(...years) > Math.max(...known.years))
+        fundKeyRecords.set(fundKey, { record, years });
     } else if (
       node.tier === "budget_unit" &&
       node.kind === "entity" &&
@@ -881,6 +896,13 @@ export async function buildSearchIndex() {
         targets: [target("trustFund", id, years)],
       });
     }
+  }
+
+  for (const [id, years, fundKey] of unattributed) {
+    const known = fundKeyRecords.get(fundKey);
+    if (!known)
+      throw new Error(`${id}: no fund record of a year with an entity`);
+    known.record.targets.push(target("trustFund", id, years));
   }
 
   // ---- Peacekeeping missions -------------------------------------------

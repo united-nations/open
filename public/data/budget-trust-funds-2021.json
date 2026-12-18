@@ -11,6 +11,7 @@
     "total": 3127415362,
     "scopeLabel": "UN Secretariat trust-fund schedules and separately reported entity XB expenditure",
     "scopeWarning": "This is gross fund-level accounting and is not additive to PPB or consolidated Secretariat expenditure. Funds without a verified entity assignment are shown under Unmapped Trust Funds; this is a display group, not a UN entity. Separate entity totals use audited non-RB expenditure where available; ITC uses reported gross XB programme delivery. Gross account/segment details must not be added to their parent total.",
+    "entityAttribution": true,
     "fundingSources": [
       "extrabudgetary"
     ],
@@ -22,9 +23,9 @@
     "verification": {
       "schedule_total_usd": "3127415362",
       "mapped_total_usd": "3127415362",
-      "mapped_funds": "142",
-      "unresolved_funds": "0",
-      "unresolved_fund_codes": "",
+      "mapped_funds": "139",
+      "unresolved_funds": "3",
+      "unresolved_fund_codes": "CLR, GYA, mptf:migration-fund",
       "coded_fund_total_usd": "2593761971",
       "mptf_total_usd": "533653391",
       "mptf_funds": "5"
@@ -33572,13 +33573,13 @@
       },
       "financialPosition": {
         "asOf": "2021-12-31",
-        "fundCount": 4,
+        "fundCount": 3,
         "metrics": [
           {
             "key": "cash",
             "label": "Cash and cash equivalents",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -33598,21 +33599,6 @@
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
                 "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 219439,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
                 "label": "DDN — Cash and cash equivalents",
                 "rowLabel": "Assets > Current assets — Cash and cash equivalents",
                 "columnHeader": "2021",
@@ -33626,13 +33612,13 @@
                 }
               }
             ],
-            "partialAmount": 148358439
+            "partialAmount": 148139000
           },
           {
             "key": "investments",
             "label": "Investments",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -33667,36 +33653,6 @@
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
                 "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1500141,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 280420,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
                 "label": "DDN — Investments",
                 "rowLabel": "Assets > Current assets — Investments",
                 "columnHeader": "2021",
@@ -33725,13 +33681,13 @@
                 }
               }
             ],
-            "partialAmount": 1202148577
+            "partialAmount": 1200368016
           },
           {
             "key": "contributionsReceivable",
             "label": "Contributions receivable",
             "amount": 1331173275,
-            "fundsCovered": 4,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -33760,36 +33716,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 574674298,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -33844,7 +33770,7 @@
             "key": "otherReceivables",
             "label": "Other receivables",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -33869,36 +33795,6 @@
                 "columnHeader": "2021",
                 "tableTitle": "Schedule 4.2 — Financial position",
                 "pdfPage": 288,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 28000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
                 "pdfPageScope": "row",
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
@@ -33937,13 +33833,13 @@
                 }
               }
             ],
-            "partialAmount": 39668365
+            "partialAmount": 11668365
           },
           {
             "key": "totalAssets",
             "label": "Total assets",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -33963,21 +33859,6 @@
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
                 "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
                 "label": "DDN — Total assets",
                 "rowLabel": "Assets > Non-current assets — Total Assets",
                 "columnHeader": "2021",
@@ -33991,13 +33872,13 @@
                 }
               }
             ],
-            "partialAmount": 2645914999
+            "partialAmount": 2615914999
           },
           {
             "key": "totalLiabilities",
             "label": "Total liabilities",
             "amount": null,
-            "fundsCovered": 3,
+            "fundsCovered": 2,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -34011,21 +33892,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 25456462,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
                   "currency": "USD"
                 }
               },
@@ -34050,8 +33916,8 @@
           {
             "key": "netAssets",
             "label": "Net assets",
-            "amount": 3038485307,
-            "fundsCovered": 4,
+            "amount": 3008485307,
+            "fundsCovered": 3,
             "supportingSources": [
               {
                 "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
@@ -34065,21 +33931,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 1355180183,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
                   "currency": "USD"
                 }
               },
@@ -34849,319 +34700,6 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 1355180183,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:OCHA:fund:CLR",
-      "parentId": "trust-fund-entity:OCHA",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "CLR",
-      "label": "Trust Fund Central Emergency Response Fund Loan Component",
-      "note": null,
-      "amount": 0,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 0
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-        "url": "https://digitallibrary.un.org/record/3984139",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2021"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "label": "CLR — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2021",
-          "tableTitle": "Schedule 4.5 — Financial performance",
-          "pdfPage": 299,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 0,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "4",
-        "label": "Human rights and humanitarian affairs",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "pdfPage": 8,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Human rights and humanitarian affairs"
-        }
-      },
-      "description": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF).",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF)."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "label": "CLR — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 438,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2021-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 219439,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 219439,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 1780561,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 1500141,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 280420,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 1500141
-              },
-              {
-                "label": "Non-current",
-                "amount": 280420
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 28000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 28000000,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 28000000
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 30000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 30000000,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "CLR — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 4.5 — Financial position",
-                "pdfPage": 298,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 30000000,
                   "currency": "USD"
                 }
               }
@@ -63711,554 +63249,6 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:UNIOGBIS",
-      "parentId": "trust-funds~entities",
-      "tier": "budget_unit",
-      "kind": "entity",
-      "code": "UNIOGBIS",
-      "label": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
-      "amount": 0,
-      "basis": "derived_from_printed_fund_totals",
-      "values": {
-        "extrabudgetary": 0
-      },
-      "unitType": "entity",
-      "role": "source_node",
-      "entity": {
-        "name": "United Nations Integrated Peacebuilding Office in Guinea-Bissau",
-        "acronym": "UNIOGBIS",
-        "relationship": "trust_fund_crosswalk"
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-        "url": "https://digitallibrary.un.org/record/3984139",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2021"
-      },
-      "financialPosition": {
-        "asOf": "2021-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:UNIOGBIS:fund:GYA",
-      "parentId": "trust-fund-entity:UNIOGBIS",
-      "tier": "detail",
-      "kind": "allocation",
-      "code": "GYA",
-      "label": "Trust Fund for United Nations Integrated Peace Building Office in Guinea Bissau (UNIOGBIS)",
-      "note": null,
-      "amount": 0,
-      "basis": "directly_printed",
-      "values": {
-        "extrabudgetary": 0
-      },
-      "source": {
-        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-        "url": "https://digitallibrary.un.org/record/3984139",
-        "rowLabel": "Total expenses",
-        "columnHeader": "2021"
-      },
-      "supportingSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "label": "GYA — Expenditure",
-          "rowLabel": "Total expenses",
-          "columnHeader": "2021",
-          "tableTitle": "Schedule 1.17 — Financial performance",
-          "pdfPage": 54,
-          "pdfPageScope": "row",
-          "pageStatus": "extracted_pdf_row",
-          "operand": {
-            "amount": 0,
-            "currency": "USD"
-          }
-        }
-      ],
-      "scheduleGroup": {
-        "code": "1",
-        "label": "Political affairs",
-        "source": {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "pdfPage": 3,
-          "tableTitle": "Contents — schedule groups",
-          "rowLabel": "Political affairs"
-        }
-      },
-      "description": "This Trust Fund was established by the Secretary-General on 15 July 1999 to support activities related to the mandate and objective of the United Nations Peace-building Support office in Guinea-Bissau.",
-      "descriptionBlocks": [
-        {
-          "type": "paragraph",
-          "text": "This Trust Fund was established by the Secretary-General on 15 July 1999 to support activities related to the mandate and objective of the United Nations Peace-building Support office in Guinea-Bissau."
-        }
-      ],
-      "descriptionSources": [
-        {
-          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-          "label": "GYA — Fund description",
-          "tableTitle": "Annex — authority, goals and objectives",
-          "pdfPage": 415,
-          "pdfPageScope": "section",
-          "pageStatus": "extracted_annex_text"
-        }
-      ],
-      "financialPosition": {
-        "asOf": "2021-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "cash",
-            "label": "Cash and cash equivalents",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Cash and cash equivalents",
-                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "investments",
-            "label": "Investments",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Investments",
-                "rowLabel": "Assets > Current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Investments",
-                "rowLabel": "Assets > Non-current assets — Investments",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Contributions receivable",
-                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              },
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Contributions receivable",
-                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Current",
-                "amount": 0
-              },
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "otherReceivables",
-            "label": "Other receivables",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Other receivables",
-                "rowLabel": "Assets > Non-current assets — Other receivables",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": [
-              {
-                "label": "Non-current",
-                "amount": 0
-              }
-            ]
-          },
-          {
-            "key": "totalAssets",
-            "label": "Total assets",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Total assets",
-                "rowLabel": "Assets > Non-current assets — Total Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "totalLiabilities",
-            "label": "Total liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Total liabilities",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "label": "GYA — Net assets",
-                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
-                "columnHeader": "2021",
-                "tableTitle": "Schedule 1.17 — Financial position",
-                "pdfPage": 53,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ],
-            "components": []
-          }
-        ]
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
       "id": "trust-fund-entity:UNITAD",
       "parentId": "trust-funds~entities",
       "tier": "budget_unit",
@@ -64834,6 +63824,1096 @@
                 "pageStatus": "extracted_pdf_row",
                 "operand": {
                   "amount": 8824531,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNMAPPED",
+      "parentId": "trust-funds~entities",
+      "tier": "budget_unit",
+      "kind": "entity",
+      "code": "UNMAPPED",
+      "label": "Unmapped Trust Funds",
+      "amount": 0,
+      "basis": "derived_from_printed_fund_totals",
+      "values": {
+        "extrabudgetary": 0
+      },
+      "unitType": "entity",
+      "role": "source_node",
+      "entity": {
+        "name": "Unmapped Trust Funds",
+        "acronym": "Unmapped Trust Funds",
+        "relationship": "unmapped"
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+        "url": "https://digitallibrary.un.org/record/3984139",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2021"
+      },
+      "financialPosition": {
+        "asOf": "2021-12-31",
+        "fundCount": 3,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": null,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 219439,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 219439
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": null,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1500141,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 280420,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 1780561
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 3,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "pdfPage": 408,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "tableTitle": "Schedule 8.1 — financial position",
+                "rowLabel": "Voluntary contributions receivable",
+                "columnHeader": "UN MPTF on Migration",
+                "label": "UN MPTF on Migration — 2021",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": null,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 28000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 28000000
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": null,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 30000000
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": null,
+            "fundsCovered": 2,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 0
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 30237547,
+            "fundsCovered": 3,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "pdfPage": 408,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "tableTitle": "Schedule 8.1 — financial position",
+                "rowLabel": "Net assets",
+                "columnHeader": "UN MPTF on Migration",
+                "label": "UN MPTF on Migration — 2021",
+                "operand": {
+                  "amount": 237547,
+                  "currency": "USD"
+                }
+              }
+            ]
+          },
+          {
+            "key": "otherAssets",
+            "label": "Other assets",
+            "amount": null,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "pdfPage": 408,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "tableTitle": "Schedule 8.1 — financial position",
+                "rowLabel": "Other assets",
+                "columnHeader": "UN MPTF on Migration",
+                "label": "UN MPTF on Migration — 2021",
+                "operand": {
+                  "amount": 237547,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 237547
+          },
+          {
+            "key": "accountsPayable",
+            "label": "Accounts payable and accrued liabilities",
+            "amount": null,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "pdfPage": 408,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "tableTitle": "Schedule 8.1 — financial position",
+                "rowLabel": "Accounts payable and accrued liabilities",
+                "columnHeader": "UN MPTF on Migration",
+                "label": "UN MPTF on Migration — 2021",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 0
+          },
+          {
+            "key": "otherLiabilities",
+            "label": "Other liabilities",
+            "amount": null,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "pdfPage": 408,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "tableTitle": "Schedule 8.1 — financial position",
+                "rowLabel": "Other liabilities",
+                "columnHeader": "UN MPTF on Migration",
+                "label": "UN MPTF on Migration — 2021",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "partialAmount": 0
+          }
+        ],
+        "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
+      },
+      "contributorCoverageNote": "Schedule 8.1 reports aggregate contributions but does not name contributors. Contributor detail below covers the other funds only.",
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNMAPPED:fund:CLR",
+      "parentId": "trust-fund-entity:UNMAPPED",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "CLR",
+      "label": "Trust Fund Central Emergency Response Fund Loan Component",
+      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
+      "amount": 0,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 0
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+        "url": "https://digitallibrary.un.org/record/3984139",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2021"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "label": "CLR — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2021",
+          "tableTitle": "Schedule 4.5 — Financial performance",
+          "pdfPage": 299,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 0,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "4",
+        "label": "Human rights and humanitarian affairs",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "pdfPage": 8,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Human rights and humanitarian affairs"
+        }
+      },
+      "description": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF).",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established by the Secretary-General in October 2006 as the loan component of UN Central Emergency Response Fund (UN CERF)."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "label": "CLR — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 438,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2021-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 219439,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 219439,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 1780561,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 1500141,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 280420,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 1500141
+              },
+              {
+                "label": "Non-current",
+                "amount": 280420
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 28000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 28000000,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 28000000
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 30000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 30000000,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "CLR — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 4.5 — Financial position",
+                "pdfPage": 298,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 30000000,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          }
+        ]
+      },
+      "sourceGroup": "volume_i"
+    },
+    {
+      "id": "trust-fund-entity:UNMAPPED:fund:GYA",
+      "parentId": "trust-fund-entity:UNMAPPED",
+      "tier": "detail",
+      "kind": "allocation",
+      "code": "GYA",
+      "label": "Trust Fund for United Nations Integrated Peace Building Office in Guinea Bissau (UNIOGBIS)",
+      "note": "Entity mapping is missing; shown under Unmapped Trust Funds.",
+      "amount": 0,
+      "basis": "directly_printed",
+      "values": {
+        "extrabudgetary": 0
+      },
+      "source": {
+        "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+        "url": "https://digitallibrary.un.org/record/3984139",
+        "rowLabel": "Total expenses",
+        "columnHeader": "2021"
+      },
+      "supportingSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "label": "GYA — Expenditure",
+          "rowLabel": "Total expenses",
+          "columnHeader": "2021",
+          "tableTitle": "Schedule 1.17 — Financial performance",
+          "pdfPage": 54,
+          "pdfPageScope": "row",
+          "pageStatus": "extracted_pdf_row",
+          "operand": {
+            "amount": 0,
+            "currency": "USD"
+          }
+        }
+      ],
+      "scheduleGroup": {
+        "code": "1",
+        "label": "Political affairs",
+        "source": {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "pdfPage": 3,
+          "tableTitle": "Contents — schedule groups",
+          "rowLabel": "Political affairs"
+        }
+      },
+      "description": "This Trust Fund was established by the Secretary-General on 15 July 1999 to support activities related to the mandate and objective of the United Nations Peace-building Support office in Guinea-Bissau.",
+      "descriptionBlocks": [
+        {
+          "type": "paragraph",
+          "text": "This Trust Fund was established by the Secretary-General on 15 July 1999 to support activities related to the mandate and objective of the United Nations Peace-building Support office in Guinea-Bissau."
+        }
+      ],
+      "descriptionSources": [
+        {
+          "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+          "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+          "label": "GYA — Fund description",
+          "tableTitle": "Annex — authority, goals and objectives",
+          "pdfPage": 415,
+          "pdfPageScope": "section",
+          "pageStatus": "extracted_annex_text"
+        }
+      ],
+      "financialPosition": {
+        "asOf": "2021-12-31",
+        "fundCount": 1,
+        "metrics": [
+          {
+            "key": "cash",
+            "label": "Cash and cash equivalents",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Cash and cash equivalents",
+                "rowLabel": "Assets > Current assets — Cash and cash equivalents",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "investments",
+            "label": "Investments",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Investments",
+                "rowLabel": "Assets > Current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Investments",
+                "rowLabel": "Assets > Non-current assets — Investments",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "contributionsReceivable",
+            "label": "Contributions receivable",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Contributions receivable",
+                "rowLabel": "Assets > Current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              },
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Contributions receivable",
+                "rowLabel": "Assets > Non-current assets — Voluntary contributions receivable",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Current",
+                "amount": 0
+              },
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "otherReceivables",
+            "label": "Other receivables",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Other receivables",
+                "rowLabel": "Assets > Non-current assets — Other receivables",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": [
+              {
+                "label": "Non-current",
+                "amount": 0
+              }
+            ]
+          },
+          {
+            "key": "totalAssets",
+            "label": "Total assets",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Total assets",
+                "rowLabel": "Assets > Non-current assets — Total Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "totalLiabilities",
+            "label": "Total liabilities",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Total liabilities",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Liabilities",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
+                  "currency": "USD"
+                }
+              }
+            ],
+            "components": []
+          },
+          {
+            "key": "netAssets",
+            "label": "Net assets",
+            "amount": 0,
+            "fundsCovered": 1,
+            "supportingSources": [
+              {
+                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
+                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
+                "label": "GYA — Net assets",
+                "rowLabel": "Liabilities > Non-current liabilities — Total Net Assets",
+                "columnHeader": "2021",
+                "tableTitle": "Schedule 1.17 — Financial position",
+                "pdfPage": 53,
+                "pdfPageScope": "row",
+                "pageStatus": "extracted_pdf_row",
+                "operand": {
+                  "amount": 0,
                   "currency": "USD"
                 }
               }
@@ -73253,153 +73333,8 @@
       "sourceGroup": "volume_i"
     },
     {
-      "id": "trust-fund-entity:OSRSG Migration",
-      "parentId": "trust-funds~entities",
-      "tier": "budget_unit",
-      "kind": "entity",
-      "code": "OSRSG Migration",
-      "label": "Office of the Special Representative of the Secretary-General for International Migration",
-      "amount": 0,
-      "values": {
-        "extrabudgetary": 0
-      },
-      "basis": "derived_from_printed_fund_totals",
-      "unitType": "entity",
-      "role": "source_node",
-      "entity": {
-        "name": "Office of the Special Representative of the Secretary-General for International Migration",
-        "acronym": "OSRSG Migration",
-        "relationship": "trust_fund_crosswalk"
-      },
-      "contributorsAvailable": false,
-      "contributorCoverageNote": "Schedule 8.1 reports aggregate contributions but does not name contributors.",
-      "financialPosition": {
-        "asOf": "2021-12-31",
-        "fundCount": 1,
-        "metrics": [
-          {
-            "key": "contributionsReceivable",
-            "label": "Contributions receivable",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "pdfPage": 408,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "tableTitle": "Schedule 8.1 — financial position",
-                "rowLabel": "Voluntary contributions receivable",
-                "columnHeader": "UN MPTF on Migration",
-                "label": "UN MPTF on Migration — 2021",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ]
-          },
-          {
-            "key": "otherAssets",
-            "label": "Other assets",
-            "amount": 237547,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "pdfPage": 408,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "tableTitle": "Schedule 8.1 — financial position",
-                "rowLabel": "Other assets",
-                "columnHeader": "UN MPTF on Migration",
-                "label": "UN MPTF on Migration — 2021",
-                "operand": {
-                  "amount": 237547,
-                  "currency": "USD"
-                }
-              }
-            ]
-          },
-          {
-            "key": "accountsPayable",
-            "label": "Accounts payable and accrued liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "pdfPage": 408,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "tableTitle": "Schedule 8.1 — financial position",
-                "rowLabel": "Accounts payable and accrued liabilities",
-                "columnHeader": "UN MPTF on Migration",
-                "label": "UN MPTF on Migration — 2021",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ]
-          },
-          {
-            "key": "otherLiabilities",
-            "label": "Other liabilities",
-            "amount": 0,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "pdfPage": 408,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "tableTitle": "Schedule 8.1 — financial position",
-                "rowLabel": "Other liabilities",
-                "columnHeader": "UN MPTF on Migration",
-                "label": "UN MPTF on Migration — 2021",
-                "operand": {
-                  "amount": 0,
-                  "currency": "USD"
-                }
-              }
-            ]
-          },
-          {
-            "key": "netAssets",
-            "label": "Net assets",
-            "amount": 237547,
-            "fundsCovered": 1,
-            "supportingSources": [
-              {
-                "symbol": "(DMSPC/OPPFB) FINANCIAL STATEMENTS FOR THE YEAR ENDED 31 DECEMBER 2021",
-                "url": "https://digitallibrary.un.org/record/3984139/files/%28DMSPC_OPPFB%29_FINANCIAL_STATEMENTS_FOR_THE_YEAR_ENDED_31_DECEMBER_2021-EN.pdf",
-                "pdfPage": 408,
-                "pdfPageScope": "row",
-                "pageStatus": "extracted_pdf_row",
-                "tableTitle": "Schedule 8.1 — financial position",
-                "rowLabel": "Net assets",
-                "columnHeader": "UN MPTF on Migration",
-                "label": "UN MPTF on Migration — 2021",
-                "operand": {
-                  "amount": 237547,
-                  "currency": "USD"
-                }
-              }
-            ]
-          }
-        ],
-        "scopeNote": "Fund-account balances before eliminations. Some balance categories are not itemized for every fund."
-      },
-      "sourceGroup": "volume_i"
-    },
-    {
-      "id": "trust-fund-entity:OSRSG Migration:fund:mptf:migration-fund",
-      "parentId": "trust-fund-entity:OSRSG Migration",
+      "id": "trust-fund-entity:UNMAPPED:fund:mptf:migration-fund",
+      "parentId": "trust-fund-entity:UNMAPPED",
       "tier": "detail",
       "kind": "allocation",
       "code": null,

@@ -105,7 +105,7 @@ const EXPENSE_COLUMNS: readonly Column[] = [
     key: "entity_mapping_status",
     type: "text",
     description:
-      "How the fund gets its entity: trust_fund_crosswalk (a reviewed list of funds and entities), fund_account, unmapped (no verified entity) or separate_financial_reporting_entity (an entity total taken from the entity’s own report).",
+      "How the fund gets its entity: trust_fund_crosswalk (the entity that the annual report data give the fund for that year), fund_account, unmapped (no entity for that year), not_attributed (a year before 2019, which the annual report data do not cover) or separate_financial_reporting_entity (an entity total taken from the entity’s own report).",
   },
   {
     key: "expenses_usd",
@@ -146,7 +146,10 @@ function expenseRows(raw: BudgetData, year: number): Row[] {
       fund_name: node.label,
       schedule_group_code: node.scheduleGroup?.code ?? null,
       schedule_group: node.scheduleGroup?.label ?? null,
-      entity_code: parent.entity?.acronym ?? parent.code ?? parent.label,
+      entity_code:
+        parent.entity?.relationship === "not_attributed"
+          ? null
+          : (parent.entity?.acronym ?? parent.code ?? parent.label),
       entity_mapping_status: parent.entity?.relationship ?? null,
       expenses_usd: cents(node.amount),
       row_type: rowType,
@@ -182,7 +185,7 @@ export const trustFundExpenses: DownloadBuilder = {
     "Each row is one trust fund, and the rows add up to the page total.",
     "A fund’s expenses can include transfers to other funds, so the same money can be counted more than once.",
     "Don’t add these figures to the programme budget or the Secretariat overview: they overlap.",
-    "Each fund is assigned to an entity; the schedules don’t give one.",
+    "The schedules don’t give an entity. From 2019, each fund has the entity that the annual report data give it for that year, so a fund can change entity between years. Before 2019, funds have no entity.",
     ...(SHOW_ADDITIONAL_TRUST_FUNDS
       ? [
           "For UNEP, UNODC, UN-Habitat and ITC in 2023 and 2024, and for UNEP, UNODC and UN-Habitat in 2025, the file follows the page and gives one total per entity, taken from the entity’s own financial report (entity_mapping_status separate_financial_reporting_entity). For UNEP, UNODC and UN-Habitat this is audited expenditure without regular-budget expenses, and for ITC it is the “gross extrabudgetary expenditures” that the financial overview (chapter IV) of its financial report gives.",
@@ -298,7 +301,7 @@ const CONTRIBUTION_COLUMNS: readonly Column[] = [
     key: "entity_mapping_status",
     type: "text",
     description:
-      "mapped if the fund has a verified entity; unresolved if it has none.",
+      "mapped if the annual report data give the fund an entity for that year; unresolved if they give none; not_attributed for years before 2019, which the annual report data do not cover.",
   },
   {
     key: "amount_usd",
@@ -409,7 +412,7 @@ export const trustFundContributions: DownloadBuilder = {
     "Inter-organizational arrangements and internal transfers move money between funds and organizations. They are not new external funding and can count the same money a second time.",
     "The flows include transfers from the UNDP Multi-Partner Trust Fund Office (MPTF), so don’t add these figures to Pooled Funds data.",
     "The flows do not include receivables, and they are not cash receipts.",
-    "Each fund is assigned to an entity. The assignment does not mean that a contributor paid for any particular expense.",
+    "From 2019, each fund has the entity that the annual report data give it for that year; before 2019, funds have no entity. The entity does not mean that a contributor paid for any particular expense.",
   ],
   build(reader) {
     const rows: Row[] = [];

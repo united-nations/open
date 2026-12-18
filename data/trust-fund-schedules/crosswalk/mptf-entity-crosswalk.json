@@ -1,6 +1,14 @@
 {
   "mptf:common-humanitarian-fund": {
-    "entity_code": "OCHA",
+    "entity_code_by_year": {
+      "2019": "OCHA",
+      "2020": "OCHA",
+      "2021": "OCHA",
+      "2022": "OCHA",
+      "2023": "OCHA",
+      "2024": "OCHA",
+      "2025": "OCHA"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -55,7 +63,15 @@
     ]
   },
   "mptf:peacebuilding-fund": {
-    "entity_code": "MPTF-PBF",
+    "entity_code_by_year": {
+      "2019": "MPTF-PBF",
+      "2020": "MPTF-PBF",
+      "2021": "MPTF-PBF",
+      "2022": "MPTF-PBF",
+      "2023": "MPTF-PBF",
+      "2024": "MPTF-PBF",
+      "2025": "MPTF-PBF"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -110,7 +126,10 @@
     ]
   },
   "mptf:migration-fund": {
-    "entity_code": "OSRSG Migration",
+    "entity_code_by_year": {
+      "2019": "OSRSG Migration",
+      "2020": "OSRSG Migration"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -130,7 +149,15 @@
     ]
   },
   "mptf:haiti-cholera-response-fund": {
-    "entity_code": "MPTF-HTI",
+    "entity_code_by_year": {
+      "2019": "MPTF-HTI",
+      "2020": "MPTF-HTI",
+      "2021": "MPTF-HTI",
+      "2022": "MPTF-HTI",
+      "2023": "MPTF-HTI",
+      "2024": "MPTF-HTI",
+      "2025": "MPTF-HTI"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -185,7 +212,14 @@
     ]
   },
   "mptf:covid-19-response-and-recovery-fund": {
-    "entity_code": "MPTF-CVD",
+    "entity_code_by_year": {
+      "2020": "MPTF-CVD",
+      "2021": "MPTF-CVD",
+      "2022": "MPTF-CVD",
+      "2023": "MPTF-CVD",
+      "2024": "MPTF-CVD",
+      "2025": "MPTF-CVD"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -233,7 +267,11 @@
     ]
   },
   "mptf:digital-cooperation-fund": {
-    "entity_code": "ODET",
+    "entity_code_by_year": {
+      "2023": "ODET",
+      "2024": "ODET",
+      "2025": "ODET"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
@@ -260,7 +298,10 @@
     ]
   },
   "mptf:spotlight-initiative-2-0-fund": {
-    "entity_code": "OTHER",
+    "entity_code_by_year": {
+      "2024": "OTHER",
+      "2025": "OTHER"
+    },
     "mapping_method": "reviewed_exact_arwo_note",
     "evidence": [
       {
