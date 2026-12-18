@@ -19,13 +19,13 @@ sources:
   - { label: "Report of the Secretary-General on the Work of the Organization", url: "https://www.un.org/en/annualreport" }
 uses: [arwo-scope, ceb-accrual-basis, regular-budget-definition, un-dpo-definition]
 owner: open-data
-last_checked: 2026-12-17
+last_checked: 2026-12-18
 status: current
 ---
 Each total measures something different:
 
-- **UN System pages: UN Secretariat and Peacekeeping Operations.** Expenses from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are separate organizations there.
-- **Secretariat overview.** The data for the Secretary-General’s annual report, by department, office and mission, with UNEP, UNODC, UN-Habitat, the International Trade Centre and the International Residual Mechanism for Criminal Tribunals. Peacekeeping is the expenditure for the July–June year that ends in the year shown.
-- **Programme budget page.** Regular-budget expenditure only, from the budget documents, gross of staff assessment.
+- **UN System pages: UN Secretariat and Peacekeeping Operations.** Uses expenditure data from the audited financial statements, as reported to CEB. Entities with their own financial statements, such as UNEP and UNODC, are presented as separate organizations there.
+- **Secretariat overview.** Uses data from the Secretary-General’s annual report, by department, office and mission. It also presents some entities that are not strictly part of the Secretariat as part of it.
+- **Programme budget page.** Regular-budget expenditure only, from the proposed programme budget documents, including staff assessment.
 
 Do not add these totals together or compare them as if they measured the same thing.
