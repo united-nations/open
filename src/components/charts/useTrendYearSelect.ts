@@ -69,6 +69,9 @@ export function useTrendYearSelect(
           setGlobalYear(year);
         }
       : undefined,
+    // A tooltip that closed (the pointer or a touch left the chart) ends
+    // the wait for a second tap.
+    onMouseLeave: () => setTapped(null),
     hint: (label: string) =>
       active && selectable(label) !== null && label !== selected
         ? tapped === label

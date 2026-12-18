@@ -34,11 +34,7 @@ import { compareUninfo, isUninfoSortKey } from "@/lib/uninfoSort";
 import { UninfoProjectTable } from "@/components/UninfoProjectTable";
 import { ResultsFramework } from "@/components/ResultsFramework";
 import { SDG_COLORS, SDG_SHORT_TITLES } from "@/lib/sdgs";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { SHOW_UNINFO, SHOW_UNINFO_SORT_CONTROLS } from "@/lib/featureFlags";
 import { SortSelector, SortOption } from "@/components/ui/sort-selector";
 
@@ -444,72 +440,74 @@ export function CountrySidebar({ country, onClose }: CountrySidebarProps) {
                                     maxVal) *
                                   100;
                                 return (
-                                  <Tooltip key={sdgNum} delayDuration={200}>
-                                    <TooltipTrigger asChild>
-                                      <Row
-                                        data-uninfo-sdg={sdgNum}
-                                        tabIndex={unclassified ? 0 : undefined}
-                                        {...(unclassified
-                                          ? {}
-                                          : rowLink(
-                                              panelLink({
-                                                drawer: "goal",
-                                                value: String(sdg),
-                                              }),
-                                            ))}
-                                        className={`group flex min-h-10 w-full items-center gap-2 rounded px-1 sm:min-h-7 ${unclassified ? "" : "hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue"}`}
+                                  <Tooltip
+                                    key={sdgNum}
+                                    interactive
+                                    touch={
+                                      unclassified ? "toggles" : "activates"
+                                    }
+                                    width={320}
+                                    content={
+                                      <>
+                                        <p className="mb-2 text-xs font-medium">
+                                          {unclassified
+                                            ? label
+                                            : `SDG ${sdg}: ${label}`}
+                                        </p>
+                                        <UninfoFundingBar
+                                          required={metrics.required}
+                                          available={metrics.available}
+                                          spent={metrics.spent}
+                                          notReported={metrics.notReported}
+                                          color={color}
+                                          compact
+                                        />
+                                      </>
+                                    }
+                                  >
+                                    <Row
+                                      data-uninfo-sdg={sdgNum}
+                                      tabIndex={unclassified ? 0 : undefined}
+                                      {...(unclassified
+                                        ? {}
+                                        : rowLink(
+                                            panelLink({
+                                              drawer: "goal",
+                                              value: String(sdg),
+                                            }),
+                                          ))}
+                                      className={`group flex min-h-10 w-full items-center gap-2 rounded px-1 sm:min-h-7 ${unclassified ? "" : "hover:bg-muted focus-visible:outline-2 focus-visible:outline-un-blue"}`}
+                                    >
+                                      <span
+                                        className={
+                                          unclassified
+                                            ? "w-28 flex-shrink-0 text-left text-xs text-gray-700"
+                                            : "w-20 flex-shrink-0 truncate text-left text-xs text-gray-700 group-hover:text-un-blue group-hover:underline"
+                                        }
+                                        title={label}
                                       >
-                                        <span
-                                          className={
-                                            unclassified
-                                              ? "w-28 flex-shrink-0 text-left text-xs text-gray-700"
-                                              : "w-20 flex-shrink-0 truncate text-left text-xs text-gray-700 group-hover:text-un-blue group-hover:underline"
-                                          }
-                                          title={label}
-                                        >
-                                          {label}
-                                        </span>
-                                        {!unclassified && (
-                                          <FinancialPanelGoalBadge
-                                            label={String(sdg)}
+                                        {label}
+                                      </span>
+                                      {!unclassified && (
+                                        <FinancialPanelGoalBadge
+                                          label={String(sdg)}
+                                          color={color}
+                                        />
+                                      )}
+                                      <div className="flex flex-1 flex-col gap-px">
+                                        <div style={{ width: `${barWidth}%` }}>
+                                          <UninfoFundingBar
+                                            required={metrics.required}
+                                            available={metrics.available}
+                                            spent={metrics.spent}
+                                            notReported={metrics.notReported}
+                                            showLabels={false}
                                             color={color}
                                           />
-                                        )}
-                                        <div className="flex flex-1 flex-col gap-px">
-                                          <div
-                                            style={{ width: `${barWidth}%` }}
-                                          >
-                                            <UninfoFundingBar
-                                              required={metrics.required}
-                                              available={metrics.available}
-                                              spent={metrics.spent}
-                                              notReported={metrics.notReported}
-                                              showLabels={false}
-                                              color={color}
-                                            />
-                                          </div>
                                         </div>
-                                        <PanelLinkArrow blank={unclassified} />
-                                      </Row>
-                                    </TooltipTrigger>
-                                    <TooltipContent
-                                      side="top"
-                                      className="border border-slate-200 bg-white p-3 text-slate-800 shadow-lg"
-                                    >
-                                      <p className="mb-2 text-xs font-medium">
-                                        {unclassified
-                                          ? label
-                                          : `SDG ${sdg}: ${label}`}
-                                      </p>
-                                      <UninfoFundingBar
-                                        required={metrics.required}
-                                        available={metrics.available}
-                                        spent={metrics.spent}
-                                        notReported={metrics.notReported}
-                                        color={color}
-                                        compact
-                                      />
-                                    </TooltipContent>
+                                      </div>
+                                      <PanelLinkArrow blank={unclassified} />
+                                    </Row>
                                   </Tooltip>
                                 );
                               });

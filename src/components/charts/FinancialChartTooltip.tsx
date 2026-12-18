@@ -1,5 +1,4 @@
 "use client";
-import { SourceReferenceLinks } from "@/components/SourceReferenceLinks";
 import type { BudgetNodeSource } from "@/types";
 import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatBudget } from "@un-eosg/ui/format-budget";
@@ -7,6 +6,10 @@ import { SrcAggregate } from "@/components/sources/Sourced";
 import { partsId, type PartsUnit } from "@/lib/sources/parts";
 import { budgetReferencesFrom } from "@/lib/sources/budgetSrc";
 import { seriesAggregate } from "@/lib/sources/seriesSrc";
+import { useSmallScreen } from "@/hooks/useNarrowDefault";
+
+/** On a phone the tooltip lists only the largest series, so it stays small. */
+const NARROW_MAX_ROWS = 5;
 
 /** Adapter only: Recharts keeps its own positioning and series selection. */
 export function FinancialChartTooltip({
@@ -35,6 +38,10 @@ export function FinancialChartTooltip({
   title?: string;
   totalLabel?: string;
   showBars?: boolean;
+  /**
+   * Documents behind the series, for the Sources overlay only. Chart
+   * tooltips list no source documents: they made the tooltip too long.
+   */
   sources?: readonly BudgetNodeSource[];
   unitLabel?: string;
   /** Unit of the summed series for the Sources overlay (default: USD for formatBudget). */
@@ -42,6 +49,7 @@ export function FinancialChartTooltip({
   /** A muted last line, such as "Click to show 2023 on this page". */
   hint?: string;
 }) {
+  const narrow = useSmallScreen();
   if (!active || !payload?.length) return null;
   const entries = payload.filter(
     (entry) => typeof entry.value === "number" && Number.isFinite(entry.value),
@@ -55,6 +63,23 @@ export function FinancialChartTooltip({
   const names = entries.map((entry) =>
     String(entry.name ?? entry.dataKey ?? "Amount"),
   );
+  // Rows keep the series order; the total still covers every series.
+  const largest =
+    narrow && entries.length > NARROW_MAX_ROWS + 1
+      ? new Set(
+          entries
+            .map((entry, index) => ({
+              index,
+              size: Math.abs(Number(entry.value)),
+            }))
+            .sort((a, b) => b.size - a.size)
+            .slice(0, NARROW_MAX_ROWS)
+            .map(({ index }) => index),
+        )
+      : null;
+  const shown = largest
+    ? entries.filter((_, index) => largest.has(index))
+    : entries;
   return (
     <div className="max-w-sm rounded-md border border-gray-200 bg-white px-3 py-2 shadow-lg">
       {unitLabel && <p className="mb-1 text-xs text-gray-500">{unitLabel}</p>}
@@ -97,7 +122,7 @@ export function FinancialChartTooltip({
               }
             : undefined
         }
-        rows={entries.map((entry) => ({
+        rows={shown.map((entry) => ({
           label: String(entry.name ?? entry.dataKey ?? "Amount"),
           value: entry.formattedValue ?? formatValue(Number(entry.value)),
           color: entry.color,
@@ -106,8 +131,10 @@ export function FinancialChartTooltip({
               ? Number(entry.value) / total
               : undefined,
         }))}
+        notes={
+          largest ? `and ${entries.length - largest.size} more` : undefined
+        }
       />
-      <SourceReferenceLinks references={sources} />
       {hint && <p className="mt-1.5 text-xs text-gray-500">{hint}</p>}
     </div>
   );

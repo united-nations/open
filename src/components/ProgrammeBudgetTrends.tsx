@@ -19,6 +19,7 @@ import { ResponsiveContainer } from "@/components/charts/ResponsiveContainer";
 import { PART_BAND_COLORS } from "@/lib/secretariatGroupings";
 import { budgetTrendSources } from "@/lib/budgetTrendSources";
 import { loadYearData } from "@/lib/data";
+import { useSourcesFlag } from "@/components/sources/SourceOverlayLoader";
 import type { BudgetData, BudgetMetricKey, BudgetNodeSource } from "@/types";
 
 const METRICS: Array<{
@@ -55,8 +56,11 @@ function ProgrammeBudgetTrendTooltip({
   tooltip: ComponentProps<typeof FinancialChartTooltip>;
 }) {
   const [sources, setSources] = useState<BudgetNodeSource[]>([]);
+  // The documents serve only the Sources overlay (?sources=1).
+  const sourcesOn = useSourcesFlag();
 
   useEffect(() => {
+    if (!sourcesOn) return;
     let active = true;
     void Promise.allSettled(
       metrics.map(async (metric) => {
@@ -81,7 +85,7 @@ function ProgrammeBudgetTrendTooltip({
     return () => {
       active = false;
     };
-  }, [metrics, nodeId, year]);
+  }, [metrics, nodeId, sourcesOn, year]);
 
   return <FinancialChartTooltip {...tooltip} sources={sources} />;
 }
@@ -235,8 +239,6 @@ export function ProgrammeBudgetTrends({
               />
               <SourceAwareTrendTooltip
                 key={`${selectedNode}-${hiddenMetrics.join("|")}`}
-                interactive
-                constrainToViewport
                 content={(props) => {
                   const year = Number(props.label);
                   const metrics = metricsByYear.get(year);

@@ -6,18 +6,13 @@ import { FinancialTooltip } from "@un-eosg/ui/components/financial-tooltip";
 import { formatPercent } from "@un-eosg/ui/format-budget";
 import { YearNotice } from "@/components/YearNotice";
 import { CebAssessmentOutstandingNotes } from "@/components/CebAssessmentOutstandingNotes";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 import { navigateToSidebar } from "@/hooks/useDeepLink";
 import { useYearResource } from "@/hooks/useYearResource";
 import {
   loadCebAssessmentOutstanding,
   outstandingDate,
   outstandingRows,
-  outstandingSourceUrl,
   annualAssessmentReferences,
   outstandingAssessmentPercent,
 } from "@/lib/cebAssessmentOutstanding";
@@ -139,71 +134,9 @@ export function CebAssessmentOutstandingChart() {
                 relative === null ? "Unavailable" : formatPercent(relative);
               return (
                 <li key={record.key}>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          navigateToSidebar(
-                            "entity",
-                            `${record.entity}@outstanding`,
-                          )
-                        }
-                        className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
-                        aria-label={`${record.label}: ${value}. ${percent} of annual assessments. ${outstandingDate(record)}. Open organization details`}
-                      >
-                        <span className="min-w-0 text-sm font-medium break-words hyphens-auto max-[359px]:text-[13px] sm:text-xs">
-                          <span className="block sm:truncate">
-                            {record.label}
-                          </span>
-                          {commonDate &&
-                            outstandingDate(record) !== commonDate && (
-                              <span className="block font-normal text-gray-600">
-                                at {outstandingDate(record)}
-                              </span>
-                            )}
-                        </span>
-                        <span
-                          className="relative hidden h-2 sm:block"
-                          aria-hidden="true"
-                        >
-                          {min < 0 && (
-                            <span
-                              className="absolute inset-y-0 w-px bg-gray-300"
-                              style={{ left: `${zero}%` }}
-                            />
-                          )}
-                          {record.outstanding !== null && (
-                            <span
-                              className="absolute inset-y-0 rounded-sm"
-                              style={{
-                                left: `${Math.min(zero, position)}%`,
-                                width: `${Math.abs(position - zero)}%`,
-                                minWidth:
-                                  record.outstanding === 0 ? 1 : undefined,
-                                backgroundColor: OUTSTANDING_TOTAL_COLOR,
-                              }}
-                            />
-                          )}
-                        </span>
-                        <span className="text-right text-xs text-gray-600 tabular-nums">
-                          {value}
-                        </span>
-                        <span className="text-right text-xs text-gray-600 tabular-nums">
-                          {relative === null ? (
-                            <>
-                              <span aria-hidden="true">—</span>
-                              <span className="sr-only">
-                                Annual assessment comparison unavailable
-                              </span>
-                            </>
-                          ) : (
-                            percent
-                          )}
-                        </span>
-                      </button>
-                    </TooltipTrigger>
-                    <TooltipContent className="max-w-sm border border-gray-200 bg-white text-gray-900 shadow-lg">
+                  <Tooltip
+                    width={320}
+                    content={
                       <FinancialTooltip
                         title={record.label}
                         rows={[
@@ -228,15 +161,69 @@ export function CebAssessmentOutstandingChart() {
                           },
                         ]}
                       />
-                      <a
-                        className="mt-2 block text-xs underline"
-                        href={outstandingSourceUrl(data, record)}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    }
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigateToSidebar(
+                          "entity",
+                          `${record.entity}@outstanding`,
+                        )
+                      }
+                      className="grid min-h-11 w-full grid-cols-[minmax(0,1fr)_4.5rem_4rem] items-center gap-2 rounded-sm text-left hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-un-blue max-[359px]:grid-cols-[minmax(0,1fr)_3.5rem_3.25rem] sm:min-h-0 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_4.5rem_4rem]"
+                      aria-label={`${record.label}: ${value}. ${percent} of annual assessments. ${outstandingDate(record)}. Open organization details`}
+                    >
+                      <span className="min-w-0 text-sm font-medium break-words hyphens-auto max-[359px]:text-[13px] sm:text-xs">
+                        <span className="block sm:truncate">
+                          {record.label}
+                        </span>
+                        {commonDate &&
+                          outstandingDate(record) !== commonDate && (
+                            <span className="block font-normal text-gray-600">
+                              at {outstandingDate(record)}
+                            </span>
+                          )}
+                      </span>
+                      <span
+                        className="relative hidden h-2 sm:block"
+                        aria-hidden="true"
                       >
-                        {data.source.symbol}, Table {data.source.table}
-                      </a>
-                    </TooltipContent>
+                        {min < 0 && (
+                          <span
+                            className="absolute inset-y-0 w-px bg-gray-300"
+                            style={{ left: `${zero}%` }}
+                          />
+                        )}
+                        {record.outstanding !== null && (
+                          <span
+                            className="absolute inset-y-0 rounded-sm"
+                            style={{
+                              left: `${Math.min(zero, position)}%`,
+                              width: `${Math.abs(position - zero)}%`,
+                              minWidth:
+                                record.outstanding === 0 ? 1 : undefined,
+                              backgroundColor: OUTSTANDING_TOTAL_COLOR,
+                            }}
+                          />
+                        )}
+                      </span>
+                      <span className="text-right text-xs text-gray-600 tabular-nums">
+                        {value}
+                      </span>
+                      <span className="text-right text-xs text-gray-600 tabular-nums">
+                        {relative === null ? (
+                          <>
+                            <span aria-hidden="true">—</span>
+                            <span className="sr-only">
+                              Annual assessment comparison unavailable
+                            </span>
+                          </>
+                        ) : (
+                          percent
+                        )}
+                      </span>
+                    </button>
                   </Tooltip>
                 </li>
               );

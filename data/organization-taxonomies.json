@@ -50,7 +50,8 @@
     },
     { "key": "Other Entities", "label": "Other Entities", "order": 11 },
     { "key": "Other Bodies", "label": "Other Bodies", "order": 12 },
-    { "key": "Uncategorized", "label": "Uncategorized", "order": 13 }
+    { "key": "Other", "label": "Other", "order": 13 },
+    { "key": "Uncategorized", "label": "Uncategorized", "order": 14 }
   ],
   "regions": [
     { "key": "Africa", "label": "Africa", "order": 1 },

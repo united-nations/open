@@ -52,11 +52,7 @@ import {
   getFinancingInstrumentColor,
   getFinancingInstrumentLabel,
 } from "@/lib/financingInstruments";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
+import { Tooltip } from "@un-eosg/ui/components/tooltip";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -459,55 +455,58 @@ export function ContributorSidebar({
                                   value: contrib.entity,
                                 })}
                               >
-                                <Tooltip delayDuration={200}>
-                                  <TooltipTrigger asChild>
-                                    <div className="flex flex-1 cursor-help flex-col gap-px">
-                                      <FinancialPanelBar
-                                        percent={normalizedWidth}
-                                        segments={typeEntries
-                                          .filter(([, amount]) => amount > 0)
-                                          .map(([type, amount]) => ({
-                                            id: type,
-                                            percent:
-                                              (amount / contrib.total) * 100,
-                                            color:
-                                              getFinancingInstrumentColor(type),
-                                          }))}
-                                      />
-                                    </div>
-                                  </TooltipTrigger>
-                                  <TooltipContent
-                                    side="top"
-                                    className="border border-slate-200 bg-white text-slate-800 shadow-lg"
-                                  >
-                                    <div className="space-y-1 text-xs">
-                                      <p className="font-medium">
-                                        {contrib.entity}
-                                      </p>
-                                      {typeEntries.map(([type, amount]) => (
-                                        <div
-                                          key={type}
-                                          className="flex items-center justify-between gap-4"
-                                        >
-                                          <span className="flex items-center gap-1.5">
-                                            <span
-                                              className="h-2 w-2 rounded-full"
-                                              style={{
-                                                backgroundColor:
-                                                  getFinancingInstrumentColor(
-                                                    type,
-                                                  ),
-                                              }}
-                                            />
-                                            {getFinancingInstrumentLabel(type)}
-                                          </span>
-                                          <span className="font-medium">
-                                            {formatBudgetFixed(amount)}
-                                          </span>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  </TooltipContent>
+                                <Tooltip
+                                  interactive
+                                  touch="activates"
+                                  width={280}
+                                  content={
+                                    <>
+                                      <div className="space-y-1 text-xs">
+                                        <p className="font-medium">
+                                          {contrib.entity}
+                                        </p>
+                                        {typeEntries.map(([type, amount]) => (
+                                          <div
+                                            key={type}
+                                            className="flex items-center justify-between gap-4"
+                                          >
+                                            <span className="flex items-center gap-1.5">
+                                              <span
+                                                className="h-2 w-2 rounded-full"
+                                                style={{
+                                                  backgroundColor:
+                                                    getFinancingInstrumentColor(
+                                                      type,
+                                                    ),
+                                                }}
+                                              />
+                                              {getFinancingInstrumentLabel(
+                                                type,
+                                              )}
+                                            </span>
+                                            <span className="font-medium">
+                                              {formatBudgetFixed(amount)}
+                                            </span>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    </>
+                                  }
+                                >
+                                  <div className="flex flex-1 cursor-help flex-col gap-px">
+                                    <FinancialPanelBar
+                                      percent={normalizedWidth}
+                                      segments={typeEntries
+                                        .filter(([, amount]) => amount > 0)
+                                        .map(([type, amount]) => ({
+                                          id: type,
+                                          percent:
+                                            (amount / contrib.total) * 100,
+                                          color:
+                                            getFinancingInstrumentColor(type),
+                                        }))}
+                                    />
+                                  </div>
                                 </Tooltip>
                               </FinancialPanelRankedRow>
                             );

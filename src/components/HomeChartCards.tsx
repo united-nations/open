@@ -20,7 +20,10 @@ import { cache } from "react";
 import { YearLink } from "@/components/YearLink";
 import { ArrowRight } from "lucide-react";
 import { LINK_DESCRIPTIONS } from "@/components/SectionLinkCards";
-import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import {
+  getSystemGroupingStyle,
+  systemGroupingTrailingRank,
+} from "@/lib/systemGroupings";
 import { SYSTEM_ASSESSMENTS_PATH } from "@/lib/navigation";
 import { squarifyDense, type Rect as TreemapBounds } from "@/lib/treemapLayout";
 import { pooledFundColor } from "@/lib/pooledFunds";
@@ -451,7 +454,13 @@ function organizationRows(
       value,
       color: getSystemGroupingStyle(group).hexColor,
     }))
-    .sort((a, b) => b.value - a.value || order(a) - order(b));
+    .sort(
+      (a, b) =>
+        systemGroupingTrailingRank(a.label) -
+          systemGroupingTrailingRank(b.label) ||
+        b.value - a.value ||
+        order(a) - order(b),
+    );
 }
 
 /**

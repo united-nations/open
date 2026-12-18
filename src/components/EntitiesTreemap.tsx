@@ -44,7 +44,10 @@ import {
   FINANCING_INSTRUMENT_ORDER,
   type FinancingInstrumentType,
 } from "@/lib/financingInstruments";
-import { getSystemGroupingStyle } from "@/lib/systemGroupings";
+import {
+  getSystemGroupingStyle,
+  systemGroupingTrailingRank,
+} from "@/lib/systemGroupings";
 import { signedParts } from "@/lib/signedParts";
 import { useYearRanges } from "@/lib/useYearRanges";
 import { loadCebAssessmentOutstanding } from "@/lib/cebAssessmentOutstanding";
@@ -353,10 +356,10 @@ export function EntitiesTreemap({
       {},
     );
 
-    // Largest group first. With ordered bands (see `layout` below), a group
-    // too small for its own row sits beside the group above it instead of
-    // as a thin full-width strip (e.g. Research and Training beside Related
-    // Organizations).
+    // Largest group first, with Other and Uncategorized last. With ordered
+    // bands (see `layout` below), a group too small for its own row sits
+    // beside the group above it instead of as a thin full-width strip (e.g.
+    // Research and Training beside Related Organizations).
     const groupTotal = (members: Entity[]) =>
       members.reduce(
         (sum, entity) => sum + Math.max(0, budgetData[entity.entity] ?? 0),
@@ -365,6 +368,8 @@ export function EntitiesTreemap({
     return Object.entries(grouped)
       .sort(
         ([groupA, membersA], [groupB, membersB]) =>
+          systemGroupingTrailingRank(groupA) -
+            systemGroupingTrailingRank(groupB) ||
           groupTotal(membersB) - groupTotal(membersA) ||
           getSystemGroupingStyle(groupA).order -
             getSystemGroupingStyle(groupB).order,

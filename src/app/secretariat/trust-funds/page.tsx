@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     : "Explore UN Secretariat trust-fund accounts and expenditure.",
 };
 
+const TRUST_FUND_SCOPE =
+  "This page shows expenditure from UN Secretariat trust funds, one part of the Secretariat’s extrabudgetary resources. Trust funds support specific activities through contributions set aside for those purposes. Only entities that report through the schedules of individual trust funds are included here.";
+
 export default function TrustFundsPage() {
   return (
     <>
@@ -34,8 +37,8 @@ export default function TrustFundsPage() {
         }
         description={
           SHOW_ADDITIONAL_TRUST_FUNDS
-            ? "Explore expenditure across UN Secretariat trust funds and the entities that manage them. Separate views cover resources reported by UNEP, UNODC, UN-Habitat and ITC."
-            : "Trust funds support specific UN activities through contributions set aside for those purposes. Explore expenditure across funds and the Secretariat entities that manage them."
+            ? `${TRUST_FUND_SCOPE} Separate views add extrabudgetary resources that UNEP, UNODC, UN-Habitat and ITC report in their own financial reports.`
+            : TRUST_FUND_SCOPE
         }
       />
       <PageBody>
