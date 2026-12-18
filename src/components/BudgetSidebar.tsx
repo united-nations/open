@@ -1,5 +1,6 @@
 "use client";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
+import { ProgrammeLinks } from "@/components/ProgrammeLinks";
 import { InfoHint } from "@/components/InfoHint";
 import { RowDetailsAmount } from "@/components/RowDetails";
 import { usePanelLink } from "@/hooks/usePanelLink";
@@ -61,6 +62,11 @@ import {
   formatPrintedUsd,
   type BudgetDisclosure,
 } from "@/lib/budgetDisclosures";
+import {
+  budgetAncestors,
+  hasProgrammeLinkLevel,
+  programmeLinksOf,
+} from "@/lib/programmeLinks";
 
 interface BudgetSidebarProps {
   /** The node id from the panel hash; the same in every year. */
@@ -574,6 +580,17 @@ function BudgetDetailSidebar({
             "Expenditure");
 
   const childNodes = childrenByParent[node.id] ?? [];
+  // Mandates and results of sections, budget units and subprogrammes.
+  const linkAncestors = useMemo(() => {
+    if (!dataset.startsWith("budget-ppb-") || !hasProgrammeLinkLevel(node))
+      return null;
+    const byId = new Map(
+      Object.values(childrenByParent)
+        .flat()
+        .map((item) => [item.id, item]),
+    );
+    return budgetAncestors(node, byId);
+  }, [dataset, node, childrenByParent]);
   const path = useMemo(
     () => budgetPath(node, childrenByParent),
     [node, childrenByParent],
@@ -902,6 +919,12 @@ function BudgetDetailSidebar({
                   )}
               </div>
             </div>
+          )}
+
+          {linkAncestors && (
+            <ProgrammeLinks
+              find={(links) => programmeLinksOf(links, node, linkAncestors)}
+            />
           )}
 
           {disclosures.length > 0 && (

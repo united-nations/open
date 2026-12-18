@@ -20,6 +20,8 @@ import { FinancingInstrumentChart } from "@/components/charts/FinancingInstrumen
 import { yearsWithData } from "@/components/charts/trendCoverage";
 import { DetailDrawer, DrawerTitle } from "@/components/DetailDrawer";
 import { SecretariatViewLinks } from "@/components/SecretariatViewLinks";
+import { ProgrammeLinks } from "@/components/ProgrammeLinks";
+import { entityProgrammeLinks } from "@/lib/programmeLinks";
 import { Src } from "@/components/sources/Sourced";
 import { PanelYearSelector } from "@/components/PanelYearSelector";
 import { useYearFiles } from "@/hooks/useYearFiles";
@@ -387,18 +389,27 @@ function SecretariatEntityDetails({
         total={{
           label: totalLabel,
           value: formatBudget(displayed.entity.total),
-          details:
-            selectedPriority && selectedAmount !== null ? (
-              <>
-                {formatBudget(selectedAmount)} (
-                {displayed.entity.total > 0
-                  ? formatPercent(
-                      (selectedAmount / displayed.entity.total) * 100,
-                    )
-                  : "Unavailable"}
-                ) was expenditure on {selectedPriority}.
-              </>
-            ) : undefined,
+          details: (
+            <>
+              {selectedPriority && selectedAmount !== null && (
+                <p>
+                  {formatBudget(selectedAmount)} (
+                  {displayed.entity.total > 0
+                    ? formatPercent(
+                        (selectedAmount / displayed.entity.total) * 100,
+                      )
+                    : "Unavailable"}
+                  ) was expenditure on {selectedPriority}.
+                </p>
+              )}
+              {/* Mandates and results of the entity's programme-budget unit. */}
+              <div className="mt-3 empty:hidden">
+                <ProgrammeLinks
+                  find={(links) => entityProgrammeLinks(links, entityCode)}
+                />
+              </div>
+            </>
+          ),
         }}
         fundingBreakdown={showFundingBreakdown ? fundingBreakdown : undefined}
         className="bg-white sm:w-full"

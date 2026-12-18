@@ -62,16 +62,21 @@ test("2025 nodes: a node gets the row of its own level", () => {
   assert.equal(section2.level, "section");
   assert.equal(section2.mandates.length, 1);
   assert.match(section2.results.href, /^https:\/\/results\.un\.org\//);
-  const dppa = find("section-3~department-of-political-and-peacebuilding-affairs");
+  const dppa = find(
+    "section-3~department-of-political-and-peacebuilding-affairs",
+  );
   assert.equal(dppa.level, "office");
   // Section 3 is printed in several fascicles: one mandate scope each.
   const section3 = find("section-3");
-  assert.deepEqual(section3.mandates.map((m) => mandateScopeLabel(m.label)), [
-    "Section 3",
-    "Section 3 (Add.2)",
-    "Section 3 (Add.3)",
-    "Section 3 (Add.4)",
-  ]);
+  assert.deepEqual(
+    section3.mandates.map((m) => mandateScopeLabel(m.label)),
+    [
+      "Section 3",
+      "Section 3 (Add.2)",
+      "Section 3 (Add.3)",
+      "Section 3 (Add.4)",
+    ],
+  );
   // Parts and the whole have no links.
   assert.equal(find("part-II"), null);
 });
