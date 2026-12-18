@@ -14,38 +14,24 @@ class LedgerTests(unittest.TestCase):
         cls.records, cls.taxonomy, cls.snapshots = resolve_records()
 
     def test_source_coverage_and_financing(self):
-        # 2,456 input rows less two removed by reviewed corrections
-        # (data/secretariat-expenses-reviewed-corrections.json); SASG-Cyp is SASG-CYP.
-        # Review r6b: one added row (the 2019 Regional Commissions New York
-        # Office, taken out of the whole-section ECA row).
-        self.assertEqual(len(self.records), 2451)
-        self.assertEqual(len({r["id"] for r in self.records}), 2451)
-        # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
-        # The 2025 UIC row keeps its annual-report tag UNOCI (owner decision
-        # 2026-12-18: each year's annual-report tag is the entity basis).
-        # Review r6b: the 2022 SPM remainder is OTHER (no SPM tile).
-        self.assertEqual(len({r["code"] for r in self.records}), 158)
+        # Owner decision 2026-12-18: the compiled input rows (2,456) with only the
+        # clear errors corrected: one removed row (OCHA DDN 2022 second row);
+        # SASG-Cyp is SASG-CYP. Entity attributions stay as compiled (SWEO, SPM).
+        self.assertEqual(len(self.records), 2455)
+        self.assertEqual(len({r["id"] for r in self.records}), 2455)
+        self.assertEqual(len({r["code"] for r in self.records}), 160)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
-                         {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})
+                         {"trust_funds": 1104, "treaty": 12, "unitemized": 28, "unresolved": 3})
 
     def test_known_annual_controls_and_historical_exceptions(self):
-        # Round 2: trust-fund rows set to the printed schedule totals
-        # (data/secretariat-expenses-reviewed-corrections.json, base e8ae6dc).
-        # Round 3 (base a05e073): MPTF rows (Common Humanitarian Fund 2019-2022,
-        # Peacebuilding, COVID-19, Haiti) set to schedule 8.1; IRMCT 2025 to
-        # A/81/5/Add.15 statement V (60,964 thousand).
-        # Review F11 (base bc615f3): RSCE peacekeeping rows less the
-        # programme-budget share that the regular-budget row also counts.
-        # Owner decision B3 (base b9a3260): ITC 2021-2025 at the rate that each
-        # budget document applies to the same year's expenditure.
-        # Round 5 (base 8057aa7): every trust-fund year at schedule Total
-        # expenses (no row at Total expenses less Other revenue).
-        # Owner decision (base d51e353): ITC 2019 and 2020 as in the budget
-        # document (CHF at the rate it applies to the same year's expenditure).
-        # Review r6c B1 (base 1bc51cc): UNEP 2025 extrabudgetary 802,620,000
-        # (A/81/5/Add.7, p. 82: 2025 total segment expenses less the RB column).
-        totals = ["14427965629", "14227483927", "14001301386", "15255190968", "14826376970", "14520146137", "13613167799.15"]
+        # Owner decision 2026-12-18: the compilation's amounts, with only clear
+        # errors corrected (data/secretariat-expenses-reviewed-corrections.json):
+        # ITC at the rate that each budget document applies to the same year's
+        # expenditure; UNCTAD's amount out of the 2020 OHCHR row; the second
+        # OCHA DDN row of 2022 removed; UNEP 2025 (A/81/5/Add.7, p. 82); 2025
+        # peacekeeping expenditure from the performance reports.
+        totals = ["14313259703", "13879353625", "13760056140", "14543189981", "14788919825", "14520263921", "13525626105.10"]
         for year, expected in zip(range(2019, 2026), totals):
             self.assertEqual(exact_total([r for r in self.records if r["year"] == year]).quantize(Decimal(".01")),
                              Decimal(expected))

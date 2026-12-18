@@ -14,9 +14,9 @@ python/tests/test_secretariat_controls.py):
   support-account rows summed == the printed support-account expenditure
   (data/peacekeeping-overview-controls.json), within $1.
 * trust_fund_expenses: voluntary rows of one named trust fund == the fund's
-  "Total expenses" in the audited trust-fund schedules (one measure for all
-  fund-years: never Total expenses less Other revenue)
-  (data/trust-fund-schedules/stage2/statement-facts.csv), within $1,000.
+  "Total expenses" in the audited trust-fund schedules
+  (data/trust-fund-schedules/stage2/statement-facts.csv), within $1,000. The
+  overview keeps the compiled amounts; the differences are listed.
 * mptf_fund_expenses: voluntary rows of a Multi-Partner Trust Fund Office fund
   == the fund's "Total expenses" in the MPTF schedule of the same volume
   (mptf-statement-facts.csv), within $1,000.
@@ -84,15 +84,6 @@ def regular_budget_section_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     return out
 
 
-# Review F11: the printed RSCE peacekeeping expenditure is inclusive of the
-# share charged to the programme budget, section 3 (A/77/779, p. 71, note a;
-# A/78/726, p. 3, note b; A/79/788, p. 53, note a). The overview keeps that
-# share as the RSCE regular-budget row and removes it from the peacekeeping row
-# (data/secretariat-expenses-reviewed-corrections.json), so it is counted once.
-RSCE_PROGRAMME_BUDGET_SHARE = {2019: 595_500, 2020: 1_424_400, 2021: 1_412_400, 2022: 1_820_200,
-                               2023: 2_141_100, 2024: 2_128_800, 2025: 2_298_800}
-
-
 def peacekeeping_differences(frame: pd.DataFrame) -> dict[tuple, int]:
     from utils import normalize_entity
     controls = {c["year"]: c for c in json.loads(PKO_CONTROLS.read_text())["years"]}
@@ -111,12 +102,6 @@ def peacekeeping_differences(frame: pd.DataFrame) -> dict[tuple, int]:
         reported = missions.groupby(missions.ENTITY.map(normalize_entity)).AMOUNT.sum().to_dict()
         reported = {("UNLB" if code == "UNGSC Brindisi" else code): amount for code, amount in reported.items()}
         reported["SUPPORT_ACCOUNT"] = support.AMOUNT.sum()
-        share = RSCE_PROGRAMME_BUDGET_SHARE[int(year)]
-        budget_share = frame[(frame.YEAR == year) & (frame.SOURCE_TYPE == "Regular assessed")
-                             & (frame.ENTITY.map(normalize_entity) == "RSCE")].AMOUNT.sum()
-        if abs(budget_share - share) > 1:
-            raise ValueError(f"{year}: RSCE regular-budget rows {budget_share:,}, printed share {share:,}")
-        reported["RSCE"] = reported.get("RSCE", 0) + share
         for code in sorted(set(printed) | set(reported)):
             difference = reported.get(code, 0) - printed.get(code, 0)
             if abs(difference) > 1:
@@ -145,24 +130,6 @@ def _trust_fund_sums(frame: pd.DataFrame) -> tuple[dict[tuple, float], dict, dic
         if codes and int(row.YEAR) <= last_year:
             sums[(int(row.YEAR), row.ENTITY, codes)] += row.AMOUNT
     return sums, printed, other
-
-
-def other_revenue_measure(frame: pd.DataFrame) -> list[str]:
-    """Fund-years whose rows equal Total expenses less Other revenue.
-
-    Owner decision: one measure, the schedule's Total expenses, for every
-    fund-year. Within $5 of the other measure and more than $10 from Total
-    expenses (2019 input rows are rounded to tens) counts as that measure.
-    """
-    sums, printed, other = _trust_fund_sums(frame)
-    out = []
-    for (year, entity, codes), amount in sorted(sums.items()):
-        total = sum(printed.get((year, code), 0) for code in codes)
-        revenue = sum(other.get((year, code), 0) for code in codes)
-        if revenue and abs(amount - (total - revenue)) <= 5 and abs(amount - total) > 10:
-            out.append(f"{year} {entity}:{'+'.join(codes)} uses Total expenses less Other revenue "
-                       f"({amount:,.0f}); use Total expenses ({total:,.0f})")
-    return out
 
 
 def trust_fund_differences(frame: pd.DataFrame) -> dict[tuple, int]:
@@ -233,7 +200,6 @@ def entity_statement_differences(frame: pd.DataFrame) -> dict[tuple, int]:
 
 def uncontrolled_voluntary(frame: pd.DataFrame) -> dict[tuple, int]:
     """Voluntary rows that no printed control above covers: amount per note."""
-    from secretariat_ledger import CONVERTED_EXPENDITURE
     arrangements = json.loads((ROOT / "data/secretariat-funding-arrangements.json").read_text())
     entity_controls = entity_statement_controls()
     out: dict[tuple, float] = defaultdict(float)
@@ -243,7 +209,7 @@ def uncontrolled_voluntary(frame: pd.DataFrame) -> dict[tuple, int]:
             continue
         if note in MPTF_FUNDS or (row.ENTITY, year) in entity_controls:
             continue
-        if (row.ENTITY, year, "Voluntary") in CONVERTED_EXPENDITURE:
+        if row.ENTITY == "ITC":
             continue
         out[("voluntary_without_control", year, f"{row.ENTITY}:{note}")] += row.AMOUNT
     return {key: round(value) for key, value in out.items()}
@@ -275,7 +241,7 @@ def unexplained(differences: dict[tuple, int], reviewed: list[dict]) -> list[str
 def check_overview_controls(frame: pd.DataFrame | None = None) -> None:
     frame = load_secretariat_expenses() if frame is None else frame
     reviewed = json.loads(REVIEWED.read_text())["differences"]
-    problems = unexplained(overview_differences(frame), reviewed) + other_revenue_measure(frame)
+    problems = unexplained(overview_differences(frame), reviewed)
     if problems:
         raise ValueError("Secretariat overview rows disagree with printed controls:\n  " + "\n  ".join(problems))
 

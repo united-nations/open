@@ -9,11 +9,11 @@ import {
 } from "./helpers.mjs";
 import profiles from "../../config/features.json" with { type: "json" };
 
-const variant = process.env.SITE_VARIANT ?? "preview";
+const variant = process.env.SITE_VARIANT ?? "public";
 const flags = profiles[variant];
 assert.ok(
-  flags && variant !== "public",
-  "Browser checks cover preview and full profiles only",
+  flags && variant !== "landing",
+  "Browser checks cover public and extended profiles only",
 );
 // The CI static server starts immediately before this check.
 for (let attempt = 0; ; attempt++) {

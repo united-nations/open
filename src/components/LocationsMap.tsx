@@ -61,7 +61,7 @@ export function LocationsMap() {
     };
   }, []);
 
-  // Staff data is full-variant only: no Expenditure/Staff switch on preview.
+  // Staff data is extended-variant only: no Expenditure/Staff switch on public.
   const controls = (
     <>
       <LocationViewControl view={view} onViewChange={setView} />

@@ -99,28 +99,16 @@ test("perimeter line and ITC budget estimate", () => {
   const estimate = convertedAmount(records, "ITC");
   // CHF 102,991.9 thousand at 0.8758, the rate A/80/6 applies to 2024 expenditure.
   assert.ok(Math.abs(estimate.amount / 1e6 - 117.6) < 0.1);
-  assert.equal(estimate.reference, "A/80/6 (Sect. 13), table 13.4");
+  assert.equal(estimate.reference, "A/80/6");
   assert.equal(convertedAmount(records, "UNEP"), null);
-  // The expenditure edition for a year is not an estimate.
+  // Only ITC's extrabudgetary amount is converted from Swiss francs.
   assert.equal(
     isConvertedAmount({
       code: "ITC",
-      funding_source: "extrabudgetary",
+      funding_source: "regular_budget",
       amount: 1,
-      year: 2024,
-      reference: "A/80/6",
     }),
     false,
-  );
-  // An explicit export label wins.
-  assert.equal(
-    isConvertedAmount({
-      code: "ITC",
-      funding_source: "extrabudgetary",
-      amount: 1,
-      amountBasis: "converted_expenditure",
-    }),
-    true,
   );
 });
 

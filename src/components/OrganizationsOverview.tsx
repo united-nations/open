@@ -8,7 +8,7 @@ import { clearSidebarHash } from "@/hooks/useDeepLink";
 import { SHOW_STAFF } from "@/lib/featureFlags";
 
 export function OrganizationsOverview({ children }: { children: ReactNode }) {
-  // Staff data is full-variant only: no Financing/Staff switch, no staff view.
+  // Staff data is extended-variant only: no Financing/Staff switch, no staff view.
   if (!SHOW_STAFF) return <EntitiesTreemap active>{children}</EntitiesTreemap>;
   return <OrganizationsWithStaff>{children}</OrganizationsWithStaff>;
 }

@@ -1,15 +1,15 @@
 import profiles from "../../config/features.json";
 import { isSeparateEntityTrustFundId } from "./trustFundIds";
 
-export type Feature = keyof typeof profiles.public;
-export type SiteVariant = "public" | "preview" | "full";
+export type Feature = keyof typeof profiles.landing;
+export type SiteVariant = "landing" | "public" | "extended";
 
 // next.config.ts validates SITE_VARIANT and embeds it for server and browser.
 export const SITE_VARIANT: SiteVariant =
-  process.env.NEXT_PUBLIC_SITE_VARIANT === "full"
-    ? "full"
-    : process.env.NEXT_PUBLIC_SITE_VARIANT === "preview"
-      ? "preview"
+  process.env.NEXT_PUBLIC_SITE_VARIANT === "extended"
+    ? "extended"
+    : process.env.NEXT_PUBLIC_SITE_VARIANT === "landing"
+      ? "landing"
       : "public";
 export const FEATURES: Readonly<Record<Feature, boolean>> =
   profiles[SITE_VARIANT];

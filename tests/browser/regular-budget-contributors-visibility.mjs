@@ -9,8 +9,8 @@ import {
   yearOptions,
 } from "./helpers.mjs";
 
+assert.equal(profiles.landing.regularBudgetOutstanding, false);
 assert.equal(profiles.public.regularBudgetOutstanding, false);
-assert.equal(profiles.preview.regularBudgetOutstanding, false);
 const flags = profiles[process.env.SITE_VARIANT ?? "public"];
 if (flags.programmeBudget && !flags.regularBudgetOutstanding) {
   const browser = await chromium.launch(browserOptions);

@@ -1,6 +1,6 @@
 # CEB personnel data
 
-The staff views use the five public HR CSVs on the [CEB download page](https://unsceb.org/data-download/). They have a separate reporting scope and pipeline from CEB financial statistics. The current release covers 2017–2025. Staff views on Organizations and Locations are available only in the `full` profile; the `staff` flag in `config/features.json` is off in the `public` and `preview` profiles.
+The staff views use the five public HR CSVs on the [CEB download page](https://unsceb.org/data-download/). They have a separate reporting scope and pipeline from CEB financial statistics. The current release covers 2017–2025. Staff views on Organizations and Locations are available only in the `extended` profile; the `staff` flag in `config/features.json` is off in the `landing` and `public` profiles.
 
 ## Sources and reporting scope
 
@@ -83,7 +83,7 @@ node scripts/check-feature-export.mjs
 PORTAL_URL=http://127.0.0.1:8766 node tests/browser/personnel.mjs
 ```
 
-Python tests cover source-grain/count preservation, reconciliation, unknowns, rejected refreshes, coverage loss and stale output removal. JavaScript tests cover grade order, scales, percentage denominators and feature profiles. Browser checks cover chart controls, unavailable years, static legends, deep links, cancellation, return focus, loading recovery and mobile layout. Check that staff views are available in the `full` profile, absent from the `public` and `preview` profiles, and that the separate Personnel route is absent.
+Python tests cover source-grain/count preservation, reconciliation, unknowns, rejected refreshes, coverage loss and stale output removal. JavaScript tests cover grade order, scales, percentage denominators and feature profiles. Browser checks cover chart controls, unavailable years, static legends, deep links, cancellation, return focus, loading recovery and mobile layout. Check that staff views are available in the `extended` profile, absent from the `landing` and `public` profiles, and that the separate Personnel route is absent.
 
 Known verification limitation: during development, the broader `tests/browser/feature-profiles.mjs` suite completed route-availability checks but intermittently reported React hydration error #418 on non-Personnel pages. Its origin remains unresolved; the retained no-browser-errors assertion should not be weakened. The Personnel-specific regression passes independently.
 

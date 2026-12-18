@@ -118,7 +118,7 @@ export interface TargetGates {
 
 /**
  * True if the profile shows the target: its page route is enabled, its
- * drawer kind is enabled (staff drawers are full-only), and a FAQ answer
+ * drawer kind is enabled (staff drawers are extended-only), and a FAQ answer
  * (`/about/faq#faq-<id>`) is enabled. The browser and the export check use
  * this one rule.
  */

@@ -43,7 +43,7 @@ for (const file of output) {
 }
 assert.deepEqual(leaks, [], "internal notes in out/");
 
-if (variant === "public") {
+if (variant === "landing") {
   assert.ok(!fs.existsSync("out/about"), "public has no About or FAQ");
   console.log(`Notes export checks passed (public, ${output.length} files).`);
   process.exit(0);

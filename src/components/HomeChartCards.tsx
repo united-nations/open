@@ -516,7 +516,7 @@ function trustFundRows(data: BudgetData): Tile[] {
       "extrabudgetary",
     ),
   }));
-  // The separately reported entities (full profile) are one more box.
+  // The separately reported entities (extended profile) are one more box.
   const separate = data.meta.sourceGroups?.find(
     (group) => group.id === "separate_entities",
   );

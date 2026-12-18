@@ -20,7 +20,7 @@ import { useCarriedQuery } from "@/lib/globalYear";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-// Own chunk: the public teaser never loads search.
+// Own chunk: the landing teaser never loads search.
 const OmniSearch = dynamic(
   () => import("@/components/search/OmniSearch").then((m) => m.OmniSearch),
   { ssr: false },

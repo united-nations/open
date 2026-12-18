@@ -1,5 +1,5 @@
 {
-  "public": {
+  "landing": {
     "pooledFunds": false,
     "portal": false,
     "programmeBudget": false,
@@ -16,7 +16,7 @@
     "secretariatEntityCategories": false,
     "panelFocus": false
   },
-  "preview": {
+  "public": {
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,
@@ -33,7 +33,7 @@
     "secretariatEntityCategories": false,
     "panelFocus": true
   },
-  "full": {
+  "extended": {
     "pooledFunds": true,
     "portal": true,
     "programmeBudget": true,

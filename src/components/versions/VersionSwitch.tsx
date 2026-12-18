@@ -67,7 +67,7 @@ function Selected({
 /**
  * The small version switch: one link per version of this page. Tooling for
  * the owner's comparison, not part of the page design; it renders nothing
- * on pages without versions and in the `public` profile.
+ * on pages without versions and in the `landing` profile.
  */
 export function VersionLinks({ className }: { className?: string }) {
   const { path, set } = versionSetFor(usePathname());

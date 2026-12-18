@@ -4,8 +4,8 @@ import path from "node:path";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
 
-// The index lists targets that are enabled in the `full` profile.
-process.env.NEXT_PUBLIC_SITE_VARIANT = "full";
+// The index lists targets that are enabled in the `extended` profile.
+process.env.NEXT_PUBLIC_SITE_VARIANT = "extended";
 const { moduleAt } = await import("./moduleAt.mjs");
 const { buildSearchIndex, serialize, OUTPUT } =
   await import("../../../scripts/build-search-index.mjs");
@@ -463,7 +463,7 @@ test("initials name one record only", () => {
       assert.deepEqual([...names.get(fold(name))], [record.id], name);
 });
 
-test("staff-only organizations open the staff drawer in the full profile", () => {
+test("staff-only organizations open the staff drawer in the extended profile", () => {
   for (const code of [
     "CEB",
     "ICJ",

@@ -2,8 +2,8 @@
 // the build profile enables, write Excel, CSV (ZIP with README.txt) and JSON
 // to public/downloads/data/, plus index.json (sizes, years, profile).
 //
-//   SITE_VARIANT=preview node scripts/build-downloads.mjs
-//   SITE_VARIANT=preview node scripts/build-downloads.mjs --only /secretariat
+//   SITE_VARIANT=public node scripts/build-downloads.mjs
+//   SITE_VARIANT=public node scripts/build-downloads.mjs --only /secretariat
 //
 // Runs before `next build`, so the static export copies the files to out/.
 // The table builders are the page's own src/lib code; see
@@ -16,7 +16,7 @@ import { strToU8, zipSync } from "fflate";
 import { assertNoRepositoryLink } from "./repository-links.mjs";
 
 const variant = process.env.SITE_VARIANT ?? "public";
-if (!["public", "preview", "full"].includes(variant))
+if (!["landing", "public", "extended"].includes(variant))
   throw new Error(`Invalid SITE_VARIANT: ${variant}`);
 // src/lib/featureFlags.ts reads this when it is first imported.
 process.env.NEXT_PUBLIC_SITE_VARIANT = variant;

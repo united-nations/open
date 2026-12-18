@@ -37,10 +37,7 @@ import {
   reportedFundingAmounts,
   type AmountRecord,
 } from "@/lib/secretariatPerimeter";
-import {
-  peacekeepingPeriod,
-  recordsMeasure,
-} from "@/lib/secretariatAmountBasis";
+import { peacekeepingPeriod } from "@/lib/secretariatAmountBasis";
 import { useYearRanges } from "@/lib/useYearRanges";
 import type {
   SecretariatFundingSource,
@@ -361,22 +358,17 @@ function SecretariatEntityDetails({
   };
 
   const perimeter = cebPerimeterLine(displayed.entity.code);
-  // Period and measure from the records: 2025 peacekeeping rows can be
-  // approved budgets, not expenditure (amountBasis).
+  // The July–June period from the records' financial years.
   const peacekeepingRecords = displayed.records.filter(
     (record) => record.funding_source === "other_assessed",
   );
   const fiscalYear =
     displayed.entity.group === "pko"
-      ? `Peacekeeping ${recordsMeasure(peacekeepingRecords)} for ${peacekeepingPeriod(displayed.year, peacekeepingRecords)}.`
+      ? `Peacekeeping expenditure for ${peacekeepingPeriod(displayed.year, peacekeepingRecords)}.`
       : undefined;
-  const measure = recordsMeasure(displayed.records);
-  const totalLabel =
-    measure === "expenditure"
-      ? selectionScope
-        ? "Selected expenditure"
-        : "Total expenditure"
-      : `${selectionScope ? "Selected" : "Total"} (${measure})`;
+  const totalLabel = selectionScope
+    ? "Selected expenditure"
+    : "Total expenditure";
   const estimate = activeFundingSources.includes("extrabudgetary")
     ? convertedAmount(displayed.records, displayed.entity.code)
     : null;
