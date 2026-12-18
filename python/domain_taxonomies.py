@@ -71,7 +71,7 @@ def load_secretariat_taxonomies() -> dict[str, Any]:
     # entity_short_names: the displayed short name of an entity whose key,
     # source code or budget acronym is an old or other form (VRA -> OVRA,
     # MICT -> IRMCT). Entities without an acronym show their full name
-    # (EO -> "United Nations Ethics Office"). Keys stay as they are; only
+    # (EO -> "Ethics Office"). Keys stay as they are; only
     # labels change. A short name is never itself a key of the map.
     short_names = payload.get("entity_short_names", {})
     for code, short in short_names.items():

@@ -455,7 +455,7 @@ class ReaderLabelsTest(unittest.TestCase):
                 self.assertFalse(acronyms & set(short_names), "an old form is shown")
             shown |= acronyms
         for short in ("OSRSG-CAAC", "OSRSG-SVC", "OSRSG-VAC", "OVRA", "OSESG-Syria",
-                      "United Nations Ethics Office", "Committee on Contributions",
+                      "Ethics Office", "Committee on Contributions",
                       "United Nations Youth Office"):
             self.assertIn(short, shown)
 

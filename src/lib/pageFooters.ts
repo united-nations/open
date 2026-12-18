@@ -127,6 +127,9 @@ type SecretariatEntry = Pick<
   "anchor" | "credit" | "explore" | "bullets"
 >;
 
+const INCLUDED_ENTITIES_NOTE =
+  "Only entities that report through the schedules of individual trust funds are included.";
+
 const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
   overview: {
     anchor: "secretariat-overview",
@@ -222,7 +225,7 @@ const SECRETARIAT_FOOTERS: Record<SecretariatFooterPage, SecretariatEntry> = {
     ],
     bullets: [
       "Trust funds are one part of extrabudgetary resources; other extrabudgetary resources are not shown.",
-      "Only entities that report through the schedules of individual trust funds are included.",
+      INCLUDED_ENTITIES_NOTE,
       "An entity’s amount here can be lower than the extrabudgetary expenditure in the programme budget.",
       "Transfers between funds can appear in more than one account.",
     ],
@@ -255,11 +258,14 @@ export function secretariatPageFooter(
     page: `secretariat-${page}`,
     ...entry,
     extracted: page !== "overview" && page !== "peace-operations",
+    // The separate entity figures belong with the note on which entities
+    // are included, so the page keeps at most four reading notes.
     bullets: additional
-      ? [
-          ...entry.bullets,
-          "Separate entity figures come from the reports cited beside them.",
-        ]
+      ? entry.bullets.map((bullet) =>
+          bullet === INCLUDED_ENTITIES_NOTE
+            ? `${bullet.slice(0, -1)}; separate entity figures come from the reports cited beside them.`
+            : bullet,
+        )
       : entry.bullets,
   };
 }
