@@ -21,9 +21,10 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(len(self.records), 2451)
         self.assertEqual(len({r["id"] for r in self.records}), 2451)
         # Round 3: the SWE fund rows are the Joint Inspection Unit, not SWEO.
-        # Review r6: the 2025 UIC row is OTHER as in 2019-2024 (no UNOCI tile).
+        # The 2025 UIC row keeps its annual-report tag UNOCI (owner decision
+        # 2026-12-18: each year's annual-report tag is the entity basis).
         # Review r6b: the 2022 SPM remainder is OTHER (no SPM tile).
-        self.assertEqual(len({r["code"] for r in self.records}), 157)
+        self.assertEqual(len({r["code"] for r in self.records}), 158)
         self.assertEqual(Counter(r["arrangement"]["family"] for r in self.records
                                  if r["source_type"] == "Voluntary"),
                          {"trust_funds": 1100, "treaty": 12, "unitemized": 28, "unresolved": 3})

@@ -49,7 +49,9 @@ test("the full annual composition conserves expenditure and anchors each mission
     // Round 3: + 5,635,161.63 (Peacebuilding Fund 2025 at schedule 8.1).
     // Round 5: + 1,076,423.11 (every trust-fund year at schedule Total expenses).
     // Review r6: + 39,532,806.41 (MSS and UIC 2025 under OTHER, as in 2023-2024).
-    1160917609.94,
+    // Owner decision 2026-12-18: - 39,532,806.41 (MSS 2025 under DPPA and UIC
+    // 2025 under UNOCI, the tags of the 2025 annual report data).
+    1121384803.53,
   );
   near(
     model.connectors.reduce(

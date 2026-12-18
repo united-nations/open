@@ -66,9 +66,9 @@ class InputCorrectionTests(unittest.TestCase):
     def test_every_record_is_cited_grouped_and_applied(self):
         doc = document()
         self.assertEqual(doc["disabledGroups"], [])
-        self.assertEqual(len(doc["corrections"]), 555)
+        self.assertEqual(len(doc["corrections"]), 554)
         _, applied = corrections.apply(doc, sources())
-        self.assertEqual(sum(applied.values()), 555)
+        self.assertEqual(sum(applied.values()), 554)
         self.assertEqual({g: v["records"] for g, v in doc["groups"].items()}, dict(applied))
         for record in doc["corrections"]:
             self.assertTrue(record["reason"], record["id"])
@@ -134,7 +134,7 @@ class InputCorrectionTests(unittest.TestCase):
         doc["disabledGroups"] = ["itc-chf-rate"]
         corrected, applied = corrections.apply(doc, texts)
         self.assertNotIn("itc-chf-rate", applied)
-        self.assertEqual(sum(applied.values()), 548)
+        self.assertEqual(sum(applied.values()), 547)
         compiled = {k: list(csv.DictReader(io.StringIO(v))) for k, v in texts.items()}
         rows = {k: list(csv.DictReader(io.StringIO(v))) for k, v in corrected.items()}
         itc = lambda table: sorted(r["AMOUNT"] for t in table.values() for r in t
