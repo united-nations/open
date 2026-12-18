@@ -19,8 +19,8 @@ owner: open-data
 last_checked: 2026-12-18
 status: current
 ---
-- **Proposed:** the amount that the Secretary-General requests, for example in A/81/6 for 2027.
+- **Proposed:** the amount that the Secretary-General requests for each budget period, for example in A/81/6 for 2027.
 - **Approved:** the amount that the General Assembly approves.
 - **Expenditure:** the amount used in the year, on the budget basis.
 
-For example, for 2024 the proposal is in A/78/6, the approved amount in A/79/6 and the expenditure in A/80/6. The amounts include staff assessment. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.
+For example, for 2024 the budget proposal is contained in A/78/6, the approved amount in A/79/6 and the expenditure in A/80/6. The amounts include staff assessment. Budget-basis expenditure is not the same as the expenses in the audited financial statements, which the UN System pages show.
