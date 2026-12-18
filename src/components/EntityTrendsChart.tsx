@@ -151,6 +151,7 @@ export function EntityTrendsChart() {
         "Other Entities",
         "Other Bodies",
         "Intergovernmental and Expert Bodies",
+        "Other",
         "Uncategorized",
       ]);
 

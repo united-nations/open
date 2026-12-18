@@ -325,6 +325,31 @@ def include_ceb_aggregate_entities(entities: list[dict]) -> list[dict]:
     return list(by_name.values())
 
 
+def apply_system_grouping_corrections(entities: list[dict]) -> list[dict]:
+    """Apply the reviewed System Chart grouping corrections.
+
+    Each entry gives the grouping the Airtable fields produce. A change there
+    fails here, so the reviewed file must be checked again.
+    """
+    path = Path(__file__).resolve().parents[1] / "data/system-grouping-corrections.json"
+    corrections = json.loads(path.read_text(encoding="utf-8"))["corrections"]
+    by_name = {row["entity"]: row for row in entities}
+    for correction in corrections:
+        name = correction["entity"]
+        if not correction.get("citation"):
+            raise ValueError(f"System grouping correction for {name} has no citation")
+        row = by_name.get(name)
+        if row is None:
+            raise ValueError(f"System grouping correction: {name} is not in the entity data")
+        if row.get("system_grouping") != correction["derived"]:
+            raise ValueError(
+                f"System grouping correction: {name} is {row.get('system_grouping')!r}, "
+                f"not {correction['derived']!r}; review {path.name}"
+            )
+        row["system_grouping"] = correction["corrected"]
+    return entities
+
+
 # Observed encoding variants and the shared UN terminology aliases.
 COUNTRY_NAME_OVERRIDES = {"Cura├ºao": "Curaçao", **TAIWAN_NAME_ALIASES,
                           # OCHA CERF label; CEB and M49 print the State of Palestine.
